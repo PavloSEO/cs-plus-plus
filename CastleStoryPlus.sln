@@ -23,11 +23,11 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CastleStoryPlus.PortLaunche
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CastleStoryPlus.UnitTests", "CastleStoryPlus.UnitTests\CastleStoryPlus.UnitTests.csproj", "{D0744E51-59E2-44C3-BB1B-12CD4209EF73}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpiderHead.Launcher.Core", "SpiderHead.Launcher.Core\SpiderHead.Launcher.Core.csproj", "{80958C7E-F5B2-4CEC-8BC3-EF4EE9CFC6A4}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CastleStoryPlusPlus.Launcher.Core", "CastleStoryPlusPlus.Launcher.Core\CastleStoryPlusPlus.Launcher.Core.csproj", "{80958C7E-F5B2-4CEC-8BC3-EF4EE9CFC6A4}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpiderHead.Launcher", "SpiderHead.Launcher\SpiderHead.Launcher.csproj", "{7A6DB3D7-CACD-42DB-A714-6BA5F5F7DF0A}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CastleStoryPlusPlus.Launcher", "CastleStoryPlusPlus.Launcher\CastleStoryPlusPlus.Launcher.csproj", "{7A6DB3D7-CACD-42DB-A714-6BA5F5F7DF0A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpiderHead.Launcher.Tests", "SpiderHead.Launcher.Tests\SpiderHead.Launcher.Tests.csproj", "{0250335E-ECF6-4A2B-AD83-DDF263E4D941}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CastleStoryPlusPlus.Launcher.Tests", "CastleStoryPlusPlus.Launcher.Tests\CastleStoryPlusPlus.Launcher.Tests.csproj", "{0250335E-ECF6-4A2B-AD83-DDF263E4D941}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

@@ -1,17 +1,17 @@
-# SpiderHead Addon installer / updater for Windows.
+# Castle Story++ installer / updater for Windows.
 #
-# SpiderHead Addon is a fork of Castle Story Plus (github.com/Tricky12321/CastleStoryPlus): Castle Story on the
+# Castle Story++ is a fork of Castle Story Plus (github.com/Tricky12321/CastleStoryPlus): Castle Story on the
 # Unity 6 port, made from your own Castle Story install the first time it starts. Nothing of the game is in the
 # package, so you need Castle Story from Steam.
 #
 # The addon is a separate program: it goes into a folder of its own (beside the game by default, or any folder on
-# any drive) and gets its own shortcut, "Castle Story - SpiderHead Addon", and an entry in Windows' installed apps
+# any drive) and gets its own shortcut, "Castle Story++", and an entry in Windows' installed apps
 # (uninstall from there). The game's own files and Steam's Play button are not touched: Play in Steam still starts
 # the original game.
 #
 #   install.bat                   install or update to the latest release (asks for the game's and the addon's folder)
 #   install.bat -Tag v0.1.0       install a specific release
-#   install.bat -Local DIR        install from an unpacked package (contains SpiderHeadAddon-Unity6\)
+#   install.bat -Local DIR        install from an unpacked package (contains CastleStoryPlusPlus-Unity6\)
 #   install.bat -Uninstall        remove the addon and its shortcuts (the game and your saves stay)
 #
 # Options: -GameDir DIR, -InstallDir DIR (no questions asked), -Force (reinstall even if up to date), -WaitPid PID (wait for the
@@ -32,17 +32,32 @@ $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$Repo = "PavloSEO/spiderhead-addon"
-$PortDir = "SpiderHeadAddon-Unity6"
+$Repo = "PavloSEO/castle-story-plus-plus"
+$PortDir = "CastleStoryPlusPlus-Unity6"
+# What the product was called before it became Castle Story++ (SpiderHead Addon): its folder, shortcut and registry
+# keys are moved to the new names by Move-FromSpiderHeadAddon.
+$LegacyPortDir = "SpiderHeadAddon-Unity6"
+$LegacyPackage = @{ Full = "SpiderHeadAddon-v"; Essentials = "SpiderHeadAddon-Essentials-v" }
 $UpstreamPortDir = "CastleStoryPlus-Unity6"
 $PortExe = "CastleStoryPlus.exe"
 $PluginDir = "BepInEx\plugins\CastleStoryPlus"
-$ShortcutName = "Castle Story " + [char]0x2014 + " SpiderHead Addon.lnk"
-$RegKey = "HKCU:\Software\SpiderHeadAddon"
-$UninstallKey = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\SpiderHeadAddon"
+$ShortcutName = "Castle Story++.lnk"
+$LegacyShortcutNames = @(("Castle Story " + [char]0x2014 + " SpiderHead Addon.lnk"), "Castle Story - SpiderHead Addon.lnk")
+$RegKey = "HKCU:\Software\CastleStoryPlusPlus"
+$LegacyRegKey = "HKCU:\Software\SpiderHeadAddon"
+$LegacyUninstallKey = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\SpiderHeadAddon"
+$UninstallKey = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\CastleStoryPlusPlus"
 
-function Log($message) { Write-Host "[SpiderHead Addon] $message" }
-function Fail($message) { Write-Host "[SpiderHead Addon] ERROR: $message" -ForegroundColor Red; exit 1 }
+function Log($message) { Write-Host "[Castle Story++] $message" }
+function Fail($message) { Write-Host "[Castle Story++] ERROR: $message" -ForegroundColor Red; exit 1 }
+
+# A folder to install in is always one named $PortDir: a folder named like the old one is renamed, any other gets it inside.
+function Get-PortFolder($dir) {
+    $leaf = Split-Path -Leaf $dir
+    if ($leaf -eq $PortDir) { return $dir }
+    if ($leaf -eq $LegacyPortDir) { return Join-Path (Split-Path -Parent $dir) $PortDir }
+    return Join-Path $dir $PortDir
+}
 
 function Find-GameDir {
     $steam = (Get-ItemProperty -Path "HKCU:\Software\Valve\Steam" -Name SteamPath -ErrorAction SilentlyContinue).SteamPath
@@ -78,7 +93,7 @@ function Download($url, $file) {
         Log "curl could not download; trying again without it"
     }
     $client = New-Object Net.WebClient
-    try { $client.Headers.Add("User-Agent", "SpiderHeadAddon-Installer"); $client.DownloadFile($url, $file) } finally { $client.Dispose() }
+    try { $client.Headers.Add("User-Agent", "CastleStoryPlusPlus-Installer"); $client.DownloadFile($url, $file) } finally { $client.Dispose() }
 }
 
 function Retry($what, [scriptblock]$step) {
@@ -105,7 +120,7 @@ if ($WaitPid -gt 0) {
 if (-not $GameDir) { $GameDir = Find-GameDir }
 if ($Interactive) {
     if ($GameDir) { Log "Castle Story found in: $GameDir" } else { Log "Castle Story was not found in your Steam libraries." }
-    $answer = Read-Host "[SpiderHead Addon] Press Enter to use it, or paste the Castle Story folder from Steam"
+    $answer = Read-Host "[Castle Story++] Press Enter to use it, or paste the Castle Story folder from Steam"
     if ($answer.Trim()) { $GameDir = $answer.Trim().Trim('"') }
 }
 if (-not (Test-GameDir $GameDir)) { Fail "not a Castle Story folder: '$GameDir' (Steam: Castle Story > Manage > Browse local files)" }
@@ -114,23 +129,25 @@ Log "game folder: $GameDir"
 
 # Where the addon goes: where it already is, else beside the game; a person may pick any folder on any drive.
 $known = (Get-ItemProperty -Path $RegKey -Name InstallDir -ErrorAction SilentlyContinue).InstallDir
+if (-not $known -or -not (Test-Path $known)) { $known = (Get-ItemProperty -Path $LegacyRegKey -Name InstallDir -ErrorAction SilentlyContinue).InstallDir }
 if (-not $InstallDir) { $InstallDir = if ($known -and (Test-Path $known)) { $known } else { Join-Path $GameDir $PortDir } }
 if ($Interactive -and -not $Uninstall) {
-    Log "SpiderHead Addon will be installed in: $InstallDir"
-    $answer = Read-Host "[SpiderHead Addon] Press Enter to install there, B to browse, or paste another folder (any drive)"
+    Log "Castle Story++ will be installed in: $InstallDir"
+    $answer = Read-Host "[Castle Story++] Press Enter to install there, B to browse, or paste another folder (any drive)"
     if ($answer.Trim() -eq "B" -or $answer.Trim() -eq "b") {
         Add-Type -AssemblyName System.Windows.Forms
         $dialog = New-Object System.Windows.Forms.FolderBrowserDialog
-        $dialog.Description = "Folder to install SpiderHead Addon in (a SpiderHeadAddon-Unity6 folder is made in it)"
+        $dialog.Description = "Folder to install Castle Story++ in (a CastleStoryPlusPlus-Unity6 folder is made in it)"
         if ($dialog.ShowDialog() -eq [System.Windows.Forms.DialogResult]::OK) { $InstallDir = Join-Path $dialog.SelectedPath $PortDir }
     }
     elseif ($answer.Trim()) {
         $InstallDir = $answer.Trim().Trim('"')
-        if ((Split-Path -Leaf $InstallDir) -ne $PortDir) { $InstallDir = Join-Path $InstallDir $PortDir }
     }
 }
-if ((Split-Path -Leaf $InstallDir) -ne $PortDir) { $InstallDir = Join-Path $InstallDir $PortDir }
+$InstallDir = Get-PortFolder $InstallDir
 $Target = [IO.Path]::GetFullPath($InstallDir)
+# The folder of the same name before the rename, beside it: moved to $Target (Move-FromSpiderHeadAddon).
+$LegacyTarget = Join-Path (Split-Path -Parent $Target) $LegacyPortDir
 Log "addon folder: $Target"
 
 # The desktop Windows reports can be a OneDrive folder that does not exist (OneDrive off): the profile's own then.
@@ -140,11 +157,12 @@ $Shortcuts = @(
     (Join-Path $Desktop $ShortcutName),
     (Join-Path ([Environment]::GetFolderPath("Programs")) $ShortcutName)
 )
+$LegacyShortcuts = @(foreach ($name in $LegacyShortcutNames) { Join-Path $Desktop $name; Join-Path ([Environment]::GetFolderPath("Programs")) $name })
 
 function Wait-AddonClosed {
     $deadline = (Get-Date).AddSeconds(60)
     while ($true) {
-        $running = @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path.StartsWith($Target, [StringComparison]::OrdinalIgnoreCase) })
+        $running = @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -and ($_.Path.StartsWith($Target, [StringComparison]::OrdinalIgnoreCase) -or $_.Path.StartsWith($LegacyTarget, [StringComparison]::OrdinalIgnoreCase)) })
         if ($running.Count -eq 0) { return }
         if ((Get-Date) -gt $deadline) { Fail "the addon is still running; close it and run the installer again" }
         Start-Sleep -Seconds 1
@@ -156,16 +174,34 @@ function Wait-AddonClosed {
 function Warn-SteamRedirect {
     $ini = Join-Path $GameDir "doorstop_config.ini"
     if ((Test-Path $ini) -and (Select-String -Path $ini -Pattern 'PortLauncher' -Quiet)) {
-        Write-Host "[SpiderHead Addon] Note: Steam's Play is redirected to a Castle Story Plus port by its own installer (doorstop_config.ini in the game's folder). SpiderHead Addon does not need that; run Castle Story Plus's 'install.bat -Uninstall' if Play should start the original game." -ForegroundColor Yellow
+        Write-Host "[Castle Story++] Note: Steam's Play is redirected to a Castle Story Plus port by its own installer (doorstop_config.ini in the game's folder). Castle Story++ does not need that; run Castle Story Plus's 'install.bat -Uninstall' if Play should start the original game." -ForegroundColor Yellow
     }
 }
 
+# SpiderHead Addon became Castle Story++: the old folder is renamed (settings, plugins and converted content stay in it),
+# the old shortcuts and registry entries go; the new ones are written below.
+function Move-FromSpiderHeadAddon {
+    if ((Test-Path $LegacyTarget) -and -not (Test-Path $Target)) {
+        Retry "renaming $LegacyTarget" { Move-Item -ErrorAction Stop $LegacyTarget $Target }
+        Log "moved the SpiderHead Addon folder $LegacyTarget to $Target (settings, plugins and converted content kept)"
+    }
+    elseif (Test-Path $LegacyTarget) {
+        Log "both $LegacyTarget and $Target exist; the old folder is left alone"
+    }
+}
+
+function Remove-SpiderHeadAddonEntries {
+    foreach ($link in $LegacyShortcuts) { Remove-Item -Force -ErrorAction SilentlyContinue $link }
+    Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $LegacyRegKey, $LegacyUninstallKey
+}
+
 Wait-AddonClosed
+Move-FromSpiderHeadAddon
 
 if ($Uninstall) {
     # The uninstaller runs from the addon's folder: from a copy, so the folder can go.
     if ($PSCommandPath -and $PSCommandPath.StartsWith($Target, [StringComparison]::OrdinalIgnoreCase)) {
-        $copy = Join-Path ([IO.Path]::GetTempPath()) "SpiderHeadAddon-uninstall.ps1"
+        $copy = Join-Path ([IO.Path]::GetTempPath()) "CastleStoryPlusPlus-uninstall.ps1"
         Copy-Item -Force $PSCommandPath $copy
         & powershell -NoProfile -ExecutionPolicy Bypass -File $copy -Uninstall -GameDir $GameDir -InstallDir $Target
         exit $LASTEXITCODE
@@ -173,11 +209,12 @@ if ($Uninstall) {
     Retry "removing the addon" { if (Test-Path $Target) { Remove-Item -Recurse -Force -ErrorAction Stop $Target } }
     foreach ($link in $Shortcuts) { Remove-Item -Force -ErrorAction SilentlyContinue $link }
     Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $RegKey, $UninstallKey
-    Log "SpiderHead Addon removed. The game, its saves and Steam's Play were not touched."
+    Remove-SpiderHeadAddonEntries
+    Log "Castle Story++ removed. The game, its saves and Steam's Play were not touched."
     exit 0
 }
 
-$Tmp = Join-Path ([IO.Path]::GetTempPath()) ("SpiderHeadAddon-" + [Guid]::NewGuid())
+$Tmp = Join-Path ([IO.Path]::GetTempPath()) ("CastleStoryPlusPlus-" + [Guid]::NewGuid())
 New-Item -ItemType Directory -Path $Tmp | Out-Null
 try {
     $versionFile = Join-Path $Target "$PluginDir\version.txt"
@@ -186,8 +223,8 @@ try {
     $installedEdition = if (Test-Path $editionFile) { (Get-Content $editionFile -Raw).Trim() } else { "Full" }
     if (-not $Edition) { $Edition = $installedEdition }
     switch ($Edition.ToLower()) {
-        "full" { $Edition = "Full"; $package = "SpiderHeadAddon-v" }
-        "essentials" { $Edition = "Essentials"; $package = "SpiderHeadAddon-Essentials-v" }
+        "full" { $Edition = "Full"; $package = "CastleStoryPlusPlus-v" }
+        "essentials" { $Edition = "Essentials"; $package = "CastleStoryPlusPlus-Essentials-v" }
         default { Fail "unknown edition: $Edition (Full or Essentials)" }
     }
 
@@ -203,16 +240,18 @@ try {
         $release = Invoke-RestMethod -Uri $api -Headers @{ Accept = "application/vnd.github+json" }
         $version = $release.tag_name
         $asset = $release.assets | Where-Object { $_.name -like "$package*-windows.zip" } | Select-Object -First 1
-        if (-not $version -or -not $asset) { Fail "release $api has no SpiderHead Addon $Edition package for Windows" }
+        # A release made before the rename has SpiderHeadAddon-... packages.
+        if (-not $asset) { $asset = $release.assets | Where-Object { $_.name -like "$($LegacyPackage[$Edition])*-windows.zip" } | Select-Object -First 1 }
+        if (-not $version -or -not $asset) { Fail "release $api has no Castle Story++ $Edition package for Windows" }
         if (-not $Force -and $installed -eq $version -and (Test-Path (Join-Path $Target $PortExe))) {
-            Log "SpiderHead Addon $version ($Edition) is already installed."
+            Log "Castle Story++ $version ($Edition) is already installed."
         }
         else {
-            Log "downloading SpiderHead Addon $version ($Edition)..."
+            Log "downloading Castle Story++ $version ($Edition)..."
             $zip = Join-Path $Tmp "addon.zip"
             Download $asset.browser_download_url $zip
             Expand-Archive -Path $zip -DestinationPath (Join-Path $Tmp "addon") -Force
-            $found = Get-ChildItem -Path (Join-Path $Tmp "addon") -Directory -Recurse -Depth 1 -Filter $PortDir | Select-Object -First 1
+            $found = Get-ChildItem -Path (Join-Path $Tmp "addon") -Directory -Recurse -Depth 1 | Where-Object { $_.Name -eq $PortDir -or $_.Name -eq $LegacyPortDir } | Select-Object -First 1
             if (-not $found) { Fail "unexpected release layout" }
             $source = $found.FullName
         }
@@ -251,7 +290,7 @@ try {
         Set-Content -Path $versionFile -Value $version
         Remove-Item -Recurse -Force -ErrorAction SilentlyContinue $old
         $was = if ($installed) { " (was $installed)" } else { "" }
-        Log "installed SpiderHead Addon $version$was in $Target"
+        Log "installed Castle Story++ $version$was in $Target"
     }
 }
 finally {
@@ -268,7 +307,7 @@ if (-not $NoShortcut) {
             $link.TargetPath = $Exe
             $link.WorkingDirectory = $Target
             $link.IconLocation = "$Exe,0"
-            $link.Description = "Castle Story with SpiderHead Addon (Unity 6). Steam's Play starts the original game."
+            $link.Description = "Castle Story with Castle Story++ (Unity 6). Steam's Play starts the original game."
             $link.Save()
             Log "shortcut: $path"
         }
@@ -278,10 +317,11 @@ if (-not $NoShortcut) {
             if ($path -ne $fallback -and $path -eq $Shortcuts[0]) {
                 try { $link = $shell.CreateShortcut($fallback); $link.TargetPath = $Exe; $link.WorkingDirectory = $Target; $link.IconLocation = "$Exe,0"; $link.Save(); Log "shortcut: $fallback"; continue } catch { }
             }
-            Write-Host "[SpiderHead Addon] could not make the shortcut $path ($($_.Exception.Message)); start $Exe" -ForegroundColor Yellow
+            Write-Host "[Castle Story++] could not make the shortcut $path ($($_.Exception.Message)); start $Exe" -ForegroundColor Yellow
         }
     }
 }
+Remove-SpiderHeadAddonEntries
 # The game's folder for the addon's updater (UpdateCheck), and the entry in Windows' installed apps.
 Set-Content -Path (Join-Path $Target "game-folder.txt") -Value $GameDir
 New-Item -Force -Path $RegKey | Out-Null
@@ -292,7 +332,7 @@ if (Test-Path $uninstaller) {
     $installedVersion = if (Test-Path $versionFile) { (Get-Content $versionFile -Raw).Trim().TrimStart("v") } else { "" }
     New-Item -Force -Path $UninstallKey | Out-Null
     $entry = @{
-        DisplayName = "SpiderHead Addon for Castle Story"; DisplayVersion = $installedVersion; Publisher = "PavloSEO"
+        DisplayName = "Castle Story++"; DisplayVersion = $installedVersion; Publisher = "PavloSEO"
         DisplayIcon = "$Exe,0"; InstallLocation = $Target; URLInfoAbout = "https://github.com/$Repo"
         UninstallString = "powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$uninstaller`" -Uninstall -GameDir `"$GameDir`" -InstallDir `"$Target`""
     }
@@ -303,7 +343,7 @@ if (Test-Path $uninstaller) {
 Warn-SteamRedirect
 
 if ($Restart) {
-    Log "starting SpiderHead Addon..."
+    Log "starting Castle Story++..."
     Start-Process -FilePath $Exe -WorkingDirectory $Target
 }
 Log "done. The first start converts your Castle Story for Unity 6 (about a minute)."
