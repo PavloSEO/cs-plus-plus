@@ -1,9 +1,11 @@
 # Build the mod and DevTools for the Unity 6 port player on Windows, without the Unity editor.
 # The .NET Framework reference assemblies are taken from the installed player's Managed folder.
-#   tools/build-windows.ps1 [-GameDir "D:\SteamLibrary\steamapps\common\Castle Story"]
+#   tools/build-windows.ps1 [-GameDir "D:\SteamLibrary\steamapps\common\Castle Story"] [-NoInstall]
+# -NoInstall: only build (several worktrees can build at once); otherwise the dlls are copied into the player.
 param(
   [string]$GameDir = 'D:\SteamLibrary\steamapps\common\Castle Story',
-  [string]$Configuration = 'Release'
+  [string]$Configuration = 'Release',
+  [switch]$NoInstall
 )
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot -Parent
@@ -22,7 +24,7 @@ Copy-Item (Join-Path $managed 'netstandard.dll') (Join-Path $refs 'Facades') -Fo
 
 $dotnet = Join-Path $env:LOCALAPPDATA 'Microsoft\dotnet\dotnet.exe'
 if (-not (Test-Path $dotnet)) { $dotnet = 'dotnet' }
-$props = @('-p:UnityTarget=player', "-p:PlayerDir=$($player.Replace('\','/'))/", "-p:FrameworkPathOverride=$($refs.Replace('\','/'))/")
+$props = @('-p:UnityTarget=player', "-p:SkipInstall=$(if ($NoInstall) { 'true' } else { 'false' })", "-p:PlayerDir=$($player.Replace('\','/'))/", "-p:FrameworkPathOverride=$($refs.Replace('\','/'))/")
 foreach ($proj in 'CastleStoryPlus\CastleStoryPlus.csproj', 'CastleStoryPlus.DevTools\CastleStoryPlus.DevTools.csproj') {
   & $dotnet build (Join-Path $repo $proj) -c $Configuration -nologo @props
   if ($LASTEXITCODE -ne 0) { throw "build failed: $proj" }
