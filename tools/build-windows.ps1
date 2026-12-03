@@ -1,0 +1,26 @@
+# Build the mod and DevTools for the Unity 6 port player on Windows, without the Unity editor.
+# The .NET Framework reference assemblies are taken from the installed player's Managed folder.
+#   tools/build-windows.ps1 [-GameDir "D:\SteamLibrary\steamapps\common\Castle Story"]
+param(
+  [string]$GameDir = 'D:\SteamLibrary\steamapps\common\Castle Story',
+  [string]$Configuration = 'Release'
+)
+$ErrorActionPreference = 'Stop'
+$repo = Split-Path $PSScriptRoot -Parent
+$player = Join-Path $GameDir 'CastleStoryPlus-Unity6'
+$managed = Join-Path $player 'CastleStoryPlus_Data\Managed'
+if (-not (Test-Path $managed)) { throw "Port player not found (run it once to convert the game): $managed" }
+
+# Reference assemblies laid out like Unity's unity-4.8-api folder.
+$refs = Join-Path $repo 'obj\refs\unity-4.8-api'
+New-Item -ItemType Directory -Force (Join-Path $refs 'Facades') | Out-Null
+Get-ChildItem $managed -Filter *.dll | Where-Object { $_.Name -match '^(mscorlib|System|Mono\.|netstandard)' } | Copy-Item -Destination $refs -Force
+Copy-Item (Join-Path $managed 'netstandard.dll') (Join-Path $refs 'Facades') -Force
+
+$dotnet = Join-Path $env:LOCALAPPDATA 'Microsoft\dotnet\dotnet.exe'
+if (-not (Test-Path $dotnet)) { $dotnet = 'dotnet' }
+$props = @('-p:UnityTarget=player', "-p:PlayerDir=$($player.Replace('\','/'))/", "-p:FrameworkPathOverride=$($refs.Replace('\','/'))/")
+foreach ($proj in 'CastleStoryPlus\CastleStoryPlus.csproj', 'CastleStoryPlus.DevTools\CastleStoryPlus.DevTools.csproj') {
+  & $dotnet build (Join-Path $repo $proj) -c $Configuration -nologo @props
+  if ($LASTEXITCODE -ne 0) { throw "build failed: $proj" }
+}
