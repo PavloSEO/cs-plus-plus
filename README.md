@@ -47,14 +47,11 @@ The treasure guardians (Spirestalker, Cindermane, Boulderback and Ironhorn) have
 
 ## Install
 
-Castle Story Plus runs on the Unity 6 port: Castle Story on a current Unity, made from your own Castle Story install the first time it starts (you must own the game on Steam; nothing of the game is in the packages). Download the package for your system from the [latest release](https://github.com/Tricky12321/CastleStoryPlus/releases/latest). Each package is complete: installer, the port with Castle Story Plus and BepInEx 5.4.23.5.
+Castle Story Plus runs on the Unity 6 port: Castle Story on a current Unity, made from your own Castle Story install the first time it starts (you must own the game on Steam; nothing of the game is in the packages). Download `SpiderHeadLauncher.exe` from the [latest release](https://github.com/PavloSEO/spiderhead-addon/releases/latest) and run it once: it finds Castle Story in Steam, installs the addon and keeps it updated (see [Installation](docs/Installation.md)). Or take the package `SpiderHeadAddon-<version>-windows.zip`, unpack it and double-click `Install SpiderHead Addon.bat`. Steam's Play still starts the original game.
 
-| System | Package | How |
-|---|---|---|
-| Windows | `CastleStoryPlus-<version>-windows.zip` | Unpack it and double-click `install.bat`. |
-| Linux | `CastleStoryPlus-<version>-linux.zip` | Unpack it and run `bash install.sh`. |
+> The launcher is not code-signed, so Windows SmartScreen may show "Windows protected your PC" the first time you run it: choose "More info", then "Run anyway". Every release lists the SHA-256 of each file in `SHA256SUMS`.
 
-Only want the fixes? **Castle Story Plus - Essentials** (`CastleStoryPlus-Essentials-<version>-windows.zip` / `-linux.zip`, installed the same way) has only the bug fixes, performance work and worker AI and pathfinding improvements: no new buildings, blocks, resources, units or balance changes. See [Editions](docs/Editions.md).
+Only want the fixes? **Castle Story Plus - Essentials** (`SpiderHeadAddon-Essentials-<version>-windows.zip`, installed the same way) has only the bug fixes, performance work and worker AI and pathfinding improvements: no new buildings, blocks, resources, units or balance changes. See [Editions](docs/Editions.md).
 
 The installer finds Castle Story in your Steam libraries and puts the port in its folder; Play in Steam then starts the port. Run it again at any time to update; the game also offers updates from the main menu, and Castle Story Plus 0.8.0 and older move over to the port that way. In multiplayer every player needs the same version.
 

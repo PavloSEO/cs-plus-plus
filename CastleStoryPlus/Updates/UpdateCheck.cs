@@ -330,6 +330,15 @@ internal class UpdateCheck : MonoBehaviour
 
 	private IEnumerator RunUpdate()
 	{
+		// With SpiderHead Launcher installed the update is the launcher's: it waits for the game to close, checks the download,
+		// installs and starts the addon again. The installer below stays as the fallback.
+		string launcher = LauncherExe();
+		if (launcher != null && TryStartLauncher(launcher))
+		{
+			Plugin.Log.LogInfo("Updating to " + _latest + " with the launcher " + launcher + "; closing the game");
+			Brix.Utils.ApplicationQuitter.Quit();
+			yield break;
+		}
 		// Prefer the installer of the release being installed, so installer fixes apply to this update already.
 		string installer = Path.Combine(Path.Combine(Plugin.Directory, "installer"), InstallerName);
 		if (_installerUrl != null)
@@ -422,6 +431,43 @@ internal class UpdateCheck : MonoBehaviour
 		}
 		// As the game's own quit: a save still being written finishes first.
 		Brix.Utils.ApplicationQuitter.Quit();
+	}
+
+	// SpiderHead Launcher's exe, which it wrote into the registry when it installed the addon; null when there is none.
+	private static string LauncherExe()
+	{
+		if (!IsWindows)
+		{
+			return null;
+		}
+		try
+		{
+			using (Microsoft.Win32.RegistryKey key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey("Software\\SpiderHeadAddon"))
+			{
+				string exe = (key != null) ? key.GetValue("LauncherExe") as string : null;
+				return (!string.IsNullOrEmpty(exe) && File.Exists(exe)) ? exe : null;
+			}
+		}
+		catch (Exception)
+		{
+			return null;
+		}
+	}
+
+	private static bool TryStartLauncher(string launcher)
+	{
+		try
+		{
+			ProcessStartInfo start = new ProcessStartInfo(launcher, "--update --edition " + Edition.Id + " --wait-pid " + Process.GetCurrentProcess().Id + " --restart");
+			start.UseShellExecute = false;
+			Process.Start(start);
+			return true;
+		}
+		catch (Exception ex)
+		{
+			Plugin.Log.LogWarning("Could not start the launcher (" + ex.Message + "); using the installer");
+			return false;
+		}
 	}
 
 	private static bool HasOutput(string file)

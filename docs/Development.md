@@ -38,12 +38,13 @@ Finding what is slow or what fills memory: see [Performance](Performance.md) and
 ### Releasing
 
 1. Bump `Version` in `CastleStoryPlus/Plugin.cs`, update [`CHANGELOG.md`](../CHANGELOG.md) and commit.
-2. Run `tools/release.sh`. It packs one package per system and edition ([Editions](Editions.md)) with `tools/package-port.sh`:
-   - `dist/CastleStoryPlus-v<version>-linux.zip`: `install.sh` and BepInEx linux_x64;
-   - `dist/CastleStoryPlus-v<version>-windows.zip`: `install.bat`, `install.ps1` and BepInEx win_x64;
-   - `dist/CastleStoryPlus-Essentials-v<version>-linux.zip` and `-windows.zip`: the same with the Essentials edition of the mod.
+2. Make the package with `tools/package-windows.ps1 -Base <unpacked Castle Story Plus release>` (after `tools/build-windows.ps1`): `dist/SpiderHeadAddon-v<version>-windows.zip` (the Essentials package is `dist/SpiderHeadAddon-Essentials-v<version>-windows.zip`).
+3. Run `tools/release.sh` (git bash on the PC; `gh` logged in). It publishes SpiderHead Launcher (`dotnet publish SpiderHead.Launcher`, one self-contained file, version = `Plugin.Version`), copies the game manifest, writes `SHA256SUMS` over every asset and tags `v<version>`. It creates the release in `PavloSEO/spiderhead-addon` with the GitHub CLI. The release gets:
+   - `SpiderHeadAddon-v<version>-windows.zip` (and the Essentials zip, when made): the asset the launcher and the in-game update look for;
+   - `SpiderHeadLauncher.exe`, `game-files-windows.sha256` (read by the launcher before it downloads anything) and `SHA256SUMS`;
+   - the notes: the version's changes first (the launcher shows them as "What's new"), then the install instructions from `tools/release-notes.md`.
 
-   It then tags `v<version>` and creates the GitHub release with the [GitHub CLI](https://cli.github.com/). The release gets the four packages (the Full ones first) and the install instructions from `tools/release-notes.md`.
+   The tag is pushed and the release created by the script: do it only with the owner's go-ahead. `tools/setup/make-setup.ps1 -Zip <package> -Out <Setup.exe>` makes an IExpress `Setup.exe` for the same package (its name must carry `Plugin.Version`).
 
 Releases are built locally, because the build needs the game's own assemblies, which cannot go into the repository or CI.
 
@@ -66,7 +67,8 @@ CastleStoryPlus.DevTools/    developer plugin (not released): HTTP API into the 
 CastleStoryPlus.Mcp/         MCP server (stdio), calls the DevTools API
 CastleStoryPlus.UnitTests/   unit tests of the mod's pure logic (NUnit, no game, also in CI)
 CastleStoryPlus.Tests/       local tests that need the game's assemblies (Harmony patch audit)
-installer/             install.sh (Linux), install.ps1 + install.bat (Windows): install and update from GitHub releases
+installer/             install.ps1 + install.bat (Windows script installer, still in every package), install.sh (Linux)
+SpiderHead.Launcher/   SpiderHead Launcher (WinForms, .NET 8): installs and updates the addon from the GitHub releases; SpiderHead.Launcher.Core is its logic, SpiderHead.Launcher.Tests its tests (`dotnet test SpiderHead.Launcher.Tests`). Not part of the BepInEx build output.
 tools/                 package.sh (Linux + Windows packages), release.sh (tag + GitHub release), release-notes.md, make_logo.py
 docs/                  technical notes and the gallery
 CHANGELOG.md           all changes, in English

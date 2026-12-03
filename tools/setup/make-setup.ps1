@@ -5,8 +5,13 @@ $ErrorActionPreference = 'Stop'
 $work = Join-Path ([IO.Path]::GetTempPath()) ("sha-setup-" + [Guid]::NewGuid())
 New-Item -ItemType Directory $work | Out-Null
 Copy-Item $Zip $work
-Copy-Item (Join-Path $PSScriptRoot 'setup.cmd') $work
 $zipName = Split-Path -Leaf $Zip
+# The package's name carries the plugin's version: it must be the one in Plugin.cs.
+$repo = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
+$version = 'v' + (Select-String -Path (Join-Path $repo 'CastleStoryPlus\Plugin.cs') -Pattern 'public const string Version = "([^"]+)"').Matches[0].Groups[1].Value
+if ($zipName -ne "SpiderHeadAddon-$version-windows.zip") { throw "$zipName is not the package of Plugin.Version $version" }
+$cmd = (Get-Content -Raw (Join-Path $PSScriptRoot 'setup.cmd')).Replace('@ZIP@', $zipName).Replace('@NAME@', [IO.Path]::GetFileNameWithoutExtension($zipName))
+[IO.File]::WriteAllText((Join-Path $work 'setup.cmd'), $cmd, [Text.Encoding]::ASCII)
 $sed = @"
 [Version]
 Class=IEXPRESS
