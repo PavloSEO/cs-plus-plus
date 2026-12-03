@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace CastleStoryPlus.Horde;
 
@@ -40,6 +41,13 @@ internal static class HordeRules
 
 	// Marker, the five fields, separate colours (the sixth), strength per player in hundredths (the seventh).
 	private const int Length = 7;
+
+	// The eighth field is how many factions opted out of sharing their storage (HordeSettings.OptedOutFactions); their ids
+	// (Faction.ID) follow it, so the payload is as long as the list. No more than MostOptedOut are sent: a game has no more
+	// player factions.
+	private const int OptOutLength = 8;
+
+	internal const int MostOptedOut = 16;
 
 	internal const int Marker = 0x40000000 | (Layout << 8) | Length;
 
@@ -124,16 +132,40 @@ internal static class HordeRules
 	}
 
 	// The payload the host sends: marker, limit, crystals together, shared storage, strength in hundredths, separate
-	// colours, strength per player in hundredths.
-	internal static int[] Pack(int cap, bool crystalsTogether, bool sharedStorage, float strength, bool separateColours, float perPlayer)
+	// colours, strength per player in hundredths, the number of factions that keep their storage to themselves and their ids.
+	internal static int[] Pack(int cap, bool crystalsTogether, bool sharedStorage, float strength, bool separateColours, float perPlayer, IEnumerable<int> optedOut)
 	{
-		return new[] { Marker, ClampCap(cap), crystalsTogether ? 1 : 0, sharedStorage ? 1 : 0, (int)Math.Round(ClampStrength(strength) * 100f), separateColours ? 1 : 0, (int)Math.Round(ClampPerPlayer(perPlayer) * 100f) };
+		List<int> ids = new List<int>();
+		if (optedOut != null)
+		{
+			foreach (int id in optedOut)
+			{
+				if (id >= 0 && !ids.Contains(id) && ids.Count < MostOptedOut)
+				{
+					ids.Add(id);
+				}
+			}
+			ids.Sort();
+		}
+		List<int> payload = new List<int>
+		{
+			0x40000000 | (Layout << 8) | (OptOutLength + ids.Count),
+			ClampCap(cap),
+			crystalsTogether ? 1 : 0,
+			sharedStorage ? 1 : 0,
+			(int)Math.Round(ClampStrength(strength) * 100f),
+			separateColours ? 1 : 0,
+			(int)Math.Round(ClampPerPlayer(perPlayer) * 100f),
+			ids.Count
+		};
+		payload.AddRange(ids);
+		return payload.ToArray();
 	}
 
 	// A client: the host's settings from a payload, or false for one of another layout. A payload with fewer fields than
 	// this version has (an older host of the layout) leaves the missing ones at their default (separate colours on,
-	// strength per player at its default).
-	internal static bool Unpack(int[] payload, out int cap, out bool crystalsTogether, out bool sharedStorage, out float strength, out bool separateColours, out float perPlayer)
+	// strength per player at its default, everyone shares).
+	internal static bool Unpack(int[] payload, out int cap, out bool crystalsTogether, out bool sharedStorage, out float strength, out bool separateColours, out float perPlayer, out int[] optedOut)
 	{
 		cap = GameCap;
 		crystalsTogether = false;
@@ -141,6 +173,7 @@ internal static class HordeRules
 		strength = 1f;
 		separateColours = true;
 		perPlayer = DefaultPerPlayer;
+		optedOut = new int[0];
 		if (payload == null || payload.Length < BaseLength || (payload[0] & LayoutMask) != (Marker & LayoutMask))
 		{
 			return false;
@@ -162,6 +195,13 @@ internal static class HordeRules
 		if (declared > 6)
 		{
 			perPlayer = ClampPerPlayer(payload[6] / 100f);
+		}
+		if (declared > 7)
+		{
+			// As many ids as the sender says, as far as it sent them.
+			int count = Math.Max(0, Math.Min(Math.Min(payload[7], MostOptedOut), declared - OptOutLength));
+			optedOut = new int[count];
+			Array.Copy(payload, OptOutLength, optedOut, 0, count);
 		}
 		return true;
 	}

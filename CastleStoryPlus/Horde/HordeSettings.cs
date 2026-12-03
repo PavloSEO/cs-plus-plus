@@ -38,6 +38,11 @@ internal static class HordeSettings
 
 	internal static float CurrentPerPlayerStrength { get; set; } = HordeRules.DefaultPerPlayer;
 
+	// The player factions (Faction.ID) that turned "Share my storage" off in the game (StorageSharing). The host decides it
+	// from the players' choices and sends it with the other settings (HordeSync); a client holds the host's list. Not in
+	// the config: it is a choice of one game.
+	internal static readonly System.Collections.Generic.HashSet<int> OptedOutFactions = new System.Collections.Generic.HashSet<int>();
+
 	internal static void Bind(ConfigFile config)
 	{
 		PopulationCap = config.Bind("Horde", "PopulationCap", 15, new ConfigDescription("Bricktrons per player before research (the game's own cap is 15).", new AcceptableValueRange<int>(15, 30)));
