@@ -13,6 +13,10 @@ namespace CastleStoryPlus.Menus;
 
 // Title screen: clones the Play button into a CONTINUE button and a LOAD GAME button right below it. The title
 // buttons are defined in the scene, so the items are added at runtime.
+// The game hides the buttons under Play when Play opens its sub-menu (through the actions that Play and the sub-menu's
+// back button list, which name the buttons of the scene, not these copies), so the copies stayed on screen as two dead
+// headers beside Play's own (PLAY / CONTINUE / LOAD GAME above the real sub-menu). They now follow the button under them
+// (ClonesFollowSibling): on screen exactly while that one is.
 [Feature(Features.ContinueButton, Features.ContinueButtonInfo)]
 [HarmonyPatch(typeof(ContainerGenericPopulator), nameof(ContainerGenericPopulator.OnEnable))]
 internal static class ContinueButtonPatch
@@ -44,6 +48,7 @@ internal static class ContinueButtonPatch
 			return;
 		}
 		Plugin.Log.LogInfo("Continue and Load game buttons added to " + __instance.name);
+		ClonesFollowSibling.Attach(container, playIdx + 1, 2);
 		AutoContinue.Start();
 		if (play.isDynamic && container.isActiveAndEnabled)
 		{
@@ -257,5 +262,67 @@ internal class LoadGameClicker : MonoBehaviour
 			container.ItemClick(index);
 		}
 		return true;
+	}
+}
+
+// The copies of Play (items first..first+count-1 of the container) are on screen only while the first button after them that
+// the scene made is: that is a button the game hides when Play opens its sub-menu and shows again when it closes. If the game
+// hides it some other way (it stays active), the copies stay as they were.
+internal class ClonesFollowSibling : MonoBehaviour
+{
+	private Container _container;
+
+	private int _first;
+
+	private int _count;
+
+	private Container.Item _reference;
+
+	private bool _logged;
+
+	internal static void Attach(Container container, int first, int count)
+	{
+		Container.Item reference = null;
+		for (int i = first + count; i < container.items.Count; i++)
+		{
+			if (container.items[i].instance != null)
+			{
+				reference = container.items[i];
+				break;
+			}
+		}
+		if (reference == null)
+		{
+			Plugin.Log.LogWarning("Continue: no button under the copies of Play to follow, they stay on screen as the game leaves them");
+			return;
+		}
+		ClonesFollowSibling follower = container.gameObject.AddComponent<ClonesFollowSibling>();
+		follower._container = container;
+		follower._first = first;
+		follower._count = count;
+		follower._reference = reference;
+		Plugin.Log.LogInfo("Continue: the copies of Play follow the button '" + reference.titleText + "' under them");
+	}
+
+	private void Update()
+	{
+		if (_reference == null || _reference.instance == null)
+		{
+			return;
+		}
+		bool shown = _reference.instance.gameObject.activeInHierarchy;
+		for (int i = _first; i < _first + _count && i < _container.items.Count; i++)
+		{
+			Containee copy = _container.items[i].instance;
+			if (copy != null && copy.gameObject.activeSelf != shown)
+			{
+				copy.gameObject.SetActive(shown);
+				if (!_logged)
+				{
+					_logged = true;
+					Plugin.Log.LogInfo("Continue: the copies of Play are " + (shown ? "shown" : "hidden") + " with '" + _reference.titleText + "'");
+				}
+			}
+		}
 	}
 }
