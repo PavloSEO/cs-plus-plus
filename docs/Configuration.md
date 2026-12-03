@@ -1,6 +1,6 @@
 # Configuration
 
-The first start creates `BepInEx/config/com.tricky12321.castlestoryplus.cfg`. Edit it while the game is closed, or use the in-game settings window: **Settings > Castle Story Plus settings**. Changes there are written to the config file at once; `[Features]` switches apply after a restart.
+The first start creates `BepInEx/config/com.tricky12321.castlestoryplus.cfg`. Edit it while the game is closed, or use the in-game settings window: **Settings > Castle Story++ settings**. Changes there are written to the config file at once; `[Features]` switches apply after a restart.
 
 | Setting | Default | Meaning |
 |---|---|---|

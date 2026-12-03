@@ -1,12 +1,12 @@
-<p align="center"><img src="CastleStoryPlus/Assets/logo.png" alt="SpiderHead Addon" width="480"></p>
+<p align="center"><img src="CastleStoryPlus/Assets/logo.png" alt="Castle Story++" width="480"></p>
 
 <p align="center">
-  <a href="https://github.com/PavloSEO/spiderhead-addon/releases/latest">Download</a> ·
+  <a href="https://github.com/PavloSEO/castle-story-plus-plus/releases/latest">Download</a> ·
   <a href="installer/README-Addon.md">Install</a> ·
-  <a href="https://github.com/PavloSEO/spiderhead-addon/issues">Report a bug</a>
+  <a href="https://github.com/PavloSEO/castle-story-plus-plus/issues">Report a bug</a>
 </p>
 
-**SpiderHead Addon** is a fork of [Castle Story Plus](https://github.com/Tricky12321/CastleStoryPlus) by Tricky12321
+**Castle Story++** is a fork of [Castle Story Plus](https://github.com/Tricky12321/CastleStoryPlus) by Tricky12321
 (GPL-3.0): Castle Story on the Unity 6 port with every Castle Story Plus feature, plus its own work on progression,
 worker scheduling and co-op Invasion (crystals together, shared stockpiles, bigger population, stronger hordes).
 
@@ -47,11 +47,13 @@ The treasure guardians (Spirestalker, Cindermane, Boulderback and Ironhorn) have
 
 ## Install
 
-Castle Story Plus runs on the Unity 6 port: Castle Story on a current Unity, made from your own Castle Story install the first time it starts (you must own the game on Steam; nothing of the game is in the packages). Download `SpiderHeadLauncher.exe` from the [latest release](https://github.com/PavloSEO/spiderhead-addon/releases/latest) and run it once: it finds Castle Story in Steam, installs the addon and keeps it updated (see [Installation](docs/Installation.md)). Or take the package `SpiderHeadAddon-<version>-windows.zip`, unpack it and double-click `Install SpiderHead Addon.bat`. Steam's Play still starts the original game.
+Castle Story++ runs on the Unity 6 port: Castle Story on a current Unity, made from your own Castle Story install the first time it starts (you must own the game on Steam; nothing of the game is in the packages). Download `CastleStoryPlusPlusLauncher.exe` from the [latest release](https://github.com/PavloSEO/castle-story-plus-plus/releases/latest) and run it once: it finds Castle Story in Steam, installs the addon and keeps it updated (see [Installation](docs/Installation.md)). Or take the package `CastleStoryPlusPlus-<version>-windows.zip`, unpack it and double-click `Install CastleStoryPlusPlus.bat`. Steam's Play still starts the original game.
 
 > The launcher is not code-signed, so Windows SmartScreen may show "Windows protected your PC" the first time you run it: choose "More info", then "Run anyway". Every release lists the SHA-256 of each file in `SHA256SUMS`.
 
-Only want the fixes? **Castle Story Plus - Essentials** (`SpiderHeadAddon-Essentials-<version>-windows.zip`, installed the same way) has only the bug fixes, performance work and worker AI and pathfinding improvements: no new buildings, blocks, resources, units or balance changes. See [Editions](docs/Editions.md).
+Only want the fixes? **Castle Story++ - Essentials** (`CastleStoryPlusPlus-Essentials-<version>-windows.zip`, installed the same way) has only the bug fixes, performance work and worker AI and pathfinding improvements: no new buildings, blocks, resources, units or balance changes. See [Editions](docs/Editions.md).
+
+Castle Story++ was called SpiderHead Addon before version 0.3. Run the new installer or launcher over an old install: it moves the `SpiderHeadAddon-Unity6` folder to `CastleStoryPlusPlus-Unity6` with your settings, plugins and converted content, and replaces the old shortcuts.
 
 The installer finds Castle Story in your Steam libraries and puts the port in its folder; Play in Steam then starts the port. Run it again at any time to update; the game also offers updates from the main menu, and Castle Story Plus 0.8.0 and older move over to the port that way. In multiplayer every player needs the same version.
 

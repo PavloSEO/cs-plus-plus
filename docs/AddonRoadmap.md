@@ -1,6 +1,6 @@
-# SpiderHead Addon roadmap
+# Castle Story++ roadmap
 
-What SpiderHead Addon plans on top of Castle Story Plus. The upstream plans stay in [Roadmap.md](Roadmap.md); this file
+What Castle Story++ plans on top of Castle Story Plus. The upstream plans stay in [Roadmap.md](Roadmap.md); this file
 is the fork's own list. Each item links to its spec in [specs/](specs/) and to its GitHub issue. Nothing listed as
 "proposed" is built.
 

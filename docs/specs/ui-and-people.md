@@ -1,4 +1,4 @@
-# UI that fits, and seeing your people (SpiderHead Addon)
+# UI that fits, and seeing your people (Castle Story++)
 
 Status: research spec, 2026-12-03. Read-only: nothing was run in the game, no DevTools call, no build.
 Base: fork `main` at `66aa37a` (repository root). Paths below are relative to it.
@@ -153,7 +153,7 @@ Tree view: group by best profession -> tier -> people (collapsible)
 
 **Problem:** three separate canvases (`CheatGuardLobby`, `TaskCrewSizeLobby`, `HordeLobby`) stack by reading each other's `ShownPanel` (`HordeLobby.cs:152-157`) in the lower-left of the game's lobby; fixed width 364, fixed bottom 200 (H2, H3).
 
-**Design - one "SpiderHead" lobby drawer** (recommended over squeezing into the column):
+**Design - one "Castle Story++" lobby drawer** (recommended over squeezing into the column):
 - A single small button "ADDON" (yellow outline) in the lobby, near the game's own ready/back controls; click toggles a drawer.
 - One canvas, one panel, one `ScrollRect` list with **collapsible sections** registered by features: INVASION, TASKS (max bricktrons per task), CHEATS. Replaces the `ShownPanel` chain with `LobbyAddon.AddSection(id, title, build, refresh)`.
 - **Placement against the game, not magic numbers:** read the game's lobby column rect (`LobbyMenu` panel `RectTransform.GetWorldCorners` -> screen px) and put the drawer beside it, full height minus margins, width = 360 reference units x scale; if the rect is not found, fall back to top-left + 260. Max height = canvas height minus 2 margins; scroll beyond.

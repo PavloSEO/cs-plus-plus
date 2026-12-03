@@ -1,18 +1,18 @@
 # Installation
 
-SpiderHead Addon runs on the Unity 6 port: Castle Story on a current Unity, made from your own Castle Story install the
+Castle Story++ runs on the Unity 6 port: Castle Story on a current Unity, made from your own Castle Story install the
 first time it starts (see [Unity 6 port](Unity6Port.md)). You must own and install Castle Story on Steam; nothing of the
 game is in the packages.
 
-## SpiderHead Launcher (recommended)
+## Castle Story++ Launcher (recommended)
 
-Download `SpiderHeadLauncher.exe` from the [latest release](https://github.com/PavloSEO/spiderhead-addon/releases/latest) and run it
+Download `CastleStoryPlusPlusLauncher.exe` from the [latest release](https://github.com/PavloSEO/castle-story-plus-plus/releases/latest) and run it
 once. It finds Castle Story in your Steam libraries (or you pick the folder), checks the game files against the manifest the
 addon is made for, installs the newest release, and makes a desktop and a Start menu shortcut to itself. Steam's Play still
 starts the original game; the launcher's Play starts the addon. From then on it keeps the addon updated from the GitHub
 releases of this repository:
 
-- it picks the newest release by the package name `SpiderHeadAddon-v*-windows.zip` (not GitHub's "latest": the fork shares
+- it picks the newest release by the package name `CastleStoryPlusPlus-v*-windows.zip` (not GitHub's "latest": the fork shares
   tags with Castle Story Plus), skips drafts and, unless "Pre-release channel" is ticked, pre-releases;
 - it checks the download against the release's `SHA256SUMS` and refuses a file that does not match;
 - it keeps `BepInEx/config` (your settings) and plugin folders the package does not have (DevTools, other mods), and keeps
@@ -27,16 +27,27 @@ releases of this repository:
 
 The exe is **not code-signed** (a certificate costs money and is the owner's decision), so Windows SmartScreen may show "Windows
 protected your PC" the first time: choose "More info", then "Run anyway". The launcher is one self-contained file (about 70 MB,
-.NET included), its log is `%LOCALAPPDATA%\SpiderHead\Launcher\launcher.log` ("Open logs"), and "Uninstall" (also in Windows'
+.NET included), its log is `%LOCALAPPDATA%\CastleStoryPlusPlus\Launcher\launcher.log` ("Open logs"), and "Uninstall" (also in Windows'
 installed apps) removes the addon, the shortcuts and the launcher; the game, its saves and Steam's Play are not touched.
+
+## Coming from SpiderHead Addon
+
+Castle Story++ was called SpiderHead Addon (folder `SpiderHeadAddon-Unity6`, packages `SpiderHeadAddon-v*`) before version 0.3. The
+launcher and `install.bat` move that folder to `CastleStoryPlusPlus-Unity6` (the settings in `BepInEx/config`, plugins and the
+converted `Content` stay in it), remove the old shortcuts and the old registry entries (`HKCU\Software\SpiderHeadAddon` and its
+"installed apps" entry), write the new ones (`HKCU\Software\CastleStoryPlusPlus`) and carry the launcher's own settings over from
+`%LOCALAPPDATA%\SpiderHead\Launcher`. If the folder cannot be renamed (the game is running), the old one stays in use and the move
+is tried again at the next start. If both folders exist, the new one is used and the old one is left alone. Releases made before the
+rename (`SpiderHeadAddon-v*-windows.zip`) are still read by the launcher and the in-game update. The plugin's GUID and the config
+file names did not change, so settings and saves carry over.
 
 ## Package by hand
 
-Each package is complete: installer, the port with SpiderHead Addon and BepInEx 5.4.23.5.
+Each package is complete: installer, the port with Castle Story++ and BepInEx 5.4.23.5.
 
 | System | Package | How |
 |---|---|---|
-| Windows | `SpiderHeadAddon-<version>-windows.zip` | Unpack it and double-click `Install SpiderHead Addon.bat`. |
+| Windows | `CastleStoryPlusPlus-<version>-windows.zip` | Unpack it and double-click `Install CastleStoryPlusPlus.bat`. |
 
 The installer finds Castle Story in your Steam libraries and:
 - puts the port in the game's folder, `CastleStoryPlus-Unity6` (its mod settings, `BepInEx/config`, are kept on an
