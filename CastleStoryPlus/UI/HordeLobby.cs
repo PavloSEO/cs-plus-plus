@@ -11,7 +11,7 @@ using static CastleStoryPlus.UI.UiKit;
 
 namespace CastleStoryPlus.UI;
 
-// The lobby's "Invasion" choices (HordeSync): population cap, crystals together, shared storage and weapon racks, and
+// The lobby's game settings (HordeSync): population cap, crystals together, shared storage and weapon racks, and
 // horde strength, in the left column above "Max bricktrons per task" and "Cheats". The host changes them (each write goes
 // back to its [Horde] config), the other players see what the host chose. They show for every game mode: a lobby
 // panel that follows the mode would need the mode's own settings, which a client does not have before the map loads.
@@ -76,7 +76,7 @@ internal class HordeLobby : MonoBehaviour
 		panel.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
 		Transform header = CreateRow(panel.transform, 28f);
-		Text title = CreateText(header, "INVASION", 22, Yellow, TextAnchor.MiddleLeft);
+		Text title = CreateText(header, "GAME SETTINGS", 22, Yellow, TextAnchor.MiddleLeft);
 		title.fontStyle = FontStyle.Bold;
 		Flexible(title.gameObject);
 
@@ -200,7 +200,7 @@ internal class HordeLobby : MonoBehaviour
 		_capMore.interactable = host && cap < HordeRules.MostCap;
 		_strengthLess.interactable = host && strength > HordeRules.LeastStrength + 0.001f;
 		_strengthMore.interactable = host && strength < HordeRules.MostStrength - 0.001f;
-		SetText(_info, "Bricktrons per player before research (the game: " + HordeRules.GameCap + "); the horde's health, damage and size scale with its strength." + (host ? " Host only." : " The host decides."));
+		SetText(_info, "Population cap: bricktrons per home crystal before research (the game: " + HordeRules.GameCap + "); the horde's health, damage and size scale with its strength." + (host ? " Host only." : " The host decides."));
 	}
 
 	private static void SetText(Text text, string value)
