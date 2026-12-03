@@ -121,7 +121,7 @@ internal class PlusLogo : MonoBehaviour
 		rect.sizeDelta = new Vector2(0f, size * 1.4f);
 		rect.anchoredPosition = Vector2.zero;
 		Text text = rect.gameObject.AddComponent<Text>();
-		text.text = "v" + Plugin.Version;
+		text.text = Plugin.Name + " v" + Plugin.Version;
 		text.font = MenuFont(badge);
 		text.fontSize = size;
 		text.alignment = TextAnchor.UpperRight;

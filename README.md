@@ -1,12 +1,24 @@
-<p align="center"><img src="CastleStoryPlus/Assets/logo.png" alt="Castle Story Plus" width="480"></p>
+<p align="center"><img src="CastleStoryPlus/Assets/logo.png" alt="SpiderHead Addon" width="480"></p>
 
 <p align="center">
-  <a href="https://github.com/Tricky12321/CastleStoryPlus/releases/latest">Download</a> ·
-  <a href="CHANGELOG.md">Changelog</a> ·
-  <a href="docs/Gallery.md">Gallery</a> ·
-  <a href="CREDITS.md">Credits</a> ·
-  <a href="https://github.com/Tricky12321/CastleStoryPlus/issues">Report a bug</a>
+  <a href="https://github.com/PavloSEO/spiderhead-addon/releases/latest">Download</a> ·
+  <a href="installer/README-Addon.md">Install</a> ·
+  <a href="https://github.com/PavloSEO/spiderhead-addon/issues">Report a bug</a>
 </p>
+
+**SpiderHead Addon** is a fork of [Castle Story Plus](https://github.com/Tricky12321/CastleStoryPlus) by Tricky12321
+(GPL-3.0): Castle Story on the Unity 6 port with every Castle Story Plus feature, plus its own work on progression,
+worker scheduling and co-op Invasion (crystals together, shared stockpiles, bigger population, stronger hordes).
+
+- It is a separate program with its own shortcut and folder (any drive). The game's files and Steam's **Play** are
+  not changed: Play still starts the original game.
+- Nothing of the game is distributed: the addon is made from your own Steam copy of Castle Story the first time it
+  starts. You need to own the game.
+- Build on Windows without the Unity editor: `tools/build-windows.ps1`, package: `tools/package-windows.ps1`.
+
+Everything below is the Castle Story Plus documentation this fork is based on.
+
+---
 
 **Castle Story Plus** is a quality-of-life and gameplay mod for [Castle Story](https://store.steampowered.com/app/227860/Castle_Story/). It makes workers smarter, gives you more control over your army, adds new buildings, blocks, resources and research, and smooths out map loading and the UI. It is a [BepInEx 5](https://github.com/BepInEx/BepInEx) plugin that uses [HarmonyX](https://github.com/BepInEx/HarmonyX) to patch the game in memory at runtime, and every feature can be switched off on its own.
 

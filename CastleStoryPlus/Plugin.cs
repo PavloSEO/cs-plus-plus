@@ -15,12 +15,18 @@ public class Plugin : BaseUnityPlugin
 	public const string Guid = "com.tricky12321.castlestoryplus";
 
 #if ESSENTIALS
-	public const string Name = "Castle Story Plus - Essentials";
+	public const string Name = "SpiderHead Addon - Essentials";
 #else
-	public const string Name = "Castle Story Plus";
+	public const string Name = "SpiderHead Addon";
 #endif
 
-	public const string Version = "0.11.2";
+	public const string Version = "0.1.0";
+
+	// The Castle Story Plus release this fork is based on.
+	public const string BaseVersion = "0.11.2";
+
+	// The folder the installer puts the port in, beside the game's own files.
+	public const string PortFolder = "SpiderHeadAddon-Unity6";
 
 	internal static ManualLogSource Log;
 

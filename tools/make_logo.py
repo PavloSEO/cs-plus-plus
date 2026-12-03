@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Renders the Castle Story Plus artwork in CastleStoryPlus/Assets/:
+"""Renders the SpiderHead Addon artwork in CastleStoryPlus/Assets/ (style from Castle Story Plus):
 
-- plus.png: the "PLUS" badge the plugin puts on the game's own logo texture (main menu, loading screen).
+- plus.png: the "SPIDERHEAD" badge the plugin puts on the game's own logo texture (main menu, loading screen).
   The game's logo itself is not redistributed; the plugin finds its texture at runtime.
-- logo.png: a full "CASTLE STORY PLUS" logo in the same style, for the splash screen, where the game's
+- logo.png: a full "CASTLE STORY SPIDERHEAD" logo in the same style, for the splash screen, where the game's
   logo texture is not loaded yet.
 - plus_essentials.png, logo_essentials.png: the same for the Essentials edition (fixes and performance only),
-  with an "ESSENTIALS" ribbon under PLUS.
+  with an "ESSENTIALS" ribbon under SPIDERHEAD.
 
 Style: yellow letters with a thick black outline and a black extrusion down to the right; "STORY" in
 black with a white outline.
@@ -76,14 +76,16 @@ def essentials(width):
 
 
 def main():
-    plus = word("PLUS", 220, YELLOW, BLACK, BLACK, tilt=4)
+    plus = word("SPIDERHEAD", 220, YELLOW, BLACK, BLACK, tilt=3)
     save(plus, "plus.png")
     save(under(plus, essentials(int(plus.width * 0.85)), 10), "plus_essentials.png")
 
     castle = word("CASTLE", 300, YELLOW, BLACK, BLACK, outline=18, extrude=22, tilt=3)
     story = word("STORY", 150, BLACK, WHITE, BLACK, outline=12, extrude=10, tilt=3)
-    small_plus = plus.resize((int(plus.width * 0.7), int(plus.height * 0.7)), Image.LANCZOS)
-    # CASTLE, with STORY overlapping its bottom right like the game's logo, and PLUS stacked under STORY
+    # SPIDERHEAD is as wide as CASTLE at most.
+    k = min(0.7, (castle.width - 20) / plus.width)
+    small_plus = plus.resize((int(plus.width * k), int(plus.height * k)), Image.LANCZOS)
+    # CASTLE, with STORY overlapping its bottom right like the game's logo, and SPIDERHEAD stacked under STORY
     story_y = int(castle.height * 0.7)
     plus_y = story_y + int(story.height * 0.8)
     w = castle.width + 40

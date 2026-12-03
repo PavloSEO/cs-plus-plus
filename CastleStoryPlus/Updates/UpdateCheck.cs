@@ -20,7 +20,7 @@ namespace CastleStoryPlus.Updates;
 [Feature(Features.UpdateCheck, Features.UpdateCheckInfo)]
 internal class UpdateCheck : MonoBehaviour
 {
-	private const string Repo = "Tricky12321/CastleStoryPlus";
+	private const string Repo = "PavloSEO/spiderhead-addon";
 
 	private const string MenuScene = "SceneMenu";
 
@@ -78,16 +78,26 @@ internal class UpdateCheck : MonoBehaviour
 	}
 
 	// The original game's folder, which the installer installs into: in the Unity 6 port, the folder that holds the
-	// port's own (CastleStoryPlus-Unity6, where the installer put it); null when the port was unpacked elsewhere by hand.
+	// port's own (SpiderHeadAddon-Unity6, where the installer put it); null when the port was unpacked elsewhere by hand.
 	private static string GameDir
 	{
 		get
 		{
 #if UNITY6_PLAYER
 			DirectoryInfo port = new DirectoryInfo(BepInEx.Paths.GameRootPath);
-			if (port.Name == "CastleStoryPlus-Unity6" && port.Parent != null && Directory.Exists(Path.Combine(port.Parent.FullName, "Castle Story_Data")))
+			if ((port.Name == Plugin.PortFolder || port.Name == "CastleStoryPlus-Unity6") && port.Parent != null && Directory.Exists(Path.Combine(port.Parent.FullName, "Castle Story_Data")))
 			{
 				return port.Parent.FullName;
+			}
+			// Installed in a folder of its own (any drive): the installer wrote down the game's folder.
+			string written = Path.Combine(port.FullName, "game-folder.txt");
+			if (File.Exists(written))
+			{
+				string dir = File.ReadAllText(written).Trim();
+				if (Directory.Exists(Path.Combine(dir, "Castle Story_Data")))
+				{
+					return dir;
+				}
 			}
 			return null;
 #else

@@ -52,12 +52,12 @@ internal static class SystemReport
 	internal static string Build(string reason)
 	{
 		StringBuilder text = new StringBuilder();
-		text.AppendLine("Castle Story Plus system report");
+		text.AppendLine(Plugin.Name + " system report");
 		text.AppendLine("Written " + DateTime.Now.ToString("dd-MM-yyyy HH:mm:ss") + " (" + reason + ")");
 		text.AppendLine();
 
 		Section(text, "Versions");
-		Line(text, "Castle Story Plus", Plugin.Version + " (" + Edition.Id + " edition)");
+		Line(text, Plugin.Name, Plugin.Version + " (" + Edition.Id + " edition, based on Castle Story Plus " + Plugin.BaseVersion + ")");
 		Line(text, "Unity", Application.unityVersion);
 		Line(text, "Platform", Application.platform.ToString());
 		Line(text, "Game folder", BepInEx.Paths.GameRootPath);
