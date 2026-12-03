@@ -8,8 +8,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 VERSION="$1"
 PREVIOUS="${2:-}"
 
-sed "s/<version>/$VERSION/g" "$ROOT/tools/release-notes.md"
-echo
+# The changes come first: the launcher shows the start of the notes as "What's new".
 if [ -n "$PREVIOUS" ]; then
     echo "## Changes since $PREVIOUS"
 else
@@ -18,10 +17,12 @@ fi
 echo
 if [ -f "$ROOT/tools/release-changes/$VERSION.md" ]; then
     cat "$ROOT/tools/release-changes/$VERSION.md"
-    exit 0
+else
+    # The lines under "## <version> — ..." up to the next "## " heading.
+    awk -v version="${VERSION#v}" '
+        /^## / { inside = (index($0, "## " version " ") == 1); next }
+        inside { print }
+    ' "$ROOT/CHANGELOG.md" | sed -e '/./,$!d' -e :a -e '/^\n*$/{$d;N;ba' -e '}'
 fi
-# The lines under "## <version> — ..." up to the next "## " heading.
-awk -v version="${VERSION#v}" '
-    /^## / { inside = (index($0, "## " version " ") == 1); next }
-    inside { print }
-' "$ROOT/CHANGELOG.md" | sed -e '/./,$!d' -e :a -e '/^\n*$/{$d;N;ba' -e '}'
+echo
+sed "s/<version>/$VERSION/g" "$ROOT/tools/release-notes.md"

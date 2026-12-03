@@ -1,15 +1,42 @@
 # Installation
 
-Castle Story Plus runs on the Unity 6 port: Castle Story on a current Unity, made from your own Castle Story install the
+SpiderHead Addon runs on the Unity 6 port: Castle Story on a current Unity, made from your own Castle Story install the
 first time it starts (see [Unity 6 port](Unity6Port.md)). You must own and install Castle Story on Steam; nothing of the
 game is in the packages.
 
-Download the package for your system from the [latest release](https://github.com/Tricky12321/CastleStoryPlus/releases/latest). Each package is complete: installer, the port with Castle Story Plus, its launcher and BepInEx 5.4.23.5.
+## SpiderHead Launcher (recommended)
+
+Download `SpiderHeadLauncher.exe` from the [latest release](https://github.com/PavloSEO/spiderhead-addon/releases/latest) and run it
+once. It finds Castle Story in your Steam libraries (or you pick the folder), checks the game files against the manifest the
+addon is made for, installs the newest release, and makes a desktop and a Start menu shortcut to itself. Steam's Play still
+starts the original game; the launcher's Play starts the addon. From then on it keeps the addon updated from the GitHub
+releases of this repository:
+
+- it picks the newest release by the package name `SpiderHeadAddon-v*-windows.zip` (not GitHub's "latest": the fork shares
+  tags with Castle Story Plus), skips drafts and, unless "Pre-release channel" is ticked, pre-releases;
+- it checks the download against the release's `SHA256SUMS` and refuses a file that does not match;
+- it keeps `BepInEx/config` (your settings) and plugin folders the package does not have (DevTools, other mods), and keeps
+  the converted game content when the player, the converter and the game manifest did not change, so an update is not
+  followed by another conversion;
+- it waits for the game to close, puts the new version beside the old one and swaps the folders by renaming; a failed swap
+  leaves the installed version in place;
+- when Steam has updated Castle Story so that the files no longer match the addon, it says "waiting for a compatible addon
+  release" and changes nothing;
+- it shows the release notes ("What's new") before an update and once after it, and updates itself the same way;
+- "Update and restart" in the game's main menu opens the launcher, which does the update.
+
+The exe is **not code-signed** (a certificate costs money and is the owner's decision), so Windows SmartScreen may show "Windows
+protected your PC" the first time: choose "More info", then "Run anyway". The launcher is one self-contained file (about 70 MB,
+.NET included), its log is `%LOCALAPPDATA%\SpiderHead\Launcher\launcher.log` ("Open logs"), and "Uninstall" (also in Windows'
+installed apps) removes the addon, the shortcuts and the launcher; the game, its saves and Steam's Play are not touched.
+
+## Package by hand
+
+Each package is complete: installer, the port with SpiderHead Addon and BepInEx 5.4.23.5.
 
 | System | Package | How |
 |---|---|---|
-| Windows | `CastleStoryPlus-<version>-windows.zip` | Unpack it and double-click `install.bat`. |
-| Linux | `CastleStoryPlus-<version>-linux.zip` | Unpack it and run `bash install.sh`. |
+| Windows | `SpiderHeadAddon-<version>-windows.zip` | Unpack it and double-click `Install SpiderHead Addon.bat`. |
 
 The installer finds Castle Story in your Steam libraries and:
 - puts the port in the game's folder, `CastleStoryPlus-Unity6` (its mod settings, `BepInEx/config`, are kept on an

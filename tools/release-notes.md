@@ -1,18 +1,14 @@
 ## Install or update
 
-Castle Story Plus runs on the Unity 6 port: Castle Story on a current Unity, made from your own Castle Story install the
-first time it starts (you must own the game on Steam; nothing of the game is in the package). Download the package for
-your system below. Each one is complete: installer, the port and Castle Story Plus.
+SpiderHead Addon runs on the Unity 6 port: Castle Story on a current Unity, made from your own Castle Story install the
+first time it starts (you must own the game on Steam; nothing of the game is in the package).
 
-- **Windows:** `CastleStoryPlus-<version>-windows.zip`. Unpack it and double-click `install.bat`.
-- **Linux:** `CastleStoryPlus-<version>-linux.zip`. Unpack it and run `bash install.sh`. If Steam is closed, the installer also sets the game's launch option. Otherwise set it once yourself (right-click Castle Story > Properties > Launch Options): `./run_bepinex.sh %command%`
+- **Launcher (recommended):** download `SpiderHeadLauncher.exe` and run it once. It finds Castle Story in your Steam
+  libraries, checks the game files, installs the addon, makes a desktop and a Start menu shortcut, and from then on keeps
+  the addon updated from these releases. Steam's Play still starts the original game. The exe is not code-signed, so
+  Windows SmartScreen may say "Windows protected your PC": choose "More info" > "Run anyway".
+- **By hand:** `SpiderHeadAddon-<version>-windows.zip`. Unpack it and double-click `Install SpiderHead Addon.bat`.
+- `SpiderHeadAddon-Essentials-<version>-windows.zip` (only if the release has it): only the bug fixes, performance work and worker AI and pathfinding improvements. Every player of a multiplayer game needs the same edition.
 
-**Castle Story Plus - Essentials** (`CastleStoryPlus-Essentials-<version>-windows.zip` / `-linux.zip`, installed the same
-way) has only the bug fixes, performance work and worker AI and pathfinding improvements: no new buildings, blocks,
-resources, units or balance changes ([what is in it](https://github.com/Tricky12321/CastleStoryPlus/blob/main/docs/Editions.md)).
-It updates to the Essentials zips; every player of a multiplayer game needs the same edition.
-
-The installer finds Castle Story in your Steam libraries and puts the port in its folder (`CastleStoryPlus-Unity6`);
-Play in Steam then starts the port. The first start converts the game (a minute or so). If you had Castle Story Plus
-0.8.0 or older, "Update" in the main menu moves you over to the port by itself. Saves and settings are shared with the
-original game. Once installed, the game tells you in the main menu when a new version is out and can update itself.
+`SHA256SUMS` lists the hash of every file here; the launcher checks the download against it. The first start converts the
+game (a minute or so). Saves and settings are shared with the original game.
