@@ -126,10 +126,12 @@ switched off on the host no edition is sent either.
 | `BuildPriority` | Out | A new building control |
 | `BuildShortage` | Out | A new information display |
 | `CallToArms` | Out | A new army control |
+| `CameraBookmarks` | Out | New controls (five camera places on keys) |
 | `CameraMouseGuard` | In | Bug fix: the camera no longer scrolls off on its own |
 | `CameraZoomOut` | Out | Camera range beyond the game's |
 | `CheatGuard` | In | Multiplayer: cheats only when the host allows them |
 | `ContinueButton` | Out | A new title screen button (convenience) |
+| `ControlGroups` | Out | New controls (control groups on digit keys) |
 | `CopyPaste` | Out | A new building tool |
 | `CraftFinishFix` | In | Bug fix: finished orders leave the queue |
 | `CraftLoopLimit` | Out | A new workshop control |
@@ -203,6 +205,7 @@ switched off on the host no edition is sent either.
 | `PickUpAround` | In (borderline) | AI: the game's own pick up order no longer sends everyone to one item |
 | `PlayerOrdersFirst` | In | AI fix: a player's order is no longer overridden by instinct |
 | `PlusLogo` | In | Identity: the edition's logo and version (Essentials uses its own artwork) |
+| `ProfessionSelect` | Out | New controls (select a profession on a key) |
 | `PriorityLevels` | Out | New task levels |
 | `QuarryDepth` | Out | Changes quarries |
 | `QuarryLimit` | Out | A new task control |

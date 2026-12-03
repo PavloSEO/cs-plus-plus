@@ -59,6 +59,12 @@ internal class SpeedKeys : MonoBehaviour
 		Plugin.Root.AddComponent<SpeedKeys>();
 	}
 
+	// The key went down and no other feature (a control group's digit) takes it.
+	private static bool Pressed(KeyCode key)
+	{
+		return Input.GetKeyDown(key) && !KeyClaims.Taken(key);
+	}
+
 	private void Update()
 	{
 		// The frame step follows the speed: raised again after a pause at 10x or 20x, put back when the speed is 3x
@@ -73,23 +79,23 @@ internal class SpeedKeys : MonoBehaviour
 			AllowDelta(fast ? Time.timeScale : 1f);
 		}
 		ClockConfig.ClockSpeed speed;
-		if (Input.GetKeyDown(_normalKey.Value))
+		if (Pressed(_normalKey.Value))
 		{
 			speed = ClockConfig.ClockSpeed.Default;
 		}
-		else if (Input.GetKeyDown(_speed2Key.Value))
+		else if (Pressed(_speed2Key.Value))
 		{
 			speed = ClockConfig.ClockSpeed.Double;
 		}
-		else if (Input.GetKeyDown(_speed3Key.Value))
+		else if (Pressed(_speed3Key.Value))
 		{
 			speed = ClockConfig.ClockSpeed.VeryFast;
 		}
-		else if (FastKeys() && Input.GetKeyDown(_speed4Key.Value))
+		else if (FastKeys() && Pressed(_speed4Key.Value))
 		{
 			speed = ClockConfig.ClockSpeed.Fast;
 		}
-		else if (FastKeys() && Input.GetKeyDown(_speed5Key.Value))
+		else if (FastKeys() && Pressed(_speed5Key.Value))
 		{
 			speed = Speed5Clock;
 		}

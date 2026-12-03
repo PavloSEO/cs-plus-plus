@@ -246,7 +246,7 @@ internal sealed class Sprint : MonoBehaviour
 
 	private static bool KeyPressed()
 	{
-		if (Key == null || Key.Value == KeyCode.None || !UnityEngine.Input.GetKeyDown(Key.Value))
+		if (Key == null || Key.Value == KeyCode.None || !UnityEngine.Input.GetKeyDown(Key.Value) || KeyClaims.Taken(Key.Value))
 		{
 			return false;
 		}
