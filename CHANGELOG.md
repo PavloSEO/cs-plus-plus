@@ -5,6 +5,7 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 
 ## Unreleased
 
+- [ADD] **Shared storage between allies:** a host setting (`[Horde] SharedStorage`, `SharedStorage` feature) lets allied players' bricktrons use each other's stockpiles and weapon racks as their own (material, storing goods, gear), and the stock counters, build menu and shortage list add up the allies' stock, so one player can mine while the other defends. Applies to allies that are separate factions; the game's co-op presets use one faction, which shared storage already.
 ## 0.11.2 — 2026-11-30
 
 - [FIX] **The loading screen's logo hid the loading tip:** the Castle Story Plus logo on the loading screen's top curtain sat over the game's message box, so a loading tip (and a warning or error shown there) could not be read behind the title. The logo now fades out while the message box is shown over it and fades back in when it is hidden. Part of `PlusLogo`.

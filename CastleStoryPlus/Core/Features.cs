@@ -662,4 +662,8 @@ internal static class Features
 	public const string DesyncProtection = "DesyncProtection";
 
 	public const string DesyncProtectionInfo = "Unity 6 port, multiplayer: the players' worlds (terrain and placed blocks) are compared every [Multiplayer] DesyncCheckSeconds. Where they differ twice in a row, the majority's world is taken (the host's when the vote is even) and the others are corrected; the chat says so. Each peer works out by itself what falls when a structure loses its support, so the worlds could drift apart and stay apart.";
+
+	public const string SharedStorage = "SharedStorage";
+
+	public const string SharedStorageInfo = "Co-op, allies that are separate factions: with the host's \"shared storage\" setting on, bricktrons use an allied player's stockpiles and weapon racks as their own (take material, store goods, equip and store gear), and the stock counters, build menu and shortage lists add up the allies' stock. Off: as the game. (The game's co-op presets put all players in one faction, which shares already.)";
 }
