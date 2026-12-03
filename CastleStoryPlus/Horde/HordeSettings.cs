@@ -2,7 +2,7 @@ using BepInEx.Configuration;
 
 namespace CastleStoryPlus.Horde;
 
-// SpiderHead Addon: the co-op Invasion ("horde") settings, chosen by the host in the lobby and sent to every player.
+// Castle Story++: the co-op Invasion ("horde") settings, chosen by the host in the lobby and sent to every player.
 // Each value starts from the host's config ([Horde] in the mod's .cfg); in a multiplayer game the values the host
 // sent replace them (HordeSettingsSync), so every machine simulates the same rules.
 // Features read the Current* values only; nothing else writes them.

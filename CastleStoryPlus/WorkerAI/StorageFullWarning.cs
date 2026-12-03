@@ -58,7 +58,7 @@ internal static class StorageFullWarning
 			return;
 		}
 		string what = (carried != null) ? StockpileFilter.NameOf(carried) : null;
-		string text = "Castle Story Plus: stockpiles are full" + ((what != null) ? " for " + what.ToLowerInvariant() : string.Empty) + ", workers cannot store what they carry. Build more stockpiles or empty some.";
+		string text = "Castle Story++: stockpiles are full" + ((what != null) ? " for " + what.ToLowerInvariant() : string.Empty) + ", workers cannot store what they carry. Build more stockpiles or empty some.";
 		Plugin.Log.LogInfo("StorageFullWarning: " + text);
 		GameSignals.Invoke(UNetManager.LobbyNewChatMessage, text);
 	}

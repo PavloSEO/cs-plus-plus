@@ -45,7 +45,7 @@ internal class AutoSave : MonoBehaviour
 
 	private static void Enable()
 	{
-		Minutes = Plugin.Cfg.Bind("Saving", "AutosaveMinutes", 2, "Minutes of play between autosaves (0 = off). Can also be changed in the game: Settings > Castle Story Plus settings.");
+		Minutes = Plugin.Cfg.Bind("Saving", "AutosaveMinutes", 2, "Minutes of play between autosaves (0 = off). Can also be changed in the game: Settings > Castle Story++ settings.");
 		Plugin.Root.AddComponent<AutoSave>();
 	}
 

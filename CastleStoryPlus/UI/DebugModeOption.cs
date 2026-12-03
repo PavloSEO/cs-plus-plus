@@ -230,7 +230,7 @@ internal static class DebugModeOptionTogglePatch
 	}
 }
 
-// Keeps the checkbox in step when debug mode is switched elsewhere (Castle Story Plus settings).
+// Keeps the checkbox in step when debug mode is switched elsewhere (Castle Story++ settings).
 internal class DebugModeOptionView : MonoBehaviour
 {
 	public Container.Item Item;

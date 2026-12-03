@@ -28,7 +28,7 @@ public class DevToolsPlugin : BaseUnityPlugin
 {
 	public const string Guid = "com.tricky12321.castlestoryplus.devtools";
 
-	public const string Name = "SpiderHead Addon DevTools";
+	public const string Name = "Castle Story++ DevTools";
 
 	public const string Version = "0.1.0";
 

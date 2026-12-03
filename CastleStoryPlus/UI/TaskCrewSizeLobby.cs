@@ -13,7 +13,7 @@ namespace CastleStoryPlus.UI;
 
 // The lobby's "Max bricktrons per task" choice (TaskCrewSize), in the left column above "Cheats": the host steps it
 // with - and + (1 to 31, 15 to start with: the host's [Workers] MaxBricktronsPerTask), the other players see what
-// the host chose. Single player has the same value in the Castle Story Plus settings.
+// the host chose. Single player has the same value in the Castle Story++ settings.
 [Feature(Features.TaskCrewSize, Features.TaskCrewSizeInfo)]
 internal class TaskCrewSizeLobby : MonoBehaviour
 {

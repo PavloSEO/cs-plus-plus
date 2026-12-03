@@ -19,7 +19,7 @@ using static CastleStoryPlus.UI.UiKit;
 
 namespace CastleStoryPlus.UI;
 
-// "Castle Story Plus settings" window, opened from the in-game Settings menu. Every value is a BepInEx
+// "Castle Story++ settings" window, opened from the in-game Settings menu. Every value is a BepInEx
 // config entry, so a change here is written to BepInEx/config/com.tricky12321.castlestoryplus.cfg at once.
 // Autosave, firefly energy, giant bricktron values, debug mode, keys and feature switches (FeatureToggle) apply immediately.
 [Feature]
@@ -86,19 +86,19 @@ internal class ModSettingsPanel : MonoBehaviour
 		GameUi.GameMenuItems.Extend((GameUi.GameMenuModel menu) => menu.Settings.Find("settings").Add(new GameUi.UiButton
 		{
 			Id = "modsettings",
-			Label = () => "Castle Story Plus settings",
+			Label = () => "Castle Story++ settings",
 			Icon = () => GameUi.GameUiState.Icon(IconKeys.UI_Settings),
 			OnClick = (bool shift, bool ctrl) => Toggle()
 		}));
 		// After the quicksave button (and the "if not multiplayer" block around it), so it is there in multiplayer too.
 		LuaInjection.AddPatch("ModSettings", "LUI/Menus/GameMenu.lua", "h.OnAction = ||MenuCalls.QuickSave()\n\n\t_m.mg.settings:AddChild(h)\n\t_m.mh.settings.onLoad:AddListener(function(m) m.AddMenuHandleToggle(h, _m.sh.settings) end)\n\tend\nend\n", LuaInjection.Mode.InsertAfter, @"
----Castle Story Plus settings (autosave, firefly energy, keys, feature switches)
+---Castle Story++ settings (autosave, firefly energy, keys, feature switches)
 do
 local h = ButtonHandle.New()
 h.Icon = ||IconKeys.UI_Settings:Get64()
 h.IconColor = ||CastleYellow
 h.IconSize = ||32
-h.Label = ||""Castle Story Plus settings""
+h.Label = ||""Castle Story++ settings""
 h.hasFgLabel = true
 h.OnAction = ||CastleStoryPlus.ModSettings()
 

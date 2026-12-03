@@ -7,13 +7,13 @@ using UnityEngine;
 
 namespace CastleStoryPlus.Branding;
 
-// The player's window is titled with its Unity product name ("Castle Story Plus"), which is set when the player is
+// The player's window is titled with its Unity product name ("Castle Story Plus"; the plugin renames it), which is set when the player is
 // built. On Windows the title is set to the addon's own name once the plugin loads, and again if the game resets it
 // (switching between window and fullscreen).
 [Feature]
 internal class WindowTitle : MonoBehaviour
 {
-	internal const string Title = "Castle Story " + "—" + " " + Plugin.Name;
+	internal const string Title = Plugin.Name;
 
 	private float _next;
 

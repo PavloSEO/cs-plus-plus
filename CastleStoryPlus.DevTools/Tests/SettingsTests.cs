@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace CastleStoryPlus.DevTools.Tests;
 
-// The All settings list built into a narrow page, as in Options > Castle Story Plus.
+// The All settings list built into a narrow page, as in Options > Castle Story++.
 internal static class SettingsTests
 {
 	[GameTest("Settings", "All settings in a narrow page: every value's name keeps its room beside the editor, and the refresh rate shows in Hz (#95)", NeedsHostGame = false, TimeoutSeconds = 30f)]

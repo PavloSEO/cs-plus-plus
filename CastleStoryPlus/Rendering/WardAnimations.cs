@@ -10,7 +10,7 @@ using UnityEngine;
 namespace CastleStoryPlus.Rendering;
 
 // Three switches for the wards' animations (#200, point 3), all off by default so the game looks as it always did,
-// each applied at once when switched (Settings > Castle Story Plus settings > Wards). Only this player's view
+// each applied at once when switched (Settings > Castle Story++ settings > Wards). Only this player's view
 // changes: what the game sends between players (a sentinel's aim, glow and shots, the links) is untouched.
 // - NoDefenseAnimation: a sentinel ward (WardAttack) drives its animator from its aim: the gems spin faster while it
 //   targets, glow while it charges and kick back on every shot. Its animator is held at the standby spin without

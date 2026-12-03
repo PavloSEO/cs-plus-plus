@@ -104,7 +104,7 @@ internal static class EditionCheck
 				// Not a reason to leave: the editions are the same, so the game plays; the host's settings may not reach this player.
 				string warning = "This game's host has " + Plugin.Name + " " + hostVersion + ", you have " + Plugin.Version + ". Different releases may not understand each other (settings and shared storage can differ): every player should have the same version.";
 				Plugin.Log.LogWarning("EditionCheck: " + warning);
-				GameSignals.Invoke(UNetManager.LobbyNewChatMessage, "Castle Story Plus: " + warning);
+				GameSignals.Invoke(UNetManager.LobbyNewChatMessage, "Castle Story++: " + warning);
 			}
 			return;
 		}
@@ -141,12 +141,12 @@ internal static class EditionCheck
 		RefusedNetMessage message = netMsg.ReadMessage<RefusedNetMessage>();
 		string text = "A player with " + NameOf(message.Edition) + " " + message.Version + " left: this game is " + Plugin.Name + ", and every player needs the same edition.";
 		Plugin.Log.LogWarning("EditionCheck: " + text);
-		GameSignals.Invoke(UNetManager.LobbyNewChatMessage, "Castle Story Plus: " + text);
+		GameSignals.Invoke(UNetManager.LobbyNewChatMessage, "Castle Story++: " + text);
 	}
 
 	private static string NameOf(string edition)
 	{
-		return (edition == "Essentials") ? "Castle Story Plus - Essentials" : "Castle Story Plus (" + edition + ")";
+		return (edition == "Essentials") ? "Castle Story++ - Essentials" : "Castle Story++ (" + edition + ")";
 	}
 
 	private sealed class RefusedNetMessage : MessageBase
@@ -204,7 +204,7 @@ internal sealed class EditionNotice : MonoBehaviour
 		rect.anchorMax = new Vector2(0.5f, 0.5f);
 		rect.pivot = new Vector2(0.5f, 0.5f);
 		rect.anchoredPosition = Vector2.zero;
-		CreateText(window.transform, "Different Castle Story Plus edition", 18, Yellow, TextAnchor.MiddleLeft);
+		CreateText(window.transform, "Different Castle Story++ edition", 18, Yellow, TextAnchor.MiddleLeft);
 		Text body = CreateText(window.transform, text, 14, TextColor, TextAnchor.UpperLeft);
 		body.verticalOverflow = VerticalWrapMode.Overflow;
 		CreateButton(window.transform, "OK", 0f, Close);

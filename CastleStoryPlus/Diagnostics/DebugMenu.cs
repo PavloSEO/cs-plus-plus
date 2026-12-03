@@ -246,7 +246,7 @@ end)
 		{
 			SetXRay((XRayView.Current == XRayView.Mode.Semi) ? XRayView.Mode.Off : XRayView.Mode.Semi);
 		}
-		// Only with debug mode on (Castle Story Plus settings); turning it off closes the window.
+		// Only with debug mode on (Castle Story++ settings); turning it off closes the window.
 		if (!DebugMode.On)
 		{
 			if (_window.activeSelf)

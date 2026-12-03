@@ -20,7 +20,10 @@ namespace CastleStoryPlus.Updates;
 [Feature(Features.UpdateCheck, Features.UpdateCheckInfo)]
 internal class UpdateCheck : MonoBehaviour
 {
-	private const string Repo = "PavloSEO/spiderhead-addon";
+	private const string Repo = "PavloSEO/castle-story-plus-plus";
+
+	// The repository's name before the rename: installers of older tags name it.
+	private const string LegacyRepo = "PavloSEO/spiderhead-addon";
 
 	private const string MenuScene = "SceneMenu";
 
@@ -78,14 +81,14 @@ internal class UpdateCheck : MonoBehaviour
 	}
 
 	// The original game's folder, which the installer installs into: in the Unity 6 port, the folder that holds the
-	// port's own (SpiderHeadAddon-Unity6, where the installer put it); null when the port was unpacked elsewhere by hand.
+	// port's own (CastleStoryPlusPlus-Unity6, where the installer put it); null when the port was unpacked elsewhere by hand.
 	private static string GameDir
 	{
 		get
 		{
 #if UNITY6_PLAYER
 			DirectoryInfo port = new DirectoryInfo(BepInEx.Paths.GameRootPath);
-			if ((port.Name == Plugin.PortFolder || port.Name == "CastleStoryPlus-Unity6") && port.Parent != null && Directory.Exists(Path.Combine(port.Parent.FullName, "Castle Story_Data")))
+			if ((port.Name == Plugin.PortFolder || port.Name == Plugin.LegacyPortFolder || port.Name == "CastleStoryPlus-Unity6") && port.Parent != null && Directory.Exists(Path.Combine(port.Parent.FullName, "Castle Story_Data")))
 			{
 				return port.Parent.FullName;
 			}
@@ -238,12 +241,12 @@ internal class UpdateCheck : MonoBehaviour
 		return new Dictionary<string, string> { { "Accept", "application/vnd.github+json" } };
 	}
 
-	// This edition's zip for this system: CastleStoryPlus-v0.1.0-windows.zip / -linux.zip (Full),
-	// CastleStoryPlus-Essentials-v0.10.0-windows.zip / -linux.zip (Essentials). A release has both editions' zips; an
-	// edition only ever updates to its own.
+	// This edition's zip for this system: CastleStoryPlusPlus-v0.3.0-windows.zip / -linux.zip (Full),
+	// CastleStoryPlusPlus-Essentials-v0.3.0-windows.zip / -linux.zip (Essentials); releases before the rename have
+	// SpiderHeadAddon-... zips. A release has both editions' zips; an edition only ever updates to its own.
 	private static bool IsPackageForThisSystem(string name)
 	{
-		return name.StartsWith(Edition.PackagePrefix) && name.EndsWith(IsWindows ? "-windows.zip" : "-linux.zip");
+		return PackageNames.IsPackage(name, IsWindows, Edition.PackagePrefix, Edition.LegacyPackagePrefix);
 	}
 
 	private static Version ParseVersion(string tag)
@@ -330,7 +333,7 @@ internal class UpdateCheck : MonoBehaviour
 
 	private IEnumerator RunUpdate()
 	{
-		// With SpiderHead Launcher installed the update is the launcher's: it waits for the game to close, checks the download,
+		// With Castle Story++ Launcher installed the update is the launcher's: it waits for the game to close, checks the download,
 		// installs and starts the addon again. The installer below stays as the fallback.
 		string launcher = LauncherExe();
 		if (launcher != null && TryStartLauncher(launcher))
@@ -352,7 +355,7 @@ internal class UpdateCheck : MonoBehaviour
 			// Play to the port. Only an installer of this repository is used; anything else falls back to the shipped one.
 			if (bytes != null && !IsOwnInstaller(bytes))
 			{
-				Plugin.Log.LogWarning("The " + _latest + " installer is not SpiderHead Addon's; using the shipped one");
+				Plugin.Log.LogWarning("The " + _latest + " installer is not Castle Story++'s; using the shipped one");
 				bytes = null;
 				error = "not this addon's installer";
 			}
@@ -433,7 +436,7 @@ internal class UpdateCheck : MonoBehaviour
 		Brix.Utils.ApplicationQuitter.Quit();
 	}
 
-	// SpiderHead Launcher's exe, which it wrote into the registry when it installed the addon; null when there is none.
+	// Castle Story++ Launcher's exe, which it wrote into the registry when it installed the addon; null when there is none.
 	private static string LauncherExe()
 	{
 		if (!IsWindows)
@@ -442,11 +445,19 @@ internal class UpdateCheck : MonoBehaviour
 		}
 		try
 		{
-			using (Microsoft.Win32.RegistryKey key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey("Software\\SpiderHeadAddon"))
+			// The key of this name; the one the launcher made before the rename, when it has not migrated yet.
+			foreach (string name in new[] { "Software\\CastleStoryPlusPlus", "Software\\SpiderHeadAddon" })
 			{
-				string exe = (key != null) ? key.GetValue("LauncherExe") as string : null;
-				return (!string.IsNullOrEmpty(exe) && File.Exists(exe)) ? exe : null;
+				using (Microsoft.Win32.RegistryKey key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(name))
+				{
+					string exe = (key != null) ? key.GetValue("LauncherExe") as string : null;
+					if (!string.IsNullOrEmpty(exe) && File.Exists(exe))
+					{
+						return exe;
+					}
+				}
 			}
+			return null;
 		}
 		catch (Exception)
 		{
@@ -508,7 +519,7 @@ internal class UpdateCheck : MonoBehaviour
 	private static bool IsOwnInstaller(byte[] bytes)
 	{
 		string text = System.Text.Encoding.UTF8.GetString(bytes);
-		return text.Contains("\"" + Repo + "\"");
+		return text.Contains("\"" + Repo + "\"") || text.Contains("\"" + LegacyRepo + "\"");
 	}
 
 	private static string Quote(string value)

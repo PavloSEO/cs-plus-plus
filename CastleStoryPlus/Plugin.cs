@@ -15,9 +15,9 @@ public class Plugin : BaseUnityPlugin
 	public const string Guid = "com.tricky12321.castlestoryplus";
 
 #if ESSENTIALS
-	public const string Name = "SpiderHead Addon - Essentials";
+	public const string Name = "Castle Story++ - Essentials";
 #else
-	public const string Name = "SpiderHead Addon";
+	public const string Name = "Castle Story++";
 #endif
 
 	public const string Version = "0.2.0";
@@ -26,7 +26,10 @@ public class Plugin : BaseUnityPlugin
 	public const string BaseVersion = "0.11.2";
 
 	// The folder the installer puts the port in, beside the game's own files.
-	public const string PortFolder = "SpiderHeadAddon-Unity6";
+	public const string PortFolder = "CastleStoryPlusPlus-Unity6";
+
+	// The folder the port had before the rename (the launcher and the installer move it to PortFolder).
+	public const string LegacyPortFolder = "SpiderHeadAddon-Unity6";
 
 	internal static ManualLogSource Log;
 

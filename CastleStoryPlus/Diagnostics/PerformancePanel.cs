@@ -140,7 +140,7 @@ internal class PerformancePanel : MonoBehaviour
 	private void Update()
 	{
 		SampleMemory();
-		// Only with debug mode on (Castle Story Plus settings); turning it off closes the window.
+		// Only with debug mode on (Castle Story++ settings); turning it off closes the window.
 		if (!DebugMode.On)
 		{
 			if (_window.activeSelf)

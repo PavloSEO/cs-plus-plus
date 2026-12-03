@@ -19,7 +19,7 @@ internal static class ModOptionsTab
 {
 	internal const LegacyBaseMenu.Operation Operation = (LegacyBaseMenu.Operation)7303;
 
-	private const string Title = "Castle Story Plus";
+	private const string Title = "Castle Story++";
 
 	// The description's width under the lists (the game's own option lists are about 770 wide).
 	private const float PanelWidth = 760f;
@@ -109,7 +109,7 @@ internal static class ModOptionsTab
 		{
 			gameplay.gameObject.SetActive(wasActive);
 		}
-		go.name = "Middle: Options: Settings: Castle Story Plus";
+		go.name = "Middle: Options: Settings: Castle Story++";
 		go.hideFlags = HideFlags.DontSave;
 		go.transform.SetSiblingIndex(gameplay.transform.GetSiblingIndex() + 1);
 		Transform area = go.transform.Find("Scrollable/Content Area");

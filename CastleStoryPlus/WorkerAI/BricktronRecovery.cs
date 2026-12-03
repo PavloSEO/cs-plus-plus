@@ -18,7 +18,7 @@ using UnityEngine.Networking;
 namespace CastleStoryPlus.WorkerAI;
 
 // Gets a bricktron out of work it cannot do (issue #121). Three ways in:
-// - "Reset bricktrons" (the in-game settings sidebar, #142, and the Castle Story Plus settings page): every bricktron
+// - "Reset bricktrons" (the in-game settings sidebar, #142, and the Castle Story++ settings page): every bricktron
 //   of the player's team lets go of its
 //   task, its queued task, its reservations and its wait for an order, and looks for work afresh. What it carries stays
 //   in its hands, a bricktron put on a task stays on it, unless that task has no work for it (then it is free to help

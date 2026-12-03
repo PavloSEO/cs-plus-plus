@@ -646,7 +646,7 @@ internal sealed class DesyncProtection : MonoBehaviour
 			return;
 		}
 		_chatted = true;
-		GameSignals.Invoke(UNetManager.LobbyNewChatMessage, "Castle Story Plus: " + text + " Further corrections are only written to the log.");
+		GameSignals.Invoke(UNetManager.LobbyNewChatMessage, "Castle Story++: " + text + " Further corrections are only written to the log.");
 	}
 }
 #endif

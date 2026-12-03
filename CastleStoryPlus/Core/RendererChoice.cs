@@ -41,7 +41,7 @@ internal static class RendererChoice
 		{
 			if (_entry == null)
 			{
-				_entry = Plugin.Cfg.Bind("Graphics", "Renderer", Default, new ConfigDescription("Graphics API of the Unity 6 port (Linux): Default (the player's first, OpenGL Core), OpenGL or Vulkan. Applies when the game starts; Settings > Castle Story Plus settings can restart it at once.", new AcceptableValueList<string>(Default, OpenGL, Vulkan)));
+				_entry = Plugin.Cfg.Bind("Graphics", "Renderer", Default, new ConfigDescription("Graphics API of the Unity 6 port (Linux): Default (the player's first, OpenGL Core), OpenGL or Vulkan. Applies when the game starts; Settings > Castle Story++ settings can restart it at once.", new AcceptableValueList<string>(Default, OpenGL, Vulkan)));
 			}
 			return _entry;
 		}

@@ -11,8 +11,11 @@ internal static class Edition
 
 	public const bool IsEssentials = true;
 
-	// The release zips of this edition: CastleStoryPlus-Essentials-v0.10.0-linux.zip.
-	public const string PackagePrefix = "SpiderHeadAddon-Essentials-v";
+	// The release zips of this edition: CastleStoryPlusPlus-Essentials-v0.10.0-linux.zip.
+	public const string PackagePrefix = "CastleStoryPlusPlus-Essentials-v";
+
+	// What the zips were called before the rename (SpiderHeadAddon-Essentials-v0.2.0-windows.zip): still read.
+	public const string LegacyPackagePrefix = "SpiderHeadAddon-Essentials-v";
 
 	public const string LogoFile = "logo_essentials.png";
 
@@ -22,8 +25,11 @@ internal static class Edition
 
 	public const bool IsEssentials = false;
 
-	// The release zips of this edition: CastleStoryPlus-v0.10.0-linux.zip.
-	public const string PackagePrefix = "SpiderHeadAddon-v";
+	// The release zips of this edition: CastleStoryPlusPlus-v0.10.0-linux.zip.
+	public const string PackagePrefix = "CastleStoryPlusPlus-v";
+
+	// What the zips were called before the rename (SpiderHeadAddon-v0.2.0-windows.zip): still read.
+	public const string LegacyPackagePrefix = "SpiderHeadAddon-v";
 
 	public const string LogoFile = "logo.png";
 

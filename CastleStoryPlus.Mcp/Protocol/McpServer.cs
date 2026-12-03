@@ -110,7 +110,7 @@ public class McpServer
 			["protocolVersion"] = version,
 			["capabilities"] = new JsonObject { ["tools"] = new JsonObject() },
 			["serverInfo"] = new JsonObject { ["name"] = _name, ["version"] = _version },
-			["instructions"] = "Tools for the running Castle Story game with the Castle Story Plus mod and its DevTools plugin. "
+			["instructions"] = "Tools for the running Castle Story game with the Castle Story++ mod and its DevTools plugin. "
 				+ "Start with game_status. Run the in-game tests with tests_run (waits for the results by default)."
 		};
 	}

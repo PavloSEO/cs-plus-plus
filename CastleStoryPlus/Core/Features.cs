@@ -109,7 +109,7 @@ internal static class Features
 
 	public const string PlusLogo = "PlusLogo";
 
-	public const string PlusLogoInfo = "Castle Story Plus logo on the splash screen, main menu and loading screen, with the mod's version under it on the main menu and loading screen.";
+	public const string PlusLogoInfo = "Castle Story++ logo on the splash screen, main menu and loading screen, with the mod's version under it on the main menu and loading screen.";
 
 	public const string FastStartup = "FastStartup";
 
@@ -129,11 +129,11 @@ internal static class Features
 
 	public const string UpdateCheck = "UpdateCheck";
 
-	public const string UpdateCheckInfo = "Check GitHub for a new Castle Story Plus release at startup and offer to update from the main menu.";
+	public const string UpdateCheckInfo = "Check GitHub for a new Castle Story++ release at startup and offer to update from the main menu.";
 
 	public const string AutoSave = "AutoSave";
 
-	public const string AutoSaveInfo = "Save the game automatically every few minutes of play (see [Saving] AutosaveMinutes, or Settings > Castle Story Plus settings in the game). One autosave per map.";
+	public const string AutoSaveInfo = "Save the game automatically every few minutes of play (see [Saving] AutosaveMinutes, or Settings > Castle Story++ settings in the game). One autosave per map.";
 
 	public const string LauncherOptions = "LauncherOptions";
 
@@ -241,7 +241,7 @@ internal static class Features
 
 	public const string WardAnimations = "WardAnimations";
 
-	public const string WardAnimationsInfo = "Settings > Castle Story Plus settings > Wards, all off by default (the game's look): sentinel wards without their defense animation (no spin-up, glow or recoil when they shoot; shots, sounds and overheat smoke stay), healing wards with a quarter of their particles, and the lines between wards and pylons without their sway ([WardAnimations] NoDefenseAnimation, FewerHealParticles, StillLinks). Only this player's view changes.";
+	public const string WardAnimationsInfo = "Settings > Castle Story++ settings > Wards, all off by default (the game's look): sentinel wards without their defense animation (no spin-up, glow or recoil when they shoot; shots, sounds and overheat smoke stay), healing wards with a quarter of their particles, and the lines between wards and pylons without their sway ([WardAnimations] NoDefenseAnimation, FewerHealParticles, StillLinks). Only this player's view changes.";
 
 	public const string FasterTaskSearch = "FasterTaskSearch";
 
@@ -405,15 +405,15 @@ internal static class Features
 
 	public const string SystemLog = "SystemLog";
 
-	public const string SystemLogInfo = "With debug mode on (Castle Story Plus settings, or Options > Gameplay), F9 opens a system log window: what every bricktron is doing, problems (errors, warnings, failed bricktron tasks) and the mod's log.";
+	public const string SystemLogInfo = "With debug mode on (Castle Story++ settings, or Options > Gameplay), F9 opens a system log window: what every bricktron is doing, problems (errors, warnings, failed bricktron tasks) and the mod's log.";
 
 	public const string DebugMenu = "DebugMenu";
 
-	public const string DebugMenuInfo = "With debug mode on (Castle Story Plus settings, or Options > Gameplay), F8 opens a debug menu (host only): instant build (what is placed is built at once), add energy, spawn builders, heal, drop resources, spawn or kill enemies, move, start or freeze the next invasion wave, change the time between waves, and draw the selected bricktrons' routes (coarse, straightened, walked), and make every hit of your bricktrons critical (100% critrate).";
+	public const string DebugMenuInfo = "With debug mode on (Castle Story++ settings, or Options > Gameplay), F8 opens a debug menu (host only): instant build (what is placed is built at once), add energy, spawn builders, heal, drop resources, spawn or kill enemies, move, start or freeze the next invasion wave, change the time between waves, and draw the selected bricktrons' routes (coarse, straightened, walked), and make every hit of your bricktrons critical (100% critrate).";
 
 	public const string Performance = "Performance";
 
-	public const string PerformanceInfo = "With debug mode on (Castle Story Plus settings, or Options > Gameplay), F7 opens a performance window: frame rate, frame times (1% low, p95, p99), garbage collections, graphs of the last frames, what takes the time each frame, the last spikes and a switch for an FPS counter at the top of the screen; frames over 100 ms are logged with what took their time.";
+	public const string PerformanceInfo = "With debug mode on (Castle Story++ settings, or Options > Gameplay), F7 opens a performance window: frame rate, frame times (1% low, p95, p99), garbage collections, graphs of the last frames, what takes the time each frame, the last spikes and a switch for an FPS counter at the top of the screen; frames over 100 ms are logged with what took their time.";
 
 	public const string RenderTuning = "RenderTuning";
 
