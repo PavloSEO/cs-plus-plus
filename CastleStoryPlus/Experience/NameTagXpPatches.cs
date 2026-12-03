@@ -9,7 +9,8 @@ using UnityEngine;
 
 namespace CastleStoryPlus.Experience;
 
-// Name tag: "Bob [Lv 3/2]" (work/combat), the XP bars and the level-up effect.
+// Name tag: "Bob [Lv 3 Master Woodcutting]" (general level, best profession), two XP bars (general level, and the
+// best profession towards its next tier) and the level-up effect.
 [Feature(Features.Experience, Features.ExperienceInfo)]
 [HarmonyPatch(typeof(BricktronOverheadDisplayDriver), nameof(BricktronOverheadDisplayDriver.InitValues))]
 internal static class OverheadXpPatch
@@ -22,9 +23,13 @@ internal static class OverheadXpPatch
 	{
 		public BricktronOverheadDisplayDriver Driver;
 
-		public int WorkXp;
+		public int Xp;
 
-		public int CombatXp;
+		public int Level;
+
+		public int Best = -1;
+
+		public int Tier;
 	}
 
 	private static readonly Dictionary<CharacterState, Shown> Drivers = new Dictionary<CharacterState, Shown>();
@@ -45,10 +50,17 @@ internal static class OverheadXpPatch
 		Drivers[__instance.state] = new Shown
 		{
 			Driver = __instance,
-			WorkXp = stats?.WorkXp ?? 0,
-			CombatXp = stats?.CombatXp ?? 0
+			Xp = (stats?.WorkXp ?? 0) + (stats?.CombatXp ?? 0)
 		};
+		Snapshot(Drivers[__instance.state], stats);
 		Refresh(__instance);
+	}
+
+	private static void Snapshot(Shown shown, WorkerStats stats)
+	{
+		shown.Level = WorkerExperience.GeneralLevel(stats);
+		shown.Best = WorkerExperience.Best(stats, out float _);
+		shown.Tier = WorkerExperience.TierOf(stats, shown.Best);
 	}
 
 	internal static string NameWithLevel(BricktronOverheadDisplayDriver driver, string name)
@@ -65,7 +77,8 @@ internal static class OverheadXpPatch
 		NameTag tag = driver.overheadDisplay.NameTag.Get;
 		tag.SetName(NameWithLevel(driver, driver.gameObject.name));
 		WorkerStats stats = WorkerStats.Peek(driver.state);
-		NameTagXp.On(tag).SetXpProgress(WorkerExperience.Progress(stats?.WorkXp ?? 0), WorkerExperience.Progress(stats?.CombatXp ?? 0));
+		int best = WorkerExperience.Best(stats, out float progress);
+		NameTagXp.On(tag).SetXpProgress(WorkerExperience.Progress((stats?.WorkXp ?? 0) + (stats?.CombatXp ?? 0)), progress);
 	}
 
 	private static void OnStatsChanged(CharacterState state)
@@ -77,15 +90,22 @@ internal static class OverheadXpPatch
 		}
 		Refresh(shown.Driver);
 		WorkerStats stats = WorkerStats.Peek(state);
-		int workXp = stats?.WorkXp ?? 0;
-		int combatXp = stats?.CombatXp ?? 0;
-		int work = WorkerExperience.LevelFor(workXp);
-		int combat = WorkerExperience.LevelFor(combatXp);
-		bool workUp = work > WorkerExperience.LevelFor(shown.WorkXp) && workXp - shown.WorkXp <= MaxXpStepForEffect;
-		bool combatUp = combat > WorkerExperience.LevelFor(shown.CombatXp) && combatXp - shown.CombatXp <= MaxXpStepForEffect;
-		shown.WorkXp = workXp;
-		shown.CombatXp = combatXp;
-		string text = (workUp && combatUp) ? ("LEVEL UP! Work " + work + " / Combat " + combat) : (workUp ? ("LEVEL UP! Work " + work) : (combatUp ? ("LEVEL UP! Combat " + combat) : null));
+		int xp = (stats?.WorkXp ?? 0) + (stats?.CombatXp ?? 0);
+		int level = WorkerExperience.GeneralLevel(stats);
+		int best = WorkerExperience.Best(stats, out float _);
+		int tier = WorkerExperience.TierOf(stats, best);
+		bool progressed = xp > shown.Xp && xp - shown.Xp <= MaxXpStepForEffect;
+		string text = null;
+		if (progressed && level > shown.Level)
+		{
+			text = "LEVEL UP! " + level;
+		}
+		else if (progressed && best >= 0 && tier > shown.Tier && best == shown.Best)
+		{
+			text = ProgressionRules.TierName(tier).ToUpperInvariant() + "! " + ProgressionRules.NameOf(best);
+		}
+		shown.Xp = xp;
+		Snapshot(shown, stats);
 		if (text == null)
 		{
 			return;

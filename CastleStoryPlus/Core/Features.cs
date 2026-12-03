@@ -85,7 +85,7 @@ internal static class Features
 
 	public const string Experience = "Experience";
 
-	public const string ExperienceInfo = "Work and combat XP and levels (+5% per level), shown in the name tag with XP bars and a level-up effect.";
+	public const string ExperienceInfo = "Two-layer progression: a general level from all XP (small bonus to walking, health, carrying, work speed) and a mastery tier per profession and for melee and archery (Apprentice, Master, Grandmaster); settings in [Progression]. Shown in the name tag with XP bars and a level-up effect.";
 
 	public const string ResourceList = "ResourceList";
 

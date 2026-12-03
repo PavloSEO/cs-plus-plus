@@ -5,6 +5,8 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 
 ## Unreleased
 
+- [CHANGE] **Two-layer progression:** the experience feature now has a general level (from all XP; +1% per level to walking speed, health, carrying and work speed) and a mastery tier per profession (woodcutting, mining, crafting, loom, altar, forge, building, hauling) and for melee and archery, gained only by practising it (Apprentice +10%, Master +15%, Grandmaster +20% to that work's speed, or to damage and attack speed). Work at workshops and hauling now give XP too. Each new bricktron starts with a random talent. The name tag shows the general level and the best profession; settings in `[Progression]`. Part of `Experience`.
+
 ## 0.11.2 — 2026-11-30
 
 - [FIX] **The loading screen's logo hid the loading tip:** the Castle Story Plus logo on the loading screen's top curtain sat over the game's message box, so a loading tip (and a warning or error shown there) could not be read behind the title. The logo now fades out while the message box is shown over it and fades back in when it is hidden. Part of `PlusLogo`.

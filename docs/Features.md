@@ -183,7 +183,7 @@ New blocks, new buildings and faster ways to build.
 
 | Feature | Switch |
 |---|---|
-| Separate work and combat XP, levels 1-10 with +5% per level, shown in the name tag with XP bars and a level-up effect. | `Experience` |
+| Two-layer progression. General level 1-10 from all XP (+1% per level to walking speed, health, carrying and work speed). Mastery per profession (woodcutting, mining, crafting at the workbench, loom, altar, forge, building, hauling) and for melee and archery, only from practising it: Apprentice +10%, Master +15%, Grandmaster +20% to that work's speed, or to damage and attack speed, each tier taking 2.5 times as long. Every new bricktron starts with a random talent, one profession a tier up. Shown in the name tag ("Bob [Lv 4 Master Woodcutting]") with two XP bars and a level-up effect; settings in `[Progression]`. | `Experience` |
 | Giant bricktrons: sacrifice one worker and pay 50 dark crystals (or, without `DarkCrystals`, 1.5x the energy of a new bricktron) to upgrade another. It is 1.25x as big, 2x as fast at everything, has 2x health and carries 2.5x as much, but still counts as one bricktron; one per 5 bricktrons; first researched at the research station (`[GiantBricktron]`). | `GiantBricktron` |
 | A dead worker respawns for a flat 100 energy instead of the price of a new bricktron. | `RespawnCost` |
 | Dying bricktrons drop their gear instead of losing it. | `DropGearOnDeath` |
