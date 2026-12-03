@@ -67,10 +67,15 @@ function Find-GameDir {
 function Test-GameDir($dir) { return $dir -and (Test-Path (Join-Path $dir "Castle Story.exe")) -and (Test-Path (Join-Path $dir "Castle Story_Data")) }
 
 function Download($url, $file) {
-    $curl = Get-Command curl.exe -CommandType Application -ErrorAction SilentlyContinue
+    # curl.exe (Windows 10 1803+) shows progress; any failure of it (even a broken curl on PATH) falls back to .NET.
+    $curl = Get-Command curl.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
     if ($curl) {
-        & $curl.Source -L --fail --progress-bar -o $file $url
-        if ($LASTEXITCODE -eq 0) { return }
+        try {
+            & $curl.Source -L --fail --progress-bar -o $file $url
+            if ($LASTEXITCODE -eq 0) { return }
+        }
+        catch { }
+        Log "curl could not download; trying again without it"
     }
     $client = New-Object Net.WebClient
     try { $client.Headers.Add("User-Agent", "SpiderHeadAddon-Installer"); $client.DownloadFile($url, $file) } finally { $client.Dispose() }
