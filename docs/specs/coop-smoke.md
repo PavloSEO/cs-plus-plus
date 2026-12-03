@@ -1,6 +1,6 @@
 # Spec: co-op smoke test without the owner's game
 
-Status: proposed. Not built.
+Status: built (v0.3, branch feat/coop-smoke): `tools/coop-smoke.py`, the `/api/lobby/*` endpoints and the MCP tools `lobby_state`, `lobby_host`, `lobby_join`, `coop_smoke`; how to run it and what it checks: [DevTools](../DevTools.md#co-op-smoke-test). Not yet run on a live game. Differences from the plan below: `wave` (the first wave's target) is not automated; `population` checks the per-player base limit (the limit is not multiplied by crystals); the soak is real time (multiplayer runs at 1x); the report goes to `reports/coop-smoke-<date>/`.
 
 ## Why
 
