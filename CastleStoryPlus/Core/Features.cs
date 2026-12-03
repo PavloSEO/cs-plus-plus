@@ -671,6 +671,10 @@ internal static class Features
 
 	public const string HordeLobbyInfo = "Game settings, chosen by the host in the lobby and sent to every player, in two groups shown only where they do something: Game (population cap 15 to 30, crystals together, separate colours, shared storage and weapon racks) and Enemies (horde strength 0.5x to 3x, more per player 0% to 100%); single player uses [Horde] in the config. The population cap is the base bricktron limit per player (the game: 15), the Housing research comes on top.";
 
+	public const string WorldSettings = "WorldSettings";
+
+	public const string WorldSettingsInfo = "The game settings (population cap, crystals together, separate colours, shared storage, horde strength and its growth per player) are kept with the save: the host's settings in force when the game is saved are written beside it (castlestoryplus_settings.json), and when the host or a single player picks that save they are the settings of the game, shown in the lobby or on the load screen, until a setting is changed (then the shown values are kept as the host's own and the change is made on them). A save made before has no file and loads with the host's settings as they are.";
+
 	public const string GameChat = "GameChat";
 
 	public const string GameChatInfo = "Multiplayer: chat messages in a game go away after [Multiplayer] ChatFadeSeconds (12; 0: they stay) and show again while the chat is open for typing; [Multiplayer] Chat = false switches the chat box in a game off (the lobby's chat stays).";

@@ -161,6 +161,8 @@ internal class HordeLobby : MonoBehaviour
 	{
 		if (HordeSync.CanChoose)
 		{
+			// A loaded save's own settings become the host's before one of them changes, so the others stay.
+			HordeSettings.AdoptWorld();
 			HordeSettings.PopulationCap.Value = HordeRules.StepCap(HordeSettings.PopulationCap.Value, direction);
 			HordeSync.Changed();
 		}
@@ -170,6 +172,8 @@ internal class HordeLobby : MonoBehaviour
 	{
 		if (HordeSync.CanChoose)
 		{
+			// A loaded save's own settings become the host's before one of them changes, so the others stay.
+			HordeSettings.AdoptWorld();
 			HordeSettings.StrengthMultiplier.Value = HordeRules.StepStrength(HordeSettings.StrengthMultiplier.Value, direction);
 			HordeSync.Changed();
 		}
@@ -179,6 +183,8 @@ internal class HordeLobby : MonoBehaviour
 	{
 		if (HordeSync.CanChoose)
 		{
+			// A loaded save's own settings become the host's before one of them changes, so the others stay.
+			HordeSettings.AdoptWorld();
 			HordeSettings.PerPlayerStrength.Value = HordeRules.StepPerPlayer(HordeSettings.PerPlayerStrength.Value, direction);
 			HordeSync.Changed();
 		}
@@ -188,6 +194,8 @@ internal class HordeLobby : MonoBehaviour
 	{
 		if (HordeSync.CanChoose)
 		{
+			// A loaded save's own settings become the host's before one of them changes, so the others stay.
+			HordeSettings.AdoptWorld();
 			HordeSettings.CrystalsTogether.Value = !HordeSettings.CrystalsTogether.Value;
 			HordeSync.Changed();
 		}
@@ -197,6 +205,8 @@ internal class HordeLobby : MonoBehaviour
 	{
 		if (HordeSync.CanChoose)
 		{
+			// A loaded save's own settings become the host's before one of them changes, so the others stay.
+			HordeSettings.AdoptWorld();
 			HordeSettings.SeparateColours.Value = !HordeSettings.SeparateColours.Value;
 			HordeSync.Changed();
 			// The lobby's colour limits are worked out again, as they otherwise change with the preset only.
@@ -208,6 +218,8 @@ internal class HordeLobby : MonoBehaviour
 	{
 		if (HordeSync.CanChoose)
 		{
+			// A loaded save's own settings become the host's before one of them changes, so the others stay.
+			HordeSettings.AdoptWorld();
 			HordeSettings.SharedStorage.Value = !HordeSettings.SharedStorage.Value;
 			HordeSync.Changed();
 		}
