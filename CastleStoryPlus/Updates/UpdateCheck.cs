@@ -339,6 +339,14 @@ internal class UpdateCheck : MonoBehaviour
 			string error = www.error;
 			byte[] bytes = string.IsNullOrEmpty(error) ? www.bytes : null;
 			www.Dispose();
+			// The fork inherited Castle Story Plus's tags: a tag can hold that project's installer, which redirects Steam's
+			// Play to the port. Only an installer of this repository is used; anything else falls back to the shipped one.
+			if (bytes != null && !IsOwnInstaller(bytes))
+			{
+				Plugin.Log.LogWarning("The " + _latest + " installer is not SpiderHead Addon's; using the shipped one");
+				bytes = null;
+				error = "not this addon's installer";
+			}
 			if (bytes != null && bytes.Length > 0)
 			{
 				string downloaded = Path.Combine(BepInEx.Paths.BepInExRootPath, "CastleStoryPlus.Updater" + Path.GetExtension(InstallerName));
@@ -448,6 +456,13 @@ internal class UpdateCheck : MonoBehaviour
 			Plugin.Log.LogWarning("Could not leave the update for the launcher (" + ex.Message + "); starting the installer");
 			return false;
 		}
+	}
+
+	// The installer names this repository (install.ps1: $Repo = "..."; install.sh: REPO="...").
+	private static bool IsOwnInstaller(byte[] bytes)
+	{
+		string text = System.Text.Encoding.UTF8.GetString(bytes);
+		return text.Contains("\"" + Repo + "\"");
 	}
 
 	private static string Quote(string value)
