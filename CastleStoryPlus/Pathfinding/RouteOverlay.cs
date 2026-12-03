@@ -344,7 +344,7 @@ internal sealed class RouteOverlay : MonoBehaviour
 
 	private static bool KeyPressed()
 	{
-		if (Key == null || Shown == null || Key.Value == KeyCode.None || !UnityEngine.Input.GetKeyDown(Key.Value))
+		if (Key == null || Shown == null || Key.Value == KeyCode.None || !UnityEngine.Input.GetKeyDown(Key.Value) || KeyClaims.Taken(Key.Value))
 		{
 			return false;
 		}

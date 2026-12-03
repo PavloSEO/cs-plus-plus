@@ -126,10 +126,12 @@ switched off on the host no edition is sent either.
 | `BuildPriority` | Out | A new building control |
 | `BuildShortage` | Out | A new information display |
 | `CallToArms` | Out | A new army control |
+| `CameraBookmarks` | Out | New controls (five camera places on keys) |
 | `CameraMouseGuard` | In | Bug fix: the camera no longer scrolls off on its own |
 | `CameraZoomOut` | Out | Camera range beyond the game's |
 | `CheatGuard` | In | Multiplayer: cheats only when the host allows them |
 | `ContinueButton` | Out | A new title screen button (convenience) |
+| `ControlGroups` | Out | New controls (control groups on digit keys) |
 | `CopyPaste` | Out | A new building tool |
 | `CraftFinishFix` | In | Bug fix: finished orders leave the queue |
 | `CraftLoopLimit` | Out | A new workshop control |
@@ -182,6 +184,7 @@ switched off on the host no edition is sent either.
 | `LeanCoal` | Out | Balance (and coal comes from Metallurgy) |
 | `LoadRelief` | In | AI: workers no longer freeze with a load nothing can store |
 | `LobbyStart` | In | Multiplayer bug fix: the lobby hung at 0 % loaded |
+| `LobbyTeamCommands` | Out | New lobby commands (convenience) |
 | `LuaHeapShrink` | In | Performance: shorter garbage collection pauses |
 | `LuaStackShrink` | In | Performance: shorter garbage collection pauses |
 | `Market` | Out | A new building |
@@ -194,6 +197,10 @@ switched off on the host no edition is sent either.
 | `MixedRacks` | Out | Changes how weapon stands work |
 | `MixedStockpiles` | Out | Changes how storage works |
 | `MoveStructure` | Out | A new building tool |
+| `NetworkWatch` | Out (borderline) | Multiplayer: a heartbeat names a silent player (needs the same release on every player) |
+| `MatchStats` | Out | Multiplayer: match statistics panel and /stats (needs the same release on every player) |
+| `HostKick` | Out (borderline) | Multiplayer: the host's /kick NAME chat command |
+| `SharedPause` | Out (borderline) | Multiplayer: a pause every player shares, toggled by a key or /pause (needs the same release on every player) |
 | `NoGoZones` | Out | A new player control: zones drawn for routes to keep out of (#200) |
 | `OreMine` | Out | A new task |
 | `PassThroughAllies` | In | Pathfinding: allies no longer block routes or doorways |
@@ -203,6 +210,7 @@ switched off on the host no edition is sent either.
 | `PickUpAround` | In (borderline) | AI: the game's own pick up order no longer sends everyone to one item |
 | `PlayerOrdersFirst` | In | AI fix: a player's order is no longer overridden by instinct |
 | `PlusLogo` | In | Identity: the edition's logo and version (Essentials uses its own artwork) |
+| `ProfessionSelect` | Out | New controls (select a profession on a key) |
 | `PriorityLevels` | Out | New task levels |
 | `QuarryDepth` | Out | Changes quarries |
 | `QuarryLimit` | Out | A new task control |

@@ -107,4 +107,12 @@ Castle Story Plus is better because players took the time to report bugs and sug
 
 - [#1 Thank you, and a suggestion: announce the mod on the Castle Story Discord](https://github.com/Tricky12321/CastleStoryPlus/issues/1)
 
+## Ideas and patch points from other Castle Story mods
+
+Some features follow ideas of fan mods for the old game; the code is written anew for the Unity 6 port and every patch point was checked in it.
+
+- [Better Than Castle](https://github.com/NNLEKKK/BetterThanCastle) (GPL-3.0, NNLEKKK): the control groups with a double-press camera jump, the camera bookmarks and the select-by-profession keys (`ControlGroups`, `CameraBookmarks`, `ProfessionSelect`).
+- [castle-story-multiplayer-plus](https://github.com/wasikuss/castle-story-multiplayer-plus) (MIT, wasikuss): the lobby chat commands `/teams` and `/team N` (`LobbyTeamCommands`).
+- Better Than Castle also gave the idea of the network features: the heartbeat, the shared pause, the kick and the match statistics (`NetworkWatch`, `SharedPause`, `HostKick`, `MatchStats`).
+
 Found a bug or have an idea? [Open an issue](https://github.com/Tricky12321/CastleStoryPlus/issues) and you will be listed here once it is fixed.

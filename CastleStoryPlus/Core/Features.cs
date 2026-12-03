@@ -311,6 +311,38 @@ internal static class Features
 
 	public const string StorageFullWarningInfo = "When workers keep finding no stockpile for what they carry, the game's chat says once that the stockpiles are full (naming the resource when it is a common one), then stays quiet for [Storage] FullWarningCooldown seconds (180). Only the host is told in a multiplayer game.";
 
+	public const string ControlGroups = "ControlGroups";
+
+	public const string ControlGroupsInfo = "Control groups of bricktrons: with bricktrons selected, Ctrl + a digit (1 to 9) puts them into that group (Ctrl + Shift + the digit adds them), the digit alone selects the group again and pressing it twice quickly also moves the camera to it ([ControlGroups] settings: keys, double-press time). The digits act only while nothing but units is selected; a digit that selects a group is left alone by the game speed keys, Sprint and the route overlay.";
+
+	public const string CameraBookmarks = "CameraBookmarks";
+
+	public const string CameraBookmarksInfo = "Five camera bookmarks: Ctrl + F1 to F5 keeps the camera's place, angle and zoom, F1 to F5 takes it back there ([CameraBookmarks] settings: keys). Kept for the game being played.";
+
+	public const string ProfessionSelect = "ProfessionSelect";
+
+	public const string ProfessionSelectInfo = "Select every bricktron of a profession with one key: Alt + 1 builders, 2 halberdiers, 3 knights, 4 archers, 5 arbalists, 6 alchemists, 7 artificers ([ProfessionSelect] settings: keys, modifier). Nothing changes when there is none of that profession.";
+
+	public const string LobbyTeamCommands = "LobbyTeamCommands";
+
+	public const string LobbyTeamCommandsInfo = "Lobby chat commands for the teams: the host's /teams puts every player into a team of his own (in the lobby's order), anyone's /team N moves himself into team N (0 up to the game's team count, less one). The command is not shown to the other players; the team goes through the game's own team call, so a loaded save's saved teams take it as the player's own choice.";
+
+	public const string NetworkWatch = "NetworkWatch";
+
+	public const string NetworkWatchInfo = "Heartbeat for multiplayer: every player and the host send a small message every [Multiplayer] BeatSeconds (2), on the real clock; a player (or the host) that is silent for [Multiplayer] SilentSeconds (8) is named in the chat, and named again when it answers. It only tells, it drops nobody. All players need the same release.";
+
+	public const string MatchStats = "MatchStats";
+
+	public const string MatchStatsInfo = "Match statistics for each team, counted on the host: enemies killed, bricktrons lost, trees and plants harvested, ground dug, blocks and buildings built, orders crafted, waves survived. A panel in the in-game menu and /stats in the chat show them; everyone gets the table when the game is won or lost. Waves survived need WaveWarning on. All players need the same release.";
+
+	public const string HostKick = "HostKick";
+
+	public const string HostKickInfo = "The host's chat command /kick NAME, in the lobby and in a game: it puts the player out (the name may be a start or part of it, any case; two that fit are refused). Only the host can use it.";
+
+	public const string SharedPause = "SharedPause";
+
+	public const string SharedPauseInfo = "A pause every player shares in multiplayer, which the game does not allow. The key [SharedPause] Key (Pause) or /pause in the chat toggles it; the host decides (its own request always counts, a client's only if the host sets [Multiplayer] ClientsCanPause) and tells everyone, and the chat says who paused. All players need the same release.";
+
 	public const string KitBundles = "KitBundles";
 
 	public const string KitBundlesInfo = "Every soldier kit is one item (Knight kit, Archer kit, ...): the kit recipes make one bundle with the summed cost and work instead of separate pieces, a soldier that equips a bundle unpacks it, one that hands in a whole kit packs it again, and loose whole kits on a weapon stand are packed into a bundle. Saves with kit bundles need the mod (bundles already made are still unpacked with this switched off).";
