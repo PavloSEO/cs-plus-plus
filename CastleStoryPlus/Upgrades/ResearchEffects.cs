@@ -195,7 +195,7 @@ internal static class WorkMethodsStartPatch
 		float speed = GiantBricktron.SpeedFactor(labor);
 		if (ResearchEffects.ExperienceOn)
 		{
-			speed *= WorkerExperience.Multiplier(WorkerExperience.WorkLevel(labor));
+			speed *= WorkerExperience.WorkSpeedFactor(labor);
 		}
 		__instance.animator.speed = speed * (1f + more);
 	}

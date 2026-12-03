@@ -14,6 +14,17 @@ internal class WorkerStats
 
 	public int CombatXp;
 
+	// Two-layer progression (Experience/ProgressionRules): mastery points per profession slot, and the starting talent
+	// (0 = not rolled yet, else the profession + 1). Saved and synced by Experience/ProgressionData.
+	public readonly int[] Mastery = new int[CastleStoryPlus.Experience.ProgressionRules.SlotCount];
+
+	public int Talent;
+
+	// Host only, not saved: the profession being worked at now, and the one last worked at (-1 = none).
+	public int Practising = -1;
+
+	public int Worked = -1;
+
 	// Call to arms role, see CallToArms.Role*.
 	public int CallToArmsRole;
 

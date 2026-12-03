@@ -5,15 +5,15 @@ using UnityEngine.UI;
 
 namespace CastleStoryPlus.Experience;
 
-// Added to a bricktron's name tag: two thin XP bars under the name (work on top, combat below) and the
+// Added to a bricktron's name tag: two thin XP bars under the name (general level on top, the best profession's next tier below) and the
 // "LEVEL UP!" effect. Built in code because the name tag prefab has no slot for them.
 internal class NameTagXp : MonoBehaviour
 {
 	private static readonly Color XpBarBackground = new Color(0f, 0f, 0f, 0.6f);
 
-	private static readonly Color WorkXpColor = new Color(0.25f, 0.55f, 0.95f, 1f);
+	private static readonly Color GeneralXpColor = new Color(0.25f, 0.55f, 0.95f, 1f);
 
-	private static readonly Color CombatXpColor = new Color(0.85f, 0.25f, 0.2f, 1f);
+	private static readonly Color MasteryXpColor = new Color(0.3f, 0.8f, 0.35f, 1f);
 
 	private static readonly Color LevelUpColor = new Color(1f, 0.85f, 0.3f, 1f);
 
@@ -23,9 +23,9 @@ internal class NameTagXp : MonoBehaviour
 
 	private RectTransform _xpBars;
 
-	private RectTransform _workXpFill;
+	private RectTransform _generalXpFill;
 
-	private RectTransform _combatXpFill;
+	private RectTransform _masteryXpFill;
 
 	private Coroutine _levelUpRoutine;
 
@@ -48,12 +48,12 @@ internal class NameTagXp : MonoBehaviour
 		return xp;
 	}
 
-	public void SetXpProgress(float work, float combat)
+	public void SetXpProgress(float general, float mastery)
 	{
 		EnsureXpBars();
 		_xpBars.gameObject.SetActive(value: true);
-		SetFill(_workXpFill, work);
-		SetFill(_combatXpFill, combat);
+		SetFill(_generalXpFill, general);
+		SetFill(_masteryXpFill, mastery);
 	}
 
 	public void ResetTag()
@@ -116,8 +116,8 @@ internal class NameTagXp : MonoBehaviour
 		_xpBars.pivot = new Vector2(0.5f, 1f);
 		_xpBars.anchoredPosition = new Vector2(0f, -1f);
 		_xpBars.sizeDelta = new Vector2(0f, XpBarHeight * 2f + 1f);
-		_workXpFill = CreateBar(_xpBars, 0f, WorkXpColor);
-		_combatXpFill = CreateBar(_xpBars, -(XpBarHeight + 1f), CombatXpColor);
+		_generalXpFill = CreateBar(_xpBars, 0f, GeneralXpColor);
+		_masteryXpFill = CreateBar(_xpBars, -(XpBarHeight + 1f), MasteryXpColor);
 	}
 
 	private static RectTransform CreateBar(RectTransform parent, float y, Color fillColor)
