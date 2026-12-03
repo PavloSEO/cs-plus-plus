@@ -6,6 +6,7 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 ## Unreleased
 
 - [ADD] **Crystals together (Invasion, multiplayer):** with "crystals together" on (the host's choice, `[Horde] CrystalsTogether`) every team's starting crystal, its bricktrons and its gather point are placed in a ring four voxels around the first team's, on free ground at about the same height, so the friends build one castle. Where there is no usable ground nearby the team starts on the first one's point as the game does. Decided by the host when a new game starts, so every player gets the same start. A wave still aims at a random crystal. New feature switch `CrystalsTogether`.
+- [ADD] **Horde strength:** the host's strength multiplier for Invasion (0.5x to 3x, 1x = the game's own, chosen in the lobby) scales the enemy waves: the number of enemies (a wave's budget; above 1x capped at `[HordeStrength] MaxWaveUnits` = 150 enemies, as every enemy costs route searches), their health (a wave enemy takes 1/strength of the damage it is dealt) and the damage of their hits, to units, buildings and blocks. Treasure guardians are not affected. Above 1x a wave also comes from two sides (`[HordeStrength] Flanking`): every second raid preset spawns at a second spawn point at least 60 blocks from the first. The arrow of `WaveDirection` shows the first spawn point only. Attacks are resolved by the host, so the numbers are the host's; with the switch off, or at 1x, the game's own.
 
 ## 0.11.2 — 2026-11-30
 
