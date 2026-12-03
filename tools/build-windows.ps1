@@ -10,7 +10,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot -Parent
 # A port player that has converted the game already (its Managed folder then holds the game's assemblies).
-$player = @('SpiderHeadAddon-Unity6', 'CastleStoryPlus-Unity6') | ForEach-Object { Join-Path $GameDir $_ } |
+$player = @('CastleStoryPlusPlus-Unity6', 'SpiderHeadAddon-Unity6', 'CastleStoryPlus-Unity6') | ForEach-Object { Join-Path $GameDir $_ } |
   Where-Object { Test-Path (Join-Path $_ 'CastleStoryPlus_Data\Managed\Assembly-CSharp.dll') } | Select-Object -First 1
 if (-not $player) { throw "no converted port player in $GameDir (start the addon once)" }
 $managed = Join-Path $player 'CastleStoryPlus_Data\Managed'

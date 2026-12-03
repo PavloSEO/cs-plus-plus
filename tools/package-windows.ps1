@@ -1,4 +1,4 @@
-# Windows package of SpiderHead Addon, made without the Unity editor.
+# Windows package of Castle Story++, made without the Unity editor.
 #
 # The Unity 6 player (exe, UnityPlayer, CastleStoryPlus_Data) is taken unchanged from a Castle Story Plus release
 # (it holds nothing of the game: the game is converted from the player's own copy on first start). The mod's
@@ -15,9 +15,9 @@ $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot -Parent
 if (-not $Out) { $Out = Join-Path $repo 'dist' }
 $version = 'v' + ((Select-String -Path (Join-Path $repo 'CastleStoryPlus\Plugin.cs') -Pattern 'public const string Version = "([^"]+)"').Matches[0].Groups[1].Value)
-$name = "SpiderHeadAddon-$version-windows"
+$name = "CastleStoryPlusPlus-$version-windows"
 $pkg = Join-Path $Out $name
-$port = Join-Path $pkg 'SpiderHeadAddon-Unity6'
+$port = Join-Path $pkg 'CastleStoryPlusPlus-Unity6'
 $basePort = Join-Path $Base 'CastleStoryPlus-Unity6'
 if (-not (Test-Path (Join-Path $basePort 'CastleStoryPlus.exe'))) { throw "no CastleStoryPlus-Unity6 player in $Base" }
 $build = Join-Path $repo "CastleStoryPlus\bin\player\$Configuration\net48"
@@ -48,7 +48,7 @@ foreach ($file in 'install.ps1', 'install.bat') {
   Copy-Item -Force (Join-Path $repo "installer\$file") (Join-Path $plugin 'installer')
 }
 Copy-Item -Force (Join-Path $repo 'installer\install.ps1') $pkg
-Copy-Item -Force (Join-Path $repo 'installer\install.bat') (Join-Path $pkg 'Install SpiderHead Addon.bat')
+Copy-Item -Force (Join-Path $repo 'installer\install.bat') (Join-Path $pkg 'Install CastleStoryPlusPlus.bat')
 Copy-Item -Force (Join-Path $repo 'installer\README-Addon.md') (Join-Path $pkg 'README.md')
 Copy-Item -Force (Join-Path $repo 'LICENSE'), (Join-Path $repo 'NOTICE') $pkg
 Copy-Item -Recurse -Force (Join-Path $repo 'installer\licenses') $pkg

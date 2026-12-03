@@ -1,7 +1,7 @@
 # Puts the addon's name on the Unity 6 player's own screens (the first-start installer), which are built into
 # CastleStoryPlus.Player.dll with the Unity editor. Without the editor, the strings are replaced in the built
 # assembly with Mono.Cecil (shipped with BepInEx). Only text shown to the player is changed.
-#   tools/brand-player.ps1 -Player DIR   (the SpiderHeadAddon-Unity6 folder of a package)
+#   tools/brand-player.ps1 -Player DIR   (the CastleStoryPlusPlus-Unity6 folder of a package)
 param([Parameter(Mandatory = $true)][string]$Player)
 $ErrorActionPreference = 'Stop'
 $dll = Join-Path $Player 'CastleStoryPlus_Data\Managed\CastleStoryPlus.Player.dll'
@@ -21,7 +21,7 @@ foreach ($type in $module.GetTypes()) {
     foreach ($ins in $method.Body.Instructions) {
       if ($ins.OpCode.Code -ne 'Ldstr') { continue }
       $text = [string]$ins.Operand
-      $new = $text.Replace('Castle Story Plus', 'SpiderHead Addon').Replace('CastleStoryPlus Installer', 'SpiderHead Addon Installer')
+      $new = $text.Replace('Castle Story Plus', 'Castle Story++').Replace('CastleStoryPlus Installer', 'Castle Story++ Installer')
       if ($new -ne $text) { $ins.Operand = $new; $changed++; Write-Host "  $($type.Name).$($method.Name): $new" }
     }
   }

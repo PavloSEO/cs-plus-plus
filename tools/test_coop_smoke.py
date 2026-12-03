@@ -331,7 +331,7 @@ class Plan(unittest.TestCase):
 
     def test_the_players_own_install_is_refused(self):
         with self.assertRaises(SystemExit):
-            cs.guard_install("D:/SteamLibrary/steamapps/common/Castle Story/SpiderHeadAddon-Unity6")
+            cs.guard_install("D:/SteamLibrary/steamapps/common/Castle Story/CastleStoryPlusPlus-Unity6")
 
 
 if __name__ == "__main__":

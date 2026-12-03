@@ -1,4 +1,4 @@
-# Setup.exe for SpiderHead Addon with Windows' own IExpress: the package zip and a setup.cmd that unpacks it and
+# Setup.exe for Castle Story++ with Windows' own IExpress: the package zip and a setup.cmd that unpacks it and
 # runs the installer (IExpress flattens folders, so the zip carries the folder layout).
 param([Parameter(Mandatory = $true)][string]$Zip, [Parameter(Mandatory = $true)][string]$Out)
 $ErrorActionPreference = 'Stop'
@@ -9,7 +9,7 @@ $zipName = Split-Path -Leaf $Zip
 # The package's name carries the plugin's version: it must be the one in Plugin.cs.
 $repo = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 $version = 'v' + (Select-String -Path (Join-Path $repo 'CastleStoryPlus\Plugin.cs') -Pattern 'public const string Version = "([^"]+)"').Matches[0].Groups[1].Value
-if ($zipName -ne "SpiderHeadAddon-$version-windows.zip") { throw "$zipName is not the package of Plugin.Version $version" }
+if ($zipName -ne "CastleStoryPlusPlus-$version-windows.zip") { throw "$zipName is not the package of Plugin.Version $version" }
 $cmd = (Get-Content -Raw (Join-Path $PSScriptRoot 'setup.cmd')).Replace('@ZIP@', $zipName).Replace('@NAME@', [IO.Path]::GetFileNameWithoutExtension($zipName))
 [IO.File]::WriteAllText((Join-Path $work 'setup.cmd'), $cmd, [Text.Encoding]::ASCII)
 $sed = @"
@@ -29,7 +29,7 @@ InstallPrompt=
 DisplayLicense=
 FinishMessage=
 TargetName=$Out
-FriendlyName=SpiderHead Addon Setup
+FriendlyName=Castle Story++ Setup
 AppLaunched=cmd /c setup.cmd
 PostInstallCmd=<None>
 AdminQuietInstCmd=

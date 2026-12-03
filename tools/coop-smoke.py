@@ -763,7 +763,7 @@ def source_player(args):
     candidates = [args.from_player, os.environ.get("CSP_PLAYER")]
     if WINDOWS:
         for root in (r"D:\SteamLibrary", r"C:\Program Files (x86)\Steam"):
-            for name in ("SpiderHeadAddon-Unity6", "CastleStoryPlus-Unity6"):
+            for name in ("CastleStoryPlusPlus-Unity6", "SpiderHeadAddon-Unity6", "CastleStoryPlus-Unity6"):
                 candidates.append(os.path.join(root, "steamapps", "common", "Castle Story", name))
     else:
         candidates.append(os.path.join(REPO, "CastleStoryPlus.Player", "Build", "Linux"))
@@ -862,7 +862,7 @@ def parse_args(argv=None):
     p.add_argument("--attach", action="store_true", help="use players already answering on --port, --port+1, ...; start and stop nothing")
     p.add_argument("--make-test-install", action="store_true", help="make the test install in --game-dir from a copy of the player folder and this worktree's build, then exit")
     p.add_argument("--update-build", action="store_true", help="copy this worktree's build into the test install, then exit")
-    p.add_argument("--from-player", default=None, help="the player folder to copy (default: the Steam library's SpiderHeadAddon-Unity6)")
+    p.add_argument("--from-player", default=None, help="the player folder to copy (default: the Steam library's CastleStoryPlusPlus-Unity6)")
     p.add_argument("--from-info", default=None, help="the game's Info folder to copy (default: the game folder named in the player's game-folder.txt)")
     args = p.parse_args(argv)
     stamp = time.strftime("%Y-%m-%d-%H%M%S")
