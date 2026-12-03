@@ -5,6 +5,8 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 
 ## Unreleased
 
+- [ADD] **Crystals together (Invasion, multiplayer):** with "crystals together" on (the host's choice, `[Horde] CrystalsTogether`) every team's starting crystal, its bricktrons and its gather point are placed in a ring four voxels around the first team's, on free ground at about the same height, so the friends build one castle. Where there is no usable ground nearby the team starts on the first one's point as the game does. Decided by the host when a new game starts, so every player gets the same start. A wave still aims at a random crystal. New feature switch `CrystalsTogether`.
+
 ## 0.11.2 — 2026-11-30
 
 - [FIX] **The loading screen's logo hid the loading tip:** the Castle Story Plus logo on the loading screen's top curtain sat over the game's message box, so a loading tip (and a warning or error shown there) could not be read behind the title. The logo now fades out while the message box is shown over it and fades back in when it is hidden. Part of `PlusLogo`.
