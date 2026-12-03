@@ -5,6 +5,8 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 
 ## Unreleased
 
+- [ADD] **Horde strength:** the host's strength multiplier for Invasion (0.5x to 3x, 1x = the game's own, chosen in the lobby) scales the enemy waves: the number of enemies (a wave's budget; above 1x capped at `[HordeStrength] MaxWaveUnits` = 150 enemies, as every enemy costs route searches), their health (a wave enemy takes 1/strength of the damage it is dealt) and the damage of their hits, to units, buildings and blocks. Treasure guardians are not affected. Above 1x a wave also comes from two sides (`[HordeStrength] Flanking`): every second raid preset spawns at a second spawn point at least 60 blocks from the first. The arrow of `WaveDirection` shows the first spawn point only. Attacks are resolved by the host, so the numbers are the host's; with the switch off, or at 1x, the game's own.
+
 ## 0.11.2 — 2026-11-30
 
 - [FIX] **The loading screen's logo hid the loading tip:** the Castle Story Plus logo on the loading screen's top curtain sat over the game's message box, so a loading tip (and a warning or error shown there) could not be read behind the title. The logo now fades out while the message box is shown over it and fades back in when it is hidden. Part of `PlusLogo`.
