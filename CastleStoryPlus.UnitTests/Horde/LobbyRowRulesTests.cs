@@ -1,0 +1,66 @@
+using CastleStoryPlus.Horde;
+using NUnit.Framework;
+
+namespace CastleStoryPlus.UnitTests.Horde;
+
+[TestFixture]
+public class LobbyRowRulesTests
+{
+	[Test]
+	public void CapChoicesAreTheGamesCapThenEveryStepUpToTheMost()
+	{
+		Assert.That(LobbyRowRules.CapChoices, Is.EqualTo(new[] { 15, 20, 25, 30 }));
+	}
+
+	[Test]
+	public void ACapBetweenChoicesShowsAsTheNearestOne()
+	{
+		Assert.That(LobbyRowRules.CapIndex(15), Is.EqualTo(0));
+		Assert.That(LobbyRowRules.CapIndex(22), Is.EqualTo(1));
+		Assert.That(LobbyRowRules.CapIndex(23), Is.EqualTo(2));
+		Assert.That(LobbyRowRules.CapIndex(99), Is.EqualTo(3));
+		Assert.That(LobbyRowRules.CapIndex(0), Is.EqualTo(0));
+	}
+
+	[Test]
+	public void EveryStepOfStrengthIsAChoiceOfItsOwn()
+	{
+		foreach (float step in HordeRules.StrengthSteps)
+		{
+			int index = LobbyRowRules.NearestIndex(HordeRules.StrengthSteps, step);
+			Assert.That(HordeRules.StrengthSteps[index], Is.EqualTo(step));
+		}
+		Assert.That(LobbyRowRules.NearestIndex(HordeRules.StrengthSteps, 1.2f), Is.EqualTo(2));
+		Assert.That(LobbyRowRules.NearestIndex(HordeRules.PerPlayerSteps, 0.6f), Is.EqualTo(2));
+	}
+
+	[Test]
+	public void LabelsReadAsTheOldPanelDid()
+	{
+		Assert.That(LobbyRowRules.StrengthLabel(1f), Is.EqualTo("x1"));
+		Assert.That(LobbyRowRules.StrengthLabel(0.75f), Is.EqualTo("x0.75"));
+		Assert.That(LobbyRowRules.PerPlayerLabel(0.5f), Is.EqualTo("+50%"));
+		Assert.That(LobbyRowRules.PerPlayerLabel(0f), Is.EqualTo("+0%"));
+		Assert.That(LobbyRowRules.OnOffLabel(true), Is.EqualTo("ON"));
+		Assert.That(LobbyRowRules.Labels(LobbyRowRules.CapChoices), Is.EqualTo(new[] { "15", "20", "25", "30" }));
+	}
+
+	[Test]
+	public void SeveralFactionsFollowThePresetOrSeparateColours()
+	{
+		Assert.That(LobbyRowRules.SeveralFactions(1, false), Is.False);
+		Assert.That(LobbyRowRules.SeveralFactions(1, true), Is.True);
+		Assert.That(LobbyRowRules.SeveralFactions(-1, false), Is.True);
+		Assert.That(LobbyRowRules.SeveralFactions(2, false), Is.True);
+	}
+
+	[Test]
+	public void ThePresetsFactionLimitIsReadFromItsSetting()
+	{
+		Assert.That(LobbyRowRules.PresetMaxFactions(1), Is.EqualTo(1));
+		Assert.That(LobbyRowRules.PresetMaxFactions("1"), Is.EqualTo(1));
+		Assert.That(LobbyRowRules.PresetMaxFactions(4L), Is.EqualTo(4));
+		Assert.That(LobbyRowRules.PresetMaxFactions(null), Is.EqualTo(SeparateColoursRules.Unlimited));
+		Assert.That(LobbyRowRules.PresetMaxFactions("many"), Is.EqualTo(SeparateColoursRules.Unlimited));
+	}
+}
