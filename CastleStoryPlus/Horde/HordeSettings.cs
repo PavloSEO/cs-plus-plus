@@ -14,6 +14,8 @@ internal static class HordeSettings
 
 	internal static ConfigEntry<bool> SharedStorage;
 
+	internal static ConfigEntry<bool> SeparateColours;
+
 	internal static ConfigEntry<float> StrengthMultiplier;
 
 	private static ConfigEntry<float> _sharedStorageRange;
@@ -28,6 +30,8 @@ internal static class HordeSettings
 
 	internal static bool CurrentSharedStorage { get; set; }
 
+	internal static bool CurrentSeparateColours { get; set; } = true;
+
 	internal static float CurrentStrengthMultiplier { get; set; } = 1f;
 
 	internal static void Bind(ConfigFile config)
@@ -35,6 +39,7 @@ internal static class HordeSettings
 		PopulationCap = config.Bind("Horde", "PopulationCap", 15, new ConfigDescription("Bricktrons per player before research (the game's own cap is 15).", new AcceptableValueRange<int>(15, 30)));
 		CrystalsTogether = config.Bind("Horde", "CrystalsTogether", false, "Invasion with several players: every team's crystal spawns next to the others, so the castle is built together.");
 		SharedStorage = config.Bind("Horde", "SharedStorage", false, "Allies use each other's stockpiles and weapon racks as their own.");
+		SeparateColours = config.Bind("Horde", "SeparateColours", true, "Co-op Invasion: every player picks their own colour (own bricktrons and crystal), all in one team; the game's presets put everyone in one colour. Applies to multiplayer Invasion; a saved game with several colours always loads with them.");
 		StrengthMultiplier = config.Bind("Horde", "StrengthMultiplier", 1f, new ConfigDescription("Corruptron health, damage and wave size relative to the game's own.", new AcceptableValueRange<float>(0.5f, 3f)));
 		_sharedStorageRange = config.Bind("Horde", "SharedStorageRange", 48f, new ConfigDescription("Shared storage: the farthest (straight line, in blocks) a worker goes for an ally's stockpile or weapon rack; 0 = any distance.", new AcceptableValueRange<float>(0f, 500f)));
 		ResetToLocal();
@@ -46,6 +51,7 @@ internal static class HordeSettings
 		CurrentPopulationCap = PopulationCap.Value;
 		CurrentCrystalsTogether = CrystalsTogether.Value;
 		CurrentSharedStorage = SharedStorage.Value;
+		CurrentSeparateColours = SeparateColours.Value;
 		CurrentStrengthMultiplier = StrengthMultiplier.Value;
 	}
 }
