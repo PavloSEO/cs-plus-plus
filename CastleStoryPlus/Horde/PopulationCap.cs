@@ -5,8 +5,8 @@ using HarmonyLib;
 namespace CastleStoryPlus.Horde;
 
 // The base bricktron limit per home crystal is the population cap setting (HordeSettings.CurrentPopulationCap, the
-// game: 15), in the game modes that have one (SettingScopeRules: Invasion, Conquest, Sandbox; not the tutorial, the credit
-// island or the editor). The limit is one field of the game's rules (_bricktronCap): the game mode script sets it when the map loads, a saved game
+// game: 15), in every playable game mode (SettingScopeRules.PlayableMode: not the tutorial, the credit island or the
+// editor). The limit is one field of the game's rules (_bricktronCap): the game mode script sets it when the map loads, a saved game
 // brings its own, BricktronCapSync sends the host's to the clients, and the Housing research adds to it where it is read
 // (ResearchEffects.Cap). So this only raises the field: a limit the mode or a custom preset set higher stays, and
 // research and sync work on the result as before. Every machine has the same setting (HordeSync), so each raises its own
