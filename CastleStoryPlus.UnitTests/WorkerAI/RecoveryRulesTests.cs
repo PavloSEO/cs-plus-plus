@@ -156,4 +156,14 @@ public class RecoveryRulesTests
 		Assert.That(RecoveryRules.OrderBlocked(true, RecoveryRules.OrderBlockedSeconds), Is.True);
 		Assert.That(RecoveryRules.OrderBlocked(false, 60f), Is.False, "a task that heard the cancel (flag cleared) is on its way out; one that cannot be interrupted is left to finish");
 	}
+
+	[TestCase(true, false, true, 20f, true)]
+	[TestCase(true, false, true, 5f, false)]
+	[TestCase(true, true, true, 60f, false)]
+	[TestCase(true, false, false, 60f, false)]
+	[TestCase(false, false, true, 60f, false)]
+	public void AWaitWithNoTaskIsHandedBack(bool waiting, bool hasTask, bool idle, float seconds, bool handBack)
+	{
+		Assert.That(RecoveryRules.OrphanedWait(waiting, hasTask, idle, seconds), Is.EqualTo(handBack));
+	}
 }
