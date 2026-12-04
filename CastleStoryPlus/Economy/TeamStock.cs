@@ -65,7 +65,7 @@ internal static class TeamStock
 		return count;
 	}
 
-// Whether the team's stock includes this stockpile or rack: its own, and with shared storage an ally's.
+	// Whether the team's stock includes this stockpile or rack: its own, and with shared storage an ally's.
 	private static bool Owns(Faction faction, GameObject go)
 	{
 		Faction owner = Faction.GetFaction(go);
