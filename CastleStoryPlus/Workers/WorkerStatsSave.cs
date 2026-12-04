@@ -7,7 +7,7 @@ using Newtonsoft.Json.Serialization;
 namespace CastleStoryPlus.Workers;
 
 // Saves the stats as extra properties on the existing CharacterState component ("workXp", "combatXp",
-// "callToArmsRole", "tier", "variant", "guard", "hasPost", "postX", "postY", "postZ"). The unmodded game ignores unknown properties, so saves stay loadable without the mod.
+// "callToArmsRole", "tier", "variant", "guard", "hasPost", "postX", "postY", "postZ", "ageSeconds"). The unmodded game ignores unknown properties, so saves stay loadable without the mod.
 [Feature]
 [HarmonyPatch(typeof(DefaultGameContractResolver), nameof(DefaultGameContractResolver.GenerateDefaultMonoBehaviourContract))]
 internal static class WorkerStatsSave
@@ -62,6 +62,7 @@ internal static class WorkerStatsSave
 		Add(__result, "postX", (WorkerStats s) => s.PostX, (WorkerStats s, int v) => s.PostX = v);
 		Add(__result, "postY", (WorkerStats s) => s.PostY, (WorkerStats s, int v) => s.PostY = v);
 		Add(__result, "postZ", (WorkerStats s) => s.PostZ, (WorkerStats s, int v) => s.PostZ = v);
+		Add(__result, "ageSeconds", (WorkerStats s) => s.Age, (WorkerStats s, int v) => s.SetAge(v));
 	}
 
 	private static void Add(JsonObjectContract contract, string name, Func<WorkerStats, int> get, Action<WorkerStats, int> set, Action<CharacterState> loaded = null)

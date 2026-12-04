@@ -168,4 +168,15 @@ internal static class RecoveryRules
 	{
 		return (carriedTotal > carriedDigYield) ? carriedTotal - carriedDigYield : 0;
 	}
+
+	// A worker the player gave an order to waits for the next one (the game's WaitForOrders, an hourglass over its head)
+	// until its task ends: the end hands it back to its instinct and then to free work. A task broken off another way
+	// (a stuck stockpile order cancelled, a reset) can leave it waiting with no task at all, for good. This long without
+	// a task in that state, it is handed back as the end of a task would.
+	public const float OrphanedWaitSeconds = 15f;
+
+	public static bool OrphanedWait(bool waitingForOrders, bool hasTask, bool idle, float secondsSo)
+	{
+		return waitingForOrders && !hasTask && idle && secondsSo >= OrphanedWaitSeconds;
+	}
 }

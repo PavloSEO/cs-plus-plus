@@ -148,6 +148,7 @@ internal class StuckEscape : MonoBehaviour
 		{
 			_nextStuckCheck = Time.time + 2f;
 			CancelStuckTransfers();
+			ReleaseOrphanedWaits();
 		}
 		if (Time.time < _nextCheck)
 		{
@@ -336,6 +337,55 @@ internal class StuckEscape : MonoBehaviour
 			Plugin.Log.LogInfo("StuckTransfer: " + labor.gameObject.name + " cancels its SmartTransfer order after " + (int)(Time.time - task.TaskStartedTimestamp) + " s standing idle");
 			// The game's own handler of this signal also clears the pending task.
 			labor.AbortWorkSignal.Invoke(TaskResult.ReceivedNewInstruction);
+		}
+	}
+
+	// Since when each worker waits for orders without a task (RecoveryRules.OrphanedWait).
+	private static readonly Dictionary<Labor, float> WaitingSince = new Dictionary<Labor, float>();
+
+	private static readonly List<Labor> WaitingGone = new List<Labor>();
+
+	// Workers left waiting for orders with no task (the hourglass that never goes): handed back as a task's end would,
+	// to their instinct, from which the game frees them to work after a few seconds.
+	private static void ReleaseOrphanedWaits()
+	{
+		foreach (Labor labor in Live<Labor>.Active())
+		{
+			if (labor.IsNullOrReleased() || labor.faction == null || labor.faction.isAI || labor.Autonomy != AutonomyStatus.WaitForOrders)
+			{
+				WaitingSince.Remove(labor);
+				continue;
+			}
+			bool hasTask = labor.CurrentTask != null || labor.PendingTask != null;
+			bool idle = labor.Activity == Activity.Idle;
+			if (hasTask || !idle)
+			{
+				WaitingSince.Remove(labor);
+				continue;
+			}
+			if (!WaitingSince.TryGetValue(labor, out float since))
+			{
+				WaitingSince[labor] = Time.time;
+				continue;
+			}
+			if (RecoveryRules.OrphanedWait(true, false, true, Time.time - since))
+			{
+				WaitingSince.Remove(labor);
+				labor.Autonomy = labor.Autonomy.OnTaskEnded;
+				Plugin.Log.LogInfo("StuckTransfer: " + labor.gameObject.name + " waited for orders with no task for " + (int)(Time.time - since) + " s: handed back to free work");
+			}
+		}
+		WaitingGone.Clear();
+		foreach (Labor labor in WaitingSince.Keys)
+		{
+			if (labor.IsNullOrReleased())
+			{
+				WaitingGone.Add(labor);
+			}
+		}
+		foreach (Labor labor in WaitingGone)
+		{
+			WaitingSince.Remove(labor);
 		}
 	}
 

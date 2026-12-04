@@ -121,6 +121,10 @@ internal class GameMenuRoot : MonoBehaviour
 		CsMarketWindow.Create(parent);
 		CsRackFilterWindow.Create(parent);
 		CsStockpileFilterWindow.Create(parent);
+		if (Experience.PeoplePanel.Enabled)
+		{
+			CsPeopleWindow.Create(parent);
+		}
 #endif
 		CsPausedView.Create(parent);
 		foreach (UiPanel panel in Model.ExtraPanels)

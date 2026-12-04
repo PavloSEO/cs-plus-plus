@@ -347,7 +347,9 @@ internal sealed class LoadRelief : MonoBehaviour
 		}
 		list.RemoveAll((Unreachable u) => u.Storage == storage.gameObject || u.Until < Time.time);
 		list.Add(new Unreachable { Storage = storage.gameObject, From = XYZ.FromVector3(labor.transform.position), Until = Time.time + EscapeRules.UnreachableStoreSeconds });
-		Plugin.Log.LogInfo("LoadRelief: " + labor.name + " could not get to " + storage.name + " (" + e.GetType().Name + "): passed by from here for " + Mathf.RoundToInt(EscapeRules.UnreachableStoreSeconds) + " s");
+		Faction owner = Faction.GetFaction(storage.gameObject);
+		string whose = (owner == null || owner == labor.faction) ? "own" : "of faction " + owner.ID + (Affiliation.IsAllied(labor.faction, owner) ? ", allied" : "");
+		Plugin.Log.LogInfo("LoadRelief: " + labor.name + " (faction " + (labor.faction != null ? labor.faction.ID : -1) + ") could not get to " + storage.name + " (" + whose + ", " + e.GetType().Name + "): passed by from here for " + Mathf.RoundToInt(EscapeRules.UnreachableStoreSeconds) + " s");
 	}
 
 	private static bool StoreUnreachable(Labor labor, GameObject storage)

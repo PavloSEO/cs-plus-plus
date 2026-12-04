@@ -32,13 +32,13 @@
     <Compile Remove="Invasion/SpawnDistance.cs;Invasion/CrystalsTogether.cs;Invasion/LastCrystalStanding.cs;Invasion/Logic/CrystalRingRules.cs;Invasion/HordeStrength.cs;Invasion/Logic/HordeStrengthRules.cs" />
     <Compile Remove="Horde/HordeSync.cs;Horde/PopulationCap.cs;Horde/SeparateColours.cs;Horde/WorldSettings.cs;UI/HordeLobby.cs;UI/NativeLobbyRows.cs" />
     <Compile Remove="Menus/AutoContinue.cs;Menus/ContinueButtonPatch.cs;Menus/DialogButtonsPatch.cs;Menus/SpeedKeys.cs;Menus/WaveInterval.cs" />
-    <Compile Remove="Multiplayer/GameChat.cs;Multiplayer/MaxPlayers.cs;Multiplayer/NetworkWatch.cs;Stats/**;Multiplayer/HostKick.cs;Multiplayer/SharedPause.cs;Multiplayer/Logic/PauseRules.cs;Multiplayer/Logic/PeerWatch.cs;Multiplayer/ChatCommands.cs;Multiplayer/LobbyTeamCommands.cs;Multiplayer/Logic/ChatCommandRules.cs;Horde/SharedStorage.cs;Horde/StorageSharing.cs" />
+    <Compile Remove="Multiplayer/GameChat.cs;Multiplayer/MaxPlayers.cs;Multiplayer/NetworkWatch.cs;Stats/**;Multiplayer/HostKick.cs;Multiplayer/SharedPause.cs;Multiplayer/Logic/PauseRules.cs;Multiplayer/Logic/PeerWatch.cs;Multiplayer/ChatCommands.cs;Multiplayer/LobbyTeamCommands.cs;Multiplayer/Logic/ChatCommandRules.cs;Horde/SharedStorage.cs;Horde/StorageSharing.cs;Horde/SharedBuildings.cs" />
     <Compile Remove="Nature/SaplingArea.cs;Nature/Saplings.cs;Nature/TreeFarm.cs;Nature/TreeStumps.cs;Nature/WildPlants.cs;Nature/WornPaths.cs;Nature/WiderVision.cs" />
     <Compile Remove="Pathfinding/Ladders.cs;Pathfinding/NoGoZones.cs;Pathfinding/NoGoZonesSearch.cs;Pathfinding/NoGoZonesTool.cs;Pathfinding/Roads.cs;Pathfinding/RoadsSync.cs" />
     <Compile Remove="Saving/AutoSave.cs" />
     <Compile Remove="Diagnostics/SpawnView.cs" />
     <Compile Remove="UI/CameraZoomOut.cs;UI/TextureRecolour.cs;UI/EnergyHint.cs;UI/ItemHint.cs;UI/MinimapTerrain.cs;UI/MinimapZoom.cs;UI/ResourceList.cs;UI/ResourceSeen.cs;UI/StockpileTooltip.cs;UI/TaskCrewSizeLobby.cs;UI/WardRangeFade.cs;UI/WaveDirection.cs;UI/WaveWarning.cs;UI/WorldSearch.cs" />
-    <Compile Remove="WorkerAI/AutoCleanup.cs;WorkerAI/AutoRepair.cs;WorkerAI/BaseJobs.cs;WorkerAI/BaseRanges.cs;WorkerAI/DirectTask.cs;WorkerAI/LargerTasks.cs;WorkerAI/PauseTasks.cs;WorkerAI/PriorityLevels.cs;WorkerAI/QuarrySpeed.cs;WorkerAI/ResourcePriority.cs;WorkerAI/TaskCrewSize.cs;WorkerAI/UnreachableThought.cs;WorkerAI/WorkLimit.cs;WorkerAI/StorageFullWarning.cs;WorkerAI/Logic/StorageFullWatch.cs;WorkerAI/NearConsumer.cs;WorkerAI/Logic/NearConsumerRules.cs;WorkerAI/StockpileConsolidation.cs;WorkerAI/StockpileConsolidationPatch.cs;WorkerAI/Logic/BaseJobRules.cs;WorkerAI/Logic/ConsolidationPile.cs;WorkerAI/Logic/ConsolidationRules.cs;WorkerAI/Logic/ConsolidationSettings.cs" />
+    <Compile Remove="WorkerAI/AutoCleanup.cs;WorkerAI/AutoRepair.cs;WorkerAI/BaseJobs.cs;WorkerAI/BaseRanges.cs;WorkerAI/DirectTask.cs;WorkerAI/LargerTasks.cs;WorkerAI/PauseTasks.cs;WorkerAI/PriorityLevels.cs;WorkerAI/QuarrySpeed.cs;WorkerAI/ResourcePriority.cs;WorkerAI/SmartDistribution.cs;WorkerAI/TaskCrewSize.cs;WorkerAI/UnreachableThought.cs;WorkerAI/WorkLimit.cs;WorkerAI/StorageFullWarning.cs;WorkerAI/Logic/StorageFullWatch.cs;WorkerAI/NearConsumer.cs;WorkerAI/Logic/NearConsumerRules.cs;WorkerAI/StockpileConsolidation.cs;WorkerAI/StockpileConsolidationPatch.cs;WorkerAI/Logic/BaseJobRules.cs;WorkerAI/Logic/ConsolidationPile.cs;WorkerAI/Logic/ConsolidationRules.cs;WorkerAI/Logic/ConsolidationSettings.cs" />
     <Compile Remove="Workers/DropGearOnDeath.cs" />
   </ItemGroup>
 
@@ -50,7 +50,7 @@
 
   <!-- The menu assembly: the windows of Out features. -->
   <ItemGroup Condition="'$(Edition)' == 'Essentials' And '$(MSBuildProjectName)' == 'CastleStoryPlus.UI'">
-    <Compile Remove="GameUi/MarketWindow.cs;GameUi/RackFilterWindow.cs;GameUi/ResourceListView.cs;GameUi/ResourcePriorityView.cs;GameUi/StockpileFilterWindow.cs;GameUi/UpgradeWindow.cs" />
+    <Compile Remove="GameUi/MarketWindow.cs;GameUi/PeopleWindow.cs;GameUi/RackFilterWindow.cs;GameUi/ResourceListView.cs;GameUi/ResourcePriorityView.cs;GameUi/StockpileFilterWindow.cs;GameUi/UpgradeWindow.cs" />
   </ItemGroup>
 
   <!-- The developer tools: the in-game tests, endpoints and test worlds of Out features. -->
