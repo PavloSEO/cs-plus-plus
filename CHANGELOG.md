@@ -3,7 +3,7 @@
 All changes compared to the original Castle Story game. Every entry has one tag:
 `[ADD]` new feature, `[CHANGE]` changed behaviour, `[FIX]` bug fix, `[REMOVE]` removed feature.
 
-## Unreleased
+## Castle Story++ 0.3.0-rc3 — 2026-12-04
 
 - [FIX] **Launcher downloads from a mirror first:** the package and the launcher update come from spiderhead.dev, with GitHub as the fallback. Some providers slow GitHub's file host to a few KB/s, which made the 50 MB package take many minutes. Every file is still checked against the release's SHA256SUMS on GitHub.
 - [ADD] **"My people" window (`[Features] PeoplePanel`):** the "People" button on the right-hand bar (or the P key, `[PeoplePanel] Key`) opens a list of every bricktron of your team: occupation, general level with its progress, best professions with tier and points (all ten in the row's tooltip), talent, current task or workshop, time lived and health. A line on top counts who works at what, so a lopsided share shows at a glance; the list sorts by level, name, time lived or by one profession's mastery (the best miner first), and a click on a row selects the bricktron and moves the camera to it. The time lived is counted by the mod from when it first sees a bricktron (the game keeps no age), saved with the world and sent to the other players; host and clients must run the same build, as the bricktron data they exchange grew by this number.
@@ -11,6 +11,12 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 - [CHANGE] **Shared storage reaches 300 blocks:** workers go for an ally's stockpile or weapon rack up to 300 blocks away (was 48), so a base with free stockpiles a little further off no longer has its workers put loads down on the ground. A config that already holds 48 keeps it: set `[Horde] SharedStorageRange` (0 = any distance).
 - [FIX] **Research sees the whole team's stock:** a research station counted the own pallets only, so dark crystals (or any cost) in an ally's shared stockpile, a warehouse or a large stockpile were shown in the resource list but refused for research.
 - [FIX] **Team stock counts warehouses and large stockpiles:** the stock limits of workshops (and now the shortage check) counted pallets and racks only.
+- [FIX] **Frozen bricktrons come back:** a loose item destroyed while an idle worker sorted the items around it threw an error, and the game then switched that worker's behaviour off for good: it stood still, took no order, and "Reset bricktrons" did not help. The sort now skips destroyed items, a behaviour the game stopped after an error is started again (at once, then after 5, 30 and 60 s, and by "Reset bricktrons"), and the host logs a worker that stands with no task, order or movement for 60 s with its state.
+- [FIX] **A right-click order is no longer lost:** an error while finding the goal under the cursor broke off the whole order, so the selected bricktrons got nothing; the game's own order is given instead.
+- [FIX] **No hourglass left over:** a worker left "waiting for orders" with no task for 15 s goes back to free work.
+- [ADD] **Shared buildings, step 1 (`[Horde] SharedBuildings`, lobby):** with separate colours, allies see each other's blueprints as their own (they were seen only by the host). Building on an ally's blueprint comes later.
+- [FIX] **Shared storage counts every stockpile kind:** an ally's warehouse or large stockpile is counted in the resource list too, and the log says once when a worker first uses an ally's storage.
+- [FIX] **Lobby icons no longer cover the settings:** the icon sits left of the dropdown arrow, the heading and the strength line are indented.
 
 ## Castle Story++ 0.3.0-rc2 — 2026-12-04
 
