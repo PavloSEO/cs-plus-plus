@@ -1,0 +1,43 @@
+name: Bug report
+description: Something in Castle Story++ or its launcher does not work
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The version in the launcher's top right corner, or the main menu's version line.
+      placeholder: v0.3.0-rc1
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Where
+      options:
+        - Single player
+        - Multiplayer host
+        - Multiplayer client
+        - Launcher or installer
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+      description: The steps that lead to it, if you know them.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: |
+        Zip the session's log folder and drop it here: `CastleStoryPlusPlus-Unity6\BepInEx\logs\<date_time>\`. For a crash, take the folder of the session that crashed; the next start copies the crash report into it.
+        For a launcher problem, its own log (the launcher's "Open logs" button). In multiplayer, the logs of every player help most.
+  - type: checkboxes
+    id: same
+    attributes:
+      label: Multiplayer
+      options:
+        - label: Every player has the same Castle Story++ version

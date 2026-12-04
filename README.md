@@ -1,20 +1,59 @@
 <p align="center"><img src="CastleStoryPlus/Assets/logo.png" alt="Castle Story++" width="480"></p>
 
 <p align="center">
-  <a href="https://github.com/PavloSEO/cs-plus-plus/releases">Download</a> ·
-  <a href="installer/README-Addon.md">Install</a> ·
+  <a href="https://github.com/PavloSEO/cs-plus-plus/releases"><img alt="Release" src="https://img.shields.io/github/v/release/PavloSEO/cs-plus-plus?include_prereleases&label=release&color=f2b705"></a>
+  <a href="LICENSE"><img alt="License: GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-1b2430"></a>
+  <img alt="Windows" src="https://img.shields.io/badge/platform-Windows-1b2430">
+  <img alt="Unity 6" src="https://img.shields.io/badge/Unity-6-1b2430">
+</p>
+
+<p align="center">
+  <a href="https://github.com/PavloSEO/cs-plus-plus/releases"><b>Download the launcher</b></a> ·
+  <a href="docs/Installation.md">Install</a> ·
+  <a href="docs/Features.md">Features</a> ·
   <a href="https://github.com/PavloSEO/cs-plus-plus/issues">Report a bug</a>
 </p>
 
-**Castle Story++** is a fork of [Castle Story Plus](https://github.com/Tricky12321/CastleStoryPlus) by Tricky12321
-(GPL-3.0): Castle Story on the Unity 6 port with every Castle Story Plus feature, plus its own work on progression,
-worker scheduling and co-op Invasion (crystals together, shared stockpiles, bigger population, stronger hordes).
+**Castle Story++** is a community addon for [Castle Story](https://store.steampowered.com/app/227860/Castle_Story/)
+on a current Unity (the Unity 6 port). It is a fork of [Castle Story Plus](https://github.com/Tricky12321/CastleStoryPlus)
+by Tricky12321 (GPL-3.0): every Castle Story Plus feature, plus its own work on co-op, workers and the way you install
+and update it.
 
-- It is a separate program with its own shortcut and folder (any drive). The game's files and Steam's **Play** are
-  not changed: Play still starts the original game.
-- Nothing of the game is distributed: the addon is made from your own Steam copy of Castle Story the first time it
-  starts. You need to own the game.
-- Build on Windows without the Unity editor: `tools/build-windows.ps1`, package: `tools/package-windows.ps1`.
+<p align="center"><img src="docs/gallery/launcher-update.png" alt="Castle Story++ Launcher: an update is ready, with the release notes" width="760"></p>
+
+## Get it in three steps
+
+1. Download **`CastleStoryPlusPlusLauncher.exe`** from the [releases page](https://github.com/PavloSEO/cs-plus-plus/releases).
+2. Run it. It finds Castle Story in your Steam libraries, checks the game files, installs Castle Story++ and makes a
+   desktop shortcut. You need to own the game: nothing of it is in the download, the addon is made from your own copy.
+3. Press **PLAY**. From then on the launcher checks the releases, shows what's new and updates the addon for you.
+
+Steam's **Play** still starts the original game; Castle Story++ lives in its own folder (any drive) with its own
+shortcut. The launcher is not code-signed yet, so SmartScreen may say "Windows protected your PC": choose
+"More info" > "Run anyway". Every release lists the SHA-256 of each file in `SHA256SUMS`.
+
+## What Castle Story++ adds
+
+- **Co-op horde for 2–4 players:** each player their own colour, crystals placed together, shared stockpiles and
+  weapon racks between allies, waves that go for any player's crystal, and enemies that grow stronger with the
+  number of players.
+- **Game settings in the game's own lists:** population cap, crystals together, separate colours, shared storage,
+  horde strength. Grouped as "Game" and "Enemies", shown only where they do something, saved with the world, decided
+  by the host.
+- **Multiplayer you can rely on:** heartbeat ("has not answered for 9 s"), shared pause (`/pause`), host kick
+  (`/kick NAME`), lobby teams (`/teams`, `/team N`), match statistics (`/stats`), and desync protection.
+- **Furnace fuel choice:** Auto, Coal only or Crystal only, per furnace.
+- **Logs for every session:** `BepInEx/logs/<date_time>/`, the newest 30 kept, so a crash can be traced.
+- **A launcher:** install once, updates itself and the addon from GitHub releases, shows the release notes.
+
+What's next is in the [issues](https://github.com/PavloSEO/cs-plus-plus/issues): smarter workers, 5–8 player
+co-op, a temple and houses, stockpile sorting. Bug reports with the session's log folder attached help most.
+
+## Building
+
+Windows, no Unity editor needed: `tools/build-windows.ps1` builds the plugin, `dotnet test` runs the unit tests,
+`tools/package-windows.ps1` makes the package and `tools/release.sh` publishes a release. See
+[Development](docs/Development.md).
 
 Everything below is the Castle Story Plus documentation this fork is based on.
 
@@ -43,7 +82,7 @@ Everything below is the Castle Story Plus documentation this fork is based on.
 
 ## Help wanted: sound design
 
-The treasure guardians (Spirestalker, Cindermane, Boulderback and Ironhorn) have no sounds yet. The mod can already play them (idle calls, roars, footsteps, attacks, hits and deaths, in 3D and at the game's volume); what is missing is someone with sound design skills to make them. If that is you, see [Guardians: sounds](docs/Guardians.md#sounds) for what is needed and open an [issue](https://github.com/Tricky12321/CastleStoryPlus/issues) or a pull request.
+The treasure guardians (Spirestalker, Cindermane, Boulderback and Ironhorn) have no sounds yet. The mod can already play them (idle calls, roars, footsteps, attacks, hits and deaths, in 3D and at the game's volume); what is missing is someone with sound design skills to make them. If that is you, see [Guardians: sounds](docs/Guardians.md#sounds) for what is needed and open an [issue](https://github.com/PavloSEO/cs-plus-plus/issues) or a pull request.
 
 ## Install
 
