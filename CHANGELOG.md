@@ -5,6 +5,7 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 
 ## Unreleased
 
+- [ADD] **MCP tool `ui_sweep`:** runs the UI sweep on a test player (its API port is required, 27860 is refused) and answers the report. The sweep now skips the buttons after a press that opened a dialog, since a press would land in it.
 - [ADD] **UI sweep (`tools/ui-sweep.py`):** presses every button of the in-game menu of a test player, with a screenshot if asked, and reports each press that failed or brought a new error or exception (`GET /api/problems`), and the dialogs a press opened. Buttons that quit, save, load or end the game are never pressed. Tested against a fake of the API; not yet run on the game.
 - [FIX] **The co-op smoke test closes the intro on every player (#8):** in multiplayer the intro ("I'M READY!") shows some seconds after the level, so the check right after loading found no dialog and went on; the dialog covered the screenshots and could keep the first wave waiting. The tool now waits up to 60 s for each player's intro, presses it, and watches all players together until none is open. A new `intro` check fails a cell where a dialog is still open after the soak.
 - [CHANGE] **Co-op for 5-8 players, step 1 (#11):** the rule that picks a fifth to eighth faction colour from a list, each plainly different (delta E 25 or more) from the mode's colours, the enemy's and each other, with its tests; and tests that 8 players stay under the horde's strength ceiling. The game does not add the colours yet (`docs/specs/more-players.md`).
