@@ -117,10 +117,10 @@ internal static class ProgressionRules
 	{
 		switch (tier)
 		{
-		case 1: return apprentice;
-		case 2: return master;
-		case 3: return grandmaster;
-		default: return 0f;
+			case 1: return apprentice;
+			case 2: return master;
+			case 3: return grandmaster;
+			default: return 0f;
 		}
 	}
 
@@ -151,26 +151,26 @@ internal static class ProgressionRules
 	{
 		switch (description)
 		{
-		case "CutNewTree":
-		case "TransformLog":
-			return Woodcutting;
-		case "GoDig":
-			return Mining;
-		case "WorkOnRecipe":
-			return (worked >= Crafting && worked <= Forge) ? worked : -1;
-		case "GoStoreInto":
-		case "GoStore":
-		case "GoStoreOrDrop":
-		case "GoStoreOrDropAt":
-		case "GoPickUpOne":
-		case "GoPickUpFrom":
-		case "SmartTransfer":
-		case "FindIngredients":
-		case "CleanUp":
-		case "HarvestNature":
-			return Hauling;
-		default:
-			return -1;
+			case "CutNewTree":
+			case "TransformLog":
+				return Woodcutting;
+			case "GoDig":
+				return Mining;
+			case "WorkOnRecipe":
+				return (worked >= Crafting && worked <= Forge) ? worked : -1;
+			case "GoStoreInto":
+			case "GoStore":
+			case "GoStoreOrDrop":
+			case "GoStoreOrDropAt":
+			case "GoPickUpOne":
+			case "GoPickUpFrom":
+			case "SmartTransfer":
+			case "FindIngredients":
+			case "CleanUp":
+			case "HarvestNature":
+				return Hauling;
+			default:
+				return -1;
 		}
 	}
 
