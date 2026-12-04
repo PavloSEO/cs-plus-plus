@@ -23,6 +23,9 @@ internal static class Paths
 
 	public static string OwnExe => Environment.ProcessPath ?? InstalledExe;
 
+	// 0.3.0-rc1+abc123 for a pre-release build; OwnVersion has the numbers only.
+	public static string OwnInformationalVersion => System.Reflection.CustomAttributeExtensions.GetCustomAttribute<System.Reflection.AssemblyInformationalVersionAttribute>(typeof(Paths).Assembly)?.InformationalVersion ?? OwnVersion.ToString();
+
 	public static Version OwnVersion => typeof(Paths).Assembly.GetName().Version ?? new Version(0, 0);
 
 	// What the launcher or the installer wrote down in the registry, under this name or (before the migration) the old one.

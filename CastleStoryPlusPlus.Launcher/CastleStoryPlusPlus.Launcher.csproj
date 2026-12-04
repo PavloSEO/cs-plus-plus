@@ -16,11 +16,15 @@
     <Version Condition="'$(Version)' == ''">0.3.0</Version>
     <Product>Castle Story++ Launcher</Product>
     <Company>PavloSEO</Company>
-    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationIcon>app.ico</ApplicationIcon>
     <PublishSingleFile>true</PublishSingleFile>
     <SelfContained>false</SelfContained>
     <DebugType>none</DebugType>
   </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="app.ico" LogicalName="app.ico" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\CastleStoryPlusPlus.Launcher.Core\CastleStoryPlusPlus.Launcher.Core.csproj" />
   </ItemGroup>
