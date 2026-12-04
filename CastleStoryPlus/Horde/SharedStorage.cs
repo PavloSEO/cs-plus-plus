@@ -265,6 +265,7 @@ internal static class SharedStorageStorePatch
 	private static void Postfix(Knowledge __instance, Labor source, IGameComponent itemToStore, Faction faction, ref IGameComponent __result)
 	{
 		__result = SharedStorage.Nearest(__instance, SharedStorage.Store, source, faction, itemToStore, __result);
+		CastleStoryPlus.Diagnostics.FrozenUnitLog.NoteStorage(source, __result);
 	}
 }
 

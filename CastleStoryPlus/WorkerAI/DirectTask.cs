@@ -126,7 +126,7 @@ internal static class DirectTask
 			foreach (Goal goal in Goals)
 			{
 				// A tree's or boulder's goal belongs to no player (Neutral); the area holding it is the player's.
-				if (!Usable(goal, labor, ownArea: true) || goal is BuildGoal)
+				if (!Usable(goal, labor, ownArea: true) || goal is BuildGoal || goal.voxel == null)
 				{
 					continue;
 				}
@@ -332,13 +332,30 @@ internal static class DirectTask
 [HarmonyPatch(typeof(ContextualActor), nameof(ContextualActor.Prepare))]
 internal static class DirectTaskOrderPatch
 {
+	private static int _logged;
+
 	private static bool Prefix(ContextualActor __instance, object target)
 	{
 		if (__instance.actionType != ActionType.Primary || !(__instance is BuilderActor))
 		{
 			return true;
 		}
-		if (!DirectTask.TryAssign(__instance.subject, target))
+		bool given;
+		try
+		{
+			given = DirectTask.TryAssign(__instance.subject, target);
+		}
+		catch (System.Exception ex)
+		{
+			// An error here ended the whole order command: every bricktron of the selection lost the player's order
+			// (they stood as if it was never given). The game's own order is given instead.
+			if (_logged++ < 5)
+			{
+				Plugin.Log.LogWarning("Direct task: " + RecoveryRules.ErrorSummary(ex.ToString()) + ": the game's own order is given");
+			}
+			return true;
+		}
+		if (!given)
 		{
 			return true;
 		}

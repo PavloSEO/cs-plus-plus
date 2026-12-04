@@ -16,6 +16,10 @@ internal static class FrozenUnitRules
 	// only with [Debug] FrozenUnitStallLog on: a worker in a task with nothing to do stands so too).
 	public const float StallSeconds = 20f;
 
+	// Seconds a bricktron stands without a task, an order or movement before the host writes its state, whatever
+	// group it is in (always on, once per time it stands): a worker that froze in the idle group had no line at all.
+	public const float LongIdleSeconds = 60f;
+
 	// Metres a bricktron must move between two looks to count as moving.
 	public const float MoveMetres = 0.3f;
 
@@ -35,6 +39,10 @@ internal static class FrozenUnitRules
 		// The game object sits under a task (or other game component) that was released to the pool.
 		InReleasedTask,
 
+		// Host: the game switched its behaviour off after an error in it; it decides nothing (BricktronRecovery starts
+		// it again, so this is only seen when that is off or did not work).
+		BehaviourStopped,
+
 		// Active, but its task group is missing or gone.
 		NoGroup,
 
@@ -43,7 +51,11 @@ internal static class FrozenUnitRules
 
 		// Host, [Debug] FrozenUnitStallLog: no task, no order, no movement, not in the idle group and not held, for
 		// StallSeconds.
-		Stalled
+		Stalled,
+
+		// Host, always, workers only: no task, no order and no movement for LongIdleSeconds, also in the idle group, held or waiting
+		// for an order (the line says which); not one sitting, fighting or told to hold its position.
+		LongIdle
 	}
 
 	// What a look at one bricktron found.
@@ -58,6 +70,18 @@ internal static class FrozenUnitRules
 		public bool Players;
 
 		public bool ActiveInHierarchy;
+
+		// Host: its behaviour component is switched off with the game's error mark set.
+		public bool BehaviourOff;
+
+		// This peer is the host (the bricktrons' tasks are only known there).
+		public bool Host;
+
+		// A worker (a builder and the like), not a soldier: soldiers stand without a task as a matter of course.
+		public bool Worker;
+
+		// Told by the player to hold its position.
+		public bool HoldsStance;
 
 		public bool UnderPool;
 
@@ -110,6 +134,10 @@ internal static class FrozenUnitRules
 		{
 			return Kind.Inactive;
 		}
+		if (facts.BehaviourOff)
+		{
+			return Kind.BehaviourStopped;
+		}
 		if (!facts.HasGroup)
 		{
 			return Kind.NoGroup;
@@ -118,15 +146,15 @@ internal static class FrozenUnitRules
 		{
 			return Kind.WrongHolder;
 		}
-		if (!facts.WatchStall)
+		if (facts.HasWork || facts.Fighting || facts.Chilling || facts.Moved)
 		{
 			return Kind.None;
 		}
-		if (facts.HasWork || facts.InIdleGroup || facts.HoldsPosition || facts.Held || facts.Fighting || facts.Chilling || facts.Moved)
+		if (facts.WatchStall && !facts.InIdleGroup && !facts.HoldsPosition && !facts.Held)
 		{
-			return Kind.None;
+			return Kind.Stalled;
 		}
-		return Kind.Stalled;
+		return (facts.Host && facts.Worker && !facts.HoldsStance) ? Kind.LongIdle : Kind.None;
 	}
 
 	// Seconds a kind has to last before it is reported.
@@ -138,6 +166,8 @@ internal static class FrozenUnitRules
 				return float.MaxValue;
 			case Kind.Stalled:
 				return StallSeconds;
+			case Kind.LongIdle:
+				return LongIdleSeconds;
 			default:
 				return HierarchySeconds;
 		}
@@ -153,7 +183,7 @@ internal static class FrozenUnitRules
 	// Whether a kind is a real anomaly (a warning); a stall may be a worker with nothing to do (information).
 	public static bool IsAnomaly(Kind kind)
 	{
-		return kind != Kind.None && kind != Kind.Stalled;
+		return kind != Kind.None && kind != Kind.Stalled && kind != Kind.LongIdle;
 	}
 
 	// Whether a line about the same thing (a refused hire, an ended-task command, an error) is written again: not

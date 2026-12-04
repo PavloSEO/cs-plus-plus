@@ -179,4 +179,78 @@ internal static class RecoveryRules
 	{
 		return waitingForOrders && !hasTask && idle && secondsSo >= OrphanedWaitSeconds;
 	}
+
+	// ---- a behaviour the game switched off
+
+	// An error thrown inside a bricktron's decisions (the game's own code or a mod's) makes the game switch its whole
+	// behaviour off for good (Behavior.OnFixedUpdateError, StopOnError): it stands, takes no task and no order, and a
+	// reset that only lets go of tasks finds nothing to let go of. BricktronRecovery starts the behaviour again: at
+	// once the first time, then after longer waits, so a worker whose error comes back every tick is not restarted
+	// (and logged) every second. Restarts older than ReviveForgetSeconds no longer count.
+	public const float ReviveForgetSeconds = 300f;
+
+	// How long a stopped behaviour waits for its restart after this many restarts already.
+	public static float ReviveDelay(int revivals)
+	{
+		switch (revivals)
+		{
+			case 0:
+				return 0f;
+			case 1:
+				return 5f;
+			case 2:
+				return 30f;
+			default:
+				return 60f;
+		}
+	}
+
+	// How many earlier restarts still count (sinceLast: seconds since the last one).
+	public static int RevivalsCounted(int revivals, float sinceLast)
+	{
+		return (sinceLast > ReviveForgetSeconds) ? 0 : revivals;
+	}
+
+	// Whether a stopped behaviour is started again now.
+	public static bool ReviveNow(int revivals, float sinceLast)
+	{
+		return sinceLast >= ReviveDelay(RevivalsCounted(revivals, sinceLast));
+	}
+
+	// An exception as one short log line: what it was (its first line) and where: the first frame of the mod in its
+	// stack, or the top frame when the mod is not in it. text: the exception's ToString().
+	public static string ErrorSummary(string text)
+	{
+		if (string.IsNullOrEmpty(text))
+		{
+			return "unknown error";
+		}
+		string[] lines = text.Split('\n');
+		string head = lines[0].Trim();
+		if (head.Length > 160)
+		{
+			head = head.Substring(0, 160);
+		}
+		string frame = null;
+		foreach (string raw in lines)
+		{
+			string line = raw.Trim();
+			if (!line.StartsWith("at "))
+			{
+				continue;
+			}
+			bool mods = line.Contains("CastleStoryPlus.");
+			if (frame == null || mods)
+			{
+				// Without the arguments and the offset.
+				int end = line.IndexOf(" (");
+				frame = (end > 0) ? line.Substring(0, end) : line;
+			}
+			if (mods)
+			{
+				break;
+			}
+		}
+		return (frame == null) ? head : head + " " + frame;
+	}
 }

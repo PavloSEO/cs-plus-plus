@@ -121,7 +121,10 @@ internal static class AutoCleanup
 		PlanSeen.Clear();
 		foreach (GameObject candidate in BaseCandidates(labor.faction))
 		{
-			if (PlanSeen.Add(candidate))
+			// The list is a few seconds old: an item destroyed since (a log sawn up, a block used) has no place to sort
+			// by, and the error it threw here stopped the worker's whole behaviour for good (the game switches a
+			// behaviour off on an error): every idle worker that looked for work in those seconds froze.
+			if (candidate != null && PlanSeen.Add(candidate))
 			{
 				items.Add(candidate);
 			}
@@ -259,6 +262,7 @@ internal static class AutoCleanup
 	{
 		List<KeyValuePair<GameObject, string>> result = new List<KeyValuePair<GameObject, string>>();
 		List<GameObject> items = new List<GameObject>(BaseCandidates(labor.faction));
+		items.RemoveAll((GameObject item) => item == null);
 		Vector3 position = labor.transform.position;
 		items.Sort((GameObject a, GameObject b) => (a.transform.position - position).sqrMagnitude.CompareTo((b.transform.position - position).sqrMagnitude));
 		foreach (GameObject item in items)
@@ -441,6 +445,11 @@ internal static class AutoCleanup
 			return Node.Empty;
 		}
 		GameComponent itemComponent = item.GetComponent<GameComponent>();
+		if (itemComponent == null)
+		{
+			Release(labor);
+			return Node.Empty;
+		}
 		bool fromFoot = Feet.TryGetValue(labor, out XYZ foot);
 		return Node.Sequence.Label("Auto cleanup")
 			.Do((Labor l) => fromFoot ? PickUpFromFoot(l, itemComponent, foot) : l.GoPickUp(itemComponent, -1), labor)
@@ -491,10 +500,14 @@ internal static class AutoCleanup
 		return Node.Sequence
 			.Do((Labor l, GameComponent target) =>
 			{
-				Knowledge.Instance.ReserveUntil(target.gameObject, l.signal.WorkEnded);
+				// The item may be destroyed by now (used up before the task started): the last step fails the task.
+				if (target != null)
+				{
+					Knowledge.Instance.ReserveUntil(target.gameObject, l.signal.WorkEnded);
+				}
 			}, labor, item)
 			.Do((Labor l, XYZ at) => l.RunToExactly(new SpaceLocation(at.ToVector3(), Quaternion.identity)), labor, foot)
-			.Do((Labor l, GameComponent target) => (!IsLoose(target.gameObject) || !l.recepteur.HasRoomFor(target.gameObject)) ? (Node)Node.FailWork<Exceptions.NullTarget>() : l.TakeSome(target, -1), labor, item);
+			.Do((Labor l, GameComponent target) => (target == null || !IsLoose(target.gameObject) || !l.recepteur.HasRoomFor(target.gameObject)) ? (Node)Node.FailWork<Exceptions.NullTarget>() : l.TakeSome(target, -1), labor, item);
 	}
 
 	// Loose items around the home crystal and the stockpiles, cached per faction for a few seconds.

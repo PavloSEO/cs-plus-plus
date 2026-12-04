@@ -45,6 +45,11 @@ namespace CastleStoryPlus.WorkerAI;
 //   dropped, with its reservations: by the reset and the failsafe of a destroyed target (when the task is still there
 //   RecoveryRules.ResetGraceSeconds after and the worker has not moved), by StuckReset (a cancelled task that stays) and by a player's order that
 //   waits behind a task that can be interrupted.
+// - A behaviour the game switched off (Revive): an error thrown inside a bricktron's decisions makes the game switch
+//   its whole behaviour off for good. It stood, took no task and no order, and the reset found no task to let go of
+//   (five idle workers at once in a co-op game, from one item destroyed while the idle cleanup sorted its list). The
+//   behaviour is started again, at once and by the reset; the error is written to the log. Every bricktron, also
+//   soldiers and the enemies'.
 // Host only; the player's workers (builders and the like), never soldiers or members of a raid.
 [Feature(Features.StuckReset, Features.StuckResetInfo)]
 internal sealed class BricktronRecovery : MonoBehaviour
@@ -118,6 +123,8 @@ internal sealed class BricktronRecovery : MonoBehaviour
 		GameSession.OnLeave(() =>
 		{
 			Failures.Clear();
+			Revivals.Clear();
+			Errors.Clear();
 			LastLoop.Clear();
 			GoneSeen.Clear();
 			Cancelled.Clear();
@@ -255,6 +262,7 @@ internal sealed class BricktronRecovery : MonoBehaviour
 			Forget(labor);
 			try
 			{
+				Revive(labor, true);
 				if (Unstick(labor))
 				{
 					count++;
@@ -388,22 +396,10 @@ internal sealed class BricktronRecovery : MonoBehaviour
 		{
 			goal.UnassignWorker(task);
 		}
-		Node tree = TreeField.GetValue(labor) as Node;
-		NodeRun run = TreeRunField.GetValue(labor) as NodeRun;
-		if (tree == null)
+		if (!RestartBehaviour(labor))
 		{
 			return false;
 		}
-		try
-		{
-			run?.Halt();
-		}
-		catch (System.Exception ex)
-		{
-			Plugin.Log.LogWarning("BricktronRecovery: " + labor.name + "'s behaviour did not halt cleanly: " + ex.Message);
-		}
-		TreeRunField.SetValue(labor, tree.Spawn());
-		labor.enabled = true;
 		if (labor.CurrentTask == task)
 		{
 			labor.CurrentTask = null;
@@ -418,6 +414,113 @@ internal sealed class BricktronRecovery : MonoBehaviour
 		Forced++;
 		Plugin.Log.LogInfo("BricktronRecovery: " + labor.name + " ignored the cancel of '" + task.Description + "' (" + why + "): task dropped by force, behaviour restarted" + (order != null ? ", its order goes on" : string.Empty));
 		return true;
+	}
+
+	// The worker's behaviour tree is halted and made again, as the game makes it when the unit starts, and switched on.
+	private static bool RestartBehaviour(Labor labor)
+	{
+		Node tree = (TreeField != null) ? TreeField.GetValue(labor) as Node : null;
+		NodeRun run = (TreeRunField != null) ? TreeRunField.GetValue(labor) as NodeRun : null;
+		if (tree == null)
+		{
+			return false;
+		}
+		try
+		{
+			run?.Halt();
+		}
+		catch (System.Exception ex)
+		{
+			Plugin.Log.LogWarning("BricktronRecovery: " + labor.name + "'s behaviour did not halt cleanly: " + ex.Message);
+		}
+		TreeRunField.SetValue(labor, tree.Spawn());
+		// The game writes a behaviour's error only while this is not set.
+		labor.ErrorHappened = false;
+		labor.enabled = true;
+		return true;
+	}
+
+	// ---- a behaviour the game switched off after an error
+
+	private sealed class Revival
+	{
+		public int Count;
+
+		public float Last;
+	}
+
+	private static readonly Dictionary<Labor, Revival> Revivals = new Dictionary<Labor, Revival>();
+
+	// The error that stopped each bricktron's behaviour, as one line.
+	private static readonly Dictionary<Labor, string> Errors = new Dictionary<Labor, string>();
+
+	// How many behaviours were started again (DevTools tests, the log).
+	internal static int Revived;
+
+	// The game is switching the bricktron's behaviour off because of this error.
+	internal static void BehaviourFailed(Labor labor, System.Exception e)
+	{
+		if (labor != null && e != null)
+		{
+			Errors[labor] = RecoveryRules.ErrorSummary(e.ToString());
+		}
+	}
+
+	// Whether the game switched the bricktron's behaviour off after an error (it decides nothing until it is restarted).
+	internal static bool BehaviourStopped(Labor labor)
+	{
+		return !labor.IsNullOrReleased() && !labor.enabled && labor.ErrorHappened && labor.gameObject.activeInHierarchy && !labor.IsPhasedOut;
+	}
+
+	// Host: starts a stopped behaviour again. The task it stopped in is dropped (it would stop there again), a
+	// player's order that waits goes on; a bricktron at a workshop keeps its place. now: true for the player's reset,
+	// which does not wait for the time between two restarts.
+	internal static bool Revive(Labor labor, bool now)
+	{
+		if (!NetworkServer.active || !BehaviourStopped(labor))
+		{
+			return false;
+		}
+		Locomotion4 legs = LocomotionRecovery.LegsOf(labor);
+		if (legs != null && legs.IsDead)
+		{
+			return false;
+		}
+		if (!Revivals.TryGetValue(labor, out Revival revival))
+		{
+			revival = new Revival { Last = float.MinValue };
+			Revivals[labor] = revival;
+		}
+		float since = Time.time - revival.Last;
+		if (!now && !RecoveryRules.ReviveNow(revival.Count, since))
+		{
+			return false;
+		}
+		revival.Count = RecoveryRules.RevivalsCounted(revival.Count, since) + 1;
+		revival.Last = Time.time;
+		Errors.TryGetValue(labor, out string error);
+		Errors.Remove(labor);
+		string why = "its behaviour was stopped by an error (" + (error ?? "not seen") + ")";
+		bool done;
+		if (labor.CurrentTask != null && labor.Operable == null)
+		{
+			done = ForceFree(labor, why, true);
+		}
+		else
+		{
+			ReleaseHeld(labor);
+			done = RestartBehaviour(labor);
+			if (done)
+			{
+				labor.DelayBeforeAvailable = 0f;
+			}
+		}
+		if (done)
+		{
+			Revived++;
+			Plugin.Log.LogWarning("BricktronRecovery: " + labor.name + " (" + ((labor.faction != null) ? labor.faction.name : "-") + ") stood frozen: " + why + ". Behaviour started again (restart " + revival.Count + ")");
+		}
+		return done;
 	}
 
 	// The tasks cancelled a moment ago that are still there.
@@ -570,6 +673,7 @@ internal sealed class BricktronRecovery : MonoBehaviour
 		{
 			try
 			{
+				Revive(labor, false);
 				CheckTarget(labor);
 			}
 			catch (System.Exception ex)
@@ -633,10 +737,12 @@ internal sealed class BricktronRecovery : MonoBehaviour
 	// Entries of workers that are gone (the pool reuses the objects).
 	private static void Prune()
 	{
-		if (Failures.Count + LastLoop.Count + GoneSeen.Count + Cancelled.Count == 0)
+		if (Failures.Count + LastLoop.Count + GoneSeen.Count + Cancelled.Count + Revivals.Count + Errors.Count == 0)
 		{
 			return;
 		}
+		Drop(Revivals);
+		Drop(Errors);
 		Drop(Failures);
 		Drop(LastLoop);
 		Drop(GoneSeen);
@@ -760,5 +866,16 @@ internal static class BricktronRecoveryVoidItemPatch
 		{
 			__result = false;
 		}
+	}
+}
+
+// The game switches a behaviour off for good on an error in it: the error is kept for the log line of the restart.
+[Feature(Features.StuckReset, Features.StuckResetInfo)]
+[HarmonyPatch(typeof(Brix.Game.Components.Behavior), "OnFixedUpdateError")]
+internal static class BricktronRecoveryErrorPatch
+{
+	private static void Prefix(Brix.Game.Components.Behavior __instance, System.Exception e)
+	{
+		BricktronRecovery.BehaviourFailed(__instance as Labor, e);
 	}
 }

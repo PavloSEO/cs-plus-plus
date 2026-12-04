@@ -138,4 +138,60 @@ public class FrozenUnitRulesTests
 		Assert.That(FrozenUnitRules.Repeat(10f, 10f + FrozenUnitRules.RepeatSeconds - 1f), Is.False);
 		Assert.That(FrozenUnitRules.Repeat(10f, 10f + FrozenUnitRules.RepeatSeconds), Is.True);
 	}
+
+	// The host's view of a worker in the idle group, standing without work.
+	private static FrozenUnitRules.Facts IdleWorker()
+	{
+		FrozenUnitRules.Facts facts = InPlace();
+		facts.Host = true;
+		facts.Worker = true;
+		facts.InIdleGroup = true;
+		return facts;
+	}
+
+	[Test]
+	public void AWorkerStandingWithoutWorkIsWrittenAfterAMinuteAlsoInTheIdleGroup()
+	{
+		// The worker that froze in the idle group and had no line in any log.
+		Assert.That(FrozenUnitRules.Classify(IdleWorker()), Is.EqualTo(FrozenUnitRules.Kind.LongIdle));
+		Assert.That(FrozenUnitRules.Report(FrozenUnitRules.Kind.LongIdle, 0f, 59f, false), Is.False);
+		Assert.That(FrozenUnitRules.Report(FrozenUnitRules.Kind.LongIdle, 0f, 60f, false), Is.True);
+		Assert.That(FrozenUnitRules.Report(FrozenUnitRules.Kind.LongIdle, 0f, 600f, true), Is.False, "once per time it stands");
+		Assert.That(FrozenUnitRules.IsAnomaly(FrozenUnitRules.Kind.LongIdle), Is.False);
+		FrozenUnitRules.Facts waiting = IdleWorker();
+		waiting.HoldsPosition = true;
+		Assert.That(FrozenUnitRules.Classify(waiting), Is.EqualTo(FrozenUnitRules.Kind.LongIdle), "waiting for an order with no task is the hourglass that never goes");
+	}
+
+	[Test]
+	public void LongIdleIsNotForSoldiersClientsOrAWorkerWithAReasonToStand()
+	{
+		FrozenUnitRules.Facts soldier = IdleWorker();
+		soldier.Worker = false;
+		FrozenUnitRules.Facts client = IdleWorker();
+		client.Host = false;
+		FrozenUnitRules.Facts stance = IdleWorker();
+		stance.HoldsStance = true;
+		FrozenUnitRules.Facts sitting = IdleWorker();
+		sitting.Chilling = true;
+		FrozenUnitRules.Facts busy = IdleWorker();
+		busy.HasWork = true;
+		FrozenUnitRules.Facts walking = IdleWorker();
+		walking.Moved = true;
+		foreach (FrozenUnitRules.Facts facts in new[] { soldier, client, stance, sitting, busy, walking })
+		{
+			Assert.That(FrozenUnitRules.Classify(facts), Is.EqualTo(FrozenUnitRules.Kind.None));
+		}
+	}
+
+	[Test]
+	public void ABehaviourSwitchedOffIsAnAnomalyWhateverElseHolds()
+	{
+		FrozenUnitRules.Facts facts = IdleWorker();
+		facts.BehaviourOff = true;
+		facts.Chilling = true;
+		Assert.That(FrozenUnitRules.Classify(facts), Is.EqualTo(FrozenUnitRules.Kind.BehaviourStopped));
+		Assert.That(FrozenUnitRules.IsAnomaly(FrozenUnitRules.Kind.BehaviourStopped), Is.True);
+		Assert.That(FrozenUnitRules.ReportAfter(FrozenUnitRules.Kind.BehaviourStopped), Is.EqualTo(FrozenUnitRules.HierarchySeconds));
+	}
 }
