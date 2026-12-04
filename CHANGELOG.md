@@ -7,6 +7,7 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 
 - [ADD] **Smart work sharing:** a resource the team has none of goes up 2 priority steps, one under 10 in stock 1 step (0, never, stays never), so a small base gets a bit of everything going instead of digging one resource while another is at zero. In a large team free workers prefer the tasks of the profession they have mastered (none up to 6 workers, one priority step for a Grandmaster from 20). `[Workers] ScarcityBoost`, `Specialists` and their numbers.
 - [CHANGE] **Shared storage reaches 300 blocks:** workers go for an ally's stockpile or weapon rack up to 300 blocks away (was 48), so a base with free stockpiles a little further off no longer has its workers put loads down on the ground. A config that already holds 48 keeps it: set `[Horde] SharedStorageRange` (0 = any distance).
+- [FIX] **Research sees the whole team's stock:** a research station counted the own pallets only, so dark crystals (or any cost) in an ally's shared stockpile, a warehouse or a large stockpile were shown in the resource list but refused for research.
 - [FIX] **Team stock counts warehouses and large stockpiles:** the stock limits of workshops (and now the shortage check) counted pallets and racks only.
 
 ## Castle Story++ 0.3.0-rc2 — 2026-12-04
