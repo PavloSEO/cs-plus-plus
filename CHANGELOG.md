@@ -3,7 +3,7 @@
 All changes compared to the original Castle Story game. Every entry has one tag:
 `[ADD]` new feature, `[CHANGE]` changed behaviour, `[FIX]` bug fix, `[REMOVE]` removed feature.
 
-## Unreleased
+## Castle Story++ 0.3.0-rc2 — 2026-12-04
 
 - [ADD] **MCP tool `ui_sweep`:** runs the UI sweep on a test player (its API port is required, 27860 is refused) and answers the report. The sweep now skips the buttons after a press that opened a dialog, since a press would land in it.
 - [ADD] **UI sweep (`tools/ui-sweep.py`):** presses every button of the in-game menu of a test player, with a screenshot if asked, and reports each press that failed or brought a new error or exception (`GET /api/problems`), and the dialogs a press opened. Buttons that quit, save, load or end the game are never pressed. Tested against a fake of the API; not yet run on the game.
