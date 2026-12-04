@@ -41,7 +41,7 @@ internal sealed class MainForm : Form
 	{
 		_options = options;
 		_state = LauncherState.Load(Paths.StateFile);
-		_service = new UpdateService(_source, ProcessWatch.IsRunningFrom);
+		_service = new UpdateService(new MirroredReleaseSource(_source), ProcessWatch.IsRunningFrom);
 		// A pre-release launcher (0.3.0-rc1) takes pre-releases by default, so it never installs an older stable release.
 		_pre.Checked = ReleaseChannel.IncludePrerelease(Paths.OwnInformationalVersion, _state.PreRelease, options.Pre);
 
