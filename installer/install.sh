@@ -1,24 +1,24 @@
 #!/usr/bin/env bash
-# Castle Story Plus installer / updater for Linux.
+# Castle Story++ installer / updater for Linux.
 #
-# Castle Story Plus runs on the Unity 6 port: a player of its own, made from your Castle Story install the first time
-# it starts. This puts the latest release from GitHub in the Castle Story folder (CastleStoryPlus-Unity6), and points
+# Castle Story++ runs on the Unity 6 port: a player of its own, made from your Castle Story install the first time
+# it starts. This puts the newest release from GitHub in the Castle Story folder (CastleStoryPlus-Unity6), and points
 # the game's BepInEx doorstop at a small launcher, so Steam's Play starts the port. Run it again to update. The game
 # uses it too ("Update" in the main menu).
 #
-#   ./install.sh                  install or update to the latest release
-#   curl -fsSL https://raw.githubusercontent.com/Tricky12321/CastleStoryPlus/main/installer/install.sh | bash
+#   ./install.sh                  install or update to the newest release with a Linux package (pre-releases too)
+#   curl -fsSL https://raw.githubusercontent.com/PavloSEO/cs-plus-plus/main/installer/install.sh | bash
 #   ./install.sh --tag v0.8.1     install a specific release
 #   ./install.sh --local DIR      install from an unpacked release folder (contains CastleStoryPlus-Unity6/)
 #   ./install.sh --edition essentials   the Essentials edition (only fixes, performance and AI; docs/Editions.md)
-#   ./install.sh --uninstall      remove Castle Story Plus (BepInEx and its config stay)
+#   ./install.sh --uninstall      remove Castle Story++ (BepInEx and its config stay)
 #
 # Options: --game-dir DIR, --force (reinstall even if up to date), --wait-pid PID (wait for the game
 # to exit first), --restart (start the game through Steam afterwards), --edition full|essentials (which release zip
 # is downloaded; without it the edition already installed, else full).
 set -euo pipefail
 
-REPO="Tricky12321/CastleStoryPlus"
+REPO="PavloSEO/cs-plus-plus"
 BEPINEX_VERSION="5.4.23.5"
 BEPINEX_URL="https://github.com/BepInEx/BepInEx/releases/download/v${BEPINEX_VERSION}/BepInEx_linux_x64_${BEPINEX_VERSION}.zip"
 STEAM_APP_ID="227860"
@@ -42,8 +42,8 @@ WAIT_PID=""
 RESTART=0
 EDITION=""
 
-log() { echo "[Castle Story Plus] $*"; }
-fail() { echo "[Castle Story Plus] ERROR: $*" >&2; exit 1; }
+log() { echo "[Castle Story++] $*"; }
+fail() { echo "[Castle Story++] ERROR: $*" >&2; exit 1; }
 
 while [ $# -gt 0 ]; do
     case "$1" in
@@ -136,23 +136,43 @@ if [ "$UNINSTALL" = 1 ]; then
     if [ -f "$GAME_DIR/run_bepinex.sh" ]; then
         sed -i 's|^target_assembly=.*|target_assembly="BepInEx/core/BepInEx.Preloader.dll"|' "$GAME_DIR/run_bepinex.sh"
     fi
-    log "Castle Story Plus removed. BepInEx is still installed; remove the Steam launch option to start the game without it."
+    log "Castle Story++ removed. BepInEx is still installed; remove the Steam launch option to start the game without it."
     exit 0
 fi
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-# 1. Castle Story Plus release (the Linux package bundles BepInEx in bepinex/)
+# 1. Castle Story++ release (the Linux package bundles BepInEx in bepinex/)
 INSTALLED="$(cat "$GAME_DIR/$PORT_VERSION" 2>/dev/null || true)"
-INSTALLED_EDITION="$(tr -d '[:space:]' < "$GAME_DIR/$PORT_EDITION" 2>/dev/null || true)"
+INSTALLED_EDITION="$(tr -d '[:space:]' 2>/dev/null < "$GAME_DIR/$PORT_EDITION" || true)"
 [ -n "$INSTALLED_EDITION" ] || INSTALLED_EDITION="Full"
 [ -n "$EDITION" ] || EDITION="$INSTALLED_EDITION"
 case "$(echo "$EDITION" | tr '[:upper:]' '[:lower:]')" in
-    full) EDITION="Full"; PACKAGE="CastleStoryPlus-v" ;;
-    essentials) EDITION="Essentials"; PACKAGE="CastleStoryPlus-Essentials-v" ;;
+    # Package names, preferred first: Castle Story++, then the names it had before (SpiderHead Addon, and the
+    # Castle Story Plus names tools/package-port.sh still gives the Linux zips).
+    full) EDITION="Full"; PACKAGES="CastleStoryPlusPlus-v SpiderHeadAddon-v CastleStoryPlus-v" ;;
+    essentials) EDITION="Essentials"; PACKAGES="CastleStoryPlusPlus-Essentials-v SpiderHeadAddon-Essentials-v CastleStoryPlus-Essentials-v" ;;
     *) fail "unknown edition: $EDITION (full or essentials)" ;;
 esac
+# pick_package <release JSON>: sets URL and VERSION to this edition's Linux zip in the newest release that has one
+# (a release has a Full and an Essentials zip per system), under its preferred name.
+pick_package() {
+    local urls any newest name
+    urls="$(printf '%s\n' "$1" | grep -o '"browser_download_url"[[:space:]]*:[[:space:]]*"[^"]*-linux\.zip"' | sed 's/.*"\(https[^"]*\)"/\1/' || true)"
+    any="$(echo $PACKAGES | tr ' ' '|')"
+    # .../releases/download/<tag>
+    newest="$(printf '%s\n' "$urls" | grep -E -- "/($any)[^/]*-linux\.zip\$" | head -1 || true)"
+    newest="${newest%/*}"
+    URL=""
+    VERSION="${newest##*/}"
+    [ -n "$newest" ] || return 0
+    for name in $PACKAGES; do
+        URL="$(printf '%s\n' "$urls" | grep -F -- "$newest/$name" | grep -- '-linux\.zip$' | head -1 || true)"
+        [ -n "$URL" ] && return 0
+    done
+}
+
 if [ -n "$LOCAL_DIR" ]; then
     SOURCE="$LOCAL_DIR"
     VERSION="$(cat "$LOCAL_DIR/$PORT_VERSION" 2>/dev/null || echo local)"
@@ -160,19 +180,17 @@ else
     if [ -n "$TAG" ]; then
         API="https://api.github.com/repos/$REPO/releases/tags/$TAG"
     else
-        API="https://api.github.com/repos/$REPO/releases/latest"
+        # Not releases/latest: it skips pre-releases. The list is newest first.
+        API="https://api.github.com/repos/$REPO/releases?per_page=30"
     fi
-    RELEASE="$(fetch "$API")" || fail "could not read the release from GitHub ($API)"
-    VERSION="$(echo "$RELEASE" | sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -1)"
-    ASSETS="$(echo "$RELEASE" | grep -o '"browser_download_url"[[:space:]]*:[[:space:]]*"[^"]*CastleStoryPlus-[^"]*\.zip"' | sed 's/.*"\(https[^"]*\)"/\1/')"
-    # Only this edition's zip (a release has a Full and an Essentials zip per system).
-    URL="$(echo "$ASSETS" | grep -- "/$PACKAGE[^/]*-linux\.zip\$" | head -1 || true)"
-    [ -n "$VERSION" ] && [ -n "$URL" ] || fail "release $API has no Castle Story Plus $EDITION package for Linux"
+    RELEASES="$(fetch "$API")" || fail "could not read the releases from GitHub ($API)"
+    pick_package "$RELEASES"
+    [ -n "$URL" ] || fail "no Castle Story++ $EDITION package for Linux in ${TAG:-the releases of $REPO}: Linux builds are not published yet (https://github.com/$REPO/issues/3)"
     if [ "$FORCE" = 0 ] && [ "$INSTALLED" = "$VERSION" ] && [ "$INSTALLED_EDITION" = "$EDITION" ] && [ -f "$GAME_DIR/$LAUNCHER" ]; then
-        log "Castle Story Plus $VERSION ($EDITION) is already installed."
+        log "Castle Story++ $VERSION ($EDITION) is already installed."
         SOURCE=""
     else
-        log "downloading Castle Story Plus $VERSION ($EDITION)..."
+        log "downloading Castle Story++ $VERSION ($EDITION)..."
         download "$URL" "$TMP/mod.zip"
         extract "$TMP/mod.zip" "$TMP/mod"
         SOURCE="$(dirname "$(find "$TMP/mod" -maxdepth 2 -type d -name "$PORT_DIR" | head -1)")"
@@ -224,7 +242,7 @@ if [ -n "$SOURCE" ]; then
     mv -f "$GAME_DIR/$LAUNCHER.new" "$GAME_DIR/$LAUNCHER"
     # The mod for the original game gives way to the port.
     rm -rf "$GAME_DIR/$OLD_PLUGIN_DIR" "$GAME_DIR/$OLD_BOOTSTRAP"
-    log "installed Castle Story Plus $VERSION${INSTALLED:+ (was $INSTALLED)}"
+    log "installed Castle Story++ $VERSION${INSTALLED:+ (was $INSTALLED)}"
 fi
 [ -f "$GAME_DIR/$LAUNCHER" ] || fail "the launcher is missing; run the installer again with --force"
 
