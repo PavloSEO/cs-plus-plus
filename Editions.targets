@@ -13,6 +13,8 @@
     <Compile Remove="Hotkeys/**" />
     <Compile Remove="Giant/**" />
     <Compile Remove="Market/**" />
+    <Compile Remove="Temple/**" />
+    <Compile Remove="Housing/**" />
     <Compile Remove="Metallurgy/**" />
     <Compile Remove="Respawn/**" />
     <Compile Remove="Treasure/**" />
