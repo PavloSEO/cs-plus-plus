@@ -3,6 +3,13 @@
 All changes compared to the original Castle Story game. Every entry has one tag:
 `[ADD]` new feature, `[CHANGE]` changed behaviour, `[FIX]` bug fix, `[REMOVE]` removed feature.
 
+## Unreleased
+
+- [CHANGE] **More iron (`RichIron`):** iron was the bottleneck once the bases grew.
+  - Each raw iron from iron ore or an iron deposit now comes with one more (`[RichIron] Bonus` 1, was 0.25). A config that already holds 0.25 keeps it: set the bonus to 1 in the settings; the host's value counts for everyone.
+  - The deep rock has 40% more iron ore (`[RichIron] VeinShare` 1.4). The iron noise's threshold is lowered to match 1.4 times as much of a fixed sample, the same on every machine. Only rock nobody has dug yet changes, from the next load of the map. Every player needs the same value, since each machine makes the deep rock itself. The map's `noise.json` keeps the game's threshold.
+  - A new random world has half as many iron deposits again: 1.5 times the clusters, and a bigger cluster by each starting point (`[RichIron] SurfaceDeposits` 1.5).
+
 ## Castle Story++ 0.3.0-rc3 — 2026-12-04
 
 - [FIX] **Launcher downloads from a mirror first:** the package and the launcher update come from spiderhead.dev, with GitHub as the fallback. Some providers slow GitHub's file host to a few KB/s, which made the 50 MB package take many minutes. Every file is still checked against the release's SHA256SUMS on GitHub.

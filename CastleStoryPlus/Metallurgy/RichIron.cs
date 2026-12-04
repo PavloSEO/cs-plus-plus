@@ -12,21 +12,34 @@ using UnityEngine.Networking;
 
 namespace CastleStoryPlus.Metallurgy;
 
-// Iron in the ground gives more: every raw iron that comes out of iron ore a worker digs, or out of an iron deposit
-// a worker mines, has a [RichIron] Bonus (25%) chance of coming with one more, so iron yields a quarter more on
-// average. On top of Efficient Mining's research bonus. Host only: the extra items are spawned like the game's own.
+// The ground holds more iron:
+// - every raw iron that comes out of iron ore a worker digs, or out of an iron deposit a worker mines, comes with
+//   [RichIron] Bonus more on average (1: twice as much; a fraction is a chance of one more). On top of Efficient
+//   Mining's research bonus. Host only: the extra items are spawned like the game's own.
+// - the deep rock has [RichIron] VeinShare times as much iron ore (IronVeins), on every machine;
+// - a new random world has [RichIron] SurfaceDeposits times as many iron deposits (WorldGenerator).
 [Feature(Features.RichIron, Features.RichIronInfo)]
 internal static class RichIron
 {
 	private static ConfigEntry<float> _bonus;
+
+	private static ConfigEntry<float> _veinShare;
+
+	private static ConfigEntry<float> _surfaceDeposits;
 
 	// A worker is breaking terrain right now.
 	private static bool _breaking;
 
 	private static void Enable()
 	{
-		_bonus = Plugin.Cfg.Bind("RichIron", "Bonus", 0.25f, new ConfigDescription("Extra raw iron from iron ore and iron deposits, on average (0.25: a quarter more).", new AcceptableValueRange<float>(0f, 2f)));
+		_bonus = Plugin.Cfg.Bind("RichIron", "Bonus", 1f, new ConfigDescription("Extra raw iron from iron ore and iron deposits, on average (1: twice as much, 0.25: a quarter more).", new AcceptableValueRange<float>(0f, 2f)));
+		_veinShare = Plugin.Cfg.Bind("RichIron", "VeinShare", 1.4f, new ConfigDescription("Iron ore in the deep rock, times the game's (1.4: 40% more). Rock nobody has dug yet, from the next map load. Every player needs the same value: each machine makes the deep rock itself.", new AcceptableValueRange<float>(0.5f, 3f)));
+		_surfaceDeposits = Plugin.Cfg.Bind("RichIron", "SurfaceDeposits", 1.5f, new ConfigDescription("Iron deposits on the surface of a new random world, times as many clusters (1.5: half as many again).", new AcceptableValueRange<float>(0.5f, 3f)));
 	}
+
+	internal static float VeinShare => (_veinShare != null && Plugin.IsEnabled(Features.RichIron)) ? _veinShare.Value : 1f;
+
+	internal static float SurfaceDeposits => (_surfaceDeposits != null && Plugin.IsEnabled(Features.RichIron)) ? _surfaceDeposits.Value : 1f;
 
 	// count raw iron came out: some more, each with the bonus' chance (above 1: whole ones plus a chance).
 	private static void More(Vector3 position, int count)

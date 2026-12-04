@@ -545,7 +545,7 @@ internal static class Features
 
 	public const string RichIron = "RichIron";
 
-	public const string RichIronInfo = "Iron in the ground gives 25% more raw iron on average: iron ore dug out and iron deposits mined ([RichIron] Bonus).";
+	public const string RichIronInfo = "More iron: twice the raw iron from iron ore dug out and iron deposits mined ([RichIron] Bonus), 40% more iron ore in the deep rock ([RichIron] VeinShare) and half as many iron deposits again on new random worlds ([RichIron] SurfaceDeposits).";
 
 	public const string CraftRoundRobin = "CraftRoundRobin";
 
