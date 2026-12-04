@@ -206,6 +206,7 @@ switched off on the host no edition is sent either.
 | `PassThroughAllies` | In | Pathfinding: allies no longer block routes or doorways |
 | `Pathfinding` | In | Route search fixes and budgets: units find the routes the game already looks for |
 | `PauseTasks` | Out | A new task control |
+| `PeoplePanel` | Out | A new information window (needs the progression, which is Out) |
 | `Performance` | In | Diagnostics: the performance window (debug mode only) |
 | `PickUpAround` | In (borderline) | AI: the game's own pick up order no longer sends everyone to one item |
 | `PlayerOrdersFirst` | In | AI fix: a player's order is no longer overridden by instinct |

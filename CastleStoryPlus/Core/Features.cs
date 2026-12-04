@@ -87,6 +87,10 @@ internal static class Features
 
 	public const string ExperienceInfo = "Two-layer progression: a general level from all XP (small bonus to walking, health, carrying, work speed) and a mastery tier per profession and for melee and archery (Apprentice, Master, Grandmaster); settings in [Progression]. Shown in the name tag with XP bars and a level-up effect.";
 
+	public const string PeoplePanel = "PeoplePanel";
+
+	public const string PeoplePanelInfo = "A \"My people\" window listing every bricktron of your team: occupation, general level, best professions with tier and points, talent, current task, time lived and health; sorted by level, name, time lived or by one profession (the best miner first), with a line counting who works at what. A click on a row selects the bricktron and moves the camera to it. Opened with the \"People\" button on the right-hand bar or a key ([PeoplePanel] Key).";
+
 	public const string ResourceList = "ResourceList";
 
 	public const string ResourceListInfo = "Resource list (icon, name, count) in the top-right corner instead of the icon grid under the minimap; a resource stays listed from the first time it is stocked (saved with the world), with storage used and free (also as a percentage); a \"Resources\" button on the right-hand bar shows and hides it.";

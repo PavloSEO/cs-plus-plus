@@ -50,7 +50,7 @@
 
   <!-- The menu assembly: the windows of Out features. -->
   <ItemGroup Condition="'$(Edition)' == 'Essentials' And '$(MSBuildProjectName)' == 'CastleStoryPlus.UI'">
-    <Compile Remove="GameUi/MarketWindow.cs;GameUi/RackFilterWindow.cs;GameUi/ResourceListView.cs;GameUi/ResourcePriorityView.cs;GameUi/StockpileFilterWindow.cs;GameUi/UpgradeWindow.cs" />
+    <Compile Remove="GameUi/MarketWindow.cs;GameUi/PeopleWindow.cs;GameUi/RackFilterWindow.cs;GameUi/ResourceListView.cs;GameUi/ResourcePriorityView.cs;GameUi/StockpileFilterWindow.cs;GameUi/UpgradeWindow.cs" />
   </ItemGroup>
 
   <!-- The developer tools: the in-game tests, endpoints and test worlds of Out features. -->

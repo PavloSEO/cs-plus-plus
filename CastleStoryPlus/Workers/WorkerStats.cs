@@ -46,6 +46,25 @@ internal class WorkerStats
 
 	public int PostZ;
 
+	// How long the bricktron has lived (the game keeps no age): AgeSeconds of game time as of Now == AgeStamp, counted
+	// on from there by the clock. The host's count is saved and sent with the other stats; a client counts on from the
+	// last value it was sent. A unit from a save made without this starts at 0 when it is loaded.
+	public int AgeSeconds;
+
+	public float AgeStamp = Now;
+
+	// The game time of this frame (Time.time: it stands still while the game is paused), kept by PeoplePanel. Not read
+	// from Unity here: stats are also made while a save is read.
+	public static float Now;
+
+	public int Age => AgeSeconds + (int)System.Math.Max(0f, Now - AgeStamp);
+
+	public void SetAge(int seconds)
+	{
+		AgeSeconds = System.Math.Max(0, seconds);
+		AgeStamp = Now;
+	}
+
 	// Raised on every peer when a bricktron's stats change (locally on the server, or received by a client).
 	public static event Action<CharacterState> Changed;
 

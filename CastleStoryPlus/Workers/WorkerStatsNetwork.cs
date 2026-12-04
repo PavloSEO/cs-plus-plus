@@ -27,6 +27,7 @@ internal static class WorkerStatsNetwork
 		writer.Write(stats?.PostX ?? 0);
 		writer.Write(stats?.PostY ?? 0);
 		writer.Write(stats?.PostZ ?? 0);
+		writer.WritePackedUInt32((uint)(stats?.Age ?? 0));
 		__result = true;
 	}
 }
@@ -47,7 +48,10 @@ internal static class WorkerStatsNetworkRead
 		int postX = reader.ReadInt32();
 		int postY = reader.ReadInt32();
 		int postZ = reader.ReadInt32();
+		int age = (int)reader.ReadPackedUInt32();
 		WorkerStats stats = WorkerStats.For(__instance);
+		// The age only moves the count on; it is no change to tell the listeners about.
+		stats.SetAge(age);
 		if (stats.WorkXp == work && stats.CombatXp == combat && stats.CallToArmsRole == role && stats.Tier == tier && stats.Variant == variant && stats.Guard == guard && stats.HasPost == hasPost && stats.PostX == postX && stats.PostY == postY && stats.PostZ == postZ)
 		{
 			return;
