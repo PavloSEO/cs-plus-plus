@@ -31,7 +31,7 @@ addon as data.
 
 The treasure ruins (`Treasure/TreasureRuins.cs`) lay their walls with the older version of the same algorithm, which
 pairs a run that starts off the bond out of the bond, so the joints of odd layers sit right above the ones below. They
-should use `MasonryRules.Lay` once it is checked in the game.
+should use `MasonryRules.Lay` once it is checked in the game (issue #14).
 
 ## Not known yet (needs the game, on the PC)
 
