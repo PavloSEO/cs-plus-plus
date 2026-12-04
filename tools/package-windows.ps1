@@ -38,6 +38,10 @@ if ($LASTEXITCODE -ne 0) { throw 'branding the player failed' }
 
 $plugin = Join-Path $port 'BepInEx\plugins\CastleStoryPlus'
 Copy-Item -Force (Join-Path $build 'CastleStoryPlus.dll') $plugin
+# The in-game menu built from this repository, not the base release's (its windows: stockpile filter, My people).
+$ui = Join-Path $repo "CastleStoryPlus.UI\bin\player\$Configuration\net48\CastleStoryPlus.UI.dll"
+if (-not (Test-Path $ui)) { throw "build first: tools/build-windows.ps1 (CastleStoryPlus.UI.dll is missing)" }
+Copy-Item -Force $ui $plugin
 foreach ($dir in 'Lua', 'Assets') {
   if (Test-Path (Join-Path $build $dir)) { Copy-Item -Recurse -Force (Join-Path $build "$dir\*") (Join-Path $plugin $dir) }
 }

@@ -16,6 +16,7 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 - [FIX] **No hourglass left over:** a worker left "waiting for orders" with no task for 15 s goes back to free work.
 - [ADD] **Shared buildings, step 1 (`[Horde] SharedBuildings`, lobby):** with separate colours, allies see each other's blueprints as their own (they were seen only by the host). Building on an ally's blueprint comes later.
 - [FIX] **Shared storage counts every stockpile kind:** an ally's warehouse or large stockpile is counted in the resource list too, and the log says once when a worker first uses an ally's storage.
+- [FIX] **The package carries this repository's in-game menu:** `CastleStoryPlus.UI.dll` was taken from the base release, so the stockpile filter window (and now "My people") was missing from the game.
 - [FIX] **Lobby icons no longer cover the settings:** the icon sits left of the dropdown arrow, the heading and the strength line are indented.
 
 ## Castle Story++ 0.3.0-rc2 — 2026-12-04

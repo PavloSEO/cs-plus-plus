@@ -25,7 +25,8 @@ Copy-Item (Join-Path $managed 'netstandard.dll') (Join-Path $refs 'Facades') -Fo
 $dotnet = Join-Path $env:LOCALAPPDATA 'Microsoft\dotnet\dotnet.exe'
 if (-not (Test-Path $dotnet)) { $dotnet = 'dotnet' }
 $props = @('-p:UnityTarget=player', "-p:SkipInstall=$(if ($NoInstall) { 'true' } else { 'false' })", "-p:PlayerDir=$($player.Replace('\','/'))/", "-p:FrameworkPathOverride=$($refs.Replace('\','/'))/")
-foreach ($proj in 'CastleStoryPlus\CastleStoryPlus.csproj', 'CastleStoryPlus.DevTools\CastleStoryPlus.DevTools.csproj') {
+# The in-game C# menu is an assembly of its own (CastleStoryPlus.UI.dll): without it a package kept the base release's.
+foreach ($proj in 'CastleStoryPlus\CastleStoryPlus.csproj', 'CastleStoryPlus.UI\CastleStoryPlus.UI.csproj', 'CastleStoryPlus.DevTools\CastleStoryPlus.DevTools.csproj') {
   & $dotnet build (Join-Path $repo $proj) -c $Configuration -nologo @props
   if ($LASTEXITCODE -ne 0) { throw "build failed: $proj" }
 }
