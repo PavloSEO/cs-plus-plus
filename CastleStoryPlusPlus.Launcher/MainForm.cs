@@ -578,7 +578,7 @@ internal sealed class MainForm : Form
 		try
 		{
 			Shell.Register(_installDir, _gameDir!, candidate.Release.Tag);
-			Shell.CreateLauncherShortcuts(Path.Combine(_installDir, PackageLayout.PortExe));
+			Shell.CreateLauncherShortcuts();
 		}
 		catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is InvalidOperationException || ex is System.Security.SecurityException)
 		{

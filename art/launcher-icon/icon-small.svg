@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <!-- 24 and 32 px frames: pixel grid 32 -->
+  <rect width="32" height="32" rx="4" fill="#1b2430"/>
+  <path d="M2 24 H19 L16 27 L12 30 L7 27 Z" fill="#6b4c30"/>
+  <rect x="2" y="22" width="17" height="2" fill="#5fae4a"/>
+  <g fill="#f2b705">
+    <rect x="3" y="11" width="14" height="11"/>
+    <rect x="3" y="8" width="2" height="3"/><rect x="7" y="8" width="2" height="3"/>
+    <rect x="11" y="8" width="2" height="3"/><rect x="15" y="8" width="2" height="3"/>
+    <rect x="18" y="4" width="6" height="2"/><rect x="20" y="2" width="2" height="6"/>
+    <rect x="25" y="4" width="6" height="2"/><rect x="27" y="2" width="2" height="6"/>
+  </g>
+  <rect x="8" y="16" width="4" height="6" fill="#1b2430"/>
+</svg>
