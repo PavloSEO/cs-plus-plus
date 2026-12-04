@@ -21,6 +21,18 @@ public static class TagVersion
 		}
 		return Version.TryParse(text, out Version? version) ? version : null;
 	}
+
+	// What follows the numbers: "rc1" of v0.3.0-rc1, "" of v0.3.0.
+	public static string Suffix(string? tag)
+	{
+		if (string.IsNullOrWhiteSpace(tag))
+		{
+			return "";
+		}
+		string text = tag.Trim();
+		int cut = text.IndexOfAny(new[] { '-', '+' });
+		return cut >= 0 ? text.Substring(cut + 1) : "";
+	}
 }
 
 public enum Edition

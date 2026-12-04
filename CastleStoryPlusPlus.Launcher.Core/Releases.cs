@@ -114,7 +114,7 @@ public static class ReleaseSelector
 			{
 				continue;
 			}
-			if (best == null || release.Version > best.Release.Version || (release.Version == best.Release.Version && best.Release.Prerelease && !release.Prerelease))
+			if (best == null || UpdateRules.IsNewer(release.Tag, best.Release.Tag))
 			{
 				best = new Candidate(release, package, release.Assets.FirstOrDefault(a => a.Name == SumsName), release.Assets.FirstOrDefault(a => a.Name == ManifestName));
 			}
@@ -148,7 +148,23 @@ public static class UpdateRules
 	{
 		Version? latest = TagVersion.Parse(latestTag);
 		Version? installed = TagVersion.Parse(installedTag);
-		return latest != null && (installed == null || latest > installed);
+		if (latest == null)
+		{
+			return false;
+		}
+		if (installed == null || latest != installed)
+		{
+			return installed == null || latest > installed;
+		}
+		// The same numbers: the release is newer than its own pre-release (v0.3.0 after v0.3.0-rc1), and a later
+		// pre-release than an earlier one (-rc2 after -rc1).
+		string latestSuffix = TagVersion.Suffix(latestTag);
+		string installedSuffix = TagVersion.Suffix(installedTag);
+		if (latestSuffix.Length == 0)
+		{
+			return installedSuffix.Length > 0;
+		}
+		return installedSuffix.Length > 0 && string.CompareOrdinal(latestSuffix, installedSuffix) > 0;
 	}
 
 	// The launcher is replaced when the release is newer than it and its file differs (SHA256SUMS lists the launcher's

@@ -46,6 +46,13 @@ public static class AddonInstaller
 			throw new InvalidDataException("the package has no " + PackageLayout.PortExe);
 		}
 
+		// A swap that was cut off between its two renames leaves only the .old folder: that is the installed version, so it
+		// goes back before anything is read or cleaned up.
+		if (!Directory.Exists(target) && Directory.Exists(old))
+		{
+			Directory.Move(old, target);
+		}
+
 		string? previous = PackageLayout.InstalledVersion(target);
 		InstallRecord? record = ReadRecord(target);
 		Retry("removing what an earlier update left", () =>

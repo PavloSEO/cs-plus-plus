@@ -11,6 +11,8 @@
 # Then it tags v<version>, pushes the tag and creates the release with the GitHub CLI; the notes are the version's changes
 # (CHANGELOG.md or tools/release-changes/) and the install instructions (tools/release-notes.md). The launcher and the
 # in-game update find the release by its package name, CastleStoryPlusPlus-v*-windows.zip, not by "latest".
+# Each package is also uploaded under its pre-rename name (SpiderHeadAddon-v<version>-windows.zip, same files, the folder
+# inside renamed back to SpiderHeadAddon-Unity6): an installed 0.2.x only looks for that name and that folder.
 # Bump Plugin.Version (and CHANGELOG.md) and commit before running.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -42,9 +44,22 @@ fi
 cp "$DIST/launcher/CastleStoryPlusPlusLauncher.exe" "$DIST/CastleStoryPlusPlusLauncher.exe"
 cp "$ROOT/CastleStoryPlus.Port/Data/game-files-windows.sha256" "$DIST/game-files-windows.sha256"
 
+LEGACY_FULL="SpiderHeadAddon-$VERSION-windows.zip"
+LEGACY_ESSENTIALS="SpiderHeadAddon-Essentials-$VERSION-windows.zip"
+legacy_zip() {
+    powershell -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w "$ROOT/tools/make-legacy-package.ps1")" \
+        -Zip "$(cygpath -w "$DIST/$1")" -Out "$(cygpath -w "$DIST/$2")"
+}
+legacy_zip "$FULL" "$LEGACY_FULL"
+
 ASSETS=("$FULL")
 if [ -f "$DIST/$ESSENTIALS" ]; then
+    legacy_zip "$ESSENTIALS" "$LEGACY_ESSENTIALS"
     ASSETS+=("$ESSENTIALS")
+fi
+ASSETS+=("$LEGACY_FULL")
+if [ -f "$DIST/$LEGACY_ESSENTIALS" ]; then
+    ASSETS+=("$LEGACY_ESSENTIALS")
 fi
 ASSETS+=("CastleStoryPlusPlusLauncher.exe" "game-files-windows.sha256")
 if command -v sha256sum >/dev/null 2>&1; then

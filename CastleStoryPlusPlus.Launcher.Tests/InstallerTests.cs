@@ -127,6 +127,27 @@ public class InstallerTests
 	}
 
 	[Test]
+	public void AnInterruptedSwapLeavesOnlyOldAndItComesBackBeforeAnythingIsCleaned()
+	{
+		using var box = new Sandbox();
+		string game = box.MakeGame("game", "data", out string manifest);
+		string target = box.Path_("addon");
+		string first = box.MakePort("pkg1", "v0.2.0", manifest);
+		AddonInstaller.Install(Request(first, target, game, "v0.2.0", manifest, PackageLayout.Fingerprint(first)));
+		Sandbox.Write(Path.Combine(target, "BepInEx", "config", "CastleStoryPlus.cfg"), "my settings");
+		Sandbox.Write(Path.Combine(target, "BepInEx", "plugins", "DevTools", "DevTools.dll"), "devtools");
+		Directory.Move(target, target + ".old");
+
+		string second = box.MakePort("pkg2", "v0.3.0", manifest, mod: "mod-2");
+		AddonInstaller.Install(Request(second, target, game, "v0.3.0", manifest, PackageLayout.Fingerprint(second)));
+
+		Assert.That(File.ReadAllText(Path.Combine(target, "BepInEx", "config", "CastleStoryPlus.cfg")), Is.EqualTo("my settings"));
+		Assert.That(File.ReadAllText(Path.Combine(target, "BepInEx", "plugins", "DevTools", "DevTools.dll")), Is.EqualTo("devtools"));
+		Assert.That(PackageLayout.InstalledVersion(target), Is.EqualTo("v0.3.0"));
+		Assert.That(Directory.Exists(target + ".old"), Is.False);
+	}
+
+	[Test]
 	public void APackageWithoutThePlayerIsRefused()
 	{
 		using var box = new Sandbox();

@@ -76,6 +76,15 @@ public class ReleaseTests
 	}
 
 	[Test]
+	public void TheReleaseIsNotLostToItsPreReleaseWhateverTheOrder()
+	{
+		List<AddonRelease> releases = Releases(
+			Release("v0.3.0", false, false, "CastleStoryPlusPlus-v0.3.0-windows.zip"),
+			Release("v0.3.0-rc1", false, true, "CastleStoryPlusPlus-v0.3.0-windows.zip"));
+		Assert.That(ReleaseSelector.PickAddon(releases, Edition.Full, true)!.Release.Tag, Is.EqualTo("v0.3.0"));
+	}
+
+	[Test]
 	public void EditionsTakeTheirOwnPackage()
 	{
 		List<AddonRelease> releases = Releases(Release("v0.3.0", false, false, "CastleStoryPlusPlus-Essentials-v0.3.0-windows.zip", "CastleStoryPlusPlus-v0.3.0-windows.zip"));
@@ -118,6 +127,12 @@ public class ReleaseTests
 	[TestCase("v0.2.0", "v0.3.0", false)]
 	[TestCase("v0.2.0", null, true)]
 	[TestCase("latest", "v0.2.0", false)]
+	[TestCase("v0.3.0", "v0.3.0-rc1", true)]
+	[TestCase("v0.3.0-rc2", "v0.3.0-rc1", true)]
+	[TestCase("v0.3.0-rc1", "v0.3.0-rc1", false)]
+	[TestCase("v0.3.0-rc1", "v0.3.0-rc2", false)]
+	[TestCase("v0.3.0-rc1", "v0.3.0", false)]
+	[TestCase("v0.3.1-rc1", "v0.3.0", true)]
 	public void IsNewer(string latest, string? installed, bool expected)
 	{
 		Assert.That(UpdateRules.IsNewer(latest, installed), Is.EqualTo(expected));
