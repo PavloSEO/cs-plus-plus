@@ -24,6 +24,8 @@ internal static class WorldSettingsRules
 
 		internal bool SeparateColours;
 
+		internal bool SharedBuildings;
+
 		internal float StrengthMultiplier;
 
 		internal float PerPlayerStrength;
@@ -36,6 +38,7 @@ internal static class WorldSettingsRules
 				CrystalsTogether = CrystalsTogether,
 				SharedStorage = SharedStorage,
 				SeparateColours = SeparateColours,
+				SharedBuildings = SharedBuildings,
 				StrengthMultiplier = HordeRules.ClampStrength(StrengthMultiplier),
 				PerPlayerStrength = HordeRules.ClampPerPlayer(PerPlayerStrength)
 			};
@@ -52,6 +55,7 @@ internal static class WorldSettingsRules
 			["crystalsTogether"] = v.CrystalsTogether,
 			["sharedStorage"] = v.SharedStorage,
 			["separateColours"] = v.SeparateColours,
+			["sharedBuildings"] = v.SharedBuildings,
 			["strengthMultiplier"] = Math.Round(v.StrengthMultiplier, 3),
 			["perPlayerStrength"] = Math.Round(v.PerPlayerStrength, 3)
 		};
@@ -86,6 +90,7 @@ internal static class WorldSettingsRules
 			CrystalsTogether = Bool(json["crystalsTogether"], fallback.CrystalsTogether),
 			SharedStorage = Bool(json["sharedStorage"], fallback.SharedStorage),
 			SeparateColours = Bool(json["separateColours"], fallback.SeparateColours),
+			SharedBuildings = Bool(json["sharedBuildings"], fallback.SharedBuildings),
 			StrengthMultiplier = Number(json["strengthMultiplier"], fallback.StrengthMultiplier),
 			PerPlayerStrength = Number(json["perPlayerStrength"], fallback.PerPlayerStrength)
 		};

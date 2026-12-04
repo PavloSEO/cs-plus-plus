@@ -4,7 +4,8 @@ namespace CastleStoryPlus.Horde;
 // it does something, and the features read the same answer. Unit tests: CastleStoryPlus.UnitTests/Horde.
 //
 // The settings are general, not Invasion's, and fall into two groups:
-// - Game: how the players' own side plays (spawn together, shared storage, population cap, separate colours). They work
+// - Game: how the players' own side plays (spawn together, shared storage and buildings, population cap, separate
+//   colours). They work
 //   in any mode where they make sense, with or without enemies.
 // - Enemies: how strong the opponents are (strength, strength per player). They work only where enemies exist: the
 //   waves of Invasion and the raids of Conquest.
@@ -17,7 +18,8 @@ internal static class SettingScopeRules
 		SharedStorage,
 		SeparateColours,
 		EnemyStrength,
-		PerPlayerStrength
+		PerPlayerStrength,
+		SharedBuildings
 	}
 
 	internal enum Group
@@ -50,6 +52,7 @@ internal static class SettingScopeRules
 			case Setting.PopulationCap:
 				return PlayableMode(mode);
 			case Setting.SharedStorage:
+			case Setting.SharedBuildings:
 				return PlayableMode(mode) && multiplayer && severalFactions;
 			case Setting.CrystalsTogether:
 				// Only where the addon changes the start script that puts each faction's crystal (Invasion, Conquest).
