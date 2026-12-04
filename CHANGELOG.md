@@ -5,6 +5,7 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 
 ## Unreleased
 
+- [CHANGE] **A real Castle Story++ icon for the launcher:** a gold castle on a floating island with a "++" badge, drawn separately for 16, 24-32 and 48-256 px. The desktop and Start menu shortcuts and the Apps & features entry now show it too, instead of the game's icon. Sources in `art/launcher-icon/`.
 - [FIX] **The one-line installer finds pre-releases:** run without a version, `install.ps1` took GitHub's latest release, which skips pre-releases and was still a SpiderHead Addon release. It now takes the newest release that has the edition's package.
 
 ## Castle Story++ 0.3.0-rc1 — 2026-12-04

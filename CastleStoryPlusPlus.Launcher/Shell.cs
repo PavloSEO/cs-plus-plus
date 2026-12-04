@@ -24,14 +24,14 @@ internal static class Shell
 	}
 
 	// Desktop and Start menu shortcuts to the launcher. Steam's Play is not touched.
-	public static void CreateLauncherShortcuts(string addonExe)
+	// They carry the launcher's own icon (app.ico), not the game's.
+	public static void CreateLauncherShortcuts()
 	{
-		string icon = File.Exists(addonExe) ? addonExe : Paths.InstalledExe;
 		foreach (string dir in new[] { Paths.DesktopDir(), Paths.StartMenuDir() })
 		{
 			try
 			{
-				CreateShortcut(Path.Combine(dir, Paths.LauncherShortcut), Paths.InstalledExe, "", Paths.Home, icon, Branding.LauncherName + ": Castle Story with " + Branding.ProductName + ", kept up to date");
+				CreateShortcut(Path.Combine(dir, Paths.LauncherShortcut), Paths.InstalledExe, "", Paths.Home, Paths.InstalledExe, Branding.LauncherName + ": Castle Story with " + Branding.ProductName + ", kept up to date");
 			}
 			catch (Exception ex)
 			{
@@ -80,12 +80,11 @@ internal static class Shell
 			key.SetValue("GameDir", gameDir);
 			key.SetValue("LauncherExe", Paths.InstalledExe);
 		}
-		string addonExe = Path.Combine(installDir, PackageLayout.PortExe);
 		using RegistryKey uninstall = Registry.CurrentUser.CreateSubKey(Paths.UninstallKey);
 		uninstall.SetValue("DisplayName", Branding.ProductName);
 		uninstall.SetValue("DisplayVersion", version.TrimStart('v'));
 		uninstall.SetValue("Publisher", "PavloSEO");
-		uninstall.SetValue("DisplayIcon", addonExe + ",0");
+		uninstall.SetValue("DisplayIcon", Paths.InstalledExe + ",0");
 		uninstall.SetValue("InstallLocation", installDir);
 		uninstall.SetValue("URLInfoAbout", "https://github.com/" + GitHubReleaseSource.Repo);
 		uninstall.SetValue("UninstallString", "\"" + Paths.InstalledExe + "\" --uninstall");
@@ -121,7 +120,7 @@ internal static class Shell
 		if (version != null && gameDir != null)
 		{
 			Register(installDir, gameDir, version);
-			CreateLauncherShortcuts(Path.Combine(installDir, PackageLayout.PortExe));
+			CreateLauncherShortcuts();
 		}
 		RemoveLegacyShortcuts();
 		RemoveLegacyRegistry();
