@@ -15,9 +15,10 @@ internal sealed class Sandbox : IDisposable
 		AddonInstaller.RetryDelayMs = 0;
 	}
 
+	// Tests write paths the Windows way; on another system "\\" becomes its separator.
 	public string Path_(string name)
 	{
-		return Path.Combine(Root, name);
+		return Path.Combine(Root, name.Replace('\\', Path.DirectorySeparatorChar));
 	}
 
 	public static void Write(string path, string text)
