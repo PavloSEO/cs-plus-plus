@@ -5,6 +5,7 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 
 ## Unreleased
 
+- [CHANGE] **Co-op for 5-8 players, step 1 (#11):** the rule that picks a fifth to eighth faction colour from a list, each plainly different (delta E 25 or more) from the mode's colours, the enemy's and each other, with its tests; and tests that 8 players stay under the horde's strength ceiling. The game does not add the colours yet (`docs/specs/more-players.md`).
 - [CHANGE] **Version handshake, step 1 (#4):** which release reads which mod message, as a tested rule: 0.2 players have no handler for messages 217-220, and a player who never said its version is taken for 0.2. The host does not use it yet (`docs/specs/version-handshake.md`).
 - [CHANGE] **Starter blueprint library, step 1:** the masonry rules the generated towers and walls will be laid by, with their tests: square and round towers (the round wall closed side to side), walls, merlons, laying in 1x2 bricks with staggered joints, and the bill of blocks. Nothing in the game uses them yet (`docs/specs/blueprint-library.md`).
 - [CHANGE] **HaulMore, step 1:** a spec (`docs/specs/haul-more.md`: a Master hauler carries 2 blocks per trip, a Grandmaster 3, bag resources unchanged) and its pure rule with tests. Nothing in the game uses it yet.
