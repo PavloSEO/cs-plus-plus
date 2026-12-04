@@ -20,5 +20,6 @@ cd "$work/$tag"
 if command -v sha256sum >/dev/null; then sha256sum -c SHA256SUMS; else shasum -a 256 -c SHA256SUMS; fi
 cd "$work"
 ssh "$MIRROR_SSH" "mkdir -p '$MIRROR_DIR'"
-rsync -a --chmod=D755,F644 "$tag" "$MIRROR_SSH:$MIRROR_DIR/"
+rsync -a "$tag" "$MIRROR_SSH:$MIRROR_DIR/"
+ssh "$MIRROR_SSH" "chmod 755 '$MIRROR_DIR/$tag' && chmod 644 '$MIRROR_DIR/$tag'/*"
 echo "mirrored $tag to $MIRROR_SSH:$MIRROR_DIR/$tag"
