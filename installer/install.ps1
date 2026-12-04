@@ -239,8 +239,18 @@ try {
         $version = if (Test-Path $localVersion) { (Get-Content $localVersion -Raw).Trim() } else { "local" }
     }
     else {
-        $api = if ($Tag) { "https://api.github.com/repos/$Repo/releases/tags/$Tag" } else { "https://api.github.com/repos/$Repo/releases/latest" }
-        $release = Invoke-RestMethod -Uri $api -Headers @{ Accept = "application/vnd.github+json" }
+        if ($Tag) {
+            $api = "https://api.github.com/repos/$Repo/releases/tags/$Tag"
+            $release = Invoke-RestMethod -Uri $api -Headers @{ Accept = "application/vnd.github+json" }
+        }
+        else {
+            # Not "latest": GitHub's latest skips pre-releases and can be a release made before the rename. The newest
+            # release that has this edition's package (GitHub lists the newest first).
+            $api = "https://api.github.com/repos/$Repo/releases?per_page=30"
+            $all = Invoke-RestMethod -Uri $api -Headers @{ Accept = "application/vnd.github+json" }
+            $release = $all | Where-Object { -not $_.draft -and ($_.assets | Where-Object { $_.name -like "$package*-windows.zip" }) } | Select-Object -First 1
+            if (-not $release) { $release = $all | Where-Object { -not $_.draft } | Select-Object -First 1 }
+        }
         $version = $release.tag_name
         $asset = $release.assets | Where-Object { $_.name -like "$package*-windows.zip" } | Select-Object -First 1
         # A release made before the rename has SpiderHeadAddon-... packages.

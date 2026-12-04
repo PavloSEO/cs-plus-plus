@@ -3,6 +3,10 @@
 All changes compared to the original Castle Story game. Every entry has one tag:
 `[ADD]` new feature, `[CHANGE]` changed behaviour, `[FIX]` bug fix, `[REMOVE]` removed feature.
 
+## Unreleased
+
+- [FIX] **The one-line installer finds pre-releases:** run without a version, `install.ps1` took GitHub's latest release, which skips pre-releases and was still a SpiderHead Addon release. It now takes the newest release that has the edition's package.
+
 ## Castle Story++ 0.3.0-rc1 — 2026-12-04
 
 - [CHANGE] **A new look for the launcher, and a pre-release launcher takes pre-releases by default:** dark slate and gold like the game, a big PLAY button, the release notes in a panel beside it, a resizable window that stays sharp at 125% and 150% scale, and an icon; a launcher built from a pre-release (0.3.0-rc1) no longer installs the older stable release on a fresh install.
