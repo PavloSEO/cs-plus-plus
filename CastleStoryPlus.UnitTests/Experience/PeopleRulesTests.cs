@@ -11,7 +11,7 @@ public class PeopleRulesTests
 	{
 		int[] points = new int[ProgressionRules.SlotCount];
 		points[ProgressionRules.Mining] = mining;
-		return new Person { Id = id, Name = name, Xp = xp, Points = points, Age = age, Task = task };
+		return new Person { Id = id, Name = name, Xp = xp, Points = points, Age = age, Task = task, Unit = name };
 	}
 
 	private static string Names(List<Person> people)

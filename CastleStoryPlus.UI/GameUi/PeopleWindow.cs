@@ -319,7 +319,7 @@ internal class CsPeopleWindow : MonoBehaviour
 			Nom nom = labor.GetComponent<Nom>();
 			_people.Add(new Person
 			{
-				Id = labor.GetInstanceID(),
+				Id = labor.InstanceId(),
 				Name = (nom != null) ? nom.GetNom() : labor.name,
 				Xp = (stats != null) ? stats.WorkXp + stats.CombatXp : 0,
 				Points = (stats != null) ? stats.Mastery : null,
