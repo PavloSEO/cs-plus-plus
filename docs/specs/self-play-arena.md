@@ -37,7 +37,7 @@ to verify), run at 20x for a fixed game time, three repetitions.
 | Decision | Parameter (config, host) | Now |
 |---|---|---|
 | Walk to a far stockpile, or build one near the work | `StorageBuildDistance`: when the nearest stockpile with room is farther than this from a busy work area, place and build a stockpile there (option "auto stockpiles", off by default) | not built; the player places stockpiles |
-| How far to use an ally's stockpile | `[Horde] SharedStorageRange` | 150 blocks |
+| How far to use an ally's stockpile | `[Horde] SharedStorageRange` | 300 blocks |
 | Distance vs priority vs mastery in task choice | weights of the assignment score ([worker-distribution](worker-distribution.md)) | vanilla greedy |
 | Retry after a failed goal | backoff seconds per failure kind | none |
 | Path search effort | search limit, heuristic weight | CSP defaults |
