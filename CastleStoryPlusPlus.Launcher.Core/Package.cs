@@ -9,8 +9,9 @@ public static class PackageLayout
 {
 	public const string PortDir = "CastleStoryPlusPlus-Unity6";
 	public const string PortExe = "CastleStoryPlus.exe";
-	public const string PluginDir = @"BepInEx\plugins\CastleStoryPlus";
-	public const string ShippedManifest = @"Installer\game-files.sha256";
+	// The same as @"BepInEx\plugins\CastleStoryPlus" on Windows; Path.Combine so the tests also run elsewhere.
+	public static readonly string PluginDir = Path.Combine("BepInEx", "plugins", "CastleStoryPlus");
+	public static readonly string ShippedManifest = Path.Combine("Installer", "game-files.sha256");
 	public const string RecordName = "launcher-install.json";
 
 	// Top-level entries of an installed port that are not part of the package (made by running it or by an install).

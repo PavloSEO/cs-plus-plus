@@ -107,7 +107,9 @@ public class InstallerTests
 		Assert.That(PackageLayout.Fingerprint(a), Is.Not.EqualTo(PackageLayout.Fingerprint(d)));
 	}
 
+	// Only Windows refuses to move a folder with an open file in it.
 	[Test]
+	[Platform("Win")]
 	public void AFolderHeldOpenFailsTheSwapAndTheInstalledVersionStays()
 	{
 		using var box = new Sandbox();

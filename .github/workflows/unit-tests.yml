@@ -1,4 +1,5 @@
-# Runs the unit tests of the mod's pure logic (CastleStoryPlus.UnitTests) on every pull request and every push to main.
+# Runs the unit tests of the mod's pure logic (CastleStoryPlus.UnitTests) and of the launcher's core
+# (CastleStoryPlusPlus.Launcher.Tests; its Windows-only test is skipped here) on every pull request and every push to main.
 # They need no game: the logic they test is compiled straight from the Logic folders (docs/Testing.md).
 # Not a required check (yet): a failing run shows on the pull request, branch protection does not wait for it.
 name: Unit tests
@@ -20,3 +21,4 @@ jobs:
             8.0.x
             10.0.x
       - run: dotnet test CastleStoryPlus.UnitTests --nologo
+      - run: dotnet test CastleStoryPlusPlus.Launcher.Tests --nologo

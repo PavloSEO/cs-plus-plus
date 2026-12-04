@@ -5,6 +5,7 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 
 ## Unreleased
 
+- [CHANGE] **The launcher's tests run on Linux and macOS too, and in CI:** the test sandbox wrote paths with `\`, so on other systems a release zip packed itself. The launcher keeps the same paths on Windows. The one test of a Windows-only rule (a folder with an open file cannot be moved) runs only there.
 - [FIX] **The one-line installer finds pre-releases:** run without a version, `install.ps1` took GitHub's latest release, which skips pre-releases and was still a SpiderHead Addon release. It now takes the newest release that has the edition's package.
 
 ## Castle Story++ 0.3.0-rc1 — 2026-12-04
