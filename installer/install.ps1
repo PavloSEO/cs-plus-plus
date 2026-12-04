@@ -32,7 +32,7 @@ $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$Repo = "PavloSEO/castle-story-plus-plus"
+$Repo = "PavloSEO/cs-plus-plus"
 # The repository's name before the rename. Castle Story++ before 0.3 (SpiderHead Addon) downloads this script from the new tag and
 # uses it only when it holds this name in quotes (its check for "an installer of this repository"); keep the literal.
 $LegacyRepo = "PavloSEO/spiderhead-addon"

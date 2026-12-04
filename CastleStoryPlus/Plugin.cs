@@ -20,7 +20,7 @@ public class Plugin : BaseUnityPlugin
 	public const string Name = "Castle Story++";
 #endif
 
-	public const string Version = "0.2.0";
+	public const string Version = "0.3.0";
 
 	// The Castle Story Plus release this fork is based on.
 	public const string BaseVersion = "0.11.2";

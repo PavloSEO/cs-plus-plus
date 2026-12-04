@@ -1,9 +1,9 @@
 <p align="center"><img src="CastleStoryPlus/Assets/logo.png" alt="Castle Story++" width="480"></p>
 
 <p align="center">
-  <a href="https://github.com/PavloSEO/castle-story-plus-plus/releases/latest">Download</a> ·
+  <a href="https://github.com/PavloSEO/cs-plus-plus/releases">Download</a> ·
   <a href="installer/README-Addon.md">Install</a> ·
-  <a href="https://github.com/PavloSEO/castle-story-plus-plus/issues">Report a bug</a>
+  <a href="https://github.com/PavloSEO/cs-plus-plus/issues">Report a bug</a>
 </p>
 
 **Castle Story++** is a fork of [Castle Story Plus](https://github.com/Tricky12321/CastleStoryPlus) by Tricky12321
@@ -47,7 +47,7 @@ The treasure guardians (Spirestalker, Cindermane, Boulderback and Ironhorn) have
 
 ## Install
 
-Castle Story++ runs on the Unity 6 port: Castle Story on a current Unity, made from your own Castle Story install the first time it starts (you must own the game on Steam; nothing of the game is in the packages). Download `CastleStoryPlusPlusLauncher.exe` from the [latest release](https://github.com/PavloSEO/castle-story-plus-plus/releases/latest) and run it once: it finds Castle Story in Steam, installs the addon and keeps it updated (see [Installation](docs/Installation.md)). Or take the package `CastleStoryPlusPlus-<version>-windows.zip`, unpack it and double-click `Install CastleStoryPlusPlus.bat`. Steam's Play still starts the original game.
+Castle Story++ runs on the Unity 6 port: Castle Story on a current Unity, made from your own Castle Story install the first time it starts (you must own the game on Steam; nothing of the game is in the packages). Download `CastleStoryPlusPlusLauncher.exe` from the [releases page](https://github.com/PavloSEO/cs-plus-plus/releases) and run it once: it finds Castle Story in Steam, installs the addon and keeps it updated (see [Installation](docs/Installation.md)). Or take the package `CastleStoryPlusPlus-<version>-windows.zip`, unpack it and double-click `Install CastleStoryPlusPlus.bat`. Steam's Play still starts the original game.
 
 > The launcher is not code-signed, so Windows SmartScreen may show "Windows protected your PC" the first time you run it: choose "More info", then "Run anyway". Every release lists the SHA-256 of each file in `SHA256SUMS`.
 

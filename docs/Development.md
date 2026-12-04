@@ -39,7 +39,7 @@ Finding what is slow or what fills memory: see [Performance](Performance.md) and
 
 1. Bump `Version` in `CastleStoryPlus/Plugin.cs`, update [`CHANGELOG.md`](../CHANGELOG.md) and commit.
 2. Make the package with `tools/package-windows.ps1 -Base <unpacked Castle Story Plus release>` (after `tools/build-windows.ps1`): `dist/CastleStoryPlusPlus-v<version>-windows.zip` (the Essentials package is `dist/CastleStoryPlusPlus-Essentials-v<version>-windows.zip`).
-3. Run `tools/release.sh` (git bash on the PC; `gh` logged in). It publishes Castle Story++ Launcher (`dotnet publish CastleStoryPlusPlus.Launcher`, one self-contained file, version = `Plugin.Version`), copies the game manifest, writes `SHA256SUMS` over every asset and tags `v<version>`. It creates the release in `PavloSEO/castle-story-plus-plus` with the GitHub CLI. The release gets:
+3. Run `tools/release.sh` (git bash on the PC; `gh` logged in). It publishes Castle Story++ Launcher (`dotnet publish CastleStoryPlusPlus.Launcher`, one self-contained file, version = `Plugin.Version`), copies the game manifest, writes `SHA256SUMS` over every asset and tags `v<version>`. It creates the release in `PavloSEO/cs-plus-plus` with the GitHub CLI. The release gets:
    - `CastleStoryPlusPlus-v<version>-windows.zip` (and the Essentials zip, when made): the asset the launcher and the in-game update look for;
    - `CastleStoryPlusPlusLauncher.exe`, `game-files-windows.sha256` (read by the launcher before it downloads anything) and `SHA256SUMS`;
    - the notes: the version's changes first (the launcher shows them as "What's new"), then the install instructions from `tools/release-notes.md`.

@@ -16,7 +16,7 @@ public interface IReleaseSource
 
 public sealed class GitHubReleaseSource : IReleaseSource, IDisposable
 {
-	public const string Repo = "PavloSEO/castle-story-plus-plus";
+	public const string Repo = "PavloSEO/cs-plus-plus";
 
 	private readonly HttpClient _http = new HttpClient { Timeout = TimeSpan.FromMinutes(30) };
 
