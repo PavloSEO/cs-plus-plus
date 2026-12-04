@@ -3,6 +3,11 @@
 All changes compared to the original Castle Story game. Every entry has one tag:
 `[ADD]` new feature, `[CHANGE]` changed behaviour, `[FIX]` bug fix, `[REMOVE]` removed feature.
 
+## Unreleased
+
+- [ADD] **Smart work sharing:** a resource the team has none of goes up 2 priority steps, one under 10 in stock 1 step (0, never, stays never), so a small base gets a bit of everything going instead of digging one resource while another is at zero. In a large team free workers prefer the tasks of the profession they have mastered (none up to 6 workers, one priority step for a Grandmaster from 20). `[Workers] ScarcityBoost`, `Specialists` and their numbers.
+- [FIX] **Team stock counts warehouses and large stockpiles:** the stock limits of workshops (and now the shortage check) counted pallets and racks only.
+
 ## Castle Story++ 0.3.0-rc2 — 2026-12-04
 
 - [ADD] **MCP tool `ui_sweep`:** runs the UI sweep on a test player (its API port is required, 27860 is refused) and answers the report. The sweep now skips the buttons after a press that opened a dialog, since a press would land in it.
