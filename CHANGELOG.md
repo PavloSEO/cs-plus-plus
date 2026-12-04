@@ -3,6 +3,10 @@
 All changes compared to the original Castle Story game. Every entry has one tag:
 `[ADD]` new feature, `[CHANGE]` changed behaviour, `[FIX]` bug fix, `[REMOVE]` removed feature.
 
+## Unreleased
+
+- [FIX] **Launcher downloads from a mirror first:** the package and the launcher update come from spiderhead.dev, with GitHub as the fallback. Some providers slow GitHub's file host to a few KB/s, which made the 50 MB package take many minutes. Every file is still checked against the release's SHA256SUMS on GitHub.
+
 ## Castle Story++ 0.3.0-rc2 — 2026-12-04
 
 - [ADD] **MCP tool `ui_sweep`:** runs the UI sweep on a test player (its API port is required, 27860 is refused) and answers the report. The sweep now skips the buttons after a press that opened a dialog, since a press would land in it.

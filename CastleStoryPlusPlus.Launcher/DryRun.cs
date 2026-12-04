@@ -21,7 +21,7 @@ internal static class DryRun
 		Say("addon folder (would be): " + target + (Directory.Exists(target) ? " (exists)" : ""));
 		bool pre = ReleaseChannel.IncludePrerelease(Paths.OwnInformationalVersion, false, options.Pre);
 		using var source = new GitHubReleaseSource(Paths.OwnVersion.ToString());
-		var service = new UpdateService(source, _ => false);
+		var service = new UpdateService(new MirroredReleaseSource(source), _ => false);
 		CheckResult check = await service.CheckAsync(target, PackageLayout.InstalledEdition(target), pre, CancellationToken.None);
 		Say("releases on GitHub: " + check.Releases.Count);
 		if (check.Latest == null)
@@ -38,6 +38,7 @@ internal static class DryRun
 			Say("game against " + check.Latest.Release.Tag + ": " + (problems is { Count: > 0 } ? "does not fit (" + problems.Count + " files differ, first: " + problems[0] + ")" : "fits"));
 		}
 		(AddonRelease Release, ReleaseAsset Asset)? pick = ReleaseSelector.PickLauncher(check.Releases, pre);
+		Say("mirror of the package: " + (MirrorRules.MirrorUrl(check.Latest.Package.Url) ?? "none"));
 		Say("launcher asset: " + (pick == null ? "none in any release" : pick.Value.Asset.Name + " in " + pick.Value.Release.Tag));
 		Say("dry run: nothing was installed or changed");
 		return 0;
