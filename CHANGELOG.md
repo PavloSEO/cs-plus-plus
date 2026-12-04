@@ -5,6 +5,7 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 
 ## Unreleased
 
+- [CHANGE] **Starter blueprint library, step 1:** the masonry rules the generated towers and walls will be laid by, with their tests: square and round towers (the round wall closed side to side), walls, merlons, laying in 1x2 bricks with staggered joints, and the bill of blocks. Nothing in the game uses them yet (`docs/specs/blueprint-library.md`).
 - [CHANGE] **HaulMore, step 1:** a spec (`docs/specs/haul-more.md`: a Master hauler carries 2 blocks per trip, a Grandmaster 3, bag resources unchanged) and its pure rule with tests. Nothing in the game uses it yet.
 - [CHANGE] **Temple and houses, step 1 (#12):** the pure rules of both buildings with their tests: prayer energy with diminishing returns (12, 21.6, 29.3, 35.4 energy a minute for 1-4 prayers), whole units with the fraction carried, the population cap gate, temple slots, and the housed share and work speed factor (+10% when everyone is housed). Nothing in the game uses them yet.
 - [CHANGE] **The MCP server can play a whole game:** 19 more tools (saves and loading, pause, workshops and their queues, demolition, hiring, committing and deleting projects, removing blueprints, raids, reach, clicks on the interface) and `game_overview`, the state of the base in one call.
