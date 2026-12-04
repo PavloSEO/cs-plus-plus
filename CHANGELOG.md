@@ -6,6 +6,7 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 ## Unreleased
 
 - [CHANGE] **A real Castle Story++ icon for the launcher:** a gold castle on a floating island with a "++" badge, drawn separately for 16, 24-32 and 48-256 px. The desktop and Start menu shortcuts and the Apps & features entry now show it too, instead of the game's icon. Sources in `art/launcher-icon/`.
+- [FIX] **The Linux installer looks in Castle Story++ releases:** `install.sh` still read the upstream repo and its `releases/latest`. It now reads this repo, takes the newest release (pre-releases too) that has a Linux package of the edition, under the Castle Story++ name first and the older names after, and says plainly when there is no Linux package yet. A first install no longer prints a "No such file" line.
 - [FIX] **The one-line installer finds pre-releases:** run without a version, `install.ps1` took GitHub's latest release, which skips pre-releases and was still a SpiderHead Addon release. It now takes the newest release that has the edition's package.
 
 ## Castle Story++ 0.3.0-rc1 — 2026-12-04
