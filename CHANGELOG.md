@@ -5,6 +5,7 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 
 ## Unreleased
 
+- [FIX] **The co-op smoke test closes the intro on every player (#8):** in multiplayer the intro ("I'M READY!") shows some seconds after the level, so the check right after loading found no dialog and went on; the dialog covered the screenshots and could keep the first wave waiting. The tool now waits up to 60 s for each player's intro, presses it, and watches all players together until none is open. A new `intro` check fails a cell where a dialog is still open after the soak.
 - [CHANGE] **Co-op for 5-8 players, step 1 (#11):** the rule that picks a fifth to eighth faction colour from a list, each plainly different (delta E 25 or more) from the mode's colours, the enemy's and each other, with its tests; and tests that 8 players stay under the horde's strength ceiling. The game does not add the colours yet (`docs/specs/more-players.md`).
 - [CHANGE] **Version handshake, step 1 (#4):** which release reads which mod message, as a tested rule: 0.2 players have no handler for messages 217-220, and a player who never said its version is taken for 0.2. The host does not use it yet (`docs/specs/version-handshake.md`).
 - [CHANGE] **Starter blueprint library, step 1:** the masonry rules the generated towers and walls will be laid by, with their tests: square and round towers (the round wall closed side to side), walls, merlons, laying in 1x2 bricks with staggered joints, and the bill of blocks. Nothing in the game uses them yet (`docs/specs/blueprint-library.md`).
