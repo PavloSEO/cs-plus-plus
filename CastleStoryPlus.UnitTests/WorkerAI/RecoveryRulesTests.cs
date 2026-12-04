@@ -166,4 +166,46 @@ public class RecoveryRulesTests
 	{
 		Assert.That(RecoveryRules.OrphanedWait(waiting, hasTask, idle, seconds), Is.EqualTo(handBack));
 	}
+
+	[Test]
+	public void AStoppedBehaviourIsRestartedAtOnceThenAfterLongerWaits()
+	{
+		Assert.That(RecoveryRules.ReviveNow(0, float.MaxValue), Is.True, "the first time: at once");
+		Assert.That(RecoveryRules.ReviveNow(1, 1f), Is.False, "the error came back: not every second");
+		Assert.That(RecoveryRules.ReviveNow(1, 5f), Is.True);
+		Assert.That(RecoveryRules.ReviveNow(2, 10f), Is.False);
+		Assert.That(RecoveryRules.ReviveNow(2, 30f), Is.True);
+		Assert.That(RecoveryRules.ReviveNow(9, 59f), Is.False);
+		Assert.That(RecoveryRules.ReviveNow(9, 60f), Is.True);
+	}
+
+	[Test]
+	public void OldRestartsNoLongerCount()
+	{
+		Assert.That(RecoveryRules.RevivalsCounted(3, 100f), Is.EqualTo(3));
+		Assert.That(RecoveryRules.RevivalsCounted(3, RecoveryRules.ReviveForgetSeconds + 1f), Is.EqualTo(0));
+	}
+
+	[Test]
+	public void AnErrorIsSummedUpByWhatItWasAndTheModsFirstFrame()
+	{
+		// The error that froze five idle workers at once (a destroyed item in the idle cleanup's sort).
+		string text = "System.InvalidOperationException: Failed to compare two elements in the array. ---> System.NullReferenceException: Object reference not set to an instance of an object.\n"
+			+ "  at UnityEngine.GameObject.get_transform () [0x00006] in <13288fb0f60a48f09e4b163cc8574a47>:0 \n"
+			+ "  at CastleStoryPlus.WorkerAI.AutoCleanup+<>c.<.cctor>b__43_0 (UnityEngine.GameObject a, UnityEngine.GameObject b) [0x00000] in <30dafbd737a7442d8b1d2ad4b818a6e2>:0 \n"
+			+ "  at CastleStoryPlus.WorkerAI.AutoCleanup.TryPlan (Brix.Game.AI.Labor labor) [0x000a4] in <30dafbd737a7442d8b1d2ad4b818a6e2>:0 \n";
+		string summary = RecoveryRules.ErrorSummary(text);
+		Assert.That(summary, Does.StartWith("System.InvalidOperationException: Failed to compare"));
+		Assert.That(summary, Does.EndWith(" at CastleStoryPlus.WorkerAI.AutoCleanup+<>c.<.cctor>b__43_0"));
+		Assert.That(summary.Length, Is.LessThan(240));
+	}
+
+	[Test]
+	public void AnErrorOutsideTheModIsSummedUpByItsTopFrame()
+	{
+		string text = "System.NullReferenceException: no\r\n  at Brix.Game.AI.Labor.Look () [0x00001] in <x>:0 \r\n  at Motus.Behavior.NodeRun.Run () [0x0003c] in <x>:0 ";
+		Assert.That(RecoveryRules.ErrorSummary(text), Is.EqualTo("System.NullReferenceException: no at Brix.Game.AI.Labor.Look"));
+		Assert.That(RecoveryRules.ErrorSummary("Boom"), Is.EqualTo("Boom"));
+		Assert.That(RecoveryRules.ErrorSummary(null), Is.EqualTo("unknown error"));
+	}
 }

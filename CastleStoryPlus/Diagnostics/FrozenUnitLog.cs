@@ -27,6 +27,9 @@ namespace CastleStoryPlus.Diagnostics;
 // when such a bricktron is fine again. With [Debug] FrozenUnitStallLog (default off) the host also writes, as
 // information, a bricktron with no task, no order and no movement for FrozenUnitRules.StallSeconds that is not in the
 // idle group, holding its position, held, fighting or sitting (a worker in a task with nothing to do stands so too).
+// Always, the host writes a bricktron that stands so for FrozenUnitRules.LongIdleSeconds in any group (LongIdle, once
+// per time it stands: a worker frozen in the idle group had no line anywhere), and one whose behaviour the game
+// switched off after an error (BehaviourStopped).
 // The line holds a compact state dump: name, net id, team, the active flags, the parent path, its task group (and
 // whether it is gone), autonomy, activity, current and pending task with where the order came from, position, the
 // legs, and what holds it. The host also logs a player's command that puts a bricktron on a task that is already
@@ -85,6 +88,7 @@ internal sealed class FrozenUnitLog : MonoBehaviour
 		GameSession.OnLeave(() =>
 		{
 			Episodes.Clear();
+			LastStorage.Clear();
 			LastLines.Clear();
 			Asker = null;
 		});
@@ -149,6 +153,7 @@ internal sealed class FrozenUnitLog : MonoBehaviour
 		foreach (Labor labor in Gone)
 		{
 			Episodes.Remove(labor);
+			LastStorage.Remove(labor);
 		}
 		Labors.Clear();
 		PruneLines();
@@ -222,12 +227,16 @@ internal sealed class FrozenUnitLog : MonoBehaviour
 			Dead = legs != null && legs.IsDead,
 			Players = true,
 			ActiveInHierarchy = active,
+			BehaviourOff = host && BricktronRecovery.BehaviourStopped(labor),
+			Host = host,
+			Worker = host && BricktronRecovery.Eligible(labor),
+			HoldsStance = autonomyId == AutonomyStatus.Ids.holdingPosition,
 			UnderPool = underPool,
 			UnderReleased = underReleased,
 			HasGroup = hasGroup,
 			InOwnHolder = inOwnHolder,
 			WatchStall = watchStall,
-			HasWork = stallFacts && (labor.CurrentTask != null || labor.PendingTask != null || labor.InstructionQueue.Count > 0),
+			HasWork = host && (labor.CurrentTask != null || labor.PendingTask != null || labor.InstructionQueue.Count > 0),
 			InIdleGroup = group is IdleProject,
 			HoldsPosition = autonomyId == AutonomyStatus.Ids.holdingPosition || autonomyId == AutonomyStatus.Ids.waitForOrder || autonomyId == AutonomyStatus.Ids.waitForOrderDefensive,
 			Held = stallFacts && (HoldAfterOrder.IsHeld(labor) || PlayerOrdersFirst.HasPlayerOrder(labor) || AssignNowWatching(labor)),
@@ -296,11 +305,32 @@ internal sealed class FrozenUnitLog : MonoBehaviour
 			.Append(" | legs ").Append((legs != null) ? (legs.state + (legs.IsDead ? " dead" : string.Empty)) : "-");
 		if (host)
 		{
+			Profession profession = (labor.Occupation != null) ? labor.Occupation.GetProfession() : null;
+			text.Append(" | job ").Append((profession != null) ? profession.GetType().Name : "-")
+				.Append(" | behaviour ").Append(labor.enabled ? "on" : (labor.ErrorHappened ? "STOPPED by an error" : "off"))
+				.Append(" | carries ").Append((labor.recepteur == null || labor.recepteur.IsEmpty()) ? "nothing" : "a load")
+				.Append(" | wait ").Append(labor.DelayBeforeAvailable.ToString("0.#"))
+				.Append(" | last storage ").Append(LastStorage.TryGetValue(labor, out string storage) ? storage : "-");
 			text.Append(" | held after order ").Append(HoldAfterOrder.IsHeld(labor))
 				.Append(" player order ").Append(PlayerOrdersFirst.HasPlayerOrder(labor))
 				.Append(" assign now ").Append(AssignNowWatching(labor));
 		}
 		return text.ToString();
+	}
+
+	// Host: the storage each bricktron's last search for a place to store found, and whose it is.
+	private static readonly Dictionary<Labor, string> LastStorage = new Dictionary<Labor, string>();
+
+	// Host: a search for storage with room ended (found: null for none).
+	internal static void NoteStorage(Labor labor, Brix.Game.Components.IGameComponent found)
+	{
+		if (!On || labor == null)
+		{
+			return;
+		}
+		GameObject go = (found != null) ? found.GameObject : null;
+		Faction owner = (found != null) ? found.faction : null;
+		LastStorage[labor] = (go == null) ? "none found" : go.name + ((owner == null || owner == labor.faction) ? " (own)" : " (of " + owner.name + ")");
 	}
 
 	// A short state of a bricktron: net id, team, group, task, position.
