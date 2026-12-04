@@ -10,23 +10,24 @@ internal sealed class MainForm : Form
 	private readonly GitHubReleaseSource _source = new GitHubReleaseSource(Paths.OwnVersion.ToString());
 	private readonly UpdateService _service;
 
+	private readonly HeaderBar _header = new HeaderBar { Dock = DockStyle.Top, Height = 84 };
 	private readonly Label _installed = Value();
 	private readonly Label _latest = Value();
 	private readonly Label _game = Value();
 	private readonly Label _folder = Value();
-	private readonly Label _status = new Label { AutoSize = false, Dock = DockStyle.Fill, Font = new Font("Segoe UI", 10f) };
-	private readonly ProgressBar _progress = new ProgressBar { Dock = DockStyle.Fill, Minimum = 0, Maximum = 1000 };
-	private readonly Button _play = new Button { Text = "Play", Font = new Font("Segoe UI", 12f, FontStyle.Bold) };
-	private readonly Button _update = new Button { Text = "Install" };
-	private readonly Button _check = new Button { Text = "Check for updates" };
-	private readonly Button _gameFolder = new Button { Text = "Game folder..." };
-	private readonly Button _uninstall = new Button { Text = "Uninstall" };
-	private readonly Button _logs = new Button { Text = "Open logs" };
-	private readonly Label _notesHeader = new Label { AutoSize = false, Font = new Font("Segoe UI", 10f, FontStyle.Bold) };
-	private readonly TextBox _notes = new TextBox { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, BackColor = SystemColors.Window, BorderStyle = BorderStyle.FixedSingle };
+	private readonly Label _status = new Label { AutoSize = false, Dock = DockStyle.Fill, Font = new Font(Theme.FontName, 10f), ForeColor = Theme.Text };
+	private readonly GoldProgress _progress = new GoldProgress { Dock = DockStyle.Fill, Margin = new Padding(0, 4, 0, 4) };
+	private readonly ThemedButton _play = new ThemedButton { Text = "PLAY", Kind = ButtonKind.Primary, Font = new Font(Theme.FontName, 18f, FontStyle.Bold), Dock = DockStyle.Fill };
+	private readonly ThemedButton _update = new ThemedButton { Text = "Install", Kind = ButtonKind.Outline, Font = new Font(Theme.FontName, 11f, FontStyle.Bold), Dock = DockStyle.Top, Height = 46 };
+	private readonly ThemedButton _check = Small("Check for updates");
+	private readonly ThemedButton _gameFolder = Small("Game folder...");
+	private readonly ThemedButton _uninstall = Small("Uninstall", ButtonKind.Danger);
+	private readonly ThemedButton _logs = Small("Open logs");
+	private readonly Label _notesHeader = new Label { AutoSize = false, Dock = DockStyle.Top, Height = 32, TextAlign = ContentAlignment.MiddleLeft, Font = new Font(Theme.FontName, 13f, FontStyle.Bold), ForeColor = Theme.Gold };
+	private readonly TextBox _notes = new TextBox { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, BackColor = Theme.Panel, ForeColor = Theme.Text, BorderStyle = BorderStyle.None, Dock = DockStyle.Fill, Font = new Font(Theme.FontName, 10f), TabStop = false };
 	private string? _updatedPanel;
 	private string _updatedNotes = "";
-	private readonly CheckBox _pre = new CheckBox { Text = "Pre-release channel", AutoSize = true };
+	private readonly CheckBox _pre = new CheckBox { Text = "Include pre-releases", AutoSize = true, FlatStyle = FlatStyle.Flat, ForeColor = Theme.Muted, Cursor = Cursors.Hand, Margin = new Padding(2, 6, 0, 0) };
 
 	private string? _gameDir;
 	private string _installDir = "";
@@ -41,16 +42,34 @@ internal sealed class MainForm : Form
 		_options = options;
 		_state = LauncherState.Load(Paths.StateFile);
 		_service = new UpdateService(_source, ProcessWatch.IsRunningFrom);
-		_pre.Checked = _state.PreRelease || options.Pre;
+		// A pre-release launcher (0.3.0-rc1) takes pre-releases by default, so it never installs an older stable release.
+		_pre.Checked = ReleaseChannel.IncludePrerelease(Paths.OwnInformationalVersion, _state.PreRelease, options.Pre);
 
 		Text = Branding.LauncherName + " " + Paths.OwnVersion.ToString(3);
-		Font = new Font("Segoe UI", 9.5f);
+		Font = new Font(Theme.FontName, 9.5f);
+		BackColor = Theme.Background;
+		ForeColor = Theme.Text;
+		AutoScaleMode = AutoScaleMode.Dpi;
+		AutoScaleDimensions = new SizeF(96f, 96f);
 		StartPosition = FormStartPosition.CenterScreen;
-		FormBorderStyle = FormBorderStyle.FixedSingle;
-		MaximizeBox = false;
-		ClientSize = new Size(560, 540);
+		ClientSize = new Size(1040, 680);
+		MinimumSize = SizeFromClientSize(new Size(860, 640));
+		using (Stream? icon = typeof(MainForm).Assembly.GetManifestResourceStream("app.ico"))
+		{
+			if (icon != null)
+			{
+				Icon = new Icon(icon);
+			}
+		}
+		_header.VersionText = "v" + Paths.OwnInformationalVersion.Split('+')[0];
+		_header.Tagline = "Keeps Castle Story++ installed and up to date. Steam's Play still starts the original game.";
 		BuildLayout();
+		Theme.DarkScrollBars(_notes);
 
+		if (options.Screenshot != null)
+		{
+			return;
+		}
 		_play.Click += (_, _) => Play();
 		_update.Click += async (_, _) => await InstallOrCancelAsync();
 		_check.Click += async (_, _) => await RefreshAsync(true);
@@ -69,43 +88,92 @@ internal sealed class MainForm : Form
 
 	private static Label Value()
 	{
-		return new Label { AutoSize = false, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, AutoEllipsis = true };
+		return new Label { AutoSize = false, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, AutoEllipsis = true, ForeColor = Theme.Text };
 	}
 
+	private static ThemedButton Small(string text, ButtonKind kind = ButtonKind.Quiet)
+	{
+		return new ThemedButton { Text = text, Kind = kind, Dock = DockStyle.Fill, Font = new Font(Theme.FontName, 9.5f) };
+	}
+
+	// Left: what is installed, the status, PLAY and the smaller actions. Right: What's new.
 	private void BuildLayout()
 	{
-		var title = new Label { Text = Branding.LauncherName, Font = new Font("Segoe UI", 16f, FontStyle.Bold), AutoSize = true, Location = new Point(16, 12) };
-		var subtitle = new Label { Text = "Castle Story with " + Branding.ProductName + ", kept up to date. Steam's Play still starts the original game.", AutoSize = true, ForeColor = SystemColors.GrayText, Location = new Point(18, 46) };
-		TableLayoutPanel table = NewTable();
-		table.Location = new Point(16, 76);
-		table.Size = new Size(528, 100);
-		AddRow(table, 0, "Addon installed", _installed);
-		AddRow(table, 1, "Latest release", _latest);
-		AddRow(table, 2, "Castle Story", _game);
-		AddRow(table, 3, "Addon folder", _folder);
+		SuspendLayout();
+		var body = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, Padding = new Padding(22, 20, 22, 20), BackColor = Theme.Background };
+		body.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 400));
+		body.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+		body.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
-		_status.Location = new Point(16, 184);
-		_status.Size = new Size(528, 50);
-		_progress.Location = new Point(16, 238);
-		_progress.Size = new Size(528, 12);
+		var left = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, BackColor = Theme.Background, Margin = new Padding(0) };
+		left.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+		left.RowStyles.Add(new RowStyle(SizeType.Absolute, 140));
+		left.RowStyles.Add(new RowStyle(SizeType.Absolute, 96));
+		left.RowStyles.Add(new RowStyle(SizeType.Absolute, 22));
+		left.RowStyles.Add(new RowStyle(SizeType.Absolute, 74));
+		left.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+		left.RowStyles.Add(new RowStyle(SizeType.Absolute, 92));
+		left.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+		left.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
-		_play.SetBounds(16, 262, 150, 44);
-		_update.SetBounds(176, 262, 170, 44);
-		_check.SetBounds(356, 262, 188, 44);
-		_gameFolder.SetBounds(16, 316, 120, 30);
-		_logs.SetBounds(144, 316, 100, 30);
-		_uninstall.SetBounds(252, 316, 100, 30);
-		_pre.Location = new Point(392, 321);
-		_notesHeader.SetBounds(16, 362, 528, 22);
-		_notes.SetBounds(16, 386, 528, 140);
+		TableLayoutPanel info = NewTable();
+		AddRow(info, 0, "Addon installed", _installed);
+		AddRow(info, 1, "Latest release", _latest);
+		AddRow(info, 2, "Castle Story", _game);
+		AddRow(info, 3, "Addon folder", _folder);
+		left.Controls.Add(Card(info), 0, 0);
 
-		Controls.AddRange(new Control[] { title, subtitle, table, _status, _progress, _play, _update, _check, _gameFolder, _logs, _uninstall, _pre, _notesHeader, _notes });
+		left.Controls.Add(Card(_status), 0, 1);
+		left.Controls.Add(_progress, 0, 2);
+
+		_play.Margin = new Padding(0, 0, 0, 10);
+		left.Controls.Add(_play, 0, 3);
+		_update.Margin = new Padding(0, 0, 0, 10);
+		left.Controls.Add(_update, 0, 4);
+
+		var grid = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 2, BackColor = Theme.Background, Margin = new Padding(0) };
+		grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+		grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+		grid.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
+		grid.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
+		_check.Margin = new Padding(0, 0, 5, 5);
+		_gameFolder.Margin = new Padding(5, 0, 0, 5);
+		_logs.Margin = new Padding(0, 5, 5, 0);
+		_uninstall.Margin = new Padding(5, 5, 0, 0);
+		grid.Controls.Add(_check, 0, 0);
+		grid.Controls.Add(_gameFolder, 1, 0);
+		grid.Controls.Add(_logs, 0, 1);
+		grid.Controls.Add(_uninstall, 1, 1);
+		left.Controls.Add(grid, 0, 5);
+		left.Controls.Add(_pre, 0, 6);
+
+		var notesBox = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Panel, Padding = new Padding(4, 8, 0, 0) };
+		notesBox.Controls.Add(_notes);
+		var divider = new Panel { Dock = DockStyle.Top, Height = 1, BackColor = Theme.Border };
+		var right = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Panel, Padding = new Padding(22, 16, 18, 16), Margin = new Padding(22, 0, 0, 0) };
+		right.Controls.Add(notesBox);
+		right.Controls.Add(divider);
+		right.Controls.Add(_notesHeader);
+
+		body.Controls.Add(left, 0, 0);
+		body.Controls.Add(right, 1, 0);
+		Controls.Add(body);
+		Controls.Add(_header);
+		ResumeLayout(true);
+	}
+
+	private static Panel Card(Control content)
+	{
+		content.Dock = DockStyle.Fill;
+		var card = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Panel, Padding = new Padding(16, 10, 16, 10), Margin = new Padding(0, 0, 0, 10) };
+		card.Controls.Add(content);
+		return card;
 	}
 
 	private static TableLayoutPanel NewTable()
 	{
-		var table = new TableLayoutPanel { ColumnCount = 2, RowCount = 4 };
-		table.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 120));
+		var table = new TableLayoutPanel { ColumnCount = 2, RowCount = 4, BackColor = Theme.Panel };
+		table.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 118));
 		table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
 		for (int i = 0; i < 4; i++)
 		{
@@ -116,8 +184,51 @@ internal sealed class MainForm : Form
 
 	private static void AddRow(TableLayoutPanel table, int row, string caption, Label value)
 	{
-		table.Controls.Add(new Label { Text = caption, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, ForeColor = SystemColors.GrayText }, 0, row);
+		table.Controls.Add(new Label { Text = caption, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, ForeColor = Theme.Muted }, 0, row);
 		table.Controls.Add(value, 1, row);
+	}
+
+	// --screenshot: the window with made-up data, no network and no files read, for the pictures of the release.
+	internal void ShowSample(bool update)
+	{
+		const string folder = @"D:\SteamLibrary\steamapps\common\Castle Story\CastleStoryPlusPlus";
+		_installDir = folder;
+		_installed.Text = update ? "v0.2.0" : "v0.3.0-rc1";
+		_latest.Text = "v0.3.0-rc1 (pre-release)";
+		_game.Text = @"D:\SteamLibrary\steamapps\common\Castle Story  (compatible)";
+		_folder.Text = folder;
+		_pre.Checked = true;
+		const string body = "## Added\r\n* **Horde** sync for multiplayer games\r\n* **Furnace fuel choice:** coal only, crystal only or auto\r\n* A new launcher with release notes\r\n\r\n## Fixed\r\n* Crash when leaving a long multiplayer game\r\n* Overhead icons while a second game loads\r\n* The launcher offers the final release to a pre-release install";
+		var release = new AddonRelease("v0.3.0-rc1", new Version(0, 3, 0), false, true, "", new List<ReleaseAsset>(), body);
+		if (update)
+		{
+			ShowStatus("An update is ready: v0.3.0-rc1 (you have v0.2.0). It fits the game Steam has now.");
+			_notesHeader.Text = "What's new since v0.2.0";
+			_update.Text = "Update to v0.3.0-rc1";
+		}
+		else
+		{
+			ShowStatus("Up to date, v0.3.0-rc1.");
+			_notesHeader.Text = "Release notes of v0.3.0-rc1";
+		}
+		_notes.Text = ReleaseNotes.Render(new[] { release });
+		_update.Visible = update;
+		_play.Enabled = true;
+		_uninstall.Enabled = true;
+	}
+
+	// The window as it looks, drawn off-screen at the given client size.
+	internal Bitmap Render(Size client)
+	{
+		ClientSize = client;
+		Opacity = 0;
+		ShowInTaskbar = false;
+		Show();
+		Application.DoEvents();
+		var bitmap = new Bitmap(Width, Height);
+		DrawToBitmap(bitmap, new Rectangle(0, 0, Width, Height));
+		Hide();
+		return bitmap;
 	}
 
 	private async Task StartAsync()
@@ -169,7 +280,7 @@ internal sealed class MainForm : Form
 	private void ShowStatus(string text, bool problem = false)
 	{
 		_status.Text = text;
-		_status.ForeColor = problem ? Color.Firebrick : SystemColors.ControlText;
+		_status.ForeColor = problem ? Theme.Problem : Theme.Text;
 		Log.Write("status: " + text);
 	}
 
@@ -198,7 +309,7 @@ internal sealed class MainForm : Form
 		_progress.Style = ProgressBarStyle.Blocks;
 		_progress.Value = (int)Math.Clamp(fraction * 1000, 0, 1000);
 		_status.Text = text + (fraction > 0 && fraction < 1 ? " (" + (int)(fraction * 100) + "%)" : "");
-		_status.ForeColor = SystemColors.ControlText;
+		_status.ForeColor = Theme.Text;
 	}
 
 	// The status lines and what the buttons offer, from the install on disk and the newest release.

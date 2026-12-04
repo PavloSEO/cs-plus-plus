@@ -13,13 +13,23 @@ internal static class Program
 	private static int Main(string[] args)
 	{
 		var options = Options.Parse(args);
-		if (options.DryRun == null)
+		if (options.DryRun == null && options.Screenshot == null)
 		{
 			// The launcher's folder before the rename to Castle Story++: its settings are carried over first.
 			LegacyMigration.MoveHome(Paths.LegacyHome, Paths.Home, text => Debug.WriteLine(text));
 		}
-		Log.FilePath = options.DryRun != null ? Path.Combine(options.DryRun, "launcher-dry-run.log") : Paths.LogFile;
+		Log.FilePath = options.DryRun != null ? Path.Combine(options.DryRun, "launcher-dry-run.log") : options.Screenshot != null ? Path.Combine(Path.GetTempPath(), "CastleStoryPlusPlusLauncher-screenshot.log") : Paths.LogFile;
 		Log.Write(Branding.LauncherName + " " + Paths.OwnVersion + " " + string.Join(" ", args));
+
+		if (options.Screenshot != null)
+		{
+			ApplicationConfiguration.Initialize();
+			using var form = new MainForm(options);
+			form.ShowSample(options.Sample == "update");
+			using Bitmap picture = form.Render(new Size(1100, 700));
+			picture.Save(options.Screenshot, System.Drawing.Imaging.ImageFormat.Png);
+			return 0;
+		}
 
 		if (options.DryRun != null)
 		{
@@ -105,6 +115,11 @@ internal sealed class Options
 
 	public bool Pre { get; private set; }
 
+	// --screenshot <file.png> [--sample ready|update]: renders the window with made-up data and exits (no network).
+	public string? Screenshot { get; private set; }
+
+	public string Sample { get; private set; } = "ready";
+
 	public bool Restart { get; private set; }
 
 	public int WaitPid { get; private set; }
@@ -130,6 +145,12 @@ internal sealed class Options
 					break;
 				case "--update":
 					options.Update = true;
+					break;
+				case "--screenshot":
+					options.Screenshot = i + 1 < args.Length ? args[++i] : "launcher.png";
+					break;
+				case "--sample":
+					options.Sample = i + 1 < args.Length ? args[++i] : "ready";
 					break;
 				case "--pre":
 					options.Pre = true;
