@@ -403,6 +403,7 @@ end
 			AddSection("GIANT BRICKTRON");
 			AddFloatStepper("Speed of everything it does", GiantBricktron.Speed, 0.5f, 1f, 5f, "x0.0");
 			AddFloatStepper("Health", GiantBricktron.Health, 0.5f, 1f, 5f, "x0.0");
+			AddFloatStepper("Size", GiantBricktron.Size, 0.05f, 1f, 1.6f, "x0.00");
 			if (GiantBricktron.UsesDarkCrystals)
 			{
 				AddIntStepper("Cost (dark crystals)", GiantBricktron.DarkCrystalCost, 5, 0, 500);
