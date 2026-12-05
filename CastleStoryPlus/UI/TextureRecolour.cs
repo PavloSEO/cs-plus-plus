@@ -33,13 +33,15 @@ internal static class TextureRecolour
 	}
 
 	// strength: how far each pixel goes towards the colour (1: all the way, 0.7: a tint that keeps some of the picture).
-	internal static Texture2D Recoloured(Texture source, Color colour, bool metalOnly, string label, float strength = 1f)
+	// hue: instead, each pixel takes the colour's hue and goes strength of the way to its saturation, its brightness
+	// kept: wood stays wood with its grain, in the colour (mixing brown with blue in RGB turns it grey).
+	internal static Texture2D Recoloured(Texture source, Color colour, bool metalOnly, string label, float strength = 1f, bool hue = false)
 	{
 		if (source == null)
 		{
 			return null;
 		}
-		string key = colour.r.ToString("0.000") + "," + colour.g.ToString("0.000") + "," + colour.b.ToString("0.000") + (metalOnly ? " metal" : " all") + (strength < 1f ? " " + strength.ToString("0.00") : string.Empty);
+		string key = colour.r.ToString("0.000") + "," + colour.g.ToString("0.000") + "," + colour.b.ToString("0.000") + (metalOnly ? " metal" : " all") + (strength < 1f ? " " + strength.ToString("0.00") : string.Empty) + (hue ? " hue" : string.Empty);
 		if (!Copies.TryGetValue(source, out Dictionary<string, Texture2D> copies))
 		{
 			copies = new Dictionary<string, Texture2D>();
@@ -70,6 +72,15 @@ internal static class TextureRecolour
 						{
 							continue;
 						}
+					}
+					if (hue)
+					{
+						Color.RGBToHSV(colour, out float toHue, out float toSaturation, out float unused);
+						Color.RGBToHSV(pixel, out float h, out float s, out float v);
+						Color tinted = Color.HSVToRGB(toHue, Mathf.Lerp(s, toSaturation, weight), v);
+						tinted.a = pixel.a;
+						pixels[i] = tinted;
+						continue;
 					}
 					float brightness = pixel.r * 0.3f + pixel.g * 0.59f + pixel.b * 0.11f;
 					Color target = new Color(Mathf.Clamp01(brightness * colour.r), Mathf.Clamp01(brightness * colour.g), Mathf.Clamp01(brightness * colour.b), pixel.a);

@@ -11,20 +11,17 @@ using UnityEngine;
 
 namespace CastleStoryPlus.Rendering;
 
-// Stockpiles, warehouses and weapon racks take a light tint of their owner's colour ([OwnerTint] Strength, half of the
-// way, the colour brightened: wood is dark), so with several players everyone sees whose storage is whose: a red player's pallet is reddish, a blue one's
-// bluish. Only the storage itself: the items on it keep their look. Every machine tints its own view, a few
-// storages a frame: a storage is looked at again when its owner's colour changes, or after a while (a warehouse is
-// built up part by part).
+// Stockpiles, warehouses and weapon racks take their owner's colour ([OwnerTint] Strength): the wood takes the
+// colour's hue and keeps its brightness and grain (a blend in RGB turned brown and blue grey), so with several players
+// everyone sees whose storage is whose: a red player's pallet is reddish, a blue one's bluish. Only the storage
+// itself: the items on it keep their look. Every machine tints its own view, a few storages a frame: a storage is
+// looked at again when its owner's colour changes, or after a while (a warehouse is built up part by part).
 [Feature(Features.OwnerTint, Features.OwnerTintInfo)]
 internal sealed class OwnerTint : MonoBehaviour
 {
 	private const int PerFrame = 8;
 
 	private const float RecheckSeconds = 20f;
-
-	// Wood is dark: the colour at its brightness alone came out muddy.
-	private const float Brighten = 1.7f;
 
 	private static ConfigEntry<float> _strength;
 
@@ -102,7 +99,7 @@ internal sealed class OwnerTint : MonoBehaviour
 		{
 			return;
 		}
-		Color colour = TeamTint.Deep(owner.FactionColor) * Brighten;
+		Color colour = TeamTint.Deep(owner.FactionColor);
 		if (Done.TryGetValue(go, out Tinted tinted) && tinted.Colour == colour && Time.time - tinted.At < RecheckSeconds)
 		{
 			return;
@@ -131,11 +128,11 @@ internal sealed class OwnerTint : MonoBehaviour
 				tinted.Renderers.Add(new KeyValuePair<Renderer, Material[]>(renderer, renderer.sharedMaterials));
 				index = tinted.Renderers.Count - 1;
 			}
-			TeamTint.Apply(renderer, tinted.Renderers[index].Value, colour, _strength.Value);
+			TeamTint.Apply(renderer, tinted.Renderers[index].Value, colour, _strength.Value, hue: true);
 		}
 		if (first && Logged++ < 6)
 		{
-			Plugin.Log.LogInfo("OwnerTint: " + go.name + " of " + owner.name + ": " + tinted.Renderers.Count + " renderer(s) tinted, " + skipped + " left alone" + (tinted.Renderers.Count > 0 ? ", picture " + (TeamTint.Copy(tinted.Renderers[0].Value.Length > 0 ? tinted.Renderers[0].Value[0] : null, colour, _strength.Value) != null ? "recoloured" : "not readable") : string.Empty));
+			Plugin.Log.LogInfo("OwnerTint: " + go.name + " of " + owner.name + ": " + tinted.Renderers.Count + " renderer(s) tinted, " + skipped + " left alone" + (tinted.Renderers.Count > 0 ? ", picture " + (TeamTint.Copy(tinted.Renderers[0].Value.Length > 0 ? tinted.Renderers[0].Value[0] : null, colour, _strength.Value, true) != null ? "recoloured" : "not readable") : string.Empty));
 		}
 		_renderers.Clear();
 		tinted.Renderers.RemoveAll((KeyValuePair<Renderer, Material[]> r) => r.Key == null);

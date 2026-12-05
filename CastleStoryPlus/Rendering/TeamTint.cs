@@ -20,7 +20,7 @@ internal static class TeamTint
 
 	// The material in the colour (colour already brightened as wanted), strength of the way; null if it has no
 	// readable picture.
-	internal static Material Copy(Material original, Color colour, float strength)
+	internal static Material Copy(Material original, Color colour, float strength, bool hue = false)
 	{
 		if (original == null)
 		{
@@ -32,13 +32,13 @@ internal static class TeamTint
 			Painted[original] = copies;
 		}
 		// The strength goes in the alpha of the key: one copy per colour and strength.
-		Color key = new Color(colour.r, colour.g, colour.b, strength);
+		Color key = new Color(colour.r, colour.g, colour.b, hue ? -strength : strength);
 		if (copies.TryGetValue(key, out Material made))
 		{
 			return made;
 		}
 		string property = TextureRecolour.TextureProperty(original);
-		Texture2D picture = (property != null) ? TextureRecolour.Recoloured(original.GetTexture(property), colour, false, "team", strength) : null;
+		Texture2D picture = (property != null) ? TextureRecolour.Recoloured(original.GetTexture(property), colour, false, "team", strength, hue) : null;
 		if (picture != null)
 		{
 			made = new Material(original)
@@ -52,12 +52,12 @@ internal static class TeamTint
 	}
 
 	// The renderer drawn with its own materials in the colour (originals: its materials before any tint).
-	internal static void Apply(Renderer renderer, Material[] originals, Color colour, float strength)
+	internal static void Apply(Renderer renderer, Material[] originals, Color colour, float strength, bool hue = false)
 	{
 		Material[] materials = new Material[originals.Length];
 		for (int i = 0; i < originals.Length; i++)
 		{
-			materials[i] = Copy(originals[i], colour, strength) ?? originals[i];
+			materials[i] = Copy(originals[i], colour, strength, hue) ?? originals[i];
 		}
 		renderer.sharedMaterials = materials;
 	}
