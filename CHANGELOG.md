@@ -7,6 +7,7 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 
 - [CHANGE] **Owner's banner instead of a tinted building (`OwnerTint`):** a storage or workshop keeps its own look and carries a small banner in its owner's colour on a corner (`[OwnerTint] Banner`); what lies on it (planks, rope, cloth, blocks) is never tinted. Tinting the wood is optional (`[OwnerTint] TintWood`, off).
 - [FIX] **Workers idle for a minute or two with work around:** a free worker without a task for `[StuckReset] IdleSeconds` (30) has its search for work restarted; once a minute the log says how many and the longest wait. A bricktron the player moved stays put 20 s instead of 60 (`[WorkerAI] MoveHoldSeconds`; a config of rc6 gets the new value once).
+- [FIX] **Giant bricktron with dark crystals in an ally's storage:** the window counted the shared storage but the upgrade took crystals only from the player's own pallets and racks, so it failed; it now takes them from every storage the team shares (pallets, large pallets, warehouses, racks).
 - [CHANGE] **Rain sounds like rain:** an 8-second stereo sound with a patter of drops instead of a 3-second hiss loop, a little quieter; `[Rain] Sound` turns it off.
 
 ## Castle Story++ 0.3.0-rc6 — 2026-12-05
