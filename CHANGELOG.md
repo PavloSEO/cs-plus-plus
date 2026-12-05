@@ -3,6 +3,12 @@
 All changes compared to the original Castle Story game. Every entry has one tag:
 `[ADD]` new feature, `[CHANGE]` changed behaviour, `[FIX]` bug fix, `[REMOVE]` removed feature.
 
+## Unreleased
+
+- [ADD] **Launcher: choice of the download source:** "Download from" under the buttons: Auto (the mirror first, GitHub when it fails; the default), Mirror only (spiderhead.dev) or GitHub only, for the package and for the launcher's own update, kept in the launcher's settings. Every file is still checked against GitHub's SHA256SUMS; only with "Mirror only", and only when GitHub does not answer in 15 s, the mirror's copies of the release list and of SHA256SUMS are used, and the status line says so. `tools/mirror-release.sh` now also copies the release list (`releases.json`, drafts left out).
+- [CHANGE] **Launcher: one click updates everything:** the gold button checks again, and when the launcher itself is outdated it replaces itself first, restarts and goes on with the package (before, the restarted launcher stopped and the game's "Update and restart" lost its update). After a failed check or install the button reads "Try again", and the error stays on screen instead of being replaced by the offer.
+- [CHANGE] **Launcher: smoother window:** a status card with a sign for each state (a turning ring while it works, a tick, an arrow for an update, an exclamation mark), words that slide in, a progress bar that glides with a light band over it, buttons whose hover fades, and the window fading in. A download shows "23.4 MB of 51.2 MB, 3.2 MB/s, 9 s left, from the mirror"; the launcher's own update shows its progress too.
+
 ## Castle Story++ 0.3.0-rc3 — 2026-12-04
 
 - [FIX] **Launcher downloads from a mirror first:** the package and the launcher update come from spiderhead.dev, with GitHub as the fallback. Some providers slow GitHub's file host to a few KB/s, which made the 50 MB package take many minutes. Every file is still checked against the release's SHA256SUMS on GitHub.

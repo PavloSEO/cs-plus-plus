@@ -25,7 +25,7 @@ internal static class Program
 		{
 			ApplicationConfiguration.Initialize();
 			using var form = new MainForm(options);
-			form.ShowSample(options.Sample == "update");
+			form.ShowSample(options.Sample);
 			using Bitmap picture = form.Render(new Size(1100, 700));
 			picture.Save(options.Screenshot, System.Drawing.Imaging.ImageFormat.Png);
 			return 0;
@@ -115,7 +115,7 @@ internal sealed class Options
 
 	public bool Pre { get; private set; }
 
-	// --screenshot <file.png> [--sample ready|update]: renders the window with made-up data and exits (no network).
+	// --screenshot <file.png> [--sample ready|update|downloading|error]: renders the window with made-up data and exits (no network).
 	public string? Screenshot { get; private set; }
 
 	public string Sample { get; private set; } = "ready";

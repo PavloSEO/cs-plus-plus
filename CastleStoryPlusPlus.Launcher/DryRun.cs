@@ -21,9 +21,12 @@ internal static class DryRun
 		Say("addon folder (would be): " + target + (Directory.Exists(target) ? " (exists)" : ""));
 		bool pre = ReleaseChannel.IncludePrerelease(Paths.OwnInformationalVersion, false, options.Pre);
 		using var source = new GitHubReleaseSource(Paths.OwnVersion.ToString());
-		var service = new UpdateService(new MirroredReleaseSource(source), _ => false);
+		UpdateSource mode = UpdateSources.Parse(LauncherState.Load(Paths.StateFile).Source);
+		Say("download source: " + UpdateSources.Label(mode));
+		var mirror = new MirroredReleaseSource(source, mode);
+		var service = new UpdateService(mirror, _ => false);
 		CheckResult check = await service.CheckAsync(target, PackageLayout.InstalledEdition(target), pre, CancellationToken.None);
-		Say("releases on GitHub: " + check.Releases.Count);
+		Say("releases" + (mirror.ListFromMirror ? " on the mirror (GitHub did not answer): " : " on GitHub: ") + check.Releases.Count);
 		if (check.Latest == null)
 		{
 			Say("no release has a CastleStoryPlusPlus-v*-windows.zip package");
