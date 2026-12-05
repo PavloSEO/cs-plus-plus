@@ -728,7 +728,7 @@ internal static class Features
 
 	public const string TeamBodies = "TeamBodies";
 
-	public const string TeamBodiesInfo = "Bricktrons in their team's colour: the body is tinted in the colour of its crystal and the scarf goes off-white, so with several players it shows whose bricktrons are whose ([TeamBodies] Strength, Boost, NeutralScarves).";
+	public const string TeamBodiesInfo = "Whose bricktrons are whose, the bricktrons kept yellow: the scarf in the team colour and a cloth band round the head in the same colour ([TeamBodies] Band; hidden under a helmet). Tinted bodies are optional ([TeamBodies] Bodies, off).";
 
 	public const string SeparateColours = "SeparateColours";
 
