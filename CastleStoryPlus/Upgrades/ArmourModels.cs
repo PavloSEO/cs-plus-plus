@@ -960,6 +960,95 @@ internal static class ArmourModels
 		return mesh.Bake(name + " team band", null);
 	}
 
+	private const string PantsName = "CastleStoryPlus team pants";
+
+	private static readonly Dictionary<Mesh, Mesh> Pants = new Dictionary<Mesh, Mesh>();
+
+	// Briefs in the team's cloth: from the waist down to a point between the legs, front and back (a triangle seen
+	// from the front, cutting across the tops of the thighs), with a waistband; skinned on the body's bones so they move
+	// with the legs. Made once per body mesh, put on (or recoloured) with the team band. Null without a fitted body.
+	internal static GameObject TeamPants(Labor labor, Material cloth)
+	{
+		SkinnedMeshRenderer skin = (labor != null) ? BodyOf(labor) : null;
+		Body body = (skin != null) ? BodyFor(skin, labor.transform) : null;
+		if (body == null || !body.Valid || cloth == null)
+		{
+			return null;
+		}
+		Transform existing = skin.transform.Find(PantsName);
+		GameObject pants = (existing != null) ? existing.gameObject : null;
+		if (pants == null)
+		{
+			if (!Pants.TryGetValue(skin.sharedMesh, out Mesh mesh))
+			{
+				ArmourMesh built = new ArmourMesh();
+				Material placeholder = ArmourMaterials.Get(ArmourMaterials.Cloth, 1);
+				// Concept units: the torso runs from 0.28 (the hips) up to 1.16, the legs below.
+				ShellWhere(built, body, placeholder, Torso | Leg, 0.02f, (Vector3 c) => c.y <= Waist && Mathf.Abs(c.x) <= BriefHalfWidth * Mathf.Clamp01((c.y - Crotch) / (Waist - Crotch)));
+				ShellWhere(built, body, placeholder, Torso, 0.035f, (Vector3 c) => c.y >= Waist - 0.07f && c.y <= Waist + 0.01f);
+				mesh = built.Bake(skin.sharedMesh.name + " team pants", body.Bindposes);
+				Pants[skin.sharedMesh] = mesh;
+			}
+			pants = new GameObject(PantsName);
+			pants.layer = skin.gameObject.layer;
+			pants.transform.SetParent(skin.transform, worldPositionStays: false);
+			SkinnedMeshRenderer renderer = pants.AddComponent<SkinnedMeshRenderer>();
+			renderer.bones = skin.bones;
+			renderer.rootBone = skin.rootBone;
+			renderer.quality = skin.quality;
+			renderer.updateWhenOffscreen = skin.updateWhenOffscreen;
+			renderer.sharedMesh = mesh;
+			Bounds bounds = skin.localBounds;
+			bounds.Expand(bounds.size.magnitude * 0.15f);
+			renderer.localBounds = bounds;
+			// Hidden in the fog like the body (the fog switches every renderer under the unit from now on).
+			renderer.enabled = skin.enabled;
+		}
+		pants.GetComponent<SkinnedMeshRenderer>().sharedMaterials = new Material[] { cloth };
+		return pants;
+	}
+
+	// The briefs' waist, the point between the legs and the half width at the waist (concept units).
+	private const float Waist = 0.47f;
+
+	private const float Crotch = 0.12f;
+
+	private const float BriefHalfWidth = 0.62f;
+
+	// As Shell, for the triangles whose vertices are all in the parts and inside (concept units), no uv.
+	private static void ShellWhere(ArmourMesh mesh, Body body, Material material, int parts, float offset, System.Func<Vector3, bool> inside)
+	{
+		Vector3[] points = new Vector3[3];
+		Vector3[] normals = new Vector3[3];
+		Vector2[] uvs = new Vector2[3];
+		BoneWeight[] weights = new BoneWeight[3];
+		float push = offset * body.Unit;
+		int[] triangles = body.Triangles;
+		for (int t = 0; t + 2 < triangles.Length; t += 3)
+		{
+			bool all = true;
+			for (int k = 0; k < 3 && all; k++)
+			{
+				int i = triangles[t + k];
+				all = (body.Part[i] & parts) != 0 && inside(body.Concept[i]);
+			}
+			if (!all)
+			{
+				continue;
+			}
+			for (int k = 0; k < 3; k++)
+			{
+				int i = triangles[t + k];
+				Vector3 n = body.Normals[i].normalized;
+				points[k] = body.Vertices[i] + n * push;
+				normals[k] = n;
+				weights[k] = body.Weights[i];
+				uvs[k] = Vector2.zero;
+			}
+			mesh.Triangle(material, points, normals, uvs, weights);
+		}
+	}
+
 	// ---- shield
 
 	// The concept's heater shield: the rim (a bigger heater in the tier's metal behind the face), the face (planks

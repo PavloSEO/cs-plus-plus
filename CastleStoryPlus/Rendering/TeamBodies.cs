@@ -8,8 +8,9 @@ using UnityEngine;
 
 namespace CastleStoryPlus.Rendering;
 
-// Whose bricktrons are whose, with the bricktrons kept yellow: the scarf in the team colour, as the game has it, and a
-// cloth band round the head in the same colour ([TeamBodies] Band; hidden under a helmet). The body itself can be
+// Whose bricktrons are whose, with the bricktrons kept yellow: the scarf in the team colour, as the game has it, a
+// cloth band round the head in the same colour ([TeamBodies] Band; hidden under a helmet) and briefs, a triangle front
+// and back ([TeamBodies] Pants). The body itself can be
 // tinted in the team colour too ([TeamBodies] Bodies, off: players wanted their yellow bricktrons), saturated so the
 // game's light blue does not turn turquoise, and the scarf can go off-white then ([TeamBodies] NeutralScarves). Done
 // where the game colours the scarf (when a bricktron gets or changes team), on every machine; materials are shared by
@@ -28,6 +29,8 @@ internal static class TeamBodies
 
 	private static ConfigEntry<bool> _band;
 
+	private static ConfigEntry<bool> _pants;
+
 	private static readonly Dictionary<Color, Material> Cloths = new Dictionary<Color, Material>();
 
 	private static readonly Color Neutral = new Color(0.93f, 0.92f, 0.88f, 1f);
@@ -41,6 +44,7 @@ internal static class TeamBodies
 		_strength = Plugin.Cfg.Bind("TeamBodies", "Strength", 1f, new ConfigDescription("How far the body goes towards the team colour (1: fully painted, lower keeps more of the bricktron's own look).", new AcceptableValueRange<float>(0.2f, 1f)));
 		_bodies = Plugin.Cfg.Bind("TeamBodies", "Bodies", false, "Tint the bricktrons' bodies in the team colour (off: yellow, as in the game).");
 		_band = Plugin.Cfg.Bind("TeamBodies", "Band", true, "A cloth band round the head in the team colour (hidden under a helmet).");
+		_pants = Plugin.Cfg.Bind("TeamBodies", "Pants", true, "Briefs in the team colour (a triangle front and back, with a waistband).");
 		_neutralScarves = Plugin.Cfg.Bind("TeamBodies", "NeutralScarves", false, "Scarves in a neutral off-white instead of the team colour (for tinted bodies).");
 		DefaultChanges.Change(_neutralScarves, true, 2);
 		// Bricktrons of the next map are other renderers (the painted materials stay: they are per picture).
@@ -78,9 +82,17 @@ internal static class TeamBodies
 				body.sharedMaterials = originals;
 			}
 		}
-		if (_band.Value && __instance.baseMaterial != null)
+		if (__instance.baseMaterial != null && (_band.Value || _pants.Value))
 		{
-			Upgrades.ArmourModels.TeamBand(labor, Cloth(__instance.baseMaterial, newColor));
+			Material cloth = Cloth(__instance.baseMaterial, newColor);
+			if (_band.Value)
+			{
+				Upgrades.ArmourModels.TeamBand(labor, cloth);
+			}
+			if (_pants.Value)
+			{
+				Upgrades.ArmourModels.TeamPants(labor, cloth);
+			}
 		}
 	}
 

@@ -728,7 +728,7 @@ internal static class Features
 
 	public const string TeamBodies = "TeamBodies";
 
-	public const string TeamBodiesInfo = "Whose bricktrons are whose, the bricktrons kept yellow: the scarf in the team colour and a cloth band round the head in the same colour ([TeamBodies] Band; hidden under a helmet). Tinted bodies are optional ([TeamBodies] Bodies, off).";
+	public const string TeamBodiesInfo = "Whose bricktrons are whose, the bricktrons kept yellow: the scarf in the team colour, a cloth band round the head ([TeamBodies] Band; hidden under a helmet) and briefs ([TeamBodies] Pants) in the same colour. Tinted bodies are optional ([TeamBodies] Bodies, off).";
 
 	public const string SeparateColours = "SeparateColours";
 
