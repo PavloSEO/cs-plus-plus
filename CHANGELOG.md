@@ -5,9 +5,11 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 
 ## Unreleased
 
+- [ADD] **Bricktrons in their team's colour (`TeamBodies`):** the body is painted in the colour of its crystal, as the scarf is, so with several players it shows at a glance whose bricktrons run past. Shading is kept; `[TeamBodies] Boost` sets the brightness.
 - [CHANGE] **More iron (`RichIron`):** iron was the bottleneck once the bases grew.
   - Each raw iron from iron ore or an iron deposit now comes with one more (`[RichIron] Bonus` 1, was 0.25). A config that already holds 0.25 keeps it: set the bonus to 1 in the settings; the host's value counts for everyone.
   - The deep rock has 40% more iron ore (`[RichIron] VeinShare` 1.4). The iron noise's threshold is lowered to match 1.4 times as much of a fixed sample, the same on every machine. Only rock nobody has dug yet changes, from the next load of the map. Every player needs the same value, since each machine makes the deep rock itself. The map's `noise.json` keeps the game's threshold.
+  - Iron wins over coal where the deep rock would hold both (`[RichIron] IronOverCoal`): coal stood after iron in the list of deep resources and took a fifth of the iron ore. A 3-player game ended with 1797 coal and 143 raw iron.
   - A new random world has half as many iron deposits again: 1.5 times the clusters, and a bigger cluster by each starting point (`[RichIron] SurfaceDeposits` 1.5).
 
 ## Castle Story++ 0.3.0-rc3 — 2026-12-04
