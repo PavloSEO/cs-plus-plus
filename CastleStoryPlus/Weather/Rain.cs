@@ -36,6 +36,10 @@ internal sealed class Rain : MonoBehaviour
 
 	internal static bool Sound => _sound == null || _sound.Value;
 
+	internal static ConfigEntry<bool> SoundEntry => _sound;
+
+	internal static ConfigEntry<float> DaysBetweenEntry => _daysBetween;
+
 	private static ConfigEntry<float> _hours;
 
 	private static ConfigEntry<float> _grassBoost;
