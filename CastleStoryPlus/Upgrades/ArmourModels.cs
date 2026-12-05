@@ -949,14 +949,14 @@ internal static class ArmourModels
 		float y = body.HeadMin.y + tall * 0.68f;
 		Vector3 at = new Vector3((body.HeadMin.x + body.HeadMax.x) / 2f, y, (body.HeadMin.z + body.HeadMax.z) / 2f);
 		Matrix4x4 place = body.Bindposes[body.Head] * body.ToMesh * Matrix4x4.TRS(at, Quaternion.identity, Vector3.one * scale);
-		float high = Mathf.Max(0.3f, tall * 0.16f / scale);
+		// A thin strip of cloth hugging the head, a touch wider at the bottom, with a small knot and two narrow tails.
+		float high = Mathf.Max(0.18f, tall * 0.09f / scale);
 		ArmourMesh mesh = new ArmourMesh();
 		Material cloth = ArmourMaterials.Get(ArmourMaterials.Red, 1);
-		mesh.Cylinder(cloth, place, 1.58f, 1.58f, high, 16, Vector3.zero);
-		// The knot and its two tails at the back.
-		mesh.Box(cloth, place, new Vector3(0.45f, high * 1.2f, 0.25f), new Vector3(0f, 0f, -1.65f));
-		mesh.Box(cloth, place, new Vector3(0.28f, high * 2.2f, 0.12f), new Vector3(-0.22f, -high * 1.3f, -1.7f), new Vector3(0f, 0f, -0.35f));
-		mesh.Box(cloth, place, new Vector3(0.28f, high * 1.9f, 0.12f), new Vector3(0.24f, -high * 1.1f, -1.68f), new Vector3(0f, 0f, 0.3f));
+		mesh.Cylinder(cloth, place, 1.5f, 1.53f, high, 28, Vector3.zero);
+		mesh.Octahedron(cloth, place, high * 0.75f, new Vector3(0f, 0f, -1.55f));
+		mesh.Box(cloth, place, new Vector3(0.16f, high * 2.6f, 0.05f), new Vector3(-0.12f, -high * 1.4f, -1.58f), new Vector3(0.15f, 0f, -0.3f));
+		mesh.Box(cloth, place, new Vector3(0.16f, high * 2.2f, 0.05f), new Vector3(0.13f, -high * 1.2f, -1.57f), new Vector3(0.15f, 0f, 0.28f));
 		return mesh.Bake(name + " team band", null);
 	}
 
@@ -985,7 +985,7 @@ internal static class ArmourModels
 				Material placeholder = ArmourMaterials.Get(ArmourMaterials.Cloth, 1);
 				// Concept units: the torso runs from 0.28 (the hips) up to 1.16, the legs below.
 				ShellWhere(built, body, placeholder, Torso | Leg, 0.02f, (Vector3 c) => c.y <= Waist && Mathf.Abs(c.x) <= BriefHalfWidth * Mathf.Clamp01((c.y - Crotch) / (Waist - Crotch)));
-				ShellWhere(built, body, placeholder, Torso, 0.035f, (Vector3 c) => c.y >= Waist - 0.07f && c.y <= Waist + 0.01f);
+				ShellWhere(built, body, placeholder, Torso, 0.03f, (Vector3 c) => c.y >= Waist - 0.05f && c.y <= Waist + 0.01f);
 				mesh = built.Bake(skin.sharedMesh.name + " team pants", body.Bindposes);
 				Pants[skin.sharedMesh] = mesh;
 			}
@@ -1009,11 +1009,11 @@ internal static class ArmourModels
 	}
 
 	// The briefs' waist, the point between the legs and the half width at the waist (concept units).
-	private const float Waist = 0.47f;
+	private const float Waist = 0.36f;
 
-	private const float Crotch = 0.12f;
+	private const float Crotch = 0.04f;
 
-	private const float BriefHalfWidth = 0.62f;
+	private const float BriefHalfWidth = 0.7f;
 
 	// As Shell, for the triangles whose vertices are all in the parts and inside (concept units), no uv.
 	private static void ShellWhere(ArmourMesh mesh, Body body, Material material, int parts, float offset, System.Func<Vector3, bool> inside)

@@ -4,6 +4,8 @@ using Brix.Components;
 using Brix.External.Factories;
 using Brix.Game;
 using Brix.Game.Components;
+using Brix.Game.AI;
+using Brix.Game.Semantique;
 using Brix.Game.Storage;
 using Brix.Lifecycle.Pooling;
 using CastleStoryPlus.Core;
@@ -11,7 +13,7 @@ using UnityEngine;
 
 namespace CastleStoryPlus.Rendering;
 
-// Stockpiles, warehouses and weapon racks take their owner's colour ([OwnerTint] Strength): the wood takes the
+// Stockpiles, warehouses, weapon racks and workshops take their owner's colour ([OwnerTint] Strength): the wood takes the
 // colour's hue and keeps its brightness and grain (a blend in RGB turned brown and blue grey), so with several players
 // everyone sees whose storage is whose: a red player's pallet is reddish, a blue one's bluish. Only the storage
 // itself: the items on it keep their look. Every machine tints its own view, a few storages a frame: a storage is
@@ -40,9 +42,9 @@ internal sealed class OwnerTint : MonoBehaviour
 
 	private readonly List<Renderer> _renderers = new List<Renderer>();
 
-	private int _next;
+	private readonly List<Recepteur> _stations = new List<Recepteur>();
 
-	private static int Logged;
+	private int _next;
 
 	private static void Enable()
 	{
@@ -71,10 +73,6 @@ internal sealed class OwnerTint : MonoBehaviour
 	// Every storage of the game, to go through a few a frame.
 	private void Refill()
 	{
-		if (_queue.Count > 0 && Logged == 0 && Time.frameCount % 600 == 0)
-		{
-			Plugin.Log.LogInfo("OwnerTint: " + _queue.Count + " storages, none tinted yet");
-		}
 		_queue.Clear();
 		_next = 0;
 		AutoList list = BrixSingleton<AutoList>.Instance;
@@ -90,6 +88,16 @@ internal sealed class OwnerTint : MonoBehaviour
 				_queue.AddRange(instances);
 			}
 		}
+		// Workshops too (workbench, forge, smithy, armoury...): they are recepteurs with a crafting station.
+		Live<Recepteur>.Active(_stations);
+		foreach (Recepteur recepteur in _stations)
+		{
+			if (recepteur.GetComponent<CraftingStation>() != null)
+			{
+				_queue.Add(recepteur.gameObject);
+			}
+		}
+		_stations.Clear();
 	}
 
 	private void Look(GameObject go)
@@ -113,13 +121,10 @@ internal sealed class OwnerTint : MonoBehaviour
 		tinted.At = Time.time;
 		// Its own renderers: not those of an item on it (an item has a body of its own).
 		go.GetComponentsInChildren(true, _renderers);
-		int skipped = 0;
-		bool first = tinted.Renderers.Count == 0;
 		foreach (Renderer renderer in _renderers)
 		{
 			if (renderer is ParticleSystemRenderer || renderer is TrailRenderer || renderer is LineRenderer || IsItem(renderer.transform, go.transform))
 			{
-				skipped++;
 				continue;
 			}
 			int index = tinted.Renderers.FindIndex((KeyValuePair<Renderer, Material[]> r) => r.Key == renderer);
@@ -129,10 +134,6 @@ internal sealed class OwnerTint : MonoBehaviour
 				index = tinted.Renderers.Count - 1;
 			}
 			TeamTint.Apply(renderer, tinted.Renderers[index].Value, colour, _strength.Value, hue: true);
-		}
-		if (first && Logged++ < 6)
-		{
-			Plugin.Log.LogInfo("OwnerTint: " + go.name + " of " + owner.name + ": " + tinted.Renderers.Count + " renderer(s) tinted, " + skipped + " left alone" + (tinted.Renderers.Count > 0 ? ", picture " + (TeamTint.Copy(tinted.Renderers[0].Value.Length > 0 ? tinted.Renderers[0].Value[0] : null, colour, _strength.Value, true) != null ? "recoloured" : "not readable") : string.Empty));
 		}
 		_renderers.Clear();
 		tinted.Renderers.RemoveAll((KeyValuePair<Renderer, Material[]> r) => r.Key == null);
