@@ -984,8 +984,11 @@ internal static class ArmourModels
 				ArmourMesh built = new ArmourMesh();
 				Material placeholder = ArmourMaterials.Get(ArmourMaterials.Cloth, 1);
 				// Concept units: the torso runs from 0.28 (the hips) up to 1.16, the legs below.
-				ShellWhere(built, body, placeholder, Torso | Leg, 0.02f, (Vector3 c) => c.y <= Waist && (c.y >= Hips || Mathf.Abs(c.x) <= BriefHalfWidth * Mathf.Clamp01((c.y - Crotch) / (Hips - Crotch))));
-				ShellWhere(built, body, placeholder, Torso, 0.03f, (Vector3 c) => c.y >= Waist - 0.05f && c.y <= Waist + 0.01f);
+				// A band round the hips, and a triangle from it down to a point between the legs, front and back: the body's
+				// own triangles cut along straight lines (concept units), so the edges are clean.
+				float slope = BriefHalfWidth / (Hips - Crotch);
+				ShellClip(built, body, placeholder, Torso | Leg, 0.025f, new Vector4[] { new Vector4(0f, -1f, 0f, Waist), new Vector4(0f, 1f, 0f, -Hips) });
+				ShellClip(built, body, placeholder, Torso | Leg, 0.02f, new Vector4[] { new Vector4(0f, -1f, 0f, Hips + 0.01f), new Vector4(-1f, slope, 0f, -slope * Crotch), new Vector4(1f, slope, 0f, -slope * Crotch) });
 				mesh = built.Bake(skin.sharedMesh.name + " team pants", body.Bindposes);
 				Pants[skin.sharedMesh] = mesh;
 			}
@@ -1017,41 +1020,79 @@ internal static class ArmourModels
 
 	private const float BriefHalfWidth = 0.7f;
 
-	// As Shell, for the triangles whose vertices are all in the parts and inside (concept units), no uv.
-	private static void ShellWhere(ArmourMesh mesh, Body body, Material material, int parts, float offset, System.Func<Vector3, bool> inside)
+	private struct ClipPoint
 	{
+		public Vector3 Concept;
+		public Vector3 Position;
+		public Vector3 Normal;
+		public BoneWeight Weight;
+	}
+
+	// As Shell, for the parts of the body's triangles inside every plane (concept units: a·x + b·y + c·z + d >= 0),
+	// cut along the planes; no uv.
+	private static void ShellClip(ArmourMesh mesh, Body body, Material material, int parts, float offset, Vector4[] planes)
+	{
+		float push = offset * body.Unit;
+		int[] triangles = body.Triangles;
+		List<ClipPoint> polygon = new List<ClipPoint>(8);
+		List<ClipPoint> next = new List<ClipPoint>(8);
 		Vector3[] points = new Vector3[3];
 		Vector3[] normals = new Vector3[3];
 		Vector2[] uvs = new Vector2[3];
 		BoneWeight[] weights = new BoneWeight[3];
-		float push = offset * body.Unit;
-		int[] triangles = body.Triangles;
 		for (int t = 0; t + 2 < triangles.Length; t += 3)
 		{
-			// Two corners of three inside: the edge follows the body's triangles without holes along it.
-			int count = 0;
+			polygon.Clear();
+			bool any = false;
 			for (int k = 0; k < 3; k++)
 			{
 				int i = triangles[t + k];
-				if ((body.Part[i] & parts) != 0 && inside(body.Concept[i]))
-				{
-					count++;
-				}
+				any |= (body.Part[i] & parts) != 0;
+				polygon.Add(new ClipPoint { Concept = body.Concept[i], Position = body.Vertices[i], Normal = body.Normals[i].normalized, Weight = body.Weights[i] });
 			}
-			if (count < 2)
+			if (!any)
 			{
 				continue;
 			}
-			for (int k = 0; k < 3; k++)
+			foreach (Vector4 plane in planes)
 			{
-				int i = triangles[t + k];
-				Vector3 n = body.Normals[i].normalized;
-				points[k] = body.Vertices[i] + n * push;
-				normals[k] = n;
-				weights[k] = body.Weights[i];
-				uvs[k] = Vector2.zero;
+				next.Clear();
+				for (int k = 0; k < polygon.Count; k++)
+				{
+					ClipPoint a = polygon[k];
+					ClipPoint b = polygon[(k + 1) % polygon.Count];
+					float da = plane.x * a.Concept.x + plane.y * a.Concept.y + plane.z * a.Concept.z + plane.w;
+					float db = plane.x * b.Concept.x + plane.y * b.Concept.y + plane.z * b.Concept.z + plane.w;
+					if (da >= 0f)
+					{
+						next.Add(a);
+					}
+					if ((da >= 0f) != (db >= 0f))
+					{
+						float f = da / (da - db);
+						next.Add(new ClipPoint { Concept = Vector3.Lerp(a.Concept, b.Concept, f), Position = Vector3.Lerp(a.Position, b.Position, f), Normal = Vector3.Lerp(a.Normal, b.Normal, f).normalized, Weight = (f < 0.5f) ? a.Weight : b.Weight });
+					}
+				}
+				List<ClipPoint> swap = polygon;
+				polygon = next;
+				next = swap;
+				if (polygon.Count < 3)
+				{
+					break;
+				}
 			}
-			mesh.Triangle(material, points, normals, uvs, weights);
+			for (int k = 1; k + 1 < polygon.Count; k++)
+			{
+				ClipPoint[] corners = { polygon[0], polygon[k], polygon[k + 1] };
+				for (int c = 0; c < 3; c++)
+				{
+					points[c] = corners[c].Position + corners[c].Normal * push;
+					normals[c] = corners[c].Normal;
+					weights[c] = corners[c].Weight;
+					uvs[c] = Vector2.zero;
+				}
+				mesh.Triangle(material, points, normals, uvs, weights);
+			}
 		}
 	}
 
