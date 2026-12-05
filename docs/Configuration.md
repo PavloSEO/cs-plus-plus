@@ -5,7 +5,7 @@ The first start creates `BepInEx/config/com.tricky12321.castlestoryplus.cfg`. Ed
 | Setting | Default | Meaning |
 |---|---|---|
 | `[Features]` | | one `true`/`false` switch per feature (see [Features](Features.md)) |
-| `[Economy] EnergyMultiplier` | `1.3` | energy per brewed firefly, relative to the blue crystal it costs |
+| `[Economy] EnergyMultiplier` | `2` | energy per brewed firefly, relative to the blue crystal it costs |
 | `[Saving] AutosaveMinutes` | `2` | minutes of play between autosaves, `0` = off |
 | `[Building] MoveStructureKey`, `CopyKey`, `PasteKey` | M, Ctrl+C, Ctrl+V | keys for moving buildings and copy/paste |
 | `[RouteOverlay] Shown`, `Key` | off, 8 | the route overlay of the selected bricktrons, and the key that shows and hides it |
