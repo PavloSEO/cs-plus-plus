@@ -108,7 +108,9 @@ internal static class CoalVeins
 		atlas.mapping = mapping;
 	}
 
-	// Noise: iron's, before stone (the last match wins, and stone covers most of the deep rock).
+	// Noise: iron's, before stone (the last match wins, and stone covers most of the deep rock). With RichIron also
+	// before iron, so iron wins where both match: placed after iron, coal took a fifth of the iron ore (the noise
+	// shares logged were iron 20%, coal 19%), and coal piled up while iron ran short.
 	internal static void AddNoiseConfig(VoxelNoiseConfigurator configurator)
 	{
 		List<VoxelNoiseConfigurator.NoiseConfig> list = configurator.NoiseConfigList;
@@ -123,6 +125,10 @@ internal static class CoalVeins
 			return;
 		}
 		int index = list.FindIndex((VoxelNoiseConfigurator.NoiseConfig c) => c.Type == StoneType);
+		if (RichIron.IronOverCoal)
+		{
+			index = list.IndexOf(iron);
+		}
 		list.Insert((index < 0) ? list.Count : index, new VoxelNoiseConfigurator.NoiseConfig
 		{
 			Enabled = true,

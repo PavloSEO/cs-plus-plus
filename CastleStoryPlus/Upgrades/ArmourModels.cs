@@ -296,7 +296,7 @@ internal static class ArmourModels
 	}
 
 	// The bricktron's body: the skinned mesh with a chest bone.
-	private static SkinnedMeshRenderer BodyOf(Labor labor)
+	internal static SkinnedMeshRenderer BodyOf(Labor labor)
 	{
 		SkinnedMeshRenderer first = null;
 		foreach (SkinnedMeshRenderer renderer in labor.GetComponentsInChildren<SkinnedMeshRenderer>(includeInactive: true))

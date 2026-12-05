@@ -545,7 +545,7 @@ internal static class Features
 
 	public const string RichIron = "RichIron";
 
-	public const string RichIronInfo = "Iron in the ground gives 25% more raw iron on average: iron ore dug out and iron deposits mined ([RichIron] Bonus).";
+	public const string RichIronInfo = "More iron: twice the raw iron from iron ore dug out and iron deposits mined ([RichIron] Bonus), 40% more iron ore in the deep rock ([RichIron] VeinShare) and half as many iron deposits again on new random worlds ([RichIron] SurfaceDeposits).";
 
 	public const string CraftRoundRobin = "CraftRoundRobin";
 
@@ -722,6 +722,10 @@ internal static class Features
 	public const string CrystalsTogether = "CrystalsTogether";
 
 	public const string CrystalsTogetherInfo = "Allied players with a colour each (co-op Invasion, Conquest COOP, 2 against 2): with \"crystals together\" on (the host's choice in the lobby, [Horde] CrystalsTogether), the starting crystals of a team's factions, their bricktrons and gather points are placed in a ring four voxels around the team's first, on free ground at about the same height, so the friends build one castle; different teams stay apart. A wave aims at a random crystal as before. Single player and the setting off: as the game does.";
+	public const string TeamBodies = "TeamBodies";
+
+	public const string TeamBodiesInfo = "Bricktrons in their team's colour: the body is painted in the colour of its crystal (the scarf's colour), so with several players it shows whose bricktrons are whose ([TeamBodies] Boost for the brightness).";
+
 	public const string SeparateColours = "SeparateColours";
 
 	public const string SeparateColoursInfo = "Co-op Invasion: every player gets a colour of their own (own bricktrons and crystal) in one allied team, instead of the game's one colour for everyone (the host's choice in the lobby, [Horde] SeparateColours; four colours, so a fifth player shares one). The starting crystals then always stand together in a ring. A saved game with several colours loads with them. Single player and other game modes: as the game does.";

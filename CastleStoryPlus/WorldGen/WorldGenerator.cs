@@ -847,6 +847,11 @@ internal static class WorldGenerator
 	private static void Minerals(GeneratedWorld world, Random random, int[] distance, bool[] reserved, bool[] taken, List<GeneratedWorld.Mineral> into)
 	{
 		int clusters = (int)(((world.Settings.Size == WorldSize.Small) ? 12 : ((world.Settings.Size == WorldSize.Large) ? 32 : 20)) * WorldSettings.Multiplier(world.Settings.SurfaceOre));
+		// More iron (RichIron).
+		if (into == world.Iron)
+		{
+			clusters = Metallurgy.IronRules.Scaled(clusters, Metallurgy.RichIron.SurfaceDeposits);
+		}
 		for (int c = 0, tries = 0; c < clusters && tries < clusters * 200; tries++)
 		{
 			int x = Margin + random.Next(N - 2 * Margin);
@@ -906,7 +911,7 @@ internal static class WorldGenerator
 			}
 			if (Near(world, random, distance, reserved, taken, marker, out int ix, out int iz))
 			{
-				Deposit(world, random, distance, reserved, taken, ix, iz, 6 + random.Next(4), world.Iron);
+				Deposit(world, random, distance, reserved, taken, ix, iz, Metallurgy.IronRules.Scaled(6 + random.Next(4), Metallurgy.RichIron.SurfaceDeposits), world.Iron);
 			}
 			if (Near(world, random, distance, reserved, taken, marker, out int ox, out int oz))
 			{
