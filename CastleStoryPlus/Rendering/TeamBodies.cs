@@ -3,7 +3,6 @@ using BepInEx.Configuration;
 using Brix.Game.AI;
 using Brix.Game.Components;
 using CastleStoryPlus.Core;
-using CastleStoryPlus.UI;
 using HarmonyLib;
 using UnityEngine;
 
@@ -30,8 +29,6 @@ internal static class TeamBodies
 
 	// The body's own materials, before any team colour.
 	private static readonly Dictionary<Renderer, Material[]> Originals = new Dictionary<Renderer, Material[]>();
-
-	private static readonly Dictionary<Material, Dictionary<Color, Material>> Painted = new Dictionary<Material, Dictionary<Color, Material>>();
 
 	private static void Enable()
 	{
@@ -75,51 +72,6 @@ internal static class TeamBodies
 			originals = body.sharedMaterials;
 			Originals[body] = originals;
 		}
-		Material[] materials = new Material[originals.Length];
-		for (int i = 0; i < originals.Length; i++)
-		{
-			materials[i] = PaintedCopy(originals[i], colour) ?? originals[i];
-		}
-		body.sharedMaterials = materials;
-	}
-
-	// The team colour, saturated and at full value: the game's light blue on the yellow body's brightness came out a
-	// pale turquoise. The hue stays (blue stays blue, red red); mixing with the yellow picture is what turns blue
-	// green, so Strength defaults to 1 and the shading comes from the picture's brightness alone.
-	private static Color Deep(Color colour)
-	{
-		Color.RGBToHSV(colour, out float hue, out float saturation, out float value);
-		return Color.HSVToRGB(hue, Mathf.Max(saturation, 0.85f), 1f);
-	}
-
-	// A copy of the material with its picture in the colour, made once per material and colour; null if it has no
-	// readable picture.
-	private static Material PaintedCopy(Material original, Color colour)
-	{
-		if (original == null)
-		{
-			return null;
-		}
-		if (!Painted.TryGetValue(original, out Dictionary<Color, Material> copies))
-		{
-			copies = new Dictionary<Color, Material>();
-			Painted[original] = copies;
-		}
-		if (copies.TryGetValue(colour, out Material made))
-		{
-			return made;
-		}
-		string property = TextureRecolour.TextureProperty(original);
-		Texture2D picture = (property != null) ? TextureRecolour.Recoloured(original.GetTexture(property), Deep(colour) * _boost.Value, false, "team", _strength.Value) : null;
-		if (picture != null)
-		{
-			made = new Material(original)
-			{
-				name = original.name + " (team)"
-			};
-			made.SetTexture(property, picture);
-		}
-		copies[colour] = made;
-		return made;
+		TeamTint.Apply(body, originals, TeamTint.Deep(colour) * _boost.Value, _strength.Value);
 	}
 }
