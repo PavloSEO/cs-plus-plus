@@ -3,6 +3,12 @@
 All changes compared to the original Castle Story game. Every entry has one tag:
 `[ADD]` new feature, `[CHANGE]` changed behaviour, `[FIX]` bug fix, `[REMOVE]` removed feature.
 
+## Unreleased
+
+- [CHANGE] **Owner's banner instead of a tinted building (`OwnerTint`):** a storage or workshop keeps its own look and carries a small banner in its owner's colour on a corner (`[OwnerTint] Banner`); what lies on it (planks, rope, cloth, blocks) is never tinted. Tinting the wood is optional (`[OwnerTint] TintWood`, off).
+- [FIX] **Workers idle for a minute or two with work around:** a free worker without a task for `[StuckReset] IdleSeconds` (30) has its search for work restarted; once a minute the log says how many and the longest wait.
+- [CHANGE] **Rain sounds like rain:** an 8-second stereo sound with a patter of drops instead of a 3-second hiss loop, a little quieter; `[Rain] Sound` turns it off.
+
 ## Castle Story++ 0.3.0-rc6 — 2026-12-05
 
 - [FIX] **Soldiers fight again:** armed bricktrons (archers too) engage enemies on their own at the game's pace; a soldier walking to a new spot reaches it.

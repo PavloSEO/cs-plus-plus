@@ -417,6 +417,12 @@ internal sealed class BricktronRecovery : MonoBehaviour
 	}
 
 	// The worker's behaviour tree is halted and made again, as the game makes it when the unit starts, and switched on.
+	// The worker's behaviour made again (an idle worker that stopped looking for work).
+	internal static bool Restart(Labor labor)
+	{
+		return labor != null && !labor.IsNullOrReleased() && TreeField != null && TreeRunField != null && RestartBehaviour(labor);
+	}
+
 	private static bool RestartBehaviour(Labor labor)
 	{
 		Node tree = (TreeField != null) ? TreeField.GetValue(labor) as Node : null;
