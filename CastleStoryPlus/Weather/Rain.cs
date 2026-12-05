@@ -32,6 +32,10 @@ internal sealed class Rain : MonoBehaviour
 
 	private static ConfigEntry<float> _daysBetween;
 
+	private static ConfigEntry<bool> _sound;
+
+	internal static bool Sound => _sound == null || _sound.Value;
+
 	private static ConfigEntry<float> _hours;
 
 	private static ConfigEntry<float> _grassBoost;
@@ -95,6 +99,7 @@ internal sealed class Rain : MonoBehaviour
 	// The settings, bound whether the feature is on or not (the boosts are read by WornPaths and WildPlants either way).
 	internal static void BindConfig()
 	{
+		_sound = Plugin.Cfg.Bind("Rain", "Sound", true, "The sound of the rain.");
 		_daysBetween = Plugin.Cfg.Bind("Rain", "DaysBetween", 3f, new ConfigDescription("Game days between rains on average (the host rolls it; 0: no rain by itself).", new AcceptableValueRange<float>(0f, 30f)));
 		_hours = Plugin.Cfg.Bind("Rain", "Hours", 3f, new ConfigDescription("Game hours a rain lasts on average (each lasts 60% to 140% of this).", new AcceptableValueRange<float>(0.5f, 24f)));
 		_grassBoost = Plugin.Cfg.Bind("Rain", "GrassBoost", 3f, new ConfigDescription("While it rains, grass spreads onto bare earth and worn paths grow over this many times faster (WornPaths).", new AcceptableValueRange<float>(1f, 20f)));
