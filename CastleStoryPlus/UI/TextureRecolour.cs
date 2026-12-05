@@ -32,13 +32,14 @@ internal static class TextureRecolour
 		return null;
 	}
 
-	internal static Texture2D Recoloured(Texture source, Color colour, bool metalOnly, string label)
+	// strength: how far each pixel goes towards the colour (1: all the way, 0.7: a tint that keeps some of the picture).
+	internal static Texture2D Recoloured(Texture source, Color colour, bool metalOnly, string label, float strength = 1f)
 	{
 		if (source == null)
 		{
 			return null;
 		}
-		string key = colour.r.ToString("0.000") + "," + colour.g.ToString("0.000") + "," + colour.b.ToString("0.000") + (metalOnly ? " metal" : " all");
+		string key = colour.r.ToString("0.000") + "," + colour.g.ToString("0.000") + "," + colour.b.ToString("0.000") + (metalOnly ? " metal" : " all") + (strength < 1f ? " " + strength.ToString("0.00") : string.Empty);
 		if (!Copies.TryGetValue(source, out Dictionary<string, Texture2D> copies))
 		{
 			copies = new Dictionary<string, Texture2D>();
@@ -58,13 +59,13 @@ internal static class TextureRecolour
 				for (int i = 0; i < pixels.Length; i++)
 				{
 					Color pixel = pixels[i];
-					float weight = 1f;
+					float weight = Mathf.Clamp01(strength);
 					if (metalOnly)
 					{
 						float max = Mathf.Max(pixel.r, Mathf.Max(pixel.g, pixel.b));
 						float min = Mathf.Min(pixel.r, Mathf.Min(pixel.g, pixel.b));
 						float saturation = (max > 0.001f) ? (max - min) / max : 0f;
-						weight = Mathf.Clamp01(1f - saturation * 4f);
+						weight *= Mathf.Clamp01(1f - saturation * 4f);
 						if (weight <= 0f)
 						{
 							continue;

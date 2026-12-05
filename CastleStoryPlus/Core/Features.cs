@@ -724,7 +724,7 @@ internal static class Features
 	public const string CrystalsTogetherInfo = "Allied players with a colour each (co-op Invasion, Conquest COOP, 2 against 2): with \"crystals together\" on (the host's choice in the lobby, [Horde] CrystalsTogether), the starting crystals of a team's factions, their bricktrons and gather points are placed in a ring four voxels around the team's first, on free ground at about the same height, so the friends build one castle; different teams stay apart. A wave aims at a random crystal as before. Single player and the setting off: as the game does.";
 	public const string TeamBodies = "TeamBodies";
 
-	public const string TeamBodiesInfo = "Bricktrons in their team's colour: the body is painted in the colour of its crystal (the scarf's colour), so with several players it shows whose bricktrons are whose ([TeamBodies] Boost for the brightness).";
+	public const string TeamBodiesInfo = "Bricktrons in their team's colour: the body is tinted in the colour of its crystal and the scarf goes off-white, so with several players it shows whose bricktrons are whose ([TeamBodies] Strength, Boost, NeutralScarves).";
 
 	public const string SeparateColours = "SeparateColours";
 

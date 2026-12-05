@@ -9,16 +9,24 @@ using UnityEngine;
 
 namespace CastleStoryPlus.Rendering;
 
-// Bricktrons in their team's colour: the body is painted in the colour of its crystal (the faction colour the scarf
-// already has), so with many players it shows at a glance whose bricktrons run past: blue for blue, red for red.
-// The body picture is recoloured by brightness (TextureRecolour), shading kept, brightened by [TeamBodies] Boost so
-// a dark colour does not turn the body black. Done where the game colours the scarf (when a bricktron gets or
-// changes team), on every machine; the recoloured material is shared by every bricktron of the colour.
+// Bricktrons in their team's colour: the body is tinted in the colour of its crystal (the faction colour the game gives
+// the scarf), so with many players it shows at a glance whose bricktrons run past: blue for blue, red for red. The
+// body picture is recoloured by brightness (TextureRecolour), [TeamBodies] Strength of the way (0.7: a tint that keeps
+// some of the picture, not a flat fill), brightened by [TeamBodies] Boost so a dark colour does not turn the body
+// black. The scarf then goes a neutral off-white ([TeamBodies] NeutralScarves) for contrast. Done where the game
+// colours the scarf (when a bricktron gets or changes team), on every machine; the recoloured material is shared by
+// every bricktron of the colour.
 [Feature(Features.TeamBodies, Features.TeamBodiesInfo)]
 [HarmonyPatch(typeof(ScarfFactionColoring), nameof(ScarfFactionColoring.UpdateColor))]
 internal static class TeamBodies
 {
 	private static ConfigEntry<float> _boost;
+
+	private static ConfigEntry<float> _strength;
+
+	private static ConfigEntry<bool> _neutralScarves;
+
+	private static readonly Color Neutral = new Color(0.93f, 0.92f, 0.88f, 1f);
 
 	// The body's own materials, before any team colour.
 	private static readonly Dictionary<Renderer, Material[]> Originals = new Dictionary<Renderer, Material[]>();
@@ -28,12 +36,25 @@ internal static class TeamBodies
 	private static void Enable()
 	{
 		_boost = Plugin.Cfg.Bind("TeamBodies", "Boost", 1.35f, new ConfigDescription("How bright the team colour is painted on the body (1: the picture's own brightness).", new AcceptableValueRange<float>(0.5f, 2.5f)));
+		_strength = Plugin.Cfg.Bind("TeamBodies", "Strength", 0.7f, new ConfigDescription("How far the body goes towards the team colour (1: fully painted, lower keeps more of the bricktron's own look).", new AcceptableValueRange<float>(0.2f, 1f)));
+		_neutralScarves = Plugin.Cfg.Bind("TeamBodies", "NeutralScarves", true, "Scarves in a neutral off-white instead of the team colour (the body shows the team).");
 		// Bricktrons of the next map are other renderers (the painted materials stay: they are per picture).
 		GameSession.OnLeave(() => Originals.Clear());
 	}
 
-	private static void Postfix(ScarfFactionColoring __instance, Color newColor)
+	// The scarf takes the neutral colour; the team colour is kept for the body.
+	private static void Prefix(ref Color newColor, out Color __state)
 	{
+		__state = newColor;
+		if (_neutralScarves != null && _neutralScarves.Value)
+		{
+			newColor = Neutral;
+		}
+	}
+
+	private static void Postfix(ScarfFactionColoring __instance, Color __state)
+	{
+		Color newColor = __state;
 		Labor labor = (__instance != null) ? __instance.GetComponentInParent<Labor>() : null;
 		if (labor == null)
 		{
@@ -80,7 +101,7 @@ internal static class TeamBodies
 			return made;
 		}
 		string property = TextureRecolour.TextureProperty(original);
-		Texture2D picture = (property != null) ? TextureRecolour.Recoloured(original.GetTexture(property), colour * _boost.Value, false, "team") : null;
+		Texture2D picture = (property != null) ? TextureRecolour.Recoloured(original.GetTexture(property), colour * _boost.Value, false, "team", _strength.Value) : null;
 		if (picture != null)
 		{
 			made = new Material(original)
