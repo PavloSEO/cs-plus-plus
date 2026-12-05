@@ -4,6 +4,7 @@ using Brix.Components;
 using Brix.External.Factories;
 using Brix.Game;
 using Brix.Game.Components;
+using Brix.Game.Storage;
 using Brix.Lifecycle.Pooling;
 using CastleStoryPlus.Core;
 using UnityEngine;
@@ -129,22 +130,6 @@ internal sealed class OwnerTint : MonoBehaviour
 			}
 			TeamTint.Apply(renderer, tinted.Renderers[index].Value, colour, _strength.Value);
 		}
-		if (first && Logged == 0)
-		{
-			HashSet<string> paths = new HashSet<string>();
-			foreach (Renderer r in go.GetComponentsInChildren<Renderer>(true))
-			{
-				string path = r.GetType().Name + (r.enabled ? "" : "(off)") + (r.gameObject.activeInHierarchy ? "" : "(inactive)") + " " + r.sharedMaterial?.name + " :";
-				for (Transform t = r.transform; t != null && t != go.transform; t = t.parent)
-				{
-					path += " " + t.name + (t.GetComponent<Rigidbody>() != null ? "[rb]" : "") + (t.GetComponent<GameComponent>() != null ? "[gc:" + t.GetComponent<GameComponent>().GetType().Name + "]" : "");
-				}
-				if (paths.Add(path) && paths.Count <= 25)
-				{
-					Plugin.Log.LogInfo("OwnerTint path: " + path);
-				}
-			}
-		}
 		if (first && Logged++ < 6)
 		{
 			Plugin.Log.LogInfo("OwnerTint: " + go.name + " of " + owner.name + ": " + tinted.Renderers.Count + " renderer(s) tinted, " + skipped + " left alone" + (tinted.Renderers.Count > 0 ? ", picture " + (TeamTint.Copy(tinted.Renderers[0].Value.Length > 0 ? tinted.Renderers[0].Value[0] : null, colour, _strength.Value) != null ? "recoloured" : "not readable") : string.Empty));
@@ -153,12 +138,19 @@ internal sealed class OwnerTint : MonoBehaviour
 		tinted.Renderers.RemoveAll((KeyValuePair<Renderer, Material[]> r) => r.Key == null);
 	}
 
-	// Whether something between the renderer and the storage is an item of its own (a body or another game object).
+	// Whether the renderer draws what is stored rather than the storage: a stockpile draws its content under "Content"
+	// and "Blocks" (RecepteurDisplay, next to its own "Base"), and a stored item with a body or a game component of its
+	// own (a kit on a rack) is not the storage either.
 	private static bool IsItem(Transform transform, Transform storage)
 	{
 		for (Transform t = transform; t != null && t != storage; t = t.parent)
 		{
-			if (t.GetComponent<Rigidbody>() != null || t.GetComponent<GameComponent>() != null)
+			if (t.name == "Content" || t.name == "Blocks" || t.GetComponent<Rigidbody>() != null)
+			{
+				return true;
+			}
+			GameComponent component = t.GetComponent<GameComponent>();
+			if (component != null && !(component is RecepteurDisplay))
 			{
 				return true;
 			}
