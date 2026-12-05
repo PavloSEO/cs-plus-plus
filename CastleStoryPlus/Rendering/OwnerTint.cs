@@ -27,6 +27,10 @@ internal sealed class OwnerTint : MonoBehaviour
 
 	private static ConfigEntry<float> _strength;
 
+	private static ConfigEntry<bool> _banner;
+
+	private static ConfigEntry<bool> _wood;
+
 	private sealed class Tinted
 	{
 		public Color Colour;
@@ -51,6 +55,8 @@ internal sealed class OwnerTint : MonoBehaviour
 	private static void Enable()
 	{
 		_strength = Plugin.Cfg.Bind("OwnerTint", "Strength", 0.5f, new ConfigDescription("How far a stockpile, warehouse or weapon rack goes towards its owner's colour (0.5: half way).", new AcceptableValueRange<float>(0.05f, 1f)));
+		_banner = Plugin.Cfg.Bind("OwnerTint", "Banner", true, "A small banner in the owner's colour on a corner of every storage and workshop.");
+		_wood = Plugin.Cfg.Bind("OwnerTint", "TintWood", false, "Also tint the building's own wood towards the owner's colour (Strength).");
 		Plugin.Root.AddComponent<OwnerTint>();
 		GameSession.OnLeave(() => Done.Clear());
 	}
@@ -124,9 +130,28 @@ internal sealed class OwnerTint : MonoBehaviour
 		// Its own renderers: not those of an item on it (an item has a body of its own).
 		go.GetComponentsInChildren(true, _renderers);
 		Contents(go);
+		bool any = false;
+		Bounds bounds = default;
 		foreach (Renderer renderer in _renderers)
 		{
 			if (renderer is ParticleSystemRenderer || renderer is TrailRenderer || renderer is LineRenderer || IsItem(renderer.transform, go.transform, _contents))
+			{
+				continue;
+			}
+			if (!renderer.enabled || !renderer.gameObject.activeInHierarchy)
+			{
+				continue;
+			}
+			if (!any)
+			{
+				bounds = renderer.bounds;
+				any = true;
+			}
+			else
+			{
+				bounds.Encapsulate(renderer.bounds);
+			}
+			if (!_wood.Value)
 			{
 				continue;
 			}
@@ -137,6 +162,10 @@ internal sealed class OwnerTint : MonoBehaviour
 				index = tinted.Renderers.Count - 1;
 			}
 			TeamTint.Apply(renderer, tinted.Renderers[index].Value, colour, _strength.Value, hue: true);
+		}
+		if (any && _banner.Value)
+		{
+			OwnerBanner.Place(go, bounds, colour);
 		}
 		_renderers.Clear();
 		_contents.Clear();

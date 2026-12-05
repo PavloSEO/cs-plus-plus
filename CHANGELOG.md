@@ -13,7 +13,7 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 ## Castle Story++ 0.3.0-rc5 — 2026-12-05
 
 - [CHANGE] **Yellow bricktrons again, with a team band (`TeamBodies`):** the bodies stay yellow as in the game; whose bricktrons are whose shows by the scarf in the team colour again and a new cloth band round the head in the same colour, knotted at the back (hidden under a helmet). `[TeamBodies] Band`; the tinted bodies of rc4 are still there behind `[TeamBodies] Bodies` (off). A config of rc4 gets its scarves back in colour (`NeutralScarves` true -> false, once).
-- [ADD] **Whose storage is whose (`OwnerTint`):** stockpiles, warehouses, weapon racks and workshops (workbench, forge, smithy...) take a light tint of their owner's colour, so with several players everyone sees whose storage is whose; the items on them (planks, rope, cloth, stacked blocks) keep their own look (`[OwnerTint] Strength` 0.5).
+- [ADD] **Whose storage is whose (`OwnerTint`):** stockpiles, warehouses, weapon racks and workshops carry a small banner in their owner's colour on a corner (`[OwnerTint] Banner`), so with several players everyone sees whose is whose; the building and what lies on it keep their own look. Tinting the wood towards the owner's colour is optional (`[OwnerTint] TintWood`, off; `Strength`).
 - [CHANGE] **Starting crystals in a square:** with crystals together, two teams stand in a row, three in a right-angled triangle (half a square), four in a square, the side 4 voxels; five and more in a ring as before.
 
 ## Castle Story++ 0.3.0-rc4 — 2026-12-05
