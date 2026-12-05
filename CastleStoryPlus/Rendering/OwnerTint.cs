@@ -11,8 +11,8 @@ using UnityEngine;
 
 namespace CastleStoryPlus.Rendering;
 
-// Stockpiles, warehouses and weapon racks take a light tint of their owner's colour ([OwnerTint] Strength, 30% of the
-// way), so with several players everyone sees whose storage is whose: a red player's pallet is reddish, a blue one's
+// Stockpiles, warehouses and weapon racks take a light tint of their owner's colour ([OwnerTint] Strength, half of the
+// way, the colour brightened: wood is dark), so with several players everyone sees whose storage is whose: a red player's pallet is reddish, a blue one's
 // bluish. Only the storage itself: the items on it keep their look. Every machine tints its own view, a few
 // storages a frame: a storage is looked at again when its owner's colour changes, or after a while (a warehouse is
 // built up part by part).
@@ -22,6 +22,9 @@ internal sealed class OwnerTint : MonoBehaviour
 	private const int PerFrame = 8;
 
 	private const float RecheckSeconds = 20f;
+
+	// Wood is dark: the colour at its brightness alone came out muddy.
+	private const float Brighten = 1.7f;
 
 	private static ConfigEntry<float> _strength;
 
@@ -46,7 +49,7 @@ internal sealed class OwnerTint : MonoBehaviour
 
 	private static void Enable()
 	{
-		_strength = Plugin.Cfg.Bind("OwnerTint", "Strength", 0.3f, new ConfigDescription("How far a stockpile, warehouse or weapon rack goes towards its owner's colour (0.3: a light tint).", new AcceptableValueRange<float>(0.05f, 1f)));
+		_strength = Plugin.Cfg.Bind("OwnerTint", "Strength", 0.5f, new ConfigDescription("How far a stockpile, warehouse or weapon rack goes towards its owner's colour (0.5: half way).", new AcceptableValueRange<float>(0.05f, 1f)));
 		Plugin.Root.AddComponent<OwnerTint>();
 		GameSession.OnLeave(() => Done.Clear());
 	}
@@ -99,7 +102,7 @@ internal sealed class OwnerTint : MonoBehaviour
 		{
 			return;
 		}
-		Color colour = TeamTint.Deep(owner.FactionColor);
+		Color colour = TeamTint.Deep(owner.FactionColor) * Brighten;
 		if (Done.TryGetValue(go, out Tinted tinted) && tinted.Colour == colour && Time.time - tinted.At < RecheckSeconds)
 		{
 			return;

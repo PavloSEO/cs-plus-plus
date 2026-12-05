@@ -5,7 +5,7 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 
 ## Unreleased
 
-- [ADD] **Whose storage is whose (`OwnerTint`):** stockpiles, warehouses and weapon racks take a light tint of their owner's colour, so with several players everyone sees whose storage is whose; the items on them keep their look (`[OwnerTint] Strength` 0.3).
+- [ADD] **Whose storage is whose (`OwnerTint`):** stockpiles, warehouses and weapon racks take a light tint of their owner's colour, so with several players everyone sees whose storage is whose; the items on them keep their look (`[OwnerTint] Strength` 0.5).
 - [CHANGE] **Starting crystals in a square:** with crystals together, two teams stand in a row, three in a right-angled triangle (half a square), four in a square, the side 4 voxels; five and more in a ring as before.
 
 ## Castle Story++ 0.3.0-rc4 — 2026-12-05
