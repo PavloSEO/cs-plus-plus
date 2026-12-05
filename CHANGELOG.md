@@ -3,7 +3,7 @@
 All changes compared to the original Castle Story game. Every entry has one tag:
 `[ADD]` new feature, `[CHANGE]` changed behaviour, `[FIX]` bug fix, `[REMOVE]` removed feature.
 
-## Unreleased
+## Castle Story++ 0.3.0-rc4 — 2026-12-05
 
 - [CHANGE] **Raised defaults reach old configs:** a config that still holds an old default gets the new one once (`[Defaults] Version`): `[RichIron] Bonus` 0.25 → 1, `[Economy] EnergyMultiplier` 1.3 → 2, `[Horde] SharedStorageRange` 48 → 300. A value set by hand stays.
 - [CHANGE] **New bricktrons arrive faster by default:** `[Economy] EnergyMultiplier` defaults to 2 (was 1.3): a firefly brings twice the game's energy.
@@ -13,6 +13,11 @@ All changes compared to the original Castle Story game. Every entry has one tag:
   - The deep rock has 40% more iron ore (`[RichIron] VeinShare` 1.4). The iron noise's threshold is lowered to match 1.4 times as much of a fixed sample, the same on every machine. Only rock nobody has dug yet changes, from the next load of the map. Every player needs the same value, since each machine makes the deep rock itself. The map's `noise.json` keeps the game's threshold (written from a copy; the live setting is never changed while saving).
   - Iron wins over coal where the deep rock would hold both (`[RichIron] IronOverCoal`): coal stood after iron in the list of deep resources and took a fifth of the iron ore. A 3-player game ended with 1797 coal (much of it burnt from wood) and 143 raw iron.
   - A new random world has half as many iron deposits again: 1.5 times the clusters, and a bigger cluster by each starting point (`[RichIron] SurfaceDeposits` 1.5).
+- [ADD] **Launcher: choice of the download source:** "Download from" under the buttons: Auto (the mirror first, GitHub when it fails; the default), Mirror only (spiderhead.dev) or GitHub only, for the package and for the launcher's own update, kept in the launcher's settings. Every file is still checked against GitHub's SHA256SUMS; only with "Mirror only", and only when GitHub does not answer in 15 s, the mirror's copies of the release list and of SHA256SUMS are used, and the status line says so. `tools/mirror-release.sh` now also copies the release list (`releases.json`, drafts left out).
+- [CHANGE] **Launcher: one click updates everything:** the gold button checks again, and when the launcher itself is outdated it replaces itself first, restarts and goes on with the package (before, the restarted launcher stopped and the game's "Update and restart" lost its update). After a failed check or install the button reads "Try again", and the error stays on screen instead of being replaced by the offer.
+- [CHANGE] **Launcher: smoother window:** a status card with a sign for each state (a turning ring while it works, a tick, an arrow for an update, an exclamation mark), words that slide in, a progress bar that glides with a light band over it, buttons whose hover fades, and the window fading in. A download shows "23.4 MB of 51.2 MB, 3.2 MB/s, 9 s left, from the mirror"; the launcher's own update shows its progress too.
+
+- [CHANGE] **Every player needs 0.3.0-rc4:** each machine makes the deep rock itself, so a player still on rc3 would see coal where the host has iron. Rock nobody has dug yet in an old save changes with the next load; a seed shared from rc3 gives another random world.
 
 ## Castle Story++ 0.3.0-rc3 — 2026-12-04
 

@@ -36,7 +36,7 @@ public class UpdateServiceTests
 		var service = new UpdateService(source, _ => false);
 		CheckResult check = await service.CheckAsync(target, Edition.Full, false, CancellationToken.None);
 		Assert.That(check.UpdateAvailable, Is.True);
-		InstallOutcome outcome = await service.InstallAsync(check.Latest!, target, game, new LauncherState(), (_, _) => { }, CancellationToken.None);
+		InstallOutcome outcome = await service.InstallAsync(check.Latest!, target, game, new LauncherState(), _ => { }, CancellationToken.None);
 		return (outcome, source, target);
 	}
 
@@ -106,7 +106,7 @@ public class UpdateServiceTests
 		int polls = 0;
 		var service = new UpdateService(source, _ => ++polls < 3);
 		CheckResult check = await service.CheckAsync(box.Path_("addon"), Edition.Full, false, CancellationToken.None);
-		InstallOutcome outcome = await service.InstallAsync(check.Latest!, box.Path_("addon"), game, new LauncherState(), (_, _) => { }, CancellationToken.None);
+		InstallOutcome outcome = await service.InstallAsync(check.Latest!, box.Path_("addon"), game, new LauncherState(), _ => { }, CancellationToken.None);
 		Assert.That(outcome.Status, Is.EqualTo(InstallStatus.Installed), outcome.Message);
 		Assert.That(polls, Is.GreaterThanOrEqualTo(3));
 	}

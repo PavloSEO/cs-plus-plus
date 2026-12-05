@@ -8,6 +8,7 @@ internal sealed class MainForm : Form
 	private readonly Options _options;
 	private readonly LauncherState _state;
 	private readonly GitHubReleaseSource _source = new GitHubReleaseSource(Paths.OwnVersion.ToString());
+	private readonly MirroredReleaseSource _mirror;
 	private readonly UpdateService _service;
 
 	private readonly HeaderBar _header = new HeaderBar { Dock = DockStyle.Top, Height = 84 };
@@ -15,14 +16,16 @@ internal sealed class MainForm : Form
 	private readonly Label _latest = Value();
 	private readonly Label _game = Value();
 	private readonly Label _folder = Value();
-	private readonly Label _status = new Label { AutoSize = false, Dock = DockStyle.Fill, Font = new Font(Theme.FontName, 10f), ForeColor = Theme.Text };
-	private readonly GoldProgress _progress = new GoldProgress { Dock = DockStyle.Fill, Margin = new Padding(0, 4, 0, 4) };
+	private readonly StatusPanel _status = new StatusPanel { Dock = DockStyle.Fill, Font = new Font(Theme.FontName, 10f) };
+	private readonly GoldProgress _progress = new GoldProgress { Dock = DockStyle.Fill, Margin = new Padding(0, 0, 0, 10) };
 	private readonly ThemedButton _play = new ThemedButton { Text = "PLAY", Kind = ButtonKind.Primary, Font = new Font(Theme.FontName, 18f, FontStyle.Bold), Dock = DockStyle.Fill };
 	private readonly ThemedButton _update = new ThemedButton { Text = "Install", Kind = ButtonKind.Outline, Font = new Font(Theme.FontName, 11f, FontStyle.Bold), Dock = DockStyle.Top, Height = 46 };
 	private readonly ThemedButton _check = Small("Check for updates");
 	private readonly ThemedButton _gameFolder = Small("Game folder...");
 	private readonly ThemedButton _uninstall = Small("Uninstall", ButtonKind.Danger);
 	private readonly ThemedButton _logs = Small("Open logs");
+	private readonly ThemedButton _sourceButton = Small("");
+	private readonly ContextMenuStrip _sourceMenu = new ContextMenuStrip { ShowImageMargin = false, BackColor = Theme.Panel, ForeColor = Theme.Text, Renderer = new ToolStripProfessionalRenderer(new DarkMenuColors()), Font = new Font(Theme.FontName, 9.5f) };
 	private readonly Label _notesHeader = new Label { AutoSize = false, Dock = DockStyle.Top, Height = 32, TextAlign = ContentAlignment.MiddleLeft, Font = new Font(Theme.FontName, 13f, FontStyle.Bold), ForeColor = Theme.Gold };
 	private readonly TextBox _notes = new TextBox { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, BackColor = Theme.Panel, ForeColor = Theme.Text, BorderStyle = BorderStyle.None, Dock = DockStyle.Fill, Font = new Font(Theme.FontName, 10f), TabStop = false };
 	private string? _updatedPanel;
@@ -37,11 +40,24 @@ internal sealed class MainForm : Form
 	private bool _busy;
 	private CancellationTokenSource? _cancel;
 
+	// The Update button (or --update) is at work: a launcher that replaces itself on the way goes on with the update.
+	private bool _updating;
+
+	// The last install broke off with an error: the button offers to try again.
+	private bool _installFailed;
+
+	// The download in progress: its size as the release tells it, and its speed.
+	private DownloadMeter _meter = new DownloadMeter();
+	private long _downloadSize;
+	private bool _downloading;
+	private readonly Stopwatch _clock = Stopwatch.StartNew();
+
 	public MainForm(Options options)
 	{
 		_options = options;
 		_state = LauncherState.Load(Paths.StateFile);
-		_service = new UpdateService(new MirroredReleaseSource(_source), ProcessWatch.IsRunningFrom);
+		_mirror = new MirroredReleaseSource(_source, UpdateSources.Parse(_state.Source));
+		_service = new UpdateService(_mirror, ProcessWatch.IsRunningFrom);
 		// A pre-release launcher (0.3.0-rc1) takes pre-releases by default, so it never installs an older stable release.
 		_pre.Checked = ReleaseChannel.IncludePrerelease(Paths.OwnInformationalVersion, _state.PreRelease, options.Pre);
 
@@ -52,8 +68,8 @@ internal sealed class MainForm : Form
 		AutoScaleMode = AutoScaleMode.Dpi;
 		AutoScaleDimensions = new SizeF(96f, 96f);
 		StartPosition = FormStartPosition.CenterScreen;
-		ClientSize = new Size(1040, 680);
-		MinimumSize = SizeFromClientSize(new Size(860, 640));
+		ClientSize = new Size(1040, 720);
+		MinimumSize = SizeFromClientSize(new Size(860, 690));
 		using (Stream? icon = typeof(MainForm).Assembly.GetManifestResourceStream("app.ico"))
 		{
 			if (icon != null)
@@ -63,15 +79,22 @@ internal sealed class MainForm : Form
 		}
 		_header.VersionText = "v" + Paths.OwnInformationalVersion.Split('+')[0];
 		_header.Tagline = "Keeps Castle Story++ installed and up to date. Steam's Play still starts the original game.";
+		// Nothing to offer until the first check has answered.
+		_update.Visible = false;
 		BuildLayout();
+		BuildSourceMenu();
 		Theme.DarkScrollBars(_notes);
 
 		if (options.Screenshot != null)
 		{
+			// The pictures show the window at rest.
+			Animator.Enabled = false;
 			return;
 		}
+		Opacity = 0;
 		_play.Click += (_, _) => Play();
-		_update.Click += async (_, _) => await InstallOrCancelAsync();
+		_update.Click += async (_, _) => await UpdateClickedAsync();
+		_sourceButton.Click += (_, _) => _sourceMenu.Show(_sourceButton, new Point(0, _sourceButton.Height));
 		_check.Click += async (_, _) => await RefreshAsync(true);
 		_gameFolder.Click += async (_, _) => await ChooseGameFolderAsync();
 		_logs.Click += (_, _) => OpenLogs();
@@ -82,7 +105,11 @@ internal sealed class MainForm : Form
 			_state.Save(Paths.StateFile);
 			await RefreshAsync(true);
 		};
-		Shown += async (_, _) => await StartAsync();
+		Shown += async (_, _) =>
+		{
+			FadeIn();
+			await StartAsync();
+		};
 		FormClosing += (_, _) => _cancel?.Cancel();
 	}
 
@@ -94,6 +121,56 @@ internal sealed class MainForm : Form
 	private static ThemedButton Small(string text, ButtonKind kind = ButtonKind.Quiet)
 	{
 		return new ThemedButton { Text = text, Kind = kind, Dock = DockStyle.Fill, Font = new Font(Theme.FontName, 9.5f) };
+	}
+
+	// The window comes up out of nothing in a fifth of a second.
+	private void FadeIn()
+	{
+		Animator.Run(seconds =>
+		{
+			if (IsDisposed)
+			{
+				return false;
+			}
+			Opacity = Math.Min(1, Opacity + seconds / 0.2);
+			return Opacity < 1;
+		});
+	}
+
+	// Where downloads come from: a menu under its button, the choice kept in the settings.
+	private void BuildSourceMenu()
+	{
+		foreach (UpdateSource source in Enum.GetValues<UpdateSource>())
+		{
+			var item = new ToolStripMenuItem { ForeColor = Theme.Text, ToolTipText = UpdateSources.Hint(source), Tag = source };
+			item.Click += async (_, _) => await ChooseSourceAsync(source);
+			_sourceMenu.Items.Add(item);
+		}
+		ShowSource();
+	}
+
+	private void ShowSource()
+	{
+		_sourceButton.Text = "Download from: " + UpdateSources.ShortLabel(_mirror.Mode) + "  \u25BE";
+		foreach (ToolStripMenuItem item in _sourceMenu.Items)
+		{
+			var source = (UpdateSource)item.Tag!;
+			item.Text = (source == _mirror.Mode ? "\u25CF  " : "      ") + UpdateSources.Label(source);
+		}
+	}
+
+	private async Task ChooseSourceAsync(UpdateSource source)
+	{
+		if (_busy || source == _mirror.Mode)
+		{
+			return;
+		}
+		_mirror.Mode = source;
+		_state.Source = source.ToString();
+		_state.Save(Paths.StateFile);
+		ShowSource();
+		Log.Write("download source: " + source);
+		await RefreshAsync(true);
 	}
 
 	// Left: what is installed, the status, PLAY and the smaller actions. Right: What's new.
@@ -108,11 +185,12 @@ internal sealed class MainForm : Form
 		var left = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, BackColor = Theme.Background, Margin = new Padding(0) };
 		left.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
 		left.RowStyles.Add(new RowStyle(SizeType.Absolute, 140));
-		left.RowStyles.Add(new RowStyle(SizeType.Absolute, 96));
+		left.RowStyles.Add(new RowStyle(SizeType.Absolute, 104));
 		left.RowStyles.Add(new RowStyle(SizeType.Absolute, 22));
 		left.RowStyles.Add(new RowStyle(SizeType.Absolute, 74));
 		left.RowStyles.Add(new RowStyle(SizeType.AutoSize));
 		left.RowStyles.Add(new RowStyle(SizeType.Absolute, 92));
+		left.RowStyles.Add(new RowStyle(SizeType.Absolute, 46));
 		left.RowStyles.Add(new RowStyle(SizeType.AutoSize));
 		left.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
@@ -145,7 +223,9 @@ internal sealed class MainForm : Form
 		grid.Controls.Add(_logs, 0, 1);
 		grid.Controls.Add(_uninstall, 1, 1);
 		left.Controls.Add(grid, 0, 5);
-		left.Controls.Add(_pre, 0, 6);
+		_sourceButton.Margin = new Padding(0, 10, 0, 0);
+		left.Controls.Add(_sourceButton, 0, 6);
+		left.Controls.Add(_pre, 0, 7);
 
 		var notesBox = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Panel, Padding = new Padding(4, 8, 0, 0) };
 		notesBox.Controls.Add(_notes);
@@ -189,9 +269,11 @@ internal sealed class MainForm : Form
 	}
 
 	// --screenshot: the window with made-up data, no network and no files read, for the pictures of the release.
-	internal void ShowSample(bool update)
+	// --sample ready | update | downloading | error.
+	internal void ShowSample(string sample)
 	{
 		const string folder = @"D:\SteamLibrary\steamapps\common\Castle Story\CastleStoryPlusPlus";
+		bool update = sample != "ready";
 		_installDir = folder;
 		_installed.Text = update ? "v0.2.0" : "v0.3.0-rc1";
 		_latest.Text = "v0.3.0-rc1 (pre-release)";
@@ -200,20 +282,29 @@ internal sealed class MainForm : Form
 		_pre.Checked = true;
 		const string body = "## Added\r\n* **Horde** sync for multiplayer games\r\n* **Furnace fuel choice:** coal only, crystal only or auto\r\n* A new launcher with release notes\r\n\r\n## Fixed\r\n* Crash when leaving a long multiplayer game\r\n* Overhead icons while a second game loads\r\n* The launcher offers the final release to a pre-release install";
 		var release = new AddonRelease("v0.3.0-rc1", new Version(0, 3, 0), false, true, "", new List<ReleaseAsset>(), body);
-		if (update)
+		_notesHeader.Text = update ? "What's new since v0.2.0" : "Release notes of v0.3.0-rc1";
+		_update.Text = "Update to v0.3.0-rc1";
+		switch (sample)
 		{
-			ShowStatus("An update is ready: v0.3.0-rc1 (you have v0.2.0). It fits the game Steam has now.");
-			_notesHeader.Text = "What's new since v0.2.0";
-			_update.Text = "Update to v0.3.0-rc1";
-		}
-		else
-		{
-			ShowStatus("Up to date, v0.3.0-rc1.");
-			_notesHeader.Text = "Release notes of v0.3.0-rc1";
+			case "update":
+				ShowStatus("An update is ready: v0.3.0-rc1 (you have v0.2.0). It fits the game Steam has now.", StatusKind.Offer);
+				break;
+			case "downloading":
+				ShowStatus("Downloading v0.3.0-rc1", StatusKind.Busy, "23.4 MB of 51.2 MB, 3.2 MB/s, 9 s left, from the mirror");
+				_progress.Value = 457;
+				_update.Text = "Cancel";
+				break;
+			case "error":
+				ShowStatus("The update did not go through: the mirror failed (connection reset). The installed version was kept.", StatusKind.Problem);
+				_update.Text = "Try again";
+				break;
+			default:
+				ShowStatus("Up to date, v0.3.0-rc1.", StatusKind.Ok);
+				break;
 		}
 		_notes.Text = ReleaseNotes.Render(new[] { release });
 		_update.Visible = update;
-		_play.Enabled = true;
+		_play.Enabled = sample != "downloading";
 		_uninstall.Enabled = true;
 	}
 
@@ -247,7 +338,15 @@ internal sealed class MainForm : Form
 			Close();
 			return;
 		}
-		await RefreshAsync(false);
+		_updating = _options.Update;
+		try
+		{
+			await RefreshAsync(false);
+		}
+		finally
+		{
+			_updating = false;
+		}
 		if (_options.Update && _check_?.UpdateAvailable == true && _gameDir != null)
 		{
 			await InstallOrCancelAsync();
@@ -277,11 +376,26 @@ internal sealed class MainForm : Form
 		}
 	}
 
-	private void ShowStatus(string text, bool problem = false)
+	private void ShowStatus(string text, StatusKind kind = StatusKind.Info, string detail = "")
 	{
-		_status.Text = text;
-		_status.ForeColor = problem ? Theme.Problem : Theme.Text;
+		_status.Show(kind, text, detail);
 		Log.Write("status: " + text);
+	}
+
+	// The small line under a status at rest: that this launcher has just replaced itself, and that the mirror's copies
+	// stood in for GitHub's.
+	private string Footnote()
+	{
+		var notes = new List<string>();
+		if (_options.AfterUpdate)
+		{
+			notes.Add("The launcher was updated to v" + Paths.OwnInformationalVersion.Split('+')[0] + ".");
+		}
+		if (_mirror.Notice != null)
+		{
+			notes.Add(_mirror.Notice);
+		}
+		return string.Join(" ", notes);
 	}
 
 	private void SetBusy(bool busy)
@@ -291,6 +405,7 @@ internal sealed class MainForm : Form
 		_gameFolder.Enabled = !busy;
 		_uninstall.Enabled = !busy;
 		_pre.Enabled = !busy;
+		_sourceButton.Enabled = !busy;
 		_play.Enabled = !busy && File.Exists(Path.Combine(_installDir, PackageLayout.PortExe));
 		if (!busy)
 		{
@@ -299,17 +414,36 @@ internal sealed class MainForm : Form
 		}
 	}
 
-	private void Report(string text, double fraction)
+	private void Report(InstallProgress progress)
 	{
 		if (InvokeRequired)
 		{
-			BeginInvoke(() => Report(text, fraction));
+			BeginInvoke(() => Report(progress));
 			return;
 		}
-		_progress.Style = ProgressBarStyle.Blocks;
-		_progress.Value = (int)Math.Clamp(fraction * 1000, 0, 1000);
-		_status.Text = text + (fraction > 0 && fraction < 1 ? " (" + (int)(fraction * 100) + "%)" : "");
-		_status.ForeColor = Theme.Text;
+		// A report that arrives after the work has ended (they come from other threads) is not shown.
+		if (!_busy)
+		{
+			return;
+		}
+		_progress.Style = progress.Fraction > 0 || progress.Step == InstallStep.Downloading ? ProgressBarStyle.Blocks : ProgressBarStyle.Marquee;
+		_progress.Value = (int)Math.Clamp(progress.Fraction * 1000, 0, 1000);
+		string detail = "";
+		if (progress.Step == InstallStep.Downloading)
+		{
+			if (!_downloading)
+			{
+				_meter = new DownloadMeter();
+			}
+			_meter.Add(_clock.Elapsed.TotalSeconds, (long)(progress.Fraction * _downloadSize));
+			detail = (_downloadSize > 0 ? ByteText.Progress(_meter, _downloadSize) : (int)(progress.Fraction * 100) + "%") + (_mirror.DownloadingFrom.Length > 0 ? ", from " + _mirror.DownloadingFrom : "");
+		}
+		else if (progress.Fraction > 0 && progress.Fraction < 1)
+		{
+			detail = (int)(progress.Fraction * 100) + "%";
+		}
+		_downloading = progress.Step == InstallStep.Downloading;
+		_status.Show(StatusKind.Busy, progress.Text, detail);
 	}
 
 	// The status lines and what the buttons offer, from the install on disk and the newest release.
@@ -328,7 +462,7 @@ internal sealed class MainForm : Form
 			_folder.Text = _installDir;
 			_game.Text = _gameDir ?? "not found (choose it with Game folder...)";
 			_latest.Text = "checking...";
-			ShowStatus("Checking for updates...");
+			ShowStatus("Checking for updates...", StatusKind.Busy);
 
 			_check_ = null;
 			try
@@ -339,7 +473,7 @@ internal sealed class MainForm : Form
 			{
 				_latest.Text = "could not check";
 				Log.Write("check failed: " + ex.Message);
-				ShowStatus("Could not reach GitHub (" + ex.Message + "). The installed addon still works.", true);
+				ShowStatus("Could not check for updates (" + ex.Message.TrimEnd('.') + "). The installed addon still works.", StatusKind.Problem);
 			}
 
 			if (_check_ != null)
@@ -349,7 +483,11 @@ internal sealed class MainForm : Form
 			}
 
 			await CheckGameAsync();
-			ShowOffer(announce);
+			// A check that failed keeps its own words on screen.
+			if (_check_ != null)
+			{
+				ShowOffer(announce);
+			}
 			ShowNotes();
 		}
 		finally
@@ -401,37 +539,38 @@ internal sealed class MainForm : Form
 		string? installedTag = PackageLayout.InstalledVersion(_installDir);
 		bool installed = installedTag != null;
 		string waiting = "Waiting for a compatible addon release; nothing is broken";
+		void Say(string text, StatusKind kind) => ShowStatus(text, kind, Footnote());
 		if (_gameDir == null)
 		{
-			ShowStatus("Castle Story was not found in your Steam libraries. Choose its folder with Game folder... (in Steam: Castle Story > Manage > Browse local files).", true);
+			Say("Castle Story was not found in your Steam libraries. Choose its folder with Game folder... (in Steam: Castle Story > Manage > Browse local files).", StatusKind.Problem);
 		}
 		else if (_check_?.Latest != null && (!installed || _check_.UpdateAvailable))
 		{
 			string tag = _check_.Latest.Release.Tag;
 			if (_latestFits == false)
 			{
-				ShowStatus("Steam's Castle Story is not the version " + tag + " is made for. " + waiting + (installed ? ", the addon you have keeps its settings and files." : ", nothing was installed."), true);
+				Say("Steam's Castle Story is not the version " + tag + " is made for. " + waiting + (installed ? ", the addon you have keeps its settings and files." : ", nothing was installed."), StatusKind.Problem);
 			}
 			else if (!installed)
 			{
-				ShowStatus("The addon is not installed. Install " + tag + " into " + _installDir + ".");
+				Say("The addon is not installed. Install " + tag + " into " + _installDir + ".", StatusKind.Offer);
 			}
 			else
 			{
-				ShowStatus("An update is ready: " + tag + " (you have " + installedTag + ")." + (_installedFits ? "" : " It fits the game Steam has now."));
+				Say("An update is ready: " + tag + " (you have " + installedTag + ")." + (_installedFits ? "" : " It fits the game Steam has now."), StatusKind.Offer);
 			}
 		}
 		else if (installed && !_installedFits)
 		{
-			ShowStatus("Steam has updated Castle Story, so the installed addon " + installedTag + " does not match it. " + waiting + ". Check again later.", true);
+			Say("Steam has updated Castle Story, so the installed addon " + installedTag + " does not match it. " + waiting + ". Check again later.", StatusKind.Problem);
 		}
 		else if (!installed)
 		{
-			ShowStatus("There is no addon release to install yet.");
+			Say("There is no addon release to install yet.", StatusKind.Info);
 		}
 		else
 		{
-			ShowStatus(announce ? "You have the newest release, " + installedTag + "." : "Up to date, " + installedTag + ".");
+			Say(announce ? "You have the newest release, " + installedTag + "." : "Up to date, " + installedTag + ".", StatusKind.Ok);
 		}
 	}
 
@@ -480,14 +619,16 @@ internal sealed class MainForm : Form
 	private void ShowButtons()
 	{
 		bool installed = PackageLayout.InstalledVersion(_installDir) != null;
-		_update.Visible = _check_?.Latest != null && _gameDir != null && (!installed || _check_.UpdateAvailable);
-		_update.Text = installed ? "Update to " + _check_?.Latest?.Release.Tag : "Install " + _check_?.Latest?.Release.Tag;
-		_update.Enabled = _latestFits != false;
+		// With no answer to the check the button tries again; after an install that broke off, too.
+		_update.Visible = _check_ == null || (_check_.Latest != null && _gameDir != null && (!installed || _check_.UpdateAvailable));
+		_update.Text = _check_ == null || _installFailed ? "Try again" : installed ? "Update to " + _check_.Latest?.Release.Tag : "Install " + _check_.Latest?.Release.Tag;
+		_update.Enabled = _check_ == null || _latestFits != false;
 		_play.Enabled = !_busy && installed;
 		_uninstall.Enabled = installed || File.Exists(Paths.InstalledExe);
 	}
 
-	// The launcher itself: a newer one in the releases replaces this file by renaming, and starts.
+	// The launcher itself: a newer one in the releases replaces this file by renaming, and starts; in the middle of an
+	// update, the new one goes on with it.
 	private async Task UpdateLauncherAsync()
 	{
 		if (_check_ == null || !string.Equals(Path.GetFullPath(Paths.OwnExe), Path.GetFullPath(Paths.InstalledExe), StringComparison.OrdinalIgnoreCase))
@@ -497,19 +638,64 @@ internal sealed class MainForm : Form
 		try
 		{
 			string fresh = Paths.InstalledExe + ".new";
-			string? path = await _service.DownloadLauncherAsync(_check_.Releases, _pre.Checked, Paths.OwnVersion, FileHash.Sha256(Paths.OwnExe), fresh, CancellationToken.None);
+			string words = "Updating the launcher";
+			_downloading = false;
+			var progress = new Progress<double>(p => Report(new InstallProgress(InstallStep.Downloading, words, p)));
+			string? path = await _service.DownloadLauncherAsync(_check_.Releases, _pre.Checked, Paths.OwnVersion, FileHash.Sha256(Paths.OwnExe), fresh, CancellationToken.None, progress, (release, asset) =>
+			{
+				words = "Updating the launcher to " + release.Tag;
+				_downloadSize = asset.Size;
+			});
 			if (path == null)
 			{
 				return;
 			}
-			ShowStatus("A newer launcher was downloaded; restarting.");
+			ShowStatus("The launcher was updated; restarting.", StatusKind.Busy);
 			SelfUpdate.Replace(Paths.InstalledExe, path);
-			Process.Start(new ProcessStartInfo(Paths.InstalledExe, "--after-update") { UseShellExecute = false });
+			Process.Start(new ProcessStartInfo(Paths.InstalledExe, SelfUpdate.RestartArguments(_updating, _options.Pre, _options.Restart)) { UseShellExecute = false });
 			Environment.Exit(0);
 		}
 		catch (Exception ex) when (ex is HttpRequestException || ex is IOException || ex is HashMismatchException || ex is UnauthorizedAccessException)
 		{
 			Log.Write("launcher update failed: " + ex.Message);
+		}
+		finally
+		{
+			_progress.Style = ProgressBarStyle.Marquee;
+		}
+	}
+
+	// The gold button: try the check again when it failed, stop an install that runs, else update. One click looks for a
+	// newer launcher and a newer release: the launcher replaces itself first and the new one installs the release.
+	private async Task UpdateClickedAsync()
+	{
+		if (_cancel != null)
+		{
+			_cancel.Cancel();
+			return;
+		}
+		if (_busy)
+		{
+			return;
+		}
+		if (_check_ == null)
+		{
+			await RefreshAsync(true);
+			return;
+		}
+		_updating = true;
+		try
+		{
+			await RefreshAsync(false);
+		}
+		finally
+		{
+			_updating = false;
+		}
+		bool installed = PackageLayout.InstalledVersion(_installDir) != null;
+		if (_check_?.Latest != null && _gameDir != null && _latestFits != false && (!installed || _check_.UpdateAvailable))
+		{
+			await InstallOrCancelAsync();
 		}
 	}
 
@@ -528,13 +714,19 @@ internal sealed class MainForm : Form
 		SetBusy(true);
 		_cancel = new CancellationTokenSource();
 		_update.Text = "Cancel";
+		_update.Visible = true;
 		_update.Enabled = true;
+		_installFailed = false;
+		_downloading = false;
+		_downloadSize = candidate.Package.Size;
+		_progress.Style = ProgressBarStyle.Marquee;
 		InstallOutcome? outcome = null;
+		string? failure = null;
 		try
 		{
 			if (_options.WaitPid > 0)
 			{
-				ShowStatus("Waiting for the game to close...");
+				ShowStatus("Waiting for the game to close...", StatusKind.Busy);
 				await Task.Run(() => WaitForProcess(_options.WaitPid));
 			}
 			outcome = await _service.InstallAsync(candidate, _installDir, _gameDir, _state, Report, _cancel.Token);
@@ -542,31 +734,28 @@ internal sealed class MainForm : Form
 		catch (Exception ex) when (ex is IOException || ex is HttpRequestException || ex is HashMismatchException || ex is InvalidDataException || ex is UnauthorizedAccessException)
 		{
 			Log.Write("install failed: " + ex);
-			ShowStatus("The update did not go through: " + ex.Message + " The installed version was kept.", true);
+			_installFailed = true;
+			failure = "The update did not go through: " + ex.Message.TrimEnd('.') + ". The installed version was kept.";
 		}
 		finally
 		{
 			_cancel.Dispose();
 			_cancel = null;
 		}
-		if (outcome != null)
+		if (outcome?.Status == InstallStatus.Installed)
 		{
-			ShowStatus(outcome.Message, outcome.Status == InstallStatus.GameIncompatible);
-			if (outcome.Status == InstallStatus.Installed)
-			{
-				AfterInstall(candidate);
-			}
+			AfterInstall(candidate);
 		}
 		SetBusy(false);
-		await RefreshAfterInstall(outcome);
-	}
-
-	private async Task RefreshAfterInstall(InstallOutcome? outcome)
-	{
+		// The lines and buttons are read again from what is on disk now; what the install said stays on top.
 		await RefreshAsync(false);
 		if (outcome != null)
 		{
-			ShowStatus(outcome.Message, outcome.Status == InstallStatus.GameIncompatible);
+			ShowStatus(outcome.Message, outcome.Status == InstallStatus.Installed ? StatusKind.Ok : outcome.Status == InstallStatus.GameIncompatible ? StatusKind.Problem : StatusKind.Info, Footnote());
+		}
+		else if (failure != null)
+		{
+			ShowStatus(failure, StatusKind.Problem);
 		}
 	}
 
@@ -608,11 +797,11 @@ internal sealed class MainForm : Form
 		}
 		if (ProcessWatch.IsRunningFrom(_installDir))
 		{
-			ShowStatus("The addon is already running.");
+			ShowStatus("The addon is already running.", StatusKind.Info);
 			return;
 		}
 		Process.Start(new ProcessStartInfo(exe) { WorkingDirectory = _installDir, UseShellExecute = true });
-		ShowStatus("Starting Castle Story with " + Branding.ProductName + "...");
+		ShowStatus("Starting Castle Story with " + Branding.ProductName + "...", StatusKind.Ok);
 	}
 
 	private async Task ChooseGameFolderAsync()
@@ -667,7 +856,7 @@ internal sealed class MainForm : Form
 		{
 			if (ProcessWatch.IsRunningFrom(_installDir))
 			{
-				ShowStatus("Waiting for the addon to close...");
+				ShowStatus("Waiting for the addon to close...", StatusKind.Busy);
 				await Task.Run(() =>
 				{
 					for (int i = 0; i < 60 && ProcessWatch.IsRunningFrom(_installDir); i++)
@@ -683,7 +872,7 @@ internal sealed class MainForm : Form
 		catch (IOException ex)
 		{
 			Log.Write("uninstall failed: " + ex.Message);
-			ShowStatus("Could not remove everything: " + ex.Message, true);
+			ShowStatus("Could not remove everything: " + ex.Message, StatusKind.Problem);
 			SetBusy(false);
 			return;
 		}
@@ -699,6 +888,7 @@ internal sealed class MainForm : Form
 		if (disposing)
 		{
 			_source.Dispose();
+			_sourceMenu.Dispose();
 		}
 		base.Dispose(disposing);
 	}

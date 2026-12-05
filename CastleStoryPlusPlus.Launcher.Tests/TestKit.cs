@@ -92,19 +92,39 @@ internal sealed class FakeSource : IReleaseSource
 
 	public List<string> Downloads = new List<string>();
 
+	public List<string> TextsAsked = new List<string>();
+
+	// GitHub is out of reach: its release list and every github.com address fail.
+	public bool GitHubDown;
+
 	public Task<string> GetReleasesJsonAsync(CancellationToken cancel)
 	{
+		if (GitHubDown)
+		{
+			throw new HttpRequestException("no route to GitHub");
+		}
 		return Task.FromResult(ReleasesJson);
 	}
 
 	public Task<string> GetTextAsync(string url, CancellationToken cancel)
 	{
+		TextsAsked.Add(url);
+		Refuse(url);
 		return Task.FromResult(Texts[url]);
+	}
+
+	private void Refuse(string url)
+	{
+		if (GitHubDown && url.StartsWith("https://github.com/", StringComparison.Ordinal))
+		{
+			throw new HttpRequestException("no route to GitHub");
+		}
 	}
 
 	public Task DownloadAsync(string url, string path, IProgress<double>? progress, CancellationToken cancel)
 	{
 		Downloads.Add(url);
+		Refuse(url);
 		File.Copy(Files[url], path, true);
 		return Task.CompletedTask;
 	}
