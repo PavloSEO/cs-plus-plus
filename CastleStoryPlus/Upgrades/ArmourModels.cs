@@ -902,7 +902,7 @@ internal static class ArmourModels
 	private static readonly Dictionary<Mesh, Mesh> Bands = new Dictionary<Mesh, Mesh>();
 
 	// A cloth band round the head in the team's cloth (the scarf's material in the team colour), knotted at the back
-	// with two short tails, in the head bone's space; hidden under a helmet (TeamBand). Made once per body mesh and
+	// with two short tails, in the head bone's space; hidden under a helmet (TeamBandHider). Made once per body mesh and
 	// put on (or recoloured) when the game colours the scarf. Null when the body has no head to fit.
 	internal static GameObject TeamBand(Labor labor, Material cloth)
 	{
@@ -928,7 +928,7 @@ internal static class ArmourModels
 			}
 			band = Rigid("team band", head, mesh, new Material[] { cloth }, skin.enabled);
 			band.name = BandName;
-			band.AddComponent<TeamBand>().Labor = labor;
+			band.AddComponent<TeamBandHider>().Labor = labor;
 		}
 		band.GetComponent<MeshRenderer>().sharedMaterials = new Material[] { cloth };
 		return band;
@@ -1221,7 +1221,7 @@ internal class ArmourHidden : MonoBehaviour
 
 // The team band hides under a helmet: shrunk to nothing rather than switched off, as the fog of war switches the
 // unit's renderers on and off. Looked at once a second.
-internal class TeamBand : MonoBehaviour
+internal class TeamBandHider : MonoBehaviour
 {
 	public Labor Labor;
 
