@@ -129,6 +129,22 @@ internal sealed class OwnerTint : MonoBehaviour
 			}
 			TeamTint.Apply(renderer, tinted.Renderers[index].Value, colour, _strength.Value);
 		}
+		if (first && Logged == 0)
+		{
+			HashSet<string> paths = new HashSet<string>();
+			foreach (Renderer r in go.GetComponentsInChildren<Renderer>(true))
+			{
+				string path = r.GetType().Name + (r.enabled ? "" : "(off)") + (r.gameObject.activeInHierarchy ? "" : "(inactive)") + " " + r.sharedMaterial?.name + " :";
+				for (Transform t = r.transform; t != null && t != go.transform; t = t.parent)
+				{
+					path += " " + t.name + (t.GetComponent<Rigidbody>() != null ? "[rb]" : "") + (t.GetComponent<GameComponent>() != null ? "[gc:" + t.GetComponent<GameComponent>().GetType().Name + "]" : "");
+				}
+				if (paths.Add(path) && paths.Count <= 25)
+				{
+					Plugin.Log.LogInfo("OwnerTint path: " + path);
+				}
+			}
+		}
 		if (first && Logged++ < 6)
 		{
 			Plugin.Log.LogInfo("OwnerTint: " + go.name + " of " + owner.name + ": " + tinted.Renderers.Count + " renderer(s) tinted, " + skipped + " left alone" + (tinted.Renderers.Count > 0 ? ", picture " + (TeamTint.Copy(tinted.Renderers[0].Value.Length > 0 ? tinted.Renderers[0].Value[0] : null, colour, _strength.Value) != null ? "recoloured" : "not readable") : string.Empty));
