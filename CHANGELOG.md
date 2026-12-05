@@ -5,11 +5,12 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 
 ## Unreleased
 
-- [CHANGE] **New bricktrons arrive faster by default:** `[Economy] EnergyMultiplier` defaults to 2 (was 1.3): a firefly brings twice the game's energy. A config that already holds a value keeps it.
+- [CHANGE] **Raised defaults reach old configs:** a config that still holds an old default gets the new one once (`[Defaults] Version`): `[RichIron] Bonus` 0.25 → 1, `[Economy] EnergyMultiplier` 1.3 → 2, `[Horde] SharedStorageRange` 48 → 300. A value set by hand stays.
+- [CHANGE] **New bricktrons arrive faster by default:** `[Economy] EnergyMultiplier` defaults to 2 (was 1.3): a firefly brings twice the game's energy.
 - [ADD] **Bricktrons in their team's colour (`TeamBodies`):** the body is painted in the colour of its crystal, as the scarf is, so with several players it shows at a glance whose bricktrons run past. Shading is kept; `[TeamBodies] Boost` sets the brightness.
 - [CHANGE] **More iron (`RichIron`):** iron was the bottleneck once the bases grew.
-  - Each raw iron from iron ore or an iron deposit now comes with one more (`[RichIron] Bonus` 1, was 0.25). A config that already holds 0.25 keeps it: set the bonus to 1 in the settings; the host's value counts for everyone.
-  - The deep rock has 40% more iron ore (`[RichIron] VeinShare` 1.4). The iron noise's threshold is lowered to match 1.4 times as much of a fixed sample, the same on every machine. Only rock nobody has dug yet changes, from the next load of the map. Every player needs the same value, since each machine makes the deep rock itself. The map's `noise.json` keeps the game's threshold.
+  - Each raw iron from iron ore or an iron deposit now comes with one more (`[RichIron] Bonus` 1, was 0.25). The host's value counts for everyone.
+  - The deep rock has 40% more iron ore (`[RichIron] VeinShare` 1.4). The iron noise's threshold is lowered to match 1.4 times as much of a fixed sample, the same on every machine. Only rock nobody has dug yet changes, from the next load of the map. Every player needs the same value, since each machine makes the deep rock itself. The map's `noise.json` keeps the game's threshold (written from a copy; the live setting is never changed while saving).
   - Iron wins over coal where the deep rock would hold both (`[RichIron] IronOverCoal`): coal stood after iron in the list of deep resources and took a fifth of the iron ore. A 3-player game ended with 1797 coal (much of it burnt from wood) and 143 raw iron.
   - A new random world has half as many iron deposits again: 1.5 times the clusters, and a bigger cluster by each starting point (`[RichIron] SurfaceDeposits` 1.5).
 

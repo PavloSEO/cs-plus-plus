@@ -36,6 +36,7 @@ internal static class RichIron
 	private static void Enable()
 	{
 		_bonus = Plugin.Cfg.Bind("RichIron", "Bonus", 1f, new ConfigDescription("Extra raw iron from iron ore and iron deposits, on average (1: twice as much, 0.25: a quarter more).", new AcceptableValueRange<float>(0f, 2f)));
+		DefaultChanges.Raise(_bonus, 0.25f);
 		_veinShare = Plugin.Cfg.Bind("RichIron", "VeinShare", 1.4f, new ConfigDescription("Iron ore in the deep rock, times the game's (1.4: 40% more). Rock nobody has dug yet, from the next map load. Every player needs the same value: each machine makes the deep rock itself.", new AcceptableValueRange<float>(0.5f, 3f)));
 		_ironOverCoal = Plugin.Cfg.Bind("RichIron", "IronOverCoal", true, "Where the deep rock would hold both, it holds iron ore instead of coal (coal took a fifth of the iron ore). Rock nobody has dug yet, from the next map load. Every player needs the same value.");
 		_surfaceDeposits = Plugin.Cfg.Bind("RichIron", "SurfaceDeposits", 1.5f, new ConfigDescription("Iron deposits on the surface of a new random world, times as many clusters (1.5: half as many again).", new AcceptableValueRange<float>(0.5f, 3f)));

@@ -28,6 +28,8 @@ internal static class TeamBodies
 	private static void Enable()
 	{
 		_boost = Plugin.Cfg.Bind("TeamBodies", "Boost", 1.35f, new ConfigDescription("How bright the team colour is painted on the body (1: the picture's own brightness).", new AcceptableValueRange<float>(0.5f, 2.5f)));
+		// Bricktrons of the next map are other renderers (the painted materials stay: they are per picture).
+		GameSession.OnLeave(() => Originals.Clear());
 	}
 
 	private static void Postfix(ScarfFactionColoring __instance, Color newColor)
@@ -53,16 +55,11 @@ internal static class TeamBodies
 			Originals[body] = originals;
 		}
 		Material[] materials = new Material[originals.Length];
-		bool changed = false;
 		for (int i = 0; i < originals.Length; i++)
 		{
 			materials[i] = PaintedCopy(originals[i], colour) ?? originals[i];
-			changed |= materials[i] != originals[i];
 		}
-		if (changed || body.sharedMaterials != originals)
-		{
-			body.sharedMaterials = materials;
-		}
+		body.sharedMaterials = materials;
 	}
 
 	// A copy of the material with its picture in the colour, made once per material and colour; null if it has no
