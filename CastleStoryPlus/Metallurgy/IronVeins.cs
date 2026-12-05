@@ -63,41 +63,26 @@ internal static class IronVeins
 	}
 }
 
-// The map's noise.json is written with the game's iron threshold. The live entry is never touched (the deep rock may
-// be built on other threads while the game saves): the list handed to the writer is a copy with a copy of the iron
-// entry at the game's threshold.
+// The map's noise.json is written with the game's iron threshold. The live entry is never changed (the deep rock may
+// be built on other threads while the game saves): for the write the list holds a copy of it at the game's threshold.
+// The deep rock reads the entries through the configurator's type map, not this list. Last, so the other save patches
+// have already rearranged the list; the entry is found again by reference afterwards, whatever they did.
 [Feature(Features.RichIron, Features.RichIronInfo)]
 [HarmonyPatch(typeof(Asset_Map), "Disk_WriteNoiseData")]
+[HarmonyPriority(Priority.Last)]
 internal static class IronVeinsSavePatch
 {
-	internal static bool Writing;
-
-	private static void Prefix()
+	private static void Prefix(out VoxelNoiseConfigurator.NoiseConfig __state)
 	{
-		Writing = true;
-	}
-
-	private static System.Exception Finalizer(System.Exception __exception)
-	{
-		Writing = false;
-		return __exception;
-	}
-}
-
-[Feature(Features.RichIron, Features.RichIronInfo)]
-[HarmonyPatch(typeof(VoxelNoiseConfigurator), nameof(VoxelNoiseConfigurator.GetAllNoiseTypes))]
-internal static class IronVeinsSaveListPatch
-{
-	private static void Postfix(ref List<VoxelNoiseConfigurator.NoiseConfig> __result)
-	{
+		__state = null;
 		VoxelNoiseConfigurator.NoiseConfig changed = IronVeins.Changed;
-		int index = (IronVeinsSavePatch.Writing && changed != null && __result != null) ? __result.IndexOf(changed) : -1;
+		List<VoxelNoiseConfigurator.NoiseConfig> list = (VoxelNoiseConfigurator.Instance != null) ? VoxelNoiseConfigurator.Instance.NoiseConfigList : null;
+		int index = (changed != null && list != null) ? list.IndexOf(changed) : -1;
 		if (index < 0)
 		{
 			return;
 		}
-		List<VoxelNoiseConfigurator.NoiseConfig> copy = new List<VoxelNoiseConfigurator.NoiseConfig>(__result);
-		copy[index] = new VoxelNoiseConfigurator.NoiseConfig
+		__state = new VoxelNoiseConfigurator.NoiseConfig
 		{
 			Enabled = changed.Enabled,
 			Type = changed.Type,
@@ -107,6 +92,17 @@ internal static class IronVeinsSaveListPatch
 			Start = changed.Start,
 			End = changed.End
 		};
-		__result = copy;
+		list[index] = __state;
+	}
+
+	private static System.Exception Finalizer(System.Exception __exception, VoxelNoiseConfigurator.NoiseConfig __state)
+	{
+		List<VoxelNoiseConfigurator.NoiseConfig> list = (VoxelNoiseConfigurator.Instance != null) ? VoxelNoiseConfigurator.Instance.NoiseConfigList : null;
+		int index = (__state != null && list != null) ? list.IndexOf(__state) : -1;
+		if (index >= 0)
+		{
+			list[index] = IronVeins.Changed;
+		}
+		return __exception;
 	}
 }
