@@ -17,6 +17,9 @@ public sealed class LauncherState
 	// The installed release whose "Updated to ..." notes were shown already (shown once).
 	public string? SeenVersion { get; set; }
 
+	// Where downloads come from: the name of an UpdateSource (UpdateSources.Parse); none is Auto.
+	public string? Source { get; set; }
+
 	public static LauncherState Load(string path)
 	{
 		try

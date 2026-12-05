@@ -89,6 +89,20 @@ public enum InstallStatus
 	Cancelled
 }
 
+public enum InstallStep
+{
+	CheckingGame,
+	Downloading,
+	Unpacking,
+	Comparing,
+	WaitingForGame,
+	Installing,
+	Done
+}
+
+// Where an install is: the step, its words for the status line, and how far the step is (0 to 1; 0 when it cannot say).
+public sealed record InstallProgress(InstallStep Step, string Text, double Fraction);
+
 public sealed record InstallOutcome(InstallStatus Status, string Message, InstallResult? Result);
 
 // What the launcher does with a release: look, download, check, wait for the game to close, install.
@@ -142,13 +156,15 @@ public sealed class UpdateService
 		return problems;
 	}
 
-	public async Task<InstallOutcome> InstallAsync(Candidate candidate, string target, string gameDir, LauncherState state, Action<string, double> progress, CancellationToken cancel)
+	public async Task<InstallOutcome> InstallAsync(Candidate candidate, string target, string gameDir, LauncherState state, Action<InstallProgress> report, CancellationToken cancel)
 	{
+		void progress(InstallStep step, string text, double fraction) => report(new InstallProgress(step, text, fraction));
+
 		string workDir = Path.GetFullPath(target) + ".dl";
 		try
 		{
-			progress("Checking the game files", 0);
-			List<string>? early = await CheckGameAsync(candidate, gameDir, state, new Progress<double>(p => progress("Checking the game files", p)), cancel).ConfigureAwait(false);
+			progress(InstallStep.CheckingGame, "Checking the game files", 0);
+			List<string>? early = await CheckGameAsync(candidate, gameDir, state, new Progress<double>(p => progress(InstallStep.CheckingGame, "Checking the game files", p)), cancel).ConfigureAwait(false);
 			if (early is { Count: > 0 })
 			{
 				return Incompatible(candidate, early);
@@ -161,11 +177,11 @@ public sealed class UpdateService
 			}
 			Directory.CreateDirectory(workDir);
 			string zip = Path.Combine(workDir, "addon.zip");
-			progress("Downloading " + candidate.Release.Tag, 0);
-			await _source.DownloadAsync(candidate.Package.Url, zip, new Progress<double>(p => progress("Downloading " + candidate.Release.Tag, p)), cancel).ConfigureAwait(false);
+			progress(InstallStep.Downloading, "Downloading " + candidate.Release.Tag, 0);
+			await _source.DownloadAsync(candidate.Package.Url, zip, new Progress<double>(p => progress(InstallStep.Downloading, "Downloading " + candidate.Release.Tag, p)), cancel).ConfigureAwait(false);
 			await VerifyDownloadAsync(candidate, zip, cancel).ConfigureAwait(false);
 
-			progress("Unpacking", 0);
+			progress(InstallStep.Unpacking, "Unpacking", 0);
 			string unpacked = Path.Combine(workDir, "x");
 			ZipFile.ExtractToDirectory(zip, unpacked);
 			File.Delete(zip);
@@ -177,24 +193,24 @@ public sealed class UpdateService
 			}
 
 			// The manifest inside the package is the one that counts (the small asset is only the early look).
-			progress("Checking the game files", 0);
-			List<string> problems = VerifyGame(GameManifest.Parse(File.ReadAllText(manifestFile)), gameDir, state, new Progress<double>(p => progress("Checking the game files", p)), cancel);
+			progress(InstallStep.CheckingGame, "Checking the game files", 0);
+			List<string> problems = VerifyGame(GameManifest.Parse(File.ReadAllText(manifestFile)), gameDir, state, new Progress<double>(p => progress(InstallStep.CheckingGame, "Checking the game files", p)), cancel);
 			if (problems.Count > 0)
 			{
 				return Incompatible(candidate, problems);
 			}
 
-			progress("Comparing with the installed version", 0);
+			progress(InstallStep.Comparing, "Comparing with the installed version", 0);
 			string fingerprint = PackageLayout.Fingerprint(port, cancel);
 			string manifestHash = FileHash.Sha256(manifestFile);
 
 			if (_isRunning(target))
 			{
-				progress("Waiting for the game to close", 0);
+				progress(InstallStep.WaitingForGame, "Waiting for the game to close", 0);
 				await WaitUntilClosedAsync(target, TimeSpan.FromMinutes(10), cancel).ConfigureAwait(false);
 			}
 
-			progress("Installing " + candidate.Release.Tag, 0);
+			progress(InstallStep.Installing, "Installing " + candidate.Release.Tag, 0);
 			InstallResult result = await Task.Run(() => AddonInstaller.Install(new InstallRequest
 			{
 				StagedPort = port,
@@ -205,7 +221,7 @@ public sealed class UpdateService
 				ManifestHash = manifestHash,
 				Log = Log.Write
 			}), cancel).ConfigureAwait(false);
-			progress("Done", 1);
+			progress(InstallStep.Done, "Done", 1);
 			return new InstallOutcome(InstallStatus.Installed, "Installed " + candidate.Release.Tag + (result.KeptContent ? "; the converted game content was kept." : "; the first start converts the game again (about a minute)."), result);
 		}
 		catch (OperationCanceledException)
@@ -229,8 +245,8 @@ public sealed class UpdateService
 	}
 
 	// Downloads the launcher of the newest release when it is newer than this one and a different file; null when there is
-	// nothing to do. Checked against SHA256SUMS like the package.
-	public async Task<string?> DownloadLauncherAsync(IEnumerable<AddonRelease> releases, bool includePrerelease, Version own, string ownHash, string destination, CancellationToken cancel)
+	// nothing to do. Checked against SHA256SUMS like the package. "starting" is told the release once a download begins.
+	public async Task<string?> DownloadLauncherAsync(IEnumerable<AddonRelease> releases, bool includePrerelease, Version own, string ownHash, string destination, CancellationToken cancel, IProgress<double>? progress = null, Action<AddonRelease, ReleaseAsset>? starting = null)
 	{
 		(AddonRelease Release, ReleaseAsset Asset)? pick = ReleaseSelector.PickLauncher(releases, includePrerelease);
 		if (pick == null)
@@ -247,7 +263,8 @@ public sealed class UpdateService
 		{
 			return null;
 		}
-		await _source.DownloadAsync(pick.Value.Asset.Url, destination, null, cancel).ConfigureAwait(false);
+		starting?.Invoke(pick.Value.Release, pick.Value.Asset);
+		await _source.DownloadAsync(pick.Value.Asset.Url, destination, progress, cancel).ConfigureAwait(false);
 		if (expected != null && !string.Equals(FileHash.Sha256(destination), expected, StringComparison.Ordinal))
 		{
 			File.Delete(destination);

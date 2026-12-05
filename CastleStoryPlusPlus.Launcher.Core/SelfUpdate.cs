@@ -28,6 +28,13 @@ public static class SelfUpdate
 		}
 	}
 
+	// What the new launcher is started with. A launcher that replaced itself in the middle of an update (the Update
+	// button, or the game's "Update and restart") goes on with it: --update, and the choices the old one was started with.
+	public static string RestartArguments(bool continueUpdate, bool pre, bool restart)
+	{
+		return "--after-update" + (continueUpdate ? " --update" : "") + (pre ? " --pre" : "") + (continueUpdate && restart ? " --restart" : "");
+	}
+
 	public static void CleanUp(string currentExe)
 	{
 		try
