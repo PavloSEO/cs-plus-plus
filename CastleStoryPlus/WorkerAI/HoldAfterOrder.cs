@@ -46,6 +46,7 @@ internal static class HoldAfterOrder
 	private static void Enable()
 	{
 		_moveSeconds = Plugin.Cfg.Bind("WorkerAI", "MoveHoldSeconds", HoldRules.MoveSeconds, new ConfigDescription("Seconds a bricktron the player moved somewhere stays there before it looks for work again, unless the player gives it another task first (0: until the player's next order).", new AcceptableValueRange<float>(0f, 600f)));
+		DefaultChanges.Raise(_moveSeconds, 60f, 3);
 		GameSession.OnLeave(() =>
 		{
 			Until.Clear();
