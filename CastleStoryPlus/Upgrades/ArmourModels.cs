@@ -984,7 +984,7 @@ internal static class ArmourModels
 				ArmourMesh built = new ArmourMesh();
 				Material placeholder = ArmourMaterials.Get(ArmourMaterials.Cloth, 1);
 				// Concept units: the torso runs from 0.28 (the hips) up to 1.16, the legs below.
-				ShellWhere(built, body, placeholder, Torso | Leg, 0.02f, (Vector3 c) => c.y <= Waist && Mathf.Abs(c.x) <= BriefHalfWidth * Mathf.Clamp01((c.y - Crotch) / (Waist - Crotch)));
+				ShellWhere(built, body, placeholder, Torso | Leg, 0.02f, (Vector3 c) => c.y <= Waist && (c.y >= Hips || Mathf.Abs(c.x) <= BriefHalfWidth * Mathf.Clamp01((c.y - Crotch) / (Hips - Crotch))));
 				ShellWhere(built, body, placeholder, Torso, 0.03f, (Vector3 c) => c.y >= Waist - 0.05f && c.y <= Waist + 0.01f);
 				mesh = built.Bake(skin.sharedMesh.name + " team pants", body.Bindposes);
 				Pants[skin.sharedMesh] = mesh;
@@ -1009,9 +1009,11 @@ internal static class ArmourModels
 	}
 
 	// The briefs' waist, the point between the legs and the half width at the waist (concept units).
-	private const float Waist = 0.36f;
+	private const float Waist = 0.46f;
 
-	private const float Crotch = 0.04f;
+	private const float Hips = 0.3f;
+
+	private const float Crotch = 0.1f;
 
 	private const float BriefHalfWidth = 0.7f;
 
@@ -1026,13 +1028,17 @@ internal static class ArmourModels
 		int[] triangles = body.Triangles;
 		for (int t = 0; t + 2 < triangles.Length; t += 3)
 		{
-			bool all = true;
-			for (int k = 0; k < 3 && all; k++)
+			// Two corners of three inside: the edge follows the body's triangles without holes along it.
+			int count = 0;
+			for (int k = 0; k < 3; k++)
 			{
 				int i = triangles[t + k];
-				all = (body.Part[i] & parts) != 0 && inside(body.Concept[i]);
+				if ((body.Part[i] & parts) != 0 && inside(body.Concept[i]))
+				{
+					count++;
+				}
 			}
-			if (!all)
+			if (count < 2)
 			{
 				continue;
 			}
