@@ -11,8 +11,8 @@ namespace CastleStoryPlus.Rendering;
 
 // Bricktrons in their team's colour: the body is tinted in the colour of its crystal (the faction colour the game gives
 // the scarf), so with many players it shows at a glance whose bricktrons run past: blue for blue, red for red. The
-// body picture is recoloured by brightness (TextureRecolour), [TeamBodies] Strength of the way (0.7: a tint that keeps
-// some of the picture, not a flat fill), brightened by [TeamBodies] Boost so a dark colour does not turn the body
+// body picture is recoloured by brightness (TextureRecolour), [TeamBodies] Strength of the way (below 1 mixes in the
+// yellow, which turns blue green), brightened by [TeamBodies] Boost so a dark colour does not turn the body
 // black. The scarf then goes a neutral off-white ([TeamBodies] NeutralScarves) for contrast. Done where the game
 // colours the scarf (when a bricktron gets or changes team), on every machine; the recoloured material is shared by
 // every bricktron of the colour.
@@ -36,7 +36,7 @@ internal static class TeamBodies
 	private static void Enable()
 	{
 		_boost = Plugin.Cfg.Bind("TeamBodies", "Boost", 1.35f, new ConfigDescription("How bright the team colour is painted on the body (1: the picture's own brightness).", new AcceptableValueRange<float>(0.5f, 2.5f)));
-		_strength = Plugin.Cfg.Bind("TeamBodies", "Strength", 0.7f, new ConfigDescription("How far the body goes towards the team colour (1: fully painted, lower keeps more of the bricktron's own look).", new AcceptableValueRange<float>(0.2f, 1f)));
+		_strength = Plugin.Cfg.Bind("TeamBodies", "Strength", 1f, new ConfigDescription("How far the body goes towards the team colour (1: fully painted, lower keeps more of the bricktron's own look).", new AcceptableValueRange<float>(0.2f, 1f)));
 		_neutralScarves = Plugin.Cfg.Bind("TeamBodies", "NeutralScarves", true, "Scarves in a neutral off-white instead of the team colour (the body shows the team).");
 		// Bricktrons of the next map are other renderers (the painted materials stay: they are per picture).
 		GameSession.OnLeave(() => Originals.Clear());
@@ -83,6 +83,15 @@ internal static class TeamBodies
 		body.sharedMaterials = materials;
 	}
 
+	// The team colour, saturated and at full value: the game's light blue on the yellow body's brightness came out a
+	// pale turquoise. The hue stays (blue stays blue, red red); mixing with the yellow picture is what turns blue
+	// green, so Strength defaults to 1 and the shading comes from the picture's brightness alone.
+	private static Color Deep(Color colour)
+	{
+		Color.RGBToHSV(colour, out float hue, out float saturation, out float value);
+		return Color.HSVToRGB(hue, Mathf.Max(saturation, 0.85f), 1f);
+	}
+
 	// A copy of the material with its picture in the colour, made once per material and colour; null if it has no
 	// readable picture.
 	private static Material PaintedCopy(Material original, Color colour)
@@ -101,7 +110,7 @@ internal static class TeamBodies
 			return made;
 		}
 		string property = TextureRecolour.TextureProperty(original);
-		Texture2D picture = (property != null) ? TextureRecolour.Recoloured(original.GetTexture(property), colour * _boost.Value, false, "team", _strength.Value) : null;
+		Texture2D picture = (property != null) ? TextureRecolour.Recoloured(original.GetTexture(property), Deep(colour) * _boost.Value, false, "team", _strength.Value) : null;
 		if (picture != null)
 		{
 			made = new Material(original)
