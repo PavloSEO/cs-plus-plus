@@ -100,7 +100,8 @@ internal sealed class OwnerTint : MonoBehaviour
 		Live<Recepteur>.Active(_stations);
 		foreach (Recepteur recepteur in _stations)
 		{
-			if (recepteur.GetComponent<CraftingStation>() != null)
+			// Not a sapling: a mod "building" of one block in the ground, planted by the dozen.
+			if (recepteur.GetComponent<CraftingStation>() != null && !recepteur.name.StartsWith("Sapling", System.StringComparison.Ordinal))
 			{
 				_queue.Add(recepteur.gameObject);
 			}
