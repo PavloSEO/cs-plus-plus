@@ -584,7 +584,7 @@ Held with the assign key and a group key: the selected bricktrons are added to t
 A group key pressed twice within this many seconds also moves the camera to the group.	Если клавиша группы нажата дважды за столько секунд, камера ещё и переходит к группе.
 Pressing a group's key twice quickly moves the camera to the group.	Двойное быстрое нажатие клавиши группы перемещает камеру к группе.
 Held with a profession's key (None: the key alone).	Зажимается вместе с клавишей профессии (None — только сама клавиша).
-Energy carried by each brewed firefly, relative to the blue crystal it costs. 2 = new workers arrive twice as fast as in the game.	Энергия каждого сваренного светлячка относительно потраченного на него синего кристалла. 2 = новые рабочие появляются вдвое быстрее, чем в игре.
+Energy carried by each brewed firefly, relative to the blue crystal it costs. 5 = new workers arrive five times as fast as in the game.	Энергия каждого сваренного светлячка относительно синего кристалла, который он стоит. 5 = новые рабочие появляются в пять раз быстрее, чем в игре.
 # Priorities window
 Priorities and targets	Приоритеты и цели
 Minimum: under it the work that yields the resource is wanted most. Maximum: over it that work waits. Both at "-": as before.	Минимум: ниже него работа, которая даёт ресурс, важнее всего. Максимум: выше него эта работа ждёт. Оба «-»: как раньше.
@@ -602,3 +602,6 @@ Priority (0 = never)	Приоритет (0 = никогда)
 Now	Сейчас
 The priority the workers go by now: yours, moved by the target (2 steps up under the minimum, 2 down over the maximum) or by a shortage.	Приоритет, по которому работают сейчас: ваш, сдвинутый целью (на 2 шага вверх ниже минимума, на 2 вниз выше максимума) или нехваткой.
 host	хост
+Energy a dead worker's respawn costs (0 = free).	Сколько энергии стоит возвращение погибшего рабочего (0 = бесплатно).
+Seconds between two respawns at one crystal: the dead come back one after another, one each this often.	Секунд между двумя возвращениями у одного кристалла: погибшие возвращаются по очереди, по одному за это время.
+How fast a new bricktron's price grows with the number of bricktrons, relative to the game (1 = the game's 60 energy per bricktron past the sixth).	Как быстро растёт цена нового бриктрона с их числом, относительно игры (1 = игровые 60 энергии за каждого после шестого).

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using BepInEx.Configuration;
 using Brix.Game.Components;
+using Brix.Game.Rules;
 using UnityEngine;
 using CastleStoryPlus.Core;
 using HarmonyLib;
