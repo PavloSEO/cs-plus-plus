@@ -37,5 +37,5 @@ internal static class TargetTexts
 
 	internal static string EffectiveTip => Core.Loc.T("The priority the workers go by now: yours, moved by the target (2 steps up under the minimum, 2 down over the maximum) or by a shortage.");
 
-	internal static string None => Core.Loc.T("-");
+	internal const string None = "-";
 }
