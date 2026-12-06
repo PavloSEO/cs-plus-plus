@@ -26,7 +26,7 @@ internal static class Program
 			ApplicationConfiguration.Initialize();
 			using var form = new MainForm(options);
 			form.ShowSample(options.Sample);
-			using Bitmap picture = form.Render(new Size(1100, 780));
+			using Bitmap picture = form.Render(new Size(1160, 780));
 			picture.Save(options.Screenshot, System.Drawing.Imaging.ImageFormat.Png);
 			return 0;
 		}

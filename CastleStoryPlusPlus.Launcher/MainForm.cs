@@ -13,7 +13,7 @@ internal sealed class MainForm : Form
 
 	private readonly HeaderBar _header = new HeaderBar { Dock = DockStyle.Top, Height = 84 };
 	private readonly Label _installed = Value();
-	private readonly ComboBox _release = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, FlatStyle = FlatStyle.Flat, BackColor = Theme.Background, ForeColor = Theme.Text, Dock = DockStyle.Fill, Margin = new Padding(0, 3, 0, 3), IntegralHeight = false, MaxDropDownItems = 12 };
+	private readonly ComboBox _release = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, FlatStyle = FlatStyle.Flat, BackColor = Theme.Background, ForeColor = Theme.Text, Dock = DockStyle.Fill, Margin = new Padding(0, 3, 0, 3), IntegralHeight = false, MaxDropDownItems = 12, DrawMode = DrawMode.OwnerDrawFixed, ItemHeight = 20 };
 	private readonly PathLabel _game = new PathLabel();
 	private readonly PathLabel _folder = new PathLabel();
 	private readonly PathLabel _config = new PathLabel();
@@ -78,8 +78,8 @@ internal sealed class MainForm : Form
 		AutoScaleMode = AutoScaleMode.Dpi;
 		AutoScaleDimensions = new SizeF(96f, 96f);
 		StartPosition = FormStartPosition.CenterScreen;
-		ClientSize = new Size(1100, 780);
-		MinimumSize = SizeFromClientSize(new Size(940, 760));
+		ClientSize = new Size(1160, 780);
+		MinimumSize = SizeFromClientSize(new Size(1000, 760));
 		using (Stream? icon = typeof(MainForm).Assembly.GetManifestResourceStream("app.ico"))
 		{
 			if (icon != null)
@@ -91,6 +91,7 @@ internal sealed class MainForm : Form
 		_header.Tagline = "Keeps Castle Story++ installed and up to date. Steam's Play still starts the original game.";
 		// Nothing to offer until the first check has answered.
 		_update.Visible = false;
+		_release.DrawItem += DrawRelease;
 		BuildLayout();
 		BuildSourceMenu();
 		Theme.DarkScrollBars(_notes);
@@ -128,9 +129,21 @@ internal sealed class MainForm : Form
 		return new Label { AutoSize = false, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, AutoEllipsis = true, ForeColor = Theme.Text };
 	}
 
+	// The release list in the window's colours (a plain ComboBox stays white).
+	private void DrawRelease(object? sender, DrawItemEventArgs e)
+	{
+		bool selected = (e.State & DrawItemState.Selected) != 0 && (e.State & DrawItemState.ComboBoxEdit) == 0;
+		using var back = new SolidBrush(selected ? Theme.PanelRaised : Theme.Background);
+		e.Graphics.FillRectangle(back, e.Bounds);
+		if (e.Index >= 0)
+		{
+			TextRenderer.DrawText(e.Graphics, _release.Items[e.Index].ToString(), e.Font ?? Font, e.Bounds, _release.Enabled ? Theme.Text : Theme.Disabled, TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
+		}
+	}
+
 	private static ThemedButton Tiny(string text)
 	{
-		return new ThemedButton { Text = text, Kind = ButtonKind.Quiet, Font = new Font(Theme.FontName, 8.5f), Size = new Size(62, 24), Margin = new Padding(4, 2, 0, 2) };
+		return new ThemedButton { Text = text, Kind = ButtonKind.Quiet, Font = new Font(Theme.FontName, 8.5f), Size = new Size(58, 24), Margin = new Padding(4, 2, 0, 2) };
 	}
 
 	private static ThemedButton Small(string text, ButtonKind kind = ButtonKind.Quiet)
@@ -193,7 +206,7 @@ internal sealed class MainForm : Form
 	{
 		SuspendLayout();
 		var body = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, Padding = new Padding(22, 20, 22, 20), BackColor = Theme.Background };
-		body.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 500));
+		body.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 580));
 		body.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
 		body.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
@@ -210,7 +223,7 @@ internal sealed class MainForm : Form
 		left.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
 		TableLayoutPanel info = NewTable(7);
-		AddRow(info, 0, "Addon installed", _installed);
+		AddRow(info, 0, "Installed", _installed);
 		AddRow(info, 1, "Release", _release);
 		AddRow(info, 2, "Castle Story", _game, OpenButton(_game), _changeGame);
 		AddRow(info, 3, "Addon folder", _folder, OpenButton(_folder));
@@ -267,7 +280,7 @@ internal sealed class MainForm : Form
 	private static TableLayoutPanel NewTable(int rows)
 	{
 		var table = new TableLayoutPanel { ColumnCount = 3, RowCount = rows, BackColor = Theme.Panel };
-		table.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 100));
+		table.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 96));
 		table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
 		table.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
 		for (int i = 0; i < rows; i++)
