@@ -1,5 +1,6 @@
 using Brix.Game.Semantique;
 using CastleStoryPlus.Building;
+using CastleStoryPlus.Core;
 using CastleStoryPlus.LuaUi;
 using CastleStoryPlus.UI;
 using UnityEngine;
@@ -61,8 +62,8 @@ internal class CsRackFilterWindow : MonoBehaviour
 		DestroyImmediate(_body.GetComponent<ContentSizeFitter>());
 		_body.GetComponent<VerticalLayoutGroup>().childForceExpandWidth = true;
 
-		LuiWidgets.Label(_body, "Weapon stand", LuiStyle.TitleFontSize, LuiStyle.CastleYellow, TextAnchor.MiddleLeft, LuiStyle.Title);
-		Text note = LuiWidgets.Label(_body, "Gear the stand takes (click a class to let it in or leave it out; what is on the stand stays):", LuiStyle.SmallFontSize, UiTheme.TextDim, TextAnchor.UpperLeft, LuiStyle.Regular);
+		LuiWidgets.Label(_body, Loc.T("Weapon stand"), LuiStyle.TitleFontSize, LuiStyle.CastleYellow, TextAnchor.MiddleLeft, LuiStyle.Title);
+		Text note = LuiWidgets.Label(_body, Loc.T("Gear the stand takes (click a class to let it in or leave it out; what is on the stand stays):"), LuiStyle.SmallFontSize, UiTheme.TextDim, TextAnchor.UpperLeft, LuiStyle.Regular);
 		note.horizontalOverflow = HorizontalWrapMode.Wrap;
 		RectTransform grid = LuiWidgets.Grid(_body, new Vector2((Width - 24f - 8f) / 3f, 28f), 4f, 3);
 		DestroyImmediate(grid.GetComponent<ContentSizeFitter>());

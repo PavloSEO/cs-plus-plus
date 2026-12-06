@@ -87,20 +87,20 @@ internal static class Metallurgy
 			return (sprite != null) ? DynValue.FromObject(context.OwnerScript, sprite) : DynValue.Nil;
 		});
 		LuaInjection.AddPatch(Features.Metallurgy, "LUI/Meta/Meta_Resource.lua", "return _t", LuaInjection.Mode.InsertBefore,
-			"_t:Add(Resource.Coal,\t{Name = ||\"Coal\",\tInfo = ||\"Mined from black veins in the deep rock, or burnt from logs in the furnace. Forged with iron into steel.\",\tIcon = ||CastleStoryPlus.ResourceIcon(\"coal\"),\tStockpiledIcon = ||CastleStoryPlus.ResourceIcon(\"coal_stockpiled\")})\n"
-			+ "_t:Add(Resource.Steel,\t{Name = ||\"Steel\",\tInfo = ||\"Iron forged with coal at the forge. Used by the steel tier of the smithy and armoury upgrades.\",\tIcon = ||CastleStoryPlus.ResourceIcon(\"steel\"),\tStockpiledIcon = ||CastleStoryPlus.ResourceIcon(\"steel_stockpiled\")})\n\n");
+			"_t:Add(Resource.Coal,\t{Name = ||\"" + Loc.T("Coal") + "\",\tInfo = ||\"" + Loc.T("Mined from black veins in the deep rock, or burnt from logs in the furnace. Forged with iron into steel.") + "\",\tIcon = ||CastleStoryPlus.ResourceIcon(\"coal\"),\tStockpiledIcon = ||CastleStoryPlus.ResourceIcon(\"coal_stockpiled\")})\n"
+			+ "_t:Add(Resource.Steel,\t{Name = ||\"" + Loc.T("Steel") + "\",\tInfo = ||\"" + Loc.T("Iron forged with coal at the forge. Used by the steel tier of the smithy and armoury upgrades.") + "\",\tIcon = ||CastleStoryPlus.ResourceIcon(\"steel\"),\tStockpiledIcon = ||CastleStoryPlus.ResourceIcon(\"steel_stockpiled\")})\n\n");
 		LuaInjection.AddPatch(Features.Metallurgy, "LUI/Meta/Meta_Recipe.lua", "return _t", LuaInjection.Mode.InsertBefore,
-			"_t:Add(Recipe.Charcoal,\t{Name = ||\"Charcoal\",\tInfo = ||\"Burns a log into " + CoalPerLog + " coal.\",\tIcon = ||CastleStoryPlus.ResourceIcon(\"coal\")})\n"
-			+ "_t:Add(Recipe.Steel,\t{Name = ||\"Steel ingot\",\tInfo = ||\"Forges an iron ingot and " + CoalPerSteel + " coal into a steel ingot.\",\tIcon = ||CastleStoryPlus.ResourceIcon(\"steel\")})\n\n");
+			"_t:Add(Recipe.Charcoal,\t{Name = ||\"" + Loc.T("Charcoal") + "\",\tInfo = ||\"" + Loc.F("Burns a log into {0} coal.", CoalPerLog) + "\",\tIcon = ||CastleStoryPlus.ResourceIcon(\"coal\")})\n"
+			+ "_t:Add(Recipe.Steel,\t{Name = ||\"" + Loc.T("Steel ingot") + "\",\tInfo = ||\"" + Loc.F("Forges an iron ingot and {0} coal into a steel ingot.", CoalPerSteel) + "\",\tIcon = ||CastleStoryPlus.ResourceIcon(\"steel\")})\n\n");
 		LuaInjection.AddPatch(Features.Metallurgy, "LUI/Meta/Meta_Operable.lua", "Recipes = { Recipe.IronIngot, Recipe.GlassIngot },", LuaInjection.Mode.Replace,
 			"Recipes = { Recipe.IronIngot, Recipe.GlassIngot, Recipe.Charcoal },");
 		LuaInjection.AddPatch(Features.Metallurgy, "LUI/Meta/Meta_Operable.lua", "Recipes = { Recipe.KnightKit, Recipe.Cog },", LuaInjection.Mode.Replace,
 			"Recipes = { Recipe.KnightKit, Recipe.Cog, Recipe.Steel },");
 		// The same for the C# in-game menu.
-		GameUi.CraftingCatalog.AddResource(LuaCoal, "Coal", () => SpriteFor("coal"), () => SpriteFor("coal_stockpiled"));
-		GameUi.CraftingCatalog.AddResource(LuaSteel, "Steel", () => SpriteFor("steel"), () => SpriteFor("steel_stockpiled"));
-		GameUi.CraftingCatalog.AddRecipe(LuaCharcoalRecipe, "Charcoal", () => SpriteFor("coal"));
-		GameUi.CraftingCatalog.AddRecipe(LuaSteelRecipe, "Steel ingot", () => SpriteFor("steel"));
+		GameUi.CraftingCatalog.AddResource(LuaCoal, Loc.T("Coal"), () => SpriteFor("coal"), () => SpriteFor("coal_stockpiled"));
+		GameUi.CraftingCatalog.AddResource(LuaSteel, Loc.T("Steel"), () => SpriteFor("steel"), () => SpriteFor("steel_stockpiled"));
+		GameUi.CraftingCatalog.AddRecipe(LuaCharcoalRecipe, Loc.T("Charcoal"), () => SpriteFor("coal"));
+		GameUi.CraftingCatalog.AddRecipe(LuaSteelRecipe, Loc.T("Steel ingot"), () => SpriteFor("steel"));
 		GameUi.CraftingCatalog.AddToWorkshop("fy_Furnace", LuaCharcoalRecipe);
 		GameUi.CraftingCatalog.AddToWorkshop("fy_Anvil", LuaSteelRecipe);
 	}
@@ -272,8 +272,8 @@ internal static class Metallurgy
 		if (adjectives != null)
 		{
 			EnsureIcons();
-			SetUpInfo(adjectives, "Clay", "RawIron", "Coal", CoalIcon, CoalStockpiledIcon);
-			SetUpInfo(adjectives, "Terracotta", "Iron", "Steel", SteelIcon, SteelStockpiledIcon);
+			SetUpInfo(adjectives, "Clay", "RawIron", Loc.T("Coal"), CoalIcon, CoalStockpiledIcon);
+			SetUpInfo(adjectives, "Terracotta", "Iron", Loc.T("Steel"), SteelIcon, SteelStockpiledIcon);
 		}
 	}
 

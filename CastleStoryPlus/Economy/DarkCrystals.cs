@@ -77,8 +77,8 @@ internal static class DarkCrystals
 			});
 		}
 		LuaInjection.AddPatch(Features.DarkCrystals, "LUI/Meta/Meta_Resource.lua", "return _t", LuaInjection.Mode.InsertBefore,
-			"_t:Add(Resource.DarkCrystal,\t{Name = ||\"Dark crystal\",\tInfo = ||\"Dropped by slain enemies. Used by the crystal tier of the upgrades and to make giant bricktrons.\",\tIcon = ||CastleStoryPlus.ResourceIcon(\"dark_crystal\"),\tStockpiledIcon = ||CastleStoryPlus.ResourceIcon(\"dark_crystal_stockpiled\")})\n\n");
-		GameUi.CraftingCatalog.AddResource(LuaDarkCrystal, "Dark crystal", () => Metallurgy.Metallurgy.SpriteFor("dark_crystal"), () => Metallurgy.Metallurgy.SpriteFor("dark_crystal_stockpiled"));
+			"_t:Add(Resource.DarkCrystal,\t{Name = ||\"" + Loc.T("Dark crystal") + "\",\tInfo = ||\"" + Loc.T("Dropped by slain enemies. Used by the crystal tier of the upgrades and to make giant bricktrons.") + "\",\tIcon = ||CastleStoryPlus.ResourceIcon(\"dark_crystal\"),\tStockpiledIcon = ||CastleStoryPlus.ResourceIcon(\"dark_crystal_stockpiled\")})\n\n");
+		GameUi.CraftingCatalog.AddResource(LuaDarkCrystal, Loc.T("Dark crystal"), () => Metallurgy.Metallurgy.SpriteFor("dark_crystal"), () => Metallurgy.Metallurgy.SpriteFor("dark_crystal_stockpiled"));
 	}
 
 	// Whether the feature is switched on, also before its Enable ran (the upgrades ask while they set up their costs).
@@ -123,7 +123,7 @@ internal static class DarkCrystals
 		if (adjectives != null)
 		{
 			EnsureIcons();
-			Metallurgy.Metallurgy.SetUpInfo(adjectives, "PurifiedBlueCrystal", "BlueCrystal", "Dark crystal", Icon, StockpiledIcon);
+			Metallurgy.Metallurgy.SetUpInfo(adjectives, "PurifiedBlueCrystal", "BlueCrystal", Loc.T("Dark crystal"), Icon, StockpiledIcon);
 		}
 	}
 

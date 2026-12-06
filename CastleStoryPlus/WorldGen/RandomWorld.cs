@@ -146,7 +146,7 @@ internal class RandomWorld : MonoBehaviour
 	internal static string Summary()
 	{
 		int count = Starts().Count;
-		return count + " starting points (numbered on the picture), " + Settings.Size.ToString().ToLowerInvariant() + " " + Settings.Style.ToString().ToLowerInvariant() + ".";
+		return Loc.F("{0} starting points (numbered on the picture), {1} {2}.", count, Loc.T(Settings.Size.ToString().ToLowerInvariant()), Loc.T(Settings.Style.ToString().ToLowerInvariant()));
 	}
 
 	// Read again when a new world is written.

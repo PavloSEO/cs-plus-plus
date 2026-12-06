@@ -3,39 +3,39 @@ namespace CastleStoryPlus.WorkerAI;
 // The texts of the "Priorities" window and its button, in one place for the translation.
 internal static class TargetTexts
 {
-	internal const string Button = "Priorities";
+	internal static string Button => Core.Loc.T("Priorities");
 
-	internal const string Title = "Priorities and targets";
+	internal static string Title => Core.Loc.T("Priorities and targets");
 
-	internal const string Hint = "Minimum: under it the work that yields the resource is wanted most. Maximum: over it that work waits. Both at \"-\": as before.";
+	internal static string Hint => Core.Loc.T("Minimum: under it the work that yields the resource is wanted most. Maximum: over it that work waits. Both at \"-\": as before.");
 
-	internal const string Workshops = "Workshops";
+	internal static string Workshops => Core.Loc.T("Workshops");
 
-	internal const string ModeAuto = "Queue recipes themselves";
+	internal static string ModeAuto => Core.Loc.T("Queue recipes themselves");
 
-	internal const string ModePriority = "Priority only";
+	internal static string ModePriority => Core.Loc.T("Priority only");
 
-	internal const string ModeAutoTip = "A workshop that can make a resource under its minimum queues the recipe on its own, up to the maximum, and takes it off again when there is enough. Recipes you queued are left alone.";
+	internal static string ModeAutoTip => Core.Loc.T("A workshop that can make a resource under its minimum queues the recipe on its own, up to the maximum, and takes it off again when there is enough. Recipes you queued are left alone.");
 
-	internal const string ModePriorityTip = "Nothing is queued for you: the recipes you queued are weighed by the targets, like every other task.";
+	internal static string ModePriorityTip => Core.Loc.T("Nothing is queued for you: the recipes you queued are weighed by the targets, like every other task.");
 
-	internal const string Reset = "Reset targets";
+	internal static string Reset => Core.Loc.T("Reset targets");
 
-	internal const string Resource = "Resource";
+	internal static string Resource => Core.Loc.T("Resource");
 
-	internal const string Stock = "Stock";
+	internal static string Stock => Core.Loc.T("Stock");
 
-	internal const string Min = "Minimum";
+	internal static string Min => Core.Loc.T("Minimum");
 
-	internal const string Max = "Maximum";
+	internal static string Max => Core.Loc.T("Maximum");
 
-	internal const string Level = "Stock against target";
+	internal static string Level => Core.Loc.T("Stock against target");
 
-	internal const string Priority = "Priority (0 = never)";
+	internal static string Priority => Core.Loc.T("Priority (0 = never)");
 
-	internal const string Effective = "Now";
+	internal static string Effective => Core.Loc.T("Now");
 
-	internal const string EffectiveTip = "The priority the workers go by now: yours, moved by the target (2 steps up under the minimum, 2 down over the maximum) or by a shortage.";
+	internal static string EffectiveTip => Core.Loc.T("The priority the workers go by now: yours, moved by the target (2 steps up under the minimum, 2 down over the maximum) or by a shortage.");
 
-	internal const string None = "-";
+	internal static string None => Core.Loc.T("-");
 }

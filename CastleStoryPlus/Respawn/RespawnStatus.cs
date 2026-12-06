@@ -82,7 +82,7 @@ internal class RespawnStatus : MonoBehaviour
 		}
 		if (firefly.IsSpawning)
 		{
-			return "respawning";
+			return Loc.T("respawning");
 		}
 		Transform parent = firefly.transform.parent;
 		FireflyNest nest = (parent != null) ? parent.GetComponentInParent<FireflyNest>() : null;
@@ -91,9 +91,9 @@ internal class RespawnStatus : MonoBehaviour
 			if (firefly.movementMode == FireflyMovementMode.Travelling)
 			{
 				int seconds = Mathf.CeilToInt(Vector3.Distance(firefly.transform.position, firefly.movementTarget) / Firefly._travelTopSpeed);
-				return "flying home, ~" + seconds + " s";
+				return Loc.F("flying home, ~{0} s", seconds);
 			}
-			return "flying home";
+			return Loc.T("flying home");
 		}
 		// Clients never see the capture on the server, so they start their own timer when it arrives home.
 		if (!firefly.captureTimer.running && !firefly.captureTimer.Check())
@@ -102,10 +102,10 @@ internal class RespawnStatus : MonoBehaviour
 		}
 		if (!firefly.captureTimer.Check())
 		{
-			return "respawn in " + Mathf.CeilToInt(firefly.captureTimer.RemainingSeconds()) + " s";
+			return Loc.F("respawn in {0} s", Mathf.CeilToInt(firefly.captureTimer.RemainingSeconds()));
 		}
 		int required = RespawnCost.Enabled ? RespawnCost.Energy : GeneralRules.Main.GetHomeCrystalSpawnRequiredEnergy(nest.GetActiveOrSpawnableCharacterCount());
 		int missing = required - nest.GetAvailablePurifiedEnergy();
-		return (missing > 0) ? ("needs " + missing + " energy") : "respawning";
+		return (missing > 0) ? Loc.F("needs {0} energy", missing) : Loc.T("respawning");
 	}
 }

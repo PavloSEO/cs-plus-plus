@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Brix.Lua;
+using CastleStoryPlus.Core;
 using CastleStoryPlus.GameUi;
 using CastleStoryPlus.LuaUi;
 using UnityEngine;
@@ -89,10 +90,10 @@ internal class ResourceListView : MonoBehaviour
 
 	private void Build()
 	{
-		Text header = Label(_rect, "RESOURCES", TextAnchor.MiddleLeft, new Color(0.6f, 0.6f, 0.6f, 1f), 12);
+		Text header = Label(_rect, Loc.T("RESOURCES"), TextAnchor.MiddleLeft, new Color(0.6f, 0.6f, 0.6f, 1f), 12);
 		Height(header.gameObject);
-		_used = StorageRow("Storage used");
-		_free = StorageRow("Storage free");
+		_used = StorageRow(Loc.T("Storage used"));
+		_free = StorageRow(Loc.T("Storage free"));
 		_empty = Label(_rect, "-", TextAnchor.MiddleLeft, LuiStyle.CastleRed, 14);
 		Height(_empty.gameObject);
 		foreach (LuaCrafting.LuaResource resource in CraftingCatalog.ResourceOrder)

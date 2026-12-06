@@ -254,9 +254,9 @@ internal static class RefreshRateRow
 				field.SetValue(item, field.GetValue(source));
 			}
 			item.containerPopulatorOperation = RefreshRateSetting.Operation;
-			item.titleText = RefreshRateSetting.Title;
-			item.localizeTitle = RefreshRateSetting.Title;
-			item.subtitleText = RefreshRateSetting.Wayland ? "&&Wayland: your desktop sets the rate, only its own is listed" : "&&Set your screen's refresh rate (full screen)";
+			item.titleText = Loc.T(RefreshRateSetting.Title);
+			item.localizeTitle = Loc.T(RefreshRateSetting.Title);
+			item.subtitleText = RefreshRateSetting.Wayland ? Loc.T("&&Wayland: your desktop sets the rate, only its own is listed") : Loc.T("&&Set your screen's refresh rate (full screen)");
 			item.localizeSubtitle = item.subtitleText;
 			item.subsubtitleText = string.Empty;
 			item.isDefaultInGroup = false;
@@ -409,7 +409,7 @@ internal class RefreshRateMenu : LegacyBaseEnumMenu
 
 	public override string GetTitleLabel()
 	{
-		return I2Helper.TryGet(RefreshRateSetting.Title).ToUpper();
+		return I2Helper.TryGet(Loc.T(RefreshRateSetting.Title)).ToUpper();
 	}
 
 	public override string GetOptionLabel(int optionIndex)
@@ -419,7 +419,7 @@ internal class RefreshRateMenu : LegacyBaseEnumMenu
 		{
 			return RefreshRateSetting.Label(_rates[optionIndex - 1]);
 		}
-		return "AUTO";
+		return Loc.T("AUTO");
 	}
 
 	public override string GetOptionDescription(int optionIndex)

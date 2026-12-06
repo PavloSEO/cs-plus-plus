@@ -215,7 +215,7 @@ internal sealed class SharedPause : MonoBehaviour
 		_paused = paused;
 		_by = name;
 		Apply(paused);
-		ChatCommands.Local(name + (paused ? " paused the game." : " resumed the game."));
+		ChatCommands.Local(Loc.F(paused ? "{0} paused the game." : "{0} resumed the game.", Loc.T(name)));
 		Tell(State, paused, name);
 		_nextState = Time.unscaledTime + 2f;
 	}
@@ -254,7 +254,7 @@ internal sealed class SharedPause : MonoBehaviour
 		}
 		if (message.Kind == Denied)
 		{
-			ChatCommands.Local("The host does not let other players pause.");
+			ChatCommands.Local(Loc.T("The host does not let other players pause."));
 			return;
 		}
 		if (message.Kind != State)
@@ -263,7 +263,7 @@ internal sealed class SharedPause : MonoBehaviour
 		}
 		if (_hostKnown && message.Paused != _paused)
 		{
-			ChatCommands.Local(((message.Name.Length > 0) ? message.Name : "The host") + (message.Paused ? " paused the game." : " resumed the game."));
+			ChatCommands.Local(Loc.F(message.Paused ? "{0} paused the game." : "{0} resumed the game.", Loc.T((message.Name.Length > 0) ? message.Name : "The host")));
 		}
 		_hostKnown = true;
 		_paused = message.Paused;

@@ -69,6 +69,8 @@ public class Plugin : BaseUnityPlugin
 		Log = log;
 		Cfg = config;
 		Root = root;
+		// First: the features build their menus and texts in the language this decides.
+		GameLanguage.Start(config);
 #if !ESSENTIALS
 		EnergyMultiplier = config.Bind("Economy", "EnergyMultiplier", 2f, "Energy carried by each brewed firefly, relative to the blue crystal it costs. 2 = new workers arrive twice as fast as in the game.");
 		Core.DefaultChanges.Raise(EnergyMultiplier, 1.3f);

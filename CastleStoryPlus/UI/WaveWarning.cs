@@ -103,7 +103,7 @@ end)
 		Stats.MatchStats.WavesSurvived(count);
 		if (_survived >= 0 && count > _survived)
 		{
-			_instance.Show("WAVE " + count + " CLEARED!", ClearedColor, ClearedSeconds);
+			_instance.Show(Loc.F("WAVE {0} CLEARED!", count), ClearedColor, ClearedSeconds);
 			MenuSound.PlaySound(MenuSound.Prefix.Other, MenuSound.Suffix.Submit);
 		}
 		_survived = count;
@@ -126,7 +126,7 @@ end)
 			{
 				if (_previous > warning && remaining <= warning)
 				{
-					Show((warning >= 60f) ? "NEXT WAVE IN 1 MINUTE" : ("NEXT WAVE IN " + warning + " SECONDS"), WarningColor, BannerSeconds);
+					Show((warning >= 60f) ? Loc.T("NEXT WAVE IN 1 MINUTE") : Loc.F("NEXT WAVE IN {0} SECONDS", warning), WarningColor, BannerSeconds);
 					if (warning != 30f)
 					{
 						// At 30 s the game itself plays its warning music.
@@ -140,13 +140,13 @@ end)
 			}
 			if (_previous > 0f && remaining <= 0f)
 			{
-				Show("THE WAVE IS HERE!", DangerColor, ArrivedSeconds);
+				Show(Loc.T("THE WAVE IS HERE!"), DangerColor, ArrivedSeconds);
 			}
 		}
 		else if (_previous >= 0f && _previous <= CountdownFrom && remaining > _previous + 1f)
 		{
 			// The new wave's timer arrived before the countdown reached 0.
-			Show("THE WAVE IS HERE!", DangerColor, ArrivedSeconds);
+			Show(Loc.T("THE WAVE IS HERE!"), DangerColor, ArrivedSeconds);
 		}
 		_previous = remaining;
 		UpdateBanner(remaining);
@@ -157,7 +157,7 @@ end)
 		if (remaining > 0f && remaining <= CountdownFrom)
 		{
 			EnsureBanner();
-			_text.text = "NEXT WAVE IN " + Mathf.CeilToInt(remaining);
+			_text.text = Loc.F("NEXT WAVE IN {0}", Mathf.CeilToInt(remaining));
 			_text.color = DangerColor;
 			_banner.SetActive(true);
 			// A beat on every second.

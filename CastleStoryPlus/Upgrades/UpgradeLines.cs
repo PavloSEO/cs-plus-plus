@@ -213,7 +213,7 @@ internal static class UpgradeLines
 		};
 		for (int tier = 1; tier <= line.Tiers; tier++)
 		{
-			line.Effect[tier] = string.Format(effect, UnityEngine.Mathf.RoundToInt(value[tier] * 100f), UnityEngine.Mathf.RoundToInt(tier * ShieldRimsDegreesPerTier), UnityEngine.Mathf.RoundToInt(value[tier]));
+			line.Effect[tier] = string.Format(Loc.T(effect), UnityEngine.Mathf.RoundToInt(value[tier] * 100f), UnityEngine.Mathf.RoundToInt(tier * ShieldRimsDegreesPerTier), UnityEngine.Mathf.RoundToInt(value[tier]));
 			line.Cost[tier] = cost[tier - 1];
 		}
 		All.Add(line);
@@ -256,9 +256,9 @@ internal static class UpgradeLines
 	{
 		if (line.Tiers == 1)
 		{
-			return "Unlocked";
+			return Loc.T("Unlocked");
 		}
-		return (line.Hall == UpgradeHall.Research) ? ResearchTierNames[tier] : TierNames[tier];
+		return Loc.T((line.Hall == UpgradeHall.Research) ? ResearchTierNames[tier] : TierNames[tier]);
 	}
 
 	// Whether the faction has researched the line's first tier. Always true without the upgrades (the line is not

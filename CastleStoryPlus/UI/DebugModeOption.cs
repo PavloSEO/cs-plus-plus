@@ -111,8 +111,8 @@ internal static class DebugModeOptionPatch
 			field.SetValue(item, field.GetValue(source));
 		}
 		item.containerPopulatorOperation = Operation;
-		item.titleText = Title;
-		item.subtitleText = string.IsNullOrEmpty(source.subtitleText) ? string.Empty : Subtitle;
+		item.titleText = Loc.T(Title);
+		item.subtitleText = string.IsNullOrEmpty(source.subtitleText) ? string.Empty : Loc.T(Subtitle);
 		item.subsubtitleText = string.Empty;
 		item.subsubsubtitleText = string.Empty;
 		item.actionItems = new List<Container.Item.ActionItem>();

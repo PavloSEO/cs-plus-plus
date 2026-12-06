@@ -186,14 +186,14 @@ internal static class ResearchReservations
 	{
 		if (station == null)
 		{
-			return "another station";
+			return Loc.T("another station");
 		}
-		string name = HallName(station.Hall);
+		string name = Loc.T(HallName(station.Hall));
 		if (from == null)
 		{
-			return "the " + name;
+			return Loc.F("the {0}", name);
 		}
-		return "the " + name + " " + Mathf.RoundToInt(Vector3.Distance(station.transform.position, from.transform.position)) + " m away";
+		return Loc.F("the {0} {1} m away", name, Mathf.RoundToInt(Vector3.Distance(station.transform.position, from.transform.position)));
 	}
 
 	internal static string HallName(UpgradeHall hall)
@@ -243,7 +243,7 @@ internal static class ResearchReservations
 				{
 					if (ingredient.Resource.GetType() == resource.GetType())
 					{
-						return ingredient.Name;
+						return Loc.T(ingredient.Name);
 					}
 				}
 			}

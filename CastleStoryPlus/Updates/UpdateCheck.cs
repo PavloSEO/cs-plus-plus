@@ -56,8 +56,8 @@ internal class UpdateCheck : MonoBehaviour
 		{
 			Id = "update",
 			Visible = () => _instance != null && _instance._latest != null,
-			Label = () => "Update to " + _instance._latest,
-			Tooltip = () => Plugin.Name + " " + _instance._latest + " is available (you have v" + Plugin.Version + "). Saves the game, closes it, installs the update and starts the game again.",
+			Label = () => Loc.F("Update to {0}", _instance._latest),
+			Tooltip = () => Loc.F("{0} {1} is available (you have v{2}). Saves the game, closes it, installs the update and starts the game again.", Plugin.Name, _instance._latest, Plugin.Version),
 			Icon = () => GameUi.GameUiState.Icon(Brix.UI.Icons.IconKeys.UI_Down),
 			Enabled = () => !_instance._updating,
 			OnClick = (bool shift, bool ctrl) => _instance.UpdateNow()
@@ -117,7 +117,7 @@ internal class UpdateCheck : MonoBehaviour
 
 	internal static string Status
 	{
-		get { return (_instance != null) ? _instance._status : "off"; }
+		get { return (_instance != null) ? Loc.T(_instance._status) : Loc.T("off"); }
 	}
 
 	internal static bool Busy
@@ -189,7 +189,7 @@ internal class UpdateCheck : MonoBehaviour
 		if (!string.IsNullOrEmpty(error))
 		{
 			Plugin.Log.LogInfo("Update check failed: " + error);
-			_status = "could not check (" + error + ")";
+			_status = Loc.F("could not check ({0})", error);
 			yield break;
 		}
 		string best = null;
@@ -219,16 +219,16 @@ internal class UpdateCheck : MonoBehaviour
 		catch (Exception ex)
 		{
 			Plugin.Log.LogInfo("Update check failed: " + ex.Message);
-			_status = "could not check (" + ex.Message + ")";
+			_status = Loc.F("could not check ({0})", ex.Message);
 			yield break;
 		}
 		if (best == null || !IsNewer(best, Plugin.Version))
 		{
 			Plugin.Log.LogInfo(Plugin.Name + " is up to date (installed v" + Plugin.Version + ", newest release " + (best ?? "none") + ")");
-			_status = "up to date (checked " + DateTime.Now.ToString("HH:mm") + ")";
+			_status = Loc.F("up to date (checked {0})", DateTime.Now.ToString("HH:mm"));
 			yield break;
 		}
-		_status = best + " is available";
+		_status = Loc.F("{0} is available", best);
 		Plugin.Log.LogInfo(Plugin.Name + " " + best + " is available (installed v" + Plugin.Version + ")");
 		_latest = best;
 		// The installer as it is in that tag's source, so installer fixes already apply to this update.
@@ -300,26 +300,26 @@ internal class UpdateCheck : MonoBehaviour
 		panel.anchoredPosition = new Vector2(-32f, -32f);
 		panel.gameObject.AddComponent<Image>().color = new Color(0.08f, 0.08f, 0.1f, 0.92f);
 
-		Text title = NewText(panel, font, Plugin.Name + " " + _latest + " is available", 20, FontStyle.Bold, new Color(1f, 0.76f, 0.06f));
+		Text title = NewText(panel, font, Loc.F("{0} {1} is available", Plugin.Name, _latest), 20, FontStyle.Bold, new Color(1f, 0.76f, 0.06f));
 		Place(title.rectTransform, 16f, -14f, 408f, 28f);
-		Text body = NewText(panel, font, "You have v" + Plugin.Version + ". The update closes the game, installs and starts it again.", 15, FontStyle.Normal, new Color(0.85f, 0.85f, 0.85f));
+		Text body = NewText(panel, font, Loc.F("You have v{0}. The update closes the game, installs and starts it again.", Plugin.Version), 15, FontStyle.Normal, new Color(0.85f, 0.85f, 0.85f));
 		Place(body.rectTransform, 16f, -44f, 408f, 40f);
 
-		NewButton(panel, font, "Update and restart", new Color(0.85f, 0.6f, 0.05f), 16f, 170f, () =>
+		NewButton(panel, font, Loc.T("Update and restart"), new Color(0.85f, 0.6f, 0.05f), 16f, 170f, () =>
 		{
 			if (!_updating)
 			{
 				_updating = true;
-				body.text = "Downloading the installer...";
+				body.text = Loc.T("Downloading the installer...");
 				StartCoroutine(RunUpdate());
 			}
 		});
-		NewButton(panel, font, "Later", new Color(0.3f, 0.3f, 0.33f), 194f, 80f, () =>
+		NewButton(panel, font, Loc.T("Later"), new Color(0.3f, 0.3f, 0.33f), 194f, 80f, () =>
 		{
 			_dismissed = true;
 			Destroy(_notice);
 		});
-		NewButton(panel, font, "Don't show again", new Color(0.3f, 0.3f, 0.33f), 282f, 142f, () =>
+		NewButton(panel, font, Loc.T("Don't show again"), new Color(0.3f, 0.3f, 0.33f), 282f, 142f, () =>
 		{
 			if (_skipped != null)
 			{

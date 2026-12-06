@@ -51,7 +51,7 @@ internal static class WorkshopPriority
 	{
 		GameSession.OnLeave(Biases.Clear);
 		NetworkBehaviour.RegisterCommandDelegate(typeof(UNetProjectCmd), SetPriorityHash, InvokeSetPriority);
-		LuaInjection.AddFunction("WorkshopPriorityLabel", (ScriptExecutionContext context, CallbackArguments args) => DynValue.NewString("Priority: " + Name(Get(Selected()))));
+		LuaInjection.AddFunction("WorkshopPriorityLabel", (ScriptExecutionContext context, CallbackArguments args) => DynValue.NewString(Loc.F("Priority: {0}", Loc.T(Name(Get(Selected()))))));
 		LuaInjection.AddFunction("WorkshopPriorityCan", (ScriptExecutionContext context, CallbackArguments args) =>
 		{
 			CraftingState state = Selected();
@@ -99,8 +99,8 @@ end
 		GameUi.GamePopupMenu.WorkshopSettings(menu.Popup).Add(new GameUi.UiChoice
 		{
 			Id = "workshopPriority",
-			Label = () => "Priority",
-			Options = new string[] { "Locked", "Low", "Medium", "High" },
+			Label = () => Loc.T("Priority"),
+			Options = new string[] { Loc.T("Locked"), Loc.T("Low"), Loc.T("Medium"), Loc.T("High") },
 			Selected = () => Array.IndexOf(Steps, Get(Selected())),
 			Select = (int option) =>
 			{

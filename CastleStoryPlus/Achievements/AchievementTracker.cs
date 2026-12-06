@@ -185,6 +185,12 @@ internal sealed class AchievementTracker : MonoBehaviour
 		return null;
 	}
 
+	// Why()'s text in the player's language (Why itself stays English: the log and the tests read it).
+	internal static string Shown(string why)
+	{
+		return (_cheated && _cheatReason != null && why == "cheats were used in this game (" + _cheatReason + ")") ? Loc.F("cheats were used in this game ({0})", Loc.T(_cheatReason)) : Loc.T(why);
+	}
+
 	internal static bool Counting => Why() == null;
 
 	internal static bool IsCheated => _cheated;
@@ -213,7 +219,7 @@ internal sealed class AchievementTracker : MonoBehaviour
 		Plugin.Log.LogInfo("Achievements: nothing counts in this game from now on (" + reason + ")");
 		if (!IgnoreRules)
 		{
-			GameSignals.Invoke(GameSignals.OnAutoFadeDialog, "Achievements no longer count in this game (" + reason + ")", 5f);
+			GameSignals.Invoke(GameSignals.OnAutoFadeDialog, Loc.F("Achievements no longer count in this game ({0})", Loc.T(reason)), 5f);
 		}
 	}
 

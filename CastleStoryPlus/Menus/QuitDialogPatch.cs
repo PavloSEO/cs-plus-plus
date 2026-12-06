@@ -46,7 +46,7 @@ internal static class QuitDialogPatch
 	{
 		List<OkDialogContainerPopulator.GenericDialog.Btn> buttons = new List<OkDialogContainerPopulator.GenericDialog.Btn>();
 		// "&&" makes I2Helper.TryGet return the literal text instead of looking up a term.
-		buttons.Add(new OkDialogContainerPopulator.GenericDialog.Btn("&&SAVE AND RETURN TO MAIN MENU", () =>
+		buttons.Add(new OkDialogContainerPopulator.GenericDialog.Btn(Loc.T("&&SAVE AND RETURN TO MAIN MENU"), () =>
 		{
 			GameSignals.Invoke(GameSignals.OnCloseDialog);
 			if (SaveBeforeLeaving())
@@ -54,7 +54,7 @@ internal static class QuitDialogPatch
 				Architecte.QuitToMainMenu();
 			}
 		}, string.Empty));
-		buttons.Add(new OkDialogContainerPopulator.GenericDialog.Btn("&&SAVE AND QUIT GAME", () =>
+		buttons.Add(new OkDialogContainerPopulator.GenericDialog.Btn(Loc.T("&&SAVE AND QUIT GAME"), () =>
 		{
 			GameSignals.Invoke(GameSignals.OnCloseDialog);
 			ShowSaveAndQuitConfirmation();
@@ -78,9 +78,9 @@ internal static class QuitDialogPatch
 
 	private static void ShowSaveAndQuitConfirmation()
 	{
-		GameSignals.Invoke(GameSignals.OnDisplayGenericDialog, new OkDialogContainerPopulator.GenericDialog("SAVE AND QUIT GAME", "The game will be saved and Castle Story will close.\nAre you sure?", new OkDialogContainerPopulator.GenericDialog.Btn[2]
+		GameSignals.Invoke(GameSignals.OnDisplayGenericDialog, new OkDialogContainerPopulator.GenericDialog(Loc.T("SAVE AND QUIT GAME"), Loc.T("The game will be saved and Castle Story will close.\nAre you sure?"), new OkDialogContainerPopulator.GenericDialog.Btn[2]
 		{
-			new OkDialogContainerPopulator.GenericDialog.Btn("&&SAVE AND QUIT", () =>
+			new OkDialogContainerPopulator.GenericDialog.Btn(Loc.T("&&SAVE AND QUIT"), () =>
 			{
 				GameSignals.Invoke(GameSignals.OnCloseDialog);
 				if (SaveBeforeLeaving())

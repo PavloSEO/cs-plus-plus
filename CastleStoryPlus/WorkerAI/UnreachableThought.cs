@@ -66,8 +66,12 @@ internal static class UnreachableThought
 		Vector3 to = location.HasSpecificPosition ? location.Position : ((target != null) ? target.transform.position : labor.transform.position);
 		int distance = Mathf.RoundToInt(Vector3.Distance(labor.transform.position, to));
 		int up = Mathf.RoundToInt(to.y - labor.transform.position.y);
-		string height = (up >= 2) ? ", " + up + " up" : ((up <= -2) ? ", " + (-up) + " down" : string.Empty);
-		return (what ?? "a spot") + ", " + distance + " blocks away" + height;
+		what = what ?? Loc.T("a spot");
+		if (up >= 2)
+		{
+			return Loc.F("{0}, {1} blocks away, {2} up", what, distance, up);
+		}
+		return (up <= -2) ? Loc.F("{0}, {1} blocks away, {2} down", what, distance, -up) : Loc.F("{0}, {1} blocks away", what, distance);
 	}
 
 	// The thing's resource name (a log, a stone block), else its object name.

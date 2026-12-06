@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Text;
 using Brix.Game.Components;
+using CastleStoryPlus.Core;
 using CastleStoryPlus.LuaUi;
 using CastleStoryPlus.Market;
 using CastleStoryPlus.UI;
@@ -124,7 +125,7 @@ internal class CsMarketWindow : CsStationWindow
 	public static CsMarketWindow Create(Transform parent)
 	{
 		CsMarketWindow window = new GameObject("CS market", typeof(RectTransform)).AddComponent<CsMarketWindow>();
-		window.Setup(parent, "CS market", BuildCatalog.ModIcon("market", "_Machine_Shop"), "Market");
+		window.Setup(parent, "CS market", BuildCatalog.ModIcon("market", "_Machine_Shop"), Loc.T("Market"));
 		MarketPanel.Elsewhere = true;
 		return window;
 	}
@@ -156,14 +157,14 @@ internal class CsMarketWindow : CsStationWindow
 
 	protected override void Build()
 	{
-		Caption(Body, "Trade");
+		Caption(Body, Loc.T("Trade"));
 		_saved = Column(Body, 4f);
-		_givePill = BuildPill(Body, "Give", Side.Give);
+		_givePill = BuildPill(Body, Loc.T("Give"), Side.Give);
 		_giveList = Column(Body, 4f);
 		Transform swapRow = Row(Body, 22f, 6f);
 		RectTransform spacer = UiKit.CreateRect("Spacer", swapRow);
 		UiKit.Fixed(spacer.gameObject, 38f, 22f);
-		Button swap = UiKit.CreateButton(swapRow, "Swap", 60f, () =>
+		Button swap = UiKit.CreateButton(swapRow, Loc.T("Swap"), 60f, () =>
 		{
 			MarketPrices.Good give = _give;
 			_give = _get;
@@ -174,8 +175,8 @@ internal class CsMarketWindow : CsStationWindow
 		UiKit.Fixed(swap.gameObject, 60f, 22f);
 		RoundButton(swap, UiTheme.SlotRadius);
 		SetButtonText(swap, LuiStyle.SmallFontSize + 1, UiTheme.TextMuted);
-		Clickable(swap.gameObject, null, () => "Turn the trade round: give what you would get.");
-		_getPill = BuildPill(Body, "Get", Side.Get);
+		Clickable(swap.gameObject, null, () => Loc.T("Turn the trade round: give what you would get."));
+		_getPill = BuildPill(Body, Loc.T("Get"), Side.Get);
 		_getList = Column(Body, 4f);
 
 		// The price right now.
@@ -195,18 +196,18 @@ internal class CsMarketWindow : CsStationWindow
 
 		// How many times, and the button.
 		Transform times = Row(Body, 28f, 8f);
-		Text timesLabel = LuiWidgets.Label(times, "Times", LuiStyle.SmallFontSize + 1, UiTheme.TextMuted, TextAnchor.MiddleLeft, LuiStyle.Regular);
+		Text timesLabel = LuiWidgets.Label(times, Loc.T("Times"), LuiStyle.SmallFontSize + 1, UiTheme.TextMuted, TextAnchor.MiddleLeft, LuiStyle.Regular);
 		UiKit.Fixed(timesLabel.gameObject, 38f, 24f);
 		_counter = UiCounter.Create(times, 92f, (int delta) =>
 		{
 			_times = Mathf.Clamp(_times + delta, 1, MarketOrders.MaxQueue);
 			Soon();
 		});
-		Clickable(_counter.gameObject, null, () => "How many times to make the trade (one queue slot each, " + MarketOrders.MaxQueue + " at most).");
+		Clickable(_counter.gameObject, null, () => Loc.F("How many times to make the trade (one queue slot each, {0} at most).", MarketOrders.MaxQueue));
 		_total = LuiWidgets.Label(times, string.Empty, LuiStyle.SmallFontSize + 1, UiTheme.TextMuted, TextAnchor.MiddleRight, LuiStyle.Regular);
 		_total.supportRichText = true;
 		UiKit.Flexible(_total.gameObject);
-		_trade = UiKit.CreateButton(Body, "Trade", Width - 24f, Queue);
+		_trade = UiKit.CreateButton(Body, Loc.T("Trade"), Width - 24f, Queue);
 		UiKit.Fixed(_trade.gameObject, Width - 24f, 32f);
 		RoundButton(_trade, UiTheme.ButtonRadius);
 		ColorBlock colors = _trade.colors;
@@ -221,18 +222,18 @@ internal class CsMarketWindow : CsStationWindow
 		// The queue.
 		Line(Body);
 		Transform head = Row(Body, 18f, 6f);
-		Text caption = Caption(head, "Queue");
+		Text caption = Caption(head, Loc.T("Queue"));
 		UiKit.Flexible(caption.gameObject);
 		_queueCount = LuiWidgets.Label(head, string.Empty, LuiStyle.SmallFontSize, UiTheme.TextMuted, TextAnchor.MiddleRight, LuiStyle.Bold);
 		UiKit.Fixed(_queueCount.gameObject, 80f, 18f);
-		_queueEmpty = Note(Body, "Nothing queued. Choose what to give and what to get, then Trade.");
+		_queueEmpty = Note(Body, Loc.T("Nothing queued. Choose what to give and what to get, then Trade."));
 		_queue = Column(Body, 4f);
 		Transform looping = Row(Body, 26f, 6f);
 		_looping = looping.gameObject;
-		Text loopText = LuiWidgets.Label(looping, "This queue repeats (standing trades from an older save).", LuiStyle.SmallFontSize, Bad, TextAnchor.MiddleLeft, LuiStyle.Regular);
+		Text loopText = LuiWidgets.Label(looping, Loc.T("This queue repeats (standing trades from an older save)."), LuiStyle.SmallFontSize, Bad, TextAnchor.MiddleLeft, LuiStyle.Regular);
 		loopText.horizontalOverflow = HorizontalWrapMode.Wrap;
 		UiKit.Flexible(loopText.gameObject);
-		Button stop = UiKit.CreateButton(looping, "Stop", 52f, () =>
+		Button stop = UiKit.CreateButton(looping, Loc.T("Stop"), 52f, () =>
 		{
 			MarketOrders.StopLooping(Market);
 			Soon();
@@ -266,13 +267,13 @@ internal class CsMarketWindow : CsStationWindow
 		view.Have = LuiWidgets.Label(pill, string.Empty, LuiStyle.SmallFontSize + 1, UiTheme.TextMuted, TextAnchor.MiddleRight, LuiStyle.Regular);
 		view.Have.supportRichText = true;
 		UiKit.Fixed(view.Have.gameObject, 80f, 24f);
-		view.Change = LuiWidgets.Label(pill, "change", LuiStyle.SmallFontSize, LuiStyle.CastleYellow, TextAnchor.MiddleRight, LuiStyle.Bold);
+		view.Change = LuiWidgets.Label(pill, Loc.T("change"), LuiStyle.SmallFontSize, LuiStyle.CastleYellow, TextAnchor.MiddleRight, LuiStyle.Bold);
 		UiKit.Fixed(view.Change.gameObject, 46f, 24f);
 		Clickable(pill.gameObject, () =>
 		{
 			_picking = (_picking == side) ? Side.None : side;
 			Soon();
-		}, () => (side == Side.Give) ? "What the market takes from the stockpiles. Click to choose." : "What the market gives back. Click to choose.");
+		}, () => (side == Side.Give) ? Loc.T("What the market takes from the stockpiles. Click to choose.") : Loc.T("What the market gives back. Click to choose."));
 		return view;
 	}
 
@@ -378,7 +379,7 @@ internal class CsMarketWindow : CsStationWindow
 				}
 				_picking = Side.None;
 				Soon();
-			}, () => good.Name + ": the stockpiles hold " + MarketOrders.Stock(Market, good) + ".");
+			}, () => Loc.F("{0}: the stockpiles hold {1}.", good.Name, MarketOrders.Stock(Market, good)));
 			_cells.Add(view);
 		}
 	}
@@ -392,7 +393,7 @@ internal class CsMarketWindow : CsStationWindow
 		layout.padding = new RectOffset(4, 4, 2, 2);
 		view.Background = row.gameObject.AddComponent<Image>();
 		UiTheme.Round(view.Background, UiTheme.BgSlot, UiTheme.SlotRadius);
-		Button favourite = UiKit.CreateButton(row, "Fav", 38f, () =>
+		Button favourite = UiKit.CreateButton(row, Loc.T("Fav"), 38f, () =>
 		{
 			MarketMemory.ToggleFavourite(remembered.Give, remembered.Get);
 			Soon();
@@ -400,7 +401,7 @@ internal class CsMarketWindow : CsStationWindow
 		UiKit.Fixed(favourite.gameObject, 38f, 22f);
 		RoundButton(favourite, UiTheme.SlotRadius);
 		SetButtonText(favourite, LuiStyle.SmallFontSize, remembered.Favourite ? LuiStyle.CastleYellow : UiTheme.TextMuted);
-		Clickable(favourite.gameObject, null, () => remembered.Favourite ? "A favourite: it stays in this list. Click to take the mark off." : "Make it a favourite: it stays at the top of this list.");
+		Clickable(favourite.gameObject, null, () => remembered.Favourite ? Loc.T("A favourite: it stays in this list. Click to take the mark off.") : Loc.T("Make it a favourite: it stays at the top of this list."));
 		Image give = Picture(row, 20f);
 		SetIcon(give, remembered.Give);
 		Text giveText = LuiWidgets.Label(row, remembered.Give.Name, LuiStyle.SmallFontSize + 1, LuiStyle.White, TextAnchor.MiddleLeft, LuiStyle.Bold);
@@ -419,14 +420,14 @@ internal class CsMarketWindow : CsStationWindow
 		UiKit.Fixed(forget.gameObject, 22f, 22f);
 		RoundButton(forget, UiTheme.SlotRadius);
 		SetButtonText(forget, LuiStyle.FontSize, UiTheme.TextMuted);
-		Clickable(forget.gameObject, null, () => "Take this trade out of the list.");
+		Clickable(forget.gameObject, null, () => Loc.T("Take this trade out of the list."));
 		Clickable(row.gameObject, () =>
 		{
 			_give = remembered.Give;
 			_get = remembered.Get;
 			_picking = Side.None;
 			Soon();
-		}, () => "Choose this trade: give " + remembered.Give.Name + ", get " + remembered.Get.Name + ".");
+		}, () => Loc.F("Choose this trade: give {0}, get {1}.", remembered.Give.Name, remembered.Get.Name));
 		return view;
 	}
 
@@ -440,7 +441,7 @@ internal class CsMarketWindow : CsStationWindow
 		UiTheme.Round(view.Background, UiTheme.BgBlock, UiTheme.SlotRadius);
 		if (trade == null)
 		{
-			Text other = LuiWidgets.Label(row, "Something that is no trade", LuiStyle.FontSize, UiTheme.TextMuted, TextAnchor.MiddleLeft, LuiStyle.Regular);
+			Text other = LuiWidgets.Label(row, Loc.T("Something that is no trade"), LuiStyle.FontSize, UiTheme.TextMuted, TextAnchor.MiddleLeft, LuiStyle.Regular);
 			UiKit.Flexible(other.gameObject);
 		}
 		else
@@ -468,7 +469,7 @@ internal class CsMarketWindow : CsStationWindow
 		UiKit.Fixed(remove.gameObject, 24f, 24f);
 		RoundButton(remove, UiTheme.SlotRadius);
 		SetButtonText(remove, LuiStyle.FontSize, UiTheme.TextMuted);
-		Clickable(remove.gameObject, null, () => (count > 1) ? "Take these " + count + " trades out of the queue." : "Take this trade out of the queue.");
+		Clickable(remove.gameObject, null, () => (count > 1) ? Loc.F("Take these {0} trades out of the queue.", count) : Loc.T("Take this trade out of the queue."));
 		return view;
 	}
 
@@ -497,7 +498,7 @@ internal class CsMarketWindow : CsStationWindow
 		}
 
 		MarketPrices.Trade current = (market.CurrentRecipe != null) ? MarketPrices.TradeFor(market.CurrentRecipe.Info) : null;
-		SetSubtitle((current != null) ? "Trading " + current.Give.Name + " for " + current.Get.Name : (queue.Count > 0) ? "Waiting for a worker" : "Nothing to trade");
+		SetSubtitle((current != null) ? Loc.F("Trading {0} for {1}", current.Give.Name, current.Get.Name) : (queue.Count > 0) ? Loc.T("Waiting for a worker") : Loc.T("Nothing to trade"));
 
 		ReadPill(_givePill, market, _give, Side.Give);
 		ReadPill(_getPill, market, _get, Side.Get);
@@ -513,16 +514,16 @@ internal class CsMarketWindow : CsStationWindow
 			bool lacking = stock < trade.GiveAmount * _times;
 			CsRowParts.SetText(_priceGive, trade.GiveAmount + " " + _give.Name);
 			CsRowParts.SetText(_priceGet, MarketPrices.Output(trade) + " " + _get.Name);
-			CsRowParts.SetText(_total, "in all <color=" + UiTheme.Hex(lacking ? Bad : LuiStyle.White) + "><b>" + trade.GiveAmount * _times + "</b></color> → <b>" + MarketPrices.Output(trade) * _times + "</b>");
+			CsRowParts.SetText(_total, Loc.F("in all <color={0}><b>{1}</b></color> → <b>{2}</b>", UiTheme.Hex(lacking ? Bad : LuiStyle.White), trade.GiveAmount * _times, MarketPrices.Output(trade) * _times));
 		}
 		else
 		{
-			CsRowParts.SetText(_priceGive, (_give == null || _get == null) ? "Choose two goods" : "No trade between these");
+			CsRowParts.SetText(_priceGive, (_give == null || _get == null) ? Loc.T("Choose two goods") : Loc.T("No trade between these"));
 			CsRowParts.SetText(_priceGet, string.Empty);
 			CsRowParts.SetText(_total, string.Empty);
 		}
 		_trade.interactable = trade != null && free > 0;
-		CsRowParts.SetText(_tradeText, (free <= 0) ? "The queue is full" : (_times > 1) ? "Trade " + _times + " times" : "Trade");
+		CsRowParts.SetText(_tradeText, (free <= 0) ? Loc.T("The queue is full") : (_times > 1) ? Loc.F("Trade {0} times", _times) : Loc.T("Trade"));
 
 		CsRowParts.SetText(_queueCount, queue.Count + " / " + MarketOrders.MaxQueue);
 		_queueEmpty.gameObject.SetActive(queue.Count == 0);
@@ -536,7 +537,7 @@ internal class CsMarketWindow : CsStationWindow
 			MarketPrices.Trade queued = (row.Index < queue.Count) ? queue[row.Index] : null;
 			bool first = row.Index == 0 && current != null;
 			bool cantPay = queued != null && MarketOrders.Stock(market, queued.Give) < queued.GiveAmount;
-			CsRowParts.SetText(row.Status, first ? "Trading..." : cantPay ? "Can't pay" : "Waiting");
+			CsRowParts.SetText(row.Status, first ? Loc.T("Trading...") : cantPay ? Loc.T("Can't pay") : Loc.T("Waiting"));
 			row.Status.color = first ? LuiStyle.CastleYellow : cantPay ? Bad : UiTheme.TextMuted;
 			row.Background.color = first ? Trading : UiTheme.BgBlock;
 		}
@@ -575,9 +576,9 @@ internal class CsMarketWindow : CsStationWindow
 	private void ReadPill(GoodPill pill, MarketStation market, MarketPrices.Good good, Side side)
 	{
 		SetIcon(pill.Icon, good);
-		CsRowParts.SetText(pill.Name, (good != null) ? good.Name : "Choose");
-		CsRowParts.SetText(pill.Have, (good != null) ? "have <b>" + MarketOrders.Stock(market, good) + "</b>" : string.Empty);
-		CsRowParts.SetText(pill.Change, (_picking == side) ? "close" : "change");
+		CsRowParts.SetText(pill.Name, (good != null) ? good.Name : Loc.T("Choose"));
+		CsRowParts.SetText(pill.Have, (good != null) ? Loc.F("have <b>{0}</b>", MarketOrders.Stock(market, good)) : string.Empty);
+		CsRowParts.SetText(pill.Change, (_picking == side) ? Loc.T("close") : Loc.T("change"));
 	}
 
 	// What the window is built for: the queue, and which list of goods is open with what is chosen.
@@ -617,6 +618,6 @@ internal class CsMarketWindow : CsStationWindow
 		{
 			return null;
 		}
-		return trade.GiveAmount + " " + _give.Name + " for " + MarketPrices.Output(trade) + " " + _get.Name + " right now (the stockpiles hold " + MarketOrders.Stock(market, _give) + " " + _give.Name + "). Every trade costs a " + Mathf.RoundToInt(MarketPrices.Fee.Value * 100f) + "% fee, and a good gets dearer the more it is traded (back to normal over about " + MarketPrices.RecoveryMinutes.Value.ToString("0.#") + " minutes), so trades further down the queue can cost a little more.";
+		return Loc.F("{0} {1} for {2} {3} right now (the stockpiles hold {4} {5}). Every trade costs a {6}% fee, and a good gets dearer the more it is traded (back to normal over about {7} minutes), so trades further down the queue can cost a little more.", trade.GiveAmount, _give.Name, MarketPrices.Output(trade), _get.Name, MarketOrders.Stock(market, _give), _give.Name, Mathf.RoundToInt(MarketPrices.Fee.Value * 100f), MarketPrices.RecoveryMinutes.Value.ToString("0.#"));
 	}
 }

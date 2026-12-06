@@ -378,7 +378,7 @@ internal sealed class DesyncProtection : MonoBehaviour
 		if (outOfSync > 0)
 		{
 			IEnumerable<string> names = fromHost.Keys.Select(Name);
-			Chat("World check: " + outOfSync + " area(s) of the world differed" + (fromHost.Count > 0 ? ", corrected for " + string.Join(", ", names.ToArray()) : string.Empty) + ".");
+			Chat(fromHost.Count > 0 ? Loc.F("World check: {0} area(s) of the world differed, corrected for {1}.", outOfSync, string.Join(", ", names.Select(n => Loc.T(n)).ToArray())) : Loc.F("World check: {0} area(s) of the world differed.", outOfSync));
 		}
 	}
 
@@ -520,7 +520,7 @@ internal sealed class DesyncProtection : MonoBehaviour
 					Corrected += count;
 					string who = NetworkServer.active ? "The host's" : "Your";
 					Plugin.Log.LogInfo("DesyncProtection: " + who.ToLowerInvariant() + " world was corrected in " + count + " chunk(s) (" + changed + " voxels and blocks): " + string.Join(", ", keys.Select(Describe).ToArray()) + "; at " + string.Join(" ", where.Take(8).ToArray()));
-					Chat(who + " world differed from the other players' in " + count + " area(s) and was corrected (" + changed + " voxels and blocks).");
+					Chat(Loc.F(NetworkServer.active ? "The host's world differed from the other players' in {0} area(s) and was corrected ({1} voxels and blocks)." : "Your world differed from the other players' in {0} area(s) and was corrected ({1} voxels and blocks).", count, changed));
 					if (NetworkServer.active)
 					{
 						// The host took a winner's chunks: now the other losers get them from the host.
@@ -657,7 +657,7 @@ internal sealed class DesyncProtection : MonoBehaviour
 			return;
 		}
 		_chatted = true;
-		GameSignals.Invoke(UNetManager.LobbyNewChatMessage, "Castle Story++: " + text + " Further corrections are only written to the log.");
+		GameSignals.Invoke(UNetManager.LobbyNewChatMessage, "Castle Story++: " + text + Loc.T(" Further corrections are only written to the log."));
 	}
 }
 #endif

@@ -204,7 +204,7 @@ internal static class SoldierOrdersWheel
 	internal static void RegisterWheel()
 	{
 		Instructions.conditions["Condition_" + GuardButton] = () => SelectedRanged().Count > 0;
-		Instructions.conditions["Condition_" + GuardButton + "Label"] = () => AllGuarding(SelectedRanged()) ? "Stop guarding" : "Guard here";
+		Instructions.conditions["Condition_" + GuardButton + "Label"] = () => AllGuarding(SelectedRanged()) ? Loc.T("Stop guarding") : Loc.T("Guard here");
 		Instructions.commendes["Event_" + GuardButton] = () =>
 		{
 			List<Labor> units = SelectedRanged();
@@ -235,12 +235,12 @@ internal static class SoldierOrdersWheel
 
 	private static string Button(string name, string label, string labelCondition, string icon, string tooltip)
 	{
-		string text = "\n\nBUTTON " + name + "\nName : " + label + "\n";
+		string text = "\n\nBUTTON " + name + "\nName : " + Loc.T(label) + "\n";
 		if (labelCondition != null)
 		{
 			text += "Label : " + labelCondition + "\n";
 		}
-		return text + "Condition : Condition_" + name + "\nEffect : Event_" + name + "\nIcon : " + icon + "\nSize : Native\nTooltip : " + tooltip + "\n";
+		return text + "Condition : Condition_" + name + "\nEffect : Event_" + name + "\nIcon : " + icon + "\nSize : Native\nTooltip : " + Loc.T(tooltip) + "\n";
 	}
 
 	internal static string AddToWheel(string text)

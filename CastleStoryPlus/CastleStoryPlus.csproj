@@ -70,6 +70,11 @@
       <Private>false</Private>
     </Reference>
   </ItemGroup>
+  <!-- The Russian texts: the mod's own (Loc) and the game's language pack (GameLanguage), inside the assembly. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Localization/ru/*.tsv" LogicalName="CastleStoryPlus.ru.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Localization/game/Russian/*" LogicalName="CastleStoryPlus.game.Russian.%(Filename)%(Extension)" />
+  </ItemGroup>
   <!-- The mod's own Lua files (same layout as Info/Lua) ship next to the plugin. -->
   <ItemGroup>
     <None Include="Lua/**/*.lua" CopyToOutputDirectory="PreserveNewest" />

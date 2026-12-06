@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using Brix.Engine;
 using Brix.UI.Builder.Menu.Component;
+using CastleStoryPlus.Core;
 using UnityEngine;
 using UnityEngine.UI;
 using LoadingScreen = Brix.NewUI.LoadingScreen.LoadingScreen;
@@ -77,7 +78,7 @@ internal static class LoadingStatus
 		Text text = FindText();
 		if (text != null)
 		{
-			text.text = "Loading failed: " + error.GetType().Name + ": " + error.Message + " (see BepInEx/LogOutput.log)";
+			text.text = Loc.F("Loading failed: {0}: {1} (see BepInEx/LogOutput.log)", error.GetType().Name, error.Message);
 		}
 	}
 
@@ -95,7 +96,7 @@ internal static class LoadingStatus
 		{
 			return;
 		}
-		string line = Describe(stack) + ", " + Total.Elapsed.TotalSeconds.ToString("0") + " s";
+		string line = Describe(stack) + ", " + Total.Elapsed.TotalSeconds.ToString("0") + Loc.T(" s");
 		if (line != _shown)
 		{
 			_shown = line;
@@ -114,11 +115,11 @@ internal static class LoadingStatus
 			}
 			if (name == "Starting the game" && LuaMenuComponent.CoroutineCount > 0)
 			{
-				return "Building the interface (" + LuaMenuComponent.CoroutineCount + " menus left" + (string.IsNullOrEmpty(CurrentMenu) ? string.Empty : ": " + MenuName(CurrentMenu)) + ")";
+				return string.IsNullOrEmpty(CurrentMenu) ? Loc.F("Building the interface ({0} menus left)", LuaMenuComponent.CoroutineCount) : Loc.F("Building the interface ({0} menus left: {1})", LuaMenuComponent.CoroutineCount, MenuName(CurrentMenu));
 			}
-			return name;
+			return Loc.T(name);
 		}
-		return "Loading";
+		return Loc.T("Loading");
 	}
 
 	// "<LoadNature>c__Iterator5" -> "LoadNature".

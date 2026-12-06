@@ -63,7 +63,7 @@ internal static class HostKick
 		}
 		if (!command.Valid)
 		{
-			ChatCommands.Local("/kick needs a name.");
+			ChatCommands.Local(Loc.T("/kick needs a name."));
 			return true;
 		}
 		List<User> others = new List<User>();
@@ -79,7 +79,7 @@ internal static class HostKick
 		int at = ChatCommandRules.FindName(names, command.Argument);
 		if (at < 0)
 		{
-			ChatCommands.Local(Why(at, command.Argument));
+			ChatCommands.Local(Loc.F((at == -2) ? "More than one player fits \"{0}\": type more of the name." : "No player \"{0}\".", command.Argument));
 			return true;
 		}
 		User target = others[at];

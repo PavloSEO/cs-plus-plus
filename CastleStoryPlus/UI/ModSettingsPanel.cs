@@ -94,7 +94,7 @@ internal class ModSettingsPanel : MonoBehaviour
 		GameUi.GameMenuItems.Extend((GameUi.GameMenuModel menu) => menu.Settings.Find("settings").Add(new GameUi.UiButton
 		{
 			Id = "modsettings",
-			Label = () => "Castle Story++ settings",
+			Label = () => Loc.T("Castle Story++ settings"),
 			Icon = () => GameUi.GameUiState.Icon(IconKeys.UI_Settings),
 			OnClick = (bool shift, bool ctrl) => Toggle()
 		}));
@@ -106,7 +106,7 @@ local h = ButtonHandle.New()
 h.Icon = ||IconKeys.UI_Settings:Get64()
 h.IconColor = ||CastleYellow
 h.IconSize = ||32
-h.Label = ||""Castle Story++ settings""
+h.Label = ||""" + Loc.T("Castle Story++ settings") + @"""
 h.hasFgLabel = true
 h.OnAction = ||CastleStoryPlus.ModSettings()
 
@@ -190,14 +190,14 @@ end
 		}
 		foreach (KeyRow row in _keyRows)
 		{
-			row.Label.text = (row == _capturing) ? "Press a key..." : (row.Prefix + row.Entry.Value);
+			row.Label.text = (row == _capturing) ? Loc.T("Press a key...") : (row.Prefix + row.Entry.Value);
 		}
 		bool restartNeeded = false;
 		foreach (FeatureRow row in _featureRows)
 		{
 			bool value = row.Entry.Value;
 			bool locked = HostSettings.Locked(row.Entry.Definition);
-			row.Label.text = row.Entry.Definition.Key + ": " + (value ? "ON" : "OFF") + (locked ? " (host)" : string.Empty);
+			row.Label.text = row.Entry.Definition.Key + ": " + (value ? Loc.T("ON") : Loc.T("OFF")) + (locked ? " (" + Loc.T("host") + ")" : string.Empty);
 			row.Label.color = value ? On : Off;
 			row.Button.interactable = !locked;
 			if (Plugin.LoadedFeatures.TryGetValue(row.Entry.Definition.Key, out bool loaded) && loaded != value)
@@ -207,7 +207,7 @@ end
 		}
 		if (restartNeeded)
 		{
-			_feedbackText.text = "Restart the game to apply the feature changes.";
+			_feedbackText.text = Loc.T("Restart the game to apply the feature changes.");
 		}
 	}
 
@@ -310,7 +310,7 @@ end
 
 		// Every value of the config file, not only the ones below.
 		Transform allRow = CreateRow(_window.transform, 28f);
-		Button all = CreateButton(allRow, "All settings (every value in the config file)...", 0f, () =>
+		Button all = CreateButton(allRow, Loc.T("All settings (every value in the config file)..."), 0f, () =>
 		{
 			SetVisible(false);
 			AllSettingsPanel.Toggle();
@@ -333,84 +333,84 @@ end
 #if !ESSENTIALS
 		if (AutoSave.Minutes != null)
 		{
-			AddSection("SAVING");
-			_autosaveText = AddStepperRow("Autosave every", StepAutosave);
+			AddSection(Loc.T("SAVING"));
+			_autosaveText = AddStepperRow(Loc.T("Autosave every"), StepAutosave);
 		}
 
-		AddSection("ECONOMY");
-		_energyText = AddStepperRow("Energy per brewed firefly", StepEnergy, Plugin.EnergyMultiplier);
+		AddSection(Loc.T("ECONOMY"));
+		_energyText = AddStepperRow(Loc.T("Energy per brewed firefly"), StepEnergy, Plugin.EnergyMultiplier);
 #endif
 
 		if (HeuristicPatch.Weight != null)
 		{
-			AddSection("PATHFINDING");
-			AddIntStepper("Route search (12 shortest, 45 game)", HeuristicPatch.Weight, 1, 12, 45);
+			AddSection(Loc.T("PATHFINDING"));
+			AddIntStepper(Loc.T("Route search (12 shortest, 45 game)"), HeuristicPatch.Weight, 1, 12, 45);
 			if (ImproveSearchLimit.Limit != null)
 			{
-				AddIntStepper("Route straightening nodes (game 100)", ImproveSearchLimit.Limit, 100, 100, 5000);
+				AddIntStepper(Loc.T("Route straightening nodes (game 100)"), ImproveSearchLimit.Limit, 100, 100, 5000);
 			}
 			if (HeuristicPatch.EnemyWeight != null)
 			{
-				AddIntStepper("Enemy route search (12 shortest, 45 game)", HeuristicPatch.EnemyWeight, 1, 12, 45);
-				AddIntStepper("Enemy search steps per update (game 20)", HeuristicPatch.EnemyBudget, 10, 20, 200);
+				AddIntStepper(Loc.T("Enemy route search (12 shortest, 45 game)"), HeuristicPatch.EnemyWeight, 1, 12, 45);
+				AddIntStepper(Loc.T("Enemy search steps per update (game 20)"), HeuristicPatch.EnemyBudget, 10, 20, 200);
 			}
 		}
 
 #if !ESSENTIALS
 		if (TaskCrewSize.Setting != null)
 		{
-			AddSection("TASKS");
-			AddIntStepper("Max bricktrons per task (game 8; multiplayer: the host's)", TaskCrewSize.Setting, 1, 1, TaskCrewSize.Most);
+			AddSection(Loc.T("TASKS"));
+			AddIntStepper(Loc.T("Max bricktrons per task (game 8; multiplayer: the host's)"), TaskCrewSize.Setting, 1, 1, TaskCrewSize.Most);
 		}
 
 		if (AutoCleanup.Radius != null)
 		{
-			AddSection("AUTO CLEANUP");
-			AddIntStepper("Pick up loose items within (blocks)", AutoCleanup.Radius, 5, BaseRanges.Min, BaseRanges.Max);
+			AddSection(Loc.T("AUTO CLEANUP"));
+			AddIntStepper(Loc.T("Pick up loose items within (blocks)"), AutoCleanup.Radius, 5, BaseRanges.Min, BaseRanges.Max);
 		}
 
 		if (Economy.WorkshopFetchRange.Default != null)
 		{
-			AddSection("WORKSHOPS");
-			AddIntStepper("Fetch ingredients within (blocks, 0 no limit)", Economy.WorkshopFetchRange.Default, 5, 0, 1000);
+			AddSection(Loc.T("WORKSHOPS"));
+			AddIntStepper(Loc.T("Fetch ingredients within (blocks, 0 no limit)"), Economy.WorkshopFetchRange.Default, 5, 0, 1000);
 		}
 
 		if (AutoRepair.Radius != null)
 		{
-			AddSection("AUTO REPAIR");
-			AddIntStepper("Repair damaged blocks within (blocks)", AutoRepair.Radius, 5, BaseRanges.Min, BaseRanges.Max);
+			AddSection(Loc.T("AUTO REPAIR"));
+			AddIntStepper(Loc.T("Repair damaged blocks within (blocks)"), AutoRepair.Radius, 5, BaseRanges.Min, BaseRanges.Max);
 		}
 
 		if (TreeStumps.WorkMultiplier != null)
 		{
-			AddSection("TREE STUMPS");
-			AddFloatStepper("Work to remove, compared to a tree", TreeStumps.WorkMultiplier, 0.5f, 0.5f, 10f, "x0.0");
-			AddIntStepper("Logs from a stump (a tree gives 3)", TreeStumps.Logs, 1, 0, 3);
+			AddSection(Loc.T("TREE STUMPS"));
+			AddFloatStepper(Loc.T("Work to remove, compared to a tree"), TreeStumps.WorkMultiplier, 0.5f, 0.5f, 10f, "x0.0");
+			AddIntStepper(Loc.T("Logs from a stump (a tree gives 3)"), TreeStumps.Logs, 1, 0, 3);
 		}
 
 		if (Retreat.HealthThreshold != null)
 		{
-			AddSection("RETREAT (MELEE)");
-			AddFloatStepper("Retreat below health", Retreat.HealthThreshold, 0.05f, 0.05f, 0.9f, "0%");
-			AddFloatStepper("Fight again at health", Retreat.ResumeThreshold, 0.05f, 0.1f, 1f, "0%");
+			AddSection(Loc.T("RETREAT (MELEE)"));
+			AddFloatStepper(Loc.T("Retreat below health"), Retreat.HealthThreshold, 0.05f, 0.05f, 0.9f, "0%");
+			AddFloatStepper(Loc.T("Fight again at health"), Retreat.ResumeThreshold, 0.05f, 0.1f, 1f, "0%");
 		}
 
 		if (MarketPrices.Fee != null)
 		{
-			AddSection("MARKET");
-			AddFloatStepper("Fee per trade", MarketPrices.Fee, 0.05f, 0.05f, 0.9f, "0%");
-			AddFloatStepper("Extra price halves every (minutes)", MarketPrices.RecoveryMinutes, 1f, 1f, 60f, "0");
+			AddSection(Loc.T("MARKET"));
+			AddFloatStepper(Loc.T("Fee per trade"), MarketPrices.Fee, 0.05f, 0.05f, 0.9f, "0%");
+			AddFloatStepper(Loc.T("Extra price halves every (minutes)"), MarketPrices.RecoveryMinutes, 1f, 1f, 60f, "0");
 		}
 
 #if !ESSENTIALS
 		if (Weather.Rain.SoundEntry != null)
 		{
-			AddSection("RAIN");
-			AddToggleRow("Rain sound", Weather.Rain.SoundEntry);
-			AddFloatStepper("Game days between rains (0: none)", Weather.Rain.DaysBetweenEntry, 1f, 0f, 30f, "0");
+			AddSection(Loc.T("RAIN"));
+			AddToggleRow(Loc.T("Rain sound"), Weather.Rain.SoundEntry);
+			AddFloatStepper(Loc.T("Game days between rains (0: none)"), Weather.Rain.DaysBetweenEntry, 1f, 0f, 30f, "0");
 			Transform rainRow = CreateRow(_body, 26f);
 			Flexible(CreateRect("Spacer", rainRow).gameObject);
-			Button stop = CreateButton(rainRow, "Stop the rain now (host)", 230f, () =>
+			Button stop = CreateButton(rainRow, Loc.T("Stop the rain now (host)"), 230f, () =>
 			{
 				Weather.Rain.Begin(Weather.WeatherKind.None, 0f);
 				Refresh();
@@ -421,26 +421,26 @@ end
 
 		if (GiantBricktron.Speed != null)
 		{
-			AddSection("GIANT BRICKTRON");
-			AddFloatStepper("Speed of everything it does", GiantBricktron.Speed, 0.5f, 1f, 5f, "x0.0");
-			AddFloatStepper("Health", GiantBricktron.Health, 0.5f, 1f, 5f, "x0.0");
-			AddFloatStepper("Size", GiantBricktron.Size, 0.05f, 1f, 1.6f, "x0.00");
+			AddSection(Loc.T("GIANT BRICKTRON"));
+			AddFloatStepper(Loc.T("Speed of everything it does"), GiantBricktron.Speed, 0.5f, 1f, 5f, "x0.0");
+			AddFloatStepper(Loc.T("Health"), GiantBricktron.Health, 0.5f, 1f, 5f, "x0.0");
+			AddFloatStepper(Loc.T("Size"), GiantBricktron.Size, 0.05f, 1f, 1.6f, "x0.00");
 			if (GiantBricktron.UsesDarkCrystals)
 			{
-				AddIntStepper("Cost (dark crystals)", GiantBricktron.DarkCrystalCost, 5, 0, 500);
+				AddIntStepper(Loc.T("Cost (dark crystals)"), GiantBricktron.DarkCrystalCost, 5, 0, 500);
 			}
 			else
 			{
-				AddFloatStepper("Cost (energy of new bricktrons)", GiantBricktron.CostMultiplier, 0.25f, 0f, 5f, "x0.00");
+				AddFloatStepper(Loc.T("Cost (energy of new bricktrons)"), GiantBricktron.CostMultiplier, 0.25f, 0f, 5f, "x0.00");
 			}
-			AddIntStepper("Bricktrons per giant bricktron", GiantBricktron.BricktronsPerGiant, 1, 1, 30);
+			AddIntStepper(Loc.T("Bricktrons per giant bricktron"), GiantBricktron.BricktronsPerGiant, 1, 1, 30);
 		}
 
 		if (SpeedKeys.Speed2 != null)
 		{
-			AddSection("GAME SPEED (SINGLE PLAYER)");
-			AddFloatStepper("Speed of the second speed key", SpeedKeys.Speed2, 0.5f, 1f, 10f, "0.0x");
-			AddFloatStepper("Speed of the third speed key", SpeedKeys.Speed3, 0.5f, 1f, 10f, "0.0x");
+			AddSection(Loc.T("GAME SPEED (SINGLE PLAYER)"));
+			AddFloatStepper(Loc.T("Speed of the second speed key"), SpeedKeys.Speed2, 0.5f, 1f, 10f, "0.0x");
+			AddFloatStepper(Loc.T("Speed of the third speed key"), SpeedKeys.Speed3, 0.5f, 1f, 10f, "0.0x");
 		}
 #endif
 
@@ -452,7 +452,7 @@ end
 		{
 			// The rows shown only while WardEffects runs (the header too when nothing else is in the section).
 			int firstWardRow = _body.childCount;
-			AddSection("GRAPHICS");
+			AddSection(Loc.T("GRAPHICS"));
 			if (RendererChoice.Available)
 			{
 				AddRendererRows();
@@ -463,8 +463,8 @@ end
 			// WardEffects runs (FrameSavers on and [Performance] WardEffects on), which can change while the game runs.
 			if (lanternRows)
 			{
-				AddToggleRow("Lanterns always lit at night (not limited by distance or count)", Performance.WardEffects.LanternsAlwaysLit);
-				AddIntStepper("Ward lights shown at once, nearest first (0: all)", Performance.WardEffects.MaxLights, 1, 0, 200);
+				AddToggleRow(Loc.T("Lanterns always lit at night (not limited by distance or count)"), Performance.WardEffects.LanternsAlwaysLit);
+				AddIntStepper(Loc.T("Ward lights shown at once, nearest first (0: all)"), Performance.WardEffects.MaxLights, 1, 0, 200);
 				List<GameObject> wardRows = new List<GameObject>();
 				for (int i = firstWardRow; i < _body.childCount; i++)
 				{
@@ -484,40 +484,40 @@ end
 
 		if (WardAnimations.NoDefenseAnimation != null)
 		{
-			AddSection("WARDS (YOUR VIEW ONLY, APPLY AT ONCE)");
-			AddToggleRow("No sentinel defense animation (spin-up, glow, recoil)", WardAnimations.NoDefenseAnimation);
-			AddToggleRow("Fewer healing ward particles (a quarter)", WardAnimations.FewerHealParticles);
-			AddToggleRow("Ward and pylon lines do not sway", WardAnimations.StillLinks);
+			AddSection(Loc.T("WARDS (YOUR VIEW ONLY, APPLY AT ONCE)"));
+			AddToggleRow(Loc.T("No sentinel defense animation (spin-up, glow, recoil)"), WardAnimations.NoDefenseAnimation);
+			AddToggleRow(Loc.T("Fewer healing ward particles (a quarter)"), WardAnimations.FewerHealParticles);
+			AddToggleRow(Loc.T("Ward and pylon lines do not sway"), WardAnimations.StillLinks);
 		}
 
 #if !ESSENTIALS
 		if (BuildShortage.Icons != null)
 		{
-			AddSection("MISSING MATERIAL ICONS");
-			AddChoiceRow("Icons over blueprints (Alt)", BuildShortage.Icons);
+			AddSection(Loc.T("MISSING MATERIAL ICONS"));
+			AddChoiceRow(Loc.T("Icons over blueprints (Alt)"), BuildShortage.Icons);
 		}
 #endif
 
 		if (RouteOverlay.Shown != null)
 		{
-			AddSection("ROUTES");
-			AddToggleRow("Routes of the selected bricktrons (blue walk, amber climb, red stuck)", RouteOverlay.Shown);
+			AddSection(Loc.T("ROUTES"));
+			AddToggleRow(Loc.T("Routes of the selected bricktrons (blue walk, amber climb, red stuck)"), RouteOverlay.Shown);
 		}
 
-		AddSection("DEBUG");
-		AddToggleRow("Debug mode (F7, F8 and F9 windows)", DebugMode.Entry);
+		AddSection(Loc.T("DEBUG"));
+		AddToggleRow(Loc.T("Debug mode (F7, F8 and F9 windows)"), DebugMode.Entry);
 
-		AddSection("KEYS");
-		AddKeyRow("Move a building (hold + click)", "Building", "MoveStructureKey", string.Empty);
-		AddKeyRow("Demolish a building (hold + click)", "Building", "DemolishKey", string.Empty);
-		AddKeyRow("Copy an area", "Building", "CopyKey", "Ctrl+");
-		AddKeyRow("Paste the copy", "Building", "PasteKey", "Ctrl+");
-		AddKeyRow("Normal game speed", "GameSpeed", "NormalSpeedKey", string.Empty);
-		AddKeyRow("Second game speed", "GameSpeed", "Speed2Key", string.Empty);
-		AddKeyRow("Third game speed", "GameSpeed", "Speed3Key", string.Empty);
-		AddKeyRow("Show or hide the routes of the selected bricktrons", "RouteOverlay", "Key", string.Empty);
+		AddSection(Loc.T("KEYS"));
+		AddKeyRow(Loc.T("Move a building (hold + click)"), "Building", "MoveStructureKey", string.Empty);
+		AddKeyRow(Loc.T("Demolish a building (hold + click)"), "Building", "DemolishKey", string.Empty);
+		AddKeyRow(Loc.T("Copy an area"), "Building", "CopyKey", "Ctrl+");
+		AddKeyRow(Loc.T("Paste the copy"), "Building", "PasteKey", "Ctrl+");
+		AddKeyRow(Loc.T("Normal game speed"), "GameSpeed", "NormalSpeedKey", string.Empty);
+		AddKeyRow(Loc.T("Second game speed"), "GameSpeed", "Speed2Key", string.Empty);
+		AddKeyRow(Loc.T("Third game speed"), "GameSpeed", "Speed3Key", string.Empty);
+		AddKeyRow(Loc.T("Show or hide the routes of the selected bricktrons"), "RouteOverlay", "Key", string.Empty);
 
-		AddSection("FEATURES (APPLY AT ONCE; GAME MENUS AT THEIR NEXT LOAD)");
+		AddSection(Loc.T("FEATURES (APPLY AT ONCE; GAME MENUS AT THEIR NEXT LOAD)"));
 		List<ConfigEntry<bool>> switches = new List<ConfigEntry<bool>>(Plugin.FeatureSwitches);
 		switches.Sort((ConfigEntry<bool> a, ConfigEntry<bool> b) => string.CompareOrdinal(a.Definition.Key, b.Definition.Key));
 		Transform row = null;
@@ -542,7 +542,7 @@ end
 
 		_feedbackText = AddNote(string.Empty);
 		_feedbackText.color = Yellow;
-		AddNote("Saved to BepInEx/config/com.tricky12321.castlestoryplus.cfg.");
+		AddNote(Loc.T("Saved to BepInEx/config/com.tricky12321.castlestoryplus.cfg."));
 	}
 
 	private void AddSection(string text)
@@ -597,18 +597,18 @@ end
 	// updated and started again) and the title screen's notice switched back on for a release it was hidden for.
 	private void AddUpdateRows()
 	{
-		AddSection("UPDATES");
+		AddSection(Loc.T("UPDATES"));
 		Transform row = CreateRow(_body, 26f);
 		Text status = CreateText(row, string.Empty, 14, TextColor, TextAnchor.MiddleLeft);
 		Flexible(status.gameObject);
-		Button check = CreateButton(row, "Check now", 110f, () =>
+		Button check = CreateButton(row, Loc.T("Check now"), 110f, () =>
 		{
 			Updates.UpdateCheck.CheckNow();
 			Refresh();
 		});
 		Transform actions = CreateRow(_body, 26f);
 		Flexible(CreateRect("Spacer", actions).gameObject);
-		Button notice = CreateButton(actions, "Show the update notice again", 230f, () =>
+		Button notice = CreateButton(actions, Loc.T("Show the update notice again"), 230f, () =>
 		{
 			Updates.UpdateCheck.Skipped = string.Empty;
 			Refresh();
@@ -622,10 +622,10 @@ end
 		_refreshers.Add(() =>
 		{
 			string latest = Updates.UpdateCheck.Latest;
-			status.text = "Installed v" + Plugin.Version + ": " + Updates.UpdateCheck.Status;
+			status.text = Loc.F("Installed v{0}: ", Plugin.Version) + Updates.UpdateCheck.Status;
 			check.interactable = !Updates.UpdateCheck.Busy;
 			install.gameObject.SetActive(latest != null);
-			installLabel.text = "Update to " + latest;
+			installLabel.text = Loc.F("Update to {0}", latest);
 			install.interactable = !Updates.UpdateCheck.Busy;
 			notice.gameObject.SetActive(!string.IsNullOrEmpty(Updates.UpdateCheck.Skipped));
 		});
@@ -645,7 +645,7 @@ end
 		Text value = button.GetComponentInChildren<Text>();
 		_refreshers.Add(() =>
 		{
-			value.text = entry.Value ? "ON" : "OFF";
+			value.text = entry.Value ? Loc.T("ON") : Loc.T("OFF");
 			value.color = entry.Value ? On : Off;
 		});
 		HostRow(entry, label, row);
@@ -666,16 +666,16 @@ end
 		Text value = button.GetComponentInChildren<Text>();
 		Transform restartRow = CreateRow(_body, 26f);
 		Flexible(CreateRect("Spacer", restartRow).gameObject);
-		Button restart = CreateButton(restartRow, "Save and restart now", 190f, () =>
+		Button restart = CreateButton(restartRow, Loc.T("Save and restart now"), 190f, () =>
 		{
 			if (!RendererChoice.Restart(true))
 			{
-				_feedbackText.text = "Could not restart (see the log); the choice applies at the next start.";
+				_feedbackText.text = Loc.T("Could not restart (see the log); the choice applies at the next start.");
 			}
 		});
 		_refreshers.Add(() =>
 		{
-			label.text = "Renderer (now " + RendererChoice.Current + ")";
+			label.text = Loc.F("Renderer (now {0})", RendererChoice.Current);
 			value.text = RendererChoice.Entry.Value;
 			value.color = Yellow;
 			restart.gameObject.SetActive(RendererChoice.NeedsRestart);

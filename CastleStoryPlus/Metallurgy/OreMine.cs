@@ -50,7 +50,7 @@ internal static class OreMine
 	{
 		GameSession.OnLeave(() => PlacingOreMine = false);
 		GameUi.GameMenuItems.Extend(AddToMenu);
-		GameUi.GameMenuTexts.NameOverrides.Add((Project project) => IsOreMine(project) ? Name : null);
+		GameUi.GameMenuTexts.NameOverrides.Add((Project project) => IsOreMine(project) ? Loc.T(Name) : null);
 		GameUi.GameMenuTexts.IconOverrides.Add((Project project) => IsOreMine(project) ? IconKeys._Raw_Orange_Crystal.Get64() : null);
 	}
 
@@ -66,10 +66,10 @@ internal static class OreMine
 		menu.NewTask.Find("newHarvestTask").Insert("newHarvestBrimstoneTask", new GameUi.UiButton
 		{
 			Id = "newOreMineTask",
-			Label = () => Name,
+			Label = () => Loc.T(Name),
 			Icon = () => GameUi.GameUiState.Icon(IconKeys._Raw_Orange_Crystal),
 			IconColor = () => GameUi.GameUiState.UnderTaskCap ? LuaUi.LuiStyle.White : LuaUi.LuiStyle.Gray,
-			Tooltip = () => "Ore mine: bricktrons dig the ore in the sphere they can get at (in tunnel and quarry walls, caves), no stone",
+			Tooltip = () => Loc.T("Ore mine: bricktrons dig the ore in the sphere they can get at (in tunnel and quarry walls, caves), no stone"),
 			Highlight = () => PlacingOreMine && InputModeController.HarvestBeingPlaced() == NatureType.iron,
 			OnClick = (bool shift, bool ctrl) =>
 			{

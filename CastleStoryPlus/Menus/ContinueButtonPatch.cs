@@ -43,7 +43,7 @@ internal static class ContinueButtonPatch
 			return;
 		}
 		Container.Item play = container.items[playIdx];
-		if (!AddBelow(container, play, playIdx + 1, Title, "CONTINUE", "Continue", MenuOperations.ContinueGame) || !AddBelow(container, play, playIdx + 2, LoadTitle, "LOAD GAME", "Load game", MenuOperations.OpenLoadGame))
+		if (!AddBelow(container, play, playIdx + 1, Loc.T(Title), Loc.T("CONTINUE"), "Continue", MenuOperations.ContinueGame) || !AddBelow(container, play, playIdx + 2, Loc.T(LoadTitle), Loc.T("LOAD GAME"), "Load game", MenuOperations.OpenLoadGame))
 		{
 			return;
 		}
@@ -149,9 +149,9 @@ internal static class ContinueClickPatch
 		if (newest == null || GameParam.SelectedGamemode == null)
 		{
 			BaseMapLibraryMenu.EmptySelected();
-			GameSignals.Invoke(GameSignals.OnDisplayGenericDialog, new OkDialogContainerPopulator.GenericDialog("CONTINUE", "No save game found.", new OkDialogContainerPopulator.GenericDialog.Btn[1]
+			GameSignals.Invoke(GameSignals.OnDisplayGenericDialog, new OkDialogContainerPopulator.GenericDialog(Loc.T("CONTINUE"), Loc.T("No save game found."), new OkDialogContainerPopulator.GenericDialog.Btn[1]
 			{
-				new OkDialogContainerPopulator.GenericDialog.Btn("&&OK", () =>
+				new OkDialogContainerPopulator.GenericDialog.Btn(Loc.T("&&OK"), () =>
 				{
 					GameSignals.Invoke(GameSignals.OnCloseDialog);
 				}, string.Empty)

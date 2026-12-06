@@ -60,7 +60,7 @@ internal static class WaveInterval
 			return;
 		}
 		panel.gameObject.SetActive(true);
-		panel._keyLabel.text = "Waves every";
+		panel._keyLabel.text = Loc.T("Waves every");
 		panel._keyLabel.color = BaseMenu.Colors.Black;
 		panel._valueLabel.color = BaseMenu.Colors.Black;
 		panel._arrowImage.color = BaseMenu.Colors.Black;
@@ -85,6 +85,6 @@ internal static class WaveInterval
 
 	private static string Label(int minutes)
 	{
-		return minutes + " MIN";
+		return Loc.F("{0} MIN", minutes);
 	}
 }

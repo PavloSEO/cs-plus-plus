@@ -104,7 +104,7 @@ internal static class BaseJobs
 		{
 			return Nature.TreeFarm.NameOf(project);
 		}
-		return (project is CleanupProject) ? CleanupName : (project is RepairProject) ? RepairName : null;
+		return (project is CleanupProject) ? Loc.T(CleanupName) : (project is RepairProject) ? Loc.T(RepairName) : null;
 	}
 
 	internal static bool IsFixed(Project project)

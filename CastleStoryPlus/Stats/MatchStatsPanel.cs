@@ -18,7 +18,7 @@ internal static class MatchStatsPanel
 		UiPanel panel = new UiPanel
 		{
 			Id = "matchStats",
-			Title = () => "Match",
+			Title = () => Loc.T("Match"),
 			Group = menu.Right
 		};
 		panel.Section("matchStatsText", null).Add(new UiText
@@ -34,10 +34,10 @@ internal static class MatchStatsPanel
 		menu.RightBar.Insert((at < 0) ? menu.RightBar.Count : at, new UiButton
 		{
 			Id = "matchStatsButton",
-			Label = () => "Match",
+			Label = () => Loc.T("Match"),
 			Icon = () => GameUiState.Icon(IconKeys.UI_Stats),
 			Selected = () => panel.IsOpen,
-			Tooltip = () => "The match so far: waves survived, enemies killed, bricktrons lost, what was built, dug and harvested (/stats in the chat prints it)",
+			Tooltip = () => Loc.T("The match so far: waves survived, enemies killed, bricktrons lost, what was built, dug and harvested (/stats in the chat prints it)"),
 			OnClick = (bool shift, bool ctrl) => panel.Toggle()
 		});
 	}

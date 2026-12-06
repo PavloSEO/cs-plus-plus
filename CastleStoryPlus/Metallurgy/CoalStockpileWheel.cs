@@ -48,7 +48,7 @@ internal static class CoalStockpileWheel
 		{
 			Metallurgy.EnsureIcons();
 			string icon = (Metallurgy.CoalIcon != null) ? Metallurgy.CoalIcon.Name : "_Raw_Iron";
-			return text + "\n\nBUTTON " + Button + "\nName : Coal\nEffect: " + Event + "\nCondition : Condition_CanChangeSettings\nIcon : " + icon + "\nTooltip : Only coal is brought to this stockpile.\n";
+			return text + "\n\nBUTTON " + Button + "\nName : " + Loc.T("Coal") + "\nEffect: " + Event + "\nCondition : Condition_CanChangeSettings\nIcon : " + icon + "\nTooltip : " + Loc.T("Only coal is brought to this stockpile.") + "\n";
 		}
 		if (!text.Contains(Hub) || text.Contains("Button: " + Button))
 		{

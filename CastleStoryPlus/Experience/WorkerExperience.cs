@@ -2,6 +2,7 @@ using Assets.Standard_Assets.Brix.Game.Components;
 using Brix.Game;
 using Brix.Game.AI;
 using Brix.Game.Components;
+using CastleStoryPlus.Core;
 using CastleStoryPlus.Giant;
 using CastleStoryPlus.Workers;
 using UnityEngine;
@@ -138,10 +139,10 @@ internal static class WorkerExperience
 		WorkerStats stats = StatsOf(labor);
 		int best = Best(stats, out float _);
 		int tier = TierOf(stats, best);
-		string text = " [Lv " + GeneralLevel(stats);
+		string text = " [" + Loc.F("Lv {0}", GeneralLevel(stats));
 		if (best >= 0 && tier > 0)
 		{
-			text += " " + ProgressionRules.TierName(tier) + " " + ProgressionRules.NameOf(best);
+			text += " " + Loc.T(ProgressionRules.TierName(tier)) + " " + Loc.T(ProgressionRules.NameOf(best));
 		}
 		return text + "]";
 	}

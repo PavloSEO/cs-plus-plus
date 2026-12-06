@@ -59,14 +59,14 @@ internal static class FuelChoice
 			Id = "furnaceFuelIcon",
 			Visible = IsFurnace,
 			Icon = () => CastleStoryPlus.UI.ModIcons.Get(Icons[(int)Get(Selected())], 32),
-			Text = () => Tips[(int)Get(Selected())]
+			Text = () => Loc.T(Tips[(int)Get(Selected())])
 		});
 		settings.Add(new GameUi.UiChoice
 		{
 			Id = "furnaceFuel",
 			Visible = IsFurnace,
-			Label = () => "Fuel",
-			Options = Names,
+			Label = () => Loc.T("Fuel"),
+			Options = new[] { Loc.T(Names[0]), Loc.T(Names[1]), Loc.T(Names[2]) },
 			Selected = () => (int)Get(Selected()),
 			Select = (int option) =>
 			{

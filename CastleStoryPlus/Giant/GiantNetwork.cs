@@ -51,7 +51,7 @@ internal static class GiantNetwork
 	{
 		if (upgradeGO == null || sacrificeGO == null || !Affiliation.IsOwnedBy(upgradeGO, cmd.gameObject) || !Affiliation.IsOwnedBy(sacrificeGO, cmd.gameObject))
 		{
-			return "Both workers must be yours.";
+			return Loc.T("Both workers must be yours.");
 		}
 		string problem = GiantBricktron.Upgrade(upgradeGO.GetComponent<Labor>(), sacrificeGO.GetComponent<Labor>());
 		if (problem != null)

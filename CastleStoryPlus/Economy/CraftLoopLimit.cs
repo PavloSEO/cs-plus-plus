@@ -262,7 +262,7 @@ end
 			button.StepValue = () =>
 			{
 				int limit = RecipeLimit(Selected(), RecipeIds(slot));
-				return (limit > 0) ? limit.ToString() : "Off";
+				return (limit > 0) ? limit.ToString() : Loc.T("Off");
 			};
 			button.StepTooltip = () => StepTooltip(slot);
 			button.Step = (int delta) => StepRecipe(slot, delta);
@@ -303,23 +303,24 @@ end
 		int limit = RecipeLimit(state, ids);
 		if (limit <= 0)
 		{
-			return "Loop until stock: off. \"+\" keeps this many in stock while the queue loops.";
+			return Loc.T("Loop until stock: off. \"+\" keeps this many in stock while the queue loops.");
 		}
-		string text = "Loop until " + limit + " in stock";
+		string text = Loc.F("Loop until {0} in stock", limit);
 		RecipeInfo recipe = RowRecipe(slot);
 		Ressource product = Product(recipe);
 		if (product != null && state != null)
 		{
 			Faction faction = Faction.GetFaction(state.gameObject);
 			int coming = Coming(faction, product, recipe.Creates, cached: true);
-			text += " (" + Stock(faction, product, cached: true) + " now" + ((coming > 0) ? ", " + coming + ((Worn(faction, product) > 0) ? " being made, on the way or worn" : " being made or on the way") : string.Empty) + ")";
+			int stock = Stock(faction, product, cached: true);
+			text += (coming <= 0) ? Loc.F(" ({0} now)", stock) : ((Worn(faction, product) > 0) ? Loc.F(" ({0} now, {1} being made, on the way or worn)", stock, coming) : Loc.F(" ({0} now, {1} being made or on the way)", stock, coming));
 		}
 		int batch = Batch(recipe);
 		if (batch > 1)
 		{
-			text += ", in steps of " + batch + " (one order makes " + batch + ")";
+			text += Loc.F(", in steps of {0} (one order makes {0})", batch);
 		}
-		return text + ": the recipe waits while there is enough.";
+		return text + Loc.T(": the recipe waits while there is enough.");
 	}
 
 	// 1 at a time under 10, 5 under 50, then 10 (Shift: ten steps); a recipe that makes several at once (3 planks,
@@ -468,7 +469,7 @@ end
 		}
 		CraftingLabor labor = state.GetComponent<CraftingLabor>();
 		Ressource product = (labor != null) ? Product(labor.FirstRecipe) : null;
-		return (product == null) ? string.Empty : " (" + Stock(Faction.GetFaction(state.gameObject), product, cached: true) + " now)";
+		return (product == null) ? string.Empty : Loc.F(" ({0} now)", Stock(Faction.GetFaction(state.gameObject), product, cached: true));
 	}
 
 	private static CraftingState Selected()
@@ -487,15 +488,15 @@ end
 		int raw = Raw(state);
 		if (raw <= 0)
 		{
-			return "Loop until stock: off (" + Value(raw) + ")";
+			return Loc.F("Loop until stock: off ({0})", Value(raw));
 		}
 		CraftingLabor labor = (state != null) ? state.GetComponent<CraftingLabor>() : null;
 		Ressource product = (labor != null) ? Product(labor.FirstRecipe) : null;
 		if (product == null)
 		{
-			return "Loop until stock: " + raw;
+			return Loc.F("Loop until stock: {0}", raw);
 		}
-		return "Loop until stock: " + raw + " (" + Stock(Faction.GetFaction(state.gameObject), product, cached: false) + " now)";
+		return Loc.F("Loop until stock: {0} ({1} now)", raw, Stock(Faction.GetFaction(state.gameObject), product, cached: false));
 	}
 
 	private static void Toggle()

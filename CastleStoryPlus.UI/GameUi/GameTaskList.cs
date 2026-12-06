@@ -7,6 +7,7 @@ using Brix.Game.Network;
 using Brix.UI;
 using Brix.UI.GameSelector;
 using Brix.UI.Icons;
+using CastleStoryPlus.Core;
 using CastleStoryPlus.LuaUi;
 using CastleStoryPlus.UI;
 using UnityEngine;
@@ -920,11 +921,11 @@ internal class CsPopupView : MonoBehaviour
 		lineSize.minHeight = 22f;
 		_foldedName = LuiWidgets.Label(line, string.Empty, 11, UiTheme.TextMuted, TextAnchor.MiddleLeft, LuiStyle.Bold);
 		UiKit.Flexible(_foldedName.gameObject);
-		FoldButton(line, "+", "Open the task's menu again (kept for this task)", 30f, 20f);
+		FoldButton(line, "+", Loc.T("Open the task's menu again (kept for this task)"), 30f, 20f);
 		_folded = line.gameObject;
 		_folded.SetActive(false);
 
-		Button tab = FoldButton(rect, "-", "Minimize this task's menu (only this task: the others stay open)", 30f, 16f);
+		Button tab = FoldButton(rect, "-", Loc.T("Minimize this task's menu (only this task: the others stay open)"), 30f, 16f);
 		RectTransform tabRect = (RectTransform)tab.transform;
 		LayoutElement ignore = tab.GetComponent<LayoutElement>();
 		ignore.ignoreLayout = true;

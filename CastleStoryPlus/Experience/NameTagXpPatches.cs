@@ -98,11 +98,11 @@ internal static class OverheadXpPatch
 		string text = null;
 		if (progressed && level > shown.Level)
 		{
-			text = "LEVEL UP! " + level;
+			text = Loc.F("LEVEL UP! {0}", level);
 		}
 		else if (progressed && best >= 0 && tier > shown.Tier && best == shown.Best)
 		{
-			text = ProgressionRules.TierName(tier).ToUpperInvariant() + "! " + ProgressionRules.NameOf(best);
+			text = Loc.T(ProgressionRules.TierName(tier)).ToUpperInvariant() + "! " + Loc.T(ProgressionRules.NameOf(best));
 		}
 		shown.Xp = xp;
 		Snapshot(shown, stats);

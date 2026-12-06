@@ -2,6 +2,7 @@ using System;
 using Brix.Game.Components;
 using Brix.Lifecycle.Pooling;
 using Brix.UI.GameSelector;
+using CastleStoryPlus.Core;
 using CastleStoryPlus.LuaUi;
 using CastleStoryPlus.UI;
 using UnityEngine;
@@ -171,7 +172,7 @@ internal abstract class CsStationWindow : MonoBehaviour
 		if (priority)
 		{
 			Transform row = Row(Body, 26f, 4f);
-			Text caption = Caption(row, "Priority");
+			Text caption = Caption(row, Loc.T("Priority"));
 			UiKit.Fixed(caption.gameObject, 92f, 26f);
 			_priority = new Button[Economy.WorkshopPriority.StepNames.Length];
 			for (int i = 0; i < _priority.Length; i++)
@@ -199,7 +200,7 @@ internal abstract class CsStationWindow : MonoBehaviour
 		if (range)
 		{
 			Transform row = Row(Body, 26f, 4f);
-			Text caption = Caption(row, "Fetch within");
+			Text caption = Caption(row, Loc.T("Fetch within"));
 			UiKit.Fixed(caption.gameObject, 92f, 26f);
 			Button less = UiKit.CreateButton(row, "-", 26f, () => StepRange(-1));
 			RoundButton(less, UiTheme.SlotRadius);
@@ -207,7 +208,7 @@ internal abstract class CsStationWindow : MonoBehaviour
 			UiKit.Fixed(_fetchRange.gameObject, 70f, 26f);
 			Button more = UiKit.CreateButton(row, "+", 26f, () => StepRange(1));
 			RoundButton(more, UiTheme.SlotRadius);
-			Clickable(_fetchRange.gameObject, null, () => "How far from this building, in blocks, its workers go for what it needs, to stockpiles and loose items (Shift: 25 at a time). Past " + Economy.WorkshopFetchRange.Max + ": no limit.");
+			Clickable(_fetchRange.gameObject, null, () => Loc.F("How far from this building, in blocks, its workers go for what it needs, to stockpiles and loose items (Shift: 25 at a time). Past {0}: no limit.", Economy.WorkshopFetchRange.Max));
 		}
 #endif
 	}

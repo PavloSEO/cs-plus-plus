@@ -168,10 +168,10 @@ internal class GiantBricktron : MonoBehaviour
 	{
 		if (UsesDarkCrystals)
 		{
-			return "Cost: " + DarkCrystalCost.Value + " dark crystals (" + FreeDarkCrystals(faction) + " free in the stockpiles) + the sacrificed worker";
+			return Loc.F("Cost: {0} dark crystals ({1} free in the stockpiles) + the sacrificed worker", DarkCrystalCost.Value, FreeDarkCrystals(faction));
 		}
 		FireflyNest nest = HomeNest(faction);
-		return (nest != null) ? ("Cost: " + Cost(nest) + " energy (" + AvailableEnergy(nest) + " in the crystal) + the sacrificed worker") : "Cost: no home crystal";
+		return (nest != null) ? Loc.F("Cost: {0} energy ({1} in the crystal) + the sacrificed worker", Cost(nest), AvailableEnergy(nest)) : Loc.T("Cost: no home crystal");
 	}
 
 	public static int Cost(FireflyNest nest)
@@ -223,47 +223,47 @@ internal class GiantBricktron : MonoBehaviour
 		cost = 0;
 		if (upgrade == null || sacrifice == null || upgrade == sacrifice)
 		{
-			return "Select exactly 2 workers.";
+			return Loc.T("Select exactly 2 workers.");
 		}
 		if (!IsAlive(upgrade) || !IsAlive(sacrifice))
 		{
-			return "Both workers must be alive.";
+			return Loc.T("Both workers must be alive.");
 		}
 		if (IsGiant(upgrade) || IsGiant(sacrifice))
 		{
-			return "A giant bricktron cannot be upgraded or sacrificed.";
+			return Loc.T("A giant bricktron cannot be upgraded or sacrificed.");
 		}
 		Faction faction = FactionOf(upgrade);
 		if (faction == null || FactionOf(sacrifice) != faction)
 		{
-			return "Both workers must be yours.";
+			return Loc.T("Both workers must be yours.");
 		}
 		if (!Upgrades.UpgradeLines.IsResearched(faction, Upgrades.UpgradeLines.Giants))
 		{
-			return "Research Giant Bricktrons at the research station first.";
+			return Loc.T("Research Giant Bricktrons at the research station first.");
 		}
 		int giants = CountGiants(faction);
 		int limit = Limit(faction);
 		if (giants >= limit)
 		{
-			return "Limit reached: " + giants + "/" + limit + " (one per " + BricktronsPerGiant.Value + " bricktrons).";
+			return Loc.F("Limit reached: {0}/{1} (one per {2} bricktrons).", giants, limit, BricktronsPerGiant.Value);
 		}
 		if (UsesDarkCrystals)
 		{
 			cost = DarkCrystalCost.Value;
 			int stock = FreeDarkCrystals(faction);
-			return (stock < cost) ? ("Not enough free dark crystals in the stockpiles: " + stock + "/" + cost + " (research reserves its cost at once).") : null;
+			return (stock < cost) ? Loc.F("Not enough free dark crystals in the stockpiles: {0}/{1} (research reserves its cost at once).", stock, cost) : null;
 		}
 		nest = HomeNest(faction);
 		if (nest == null)
 		{
-			return "No home crystal found.";
+			return Loc.T("No home crystal found.");
 		}
 		cost = Cost(nest);
 		int available = AvailableEnergy(nest);
 		if (available < cost)
 		{
-			return "Not enough energy in the crystal: " + available + "/" + cost + ".";
+			return Loc.F("Not enough energy in the crystal: {0}/{1}.", available, cost);
 		}
 		return null;
 	}
@@ -274,7 +274,7 @@ internal class GiantBricktron : MonoBehaviour
 	{
 		if (!NetworkServer.active)
 		{
-			return "Only the host can upgrade.";
+			return Loc.T("Only the host can upgrade.");
 		}
 		string problem = Check(upgrade, sacrifice, out FireflyNest nest, out int cost);
 		if (problem != null)
@@ -285,7 +285,7 @@ internal class GiantBricktron : MonoBehaviour
 		{
 			if (!Economy.DarkCrystals.Consume(FactionOf(upgrade), cost))
 			{
-				return "Not enough dark crystals in the stockpiles.";
+				return Loc.T("Not enough dark crystals in the stockpiles.");
 			}
 		}
 		else

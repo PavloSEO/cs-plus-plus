@@ -116,19 +116,19 @@ internal sealed class RainVisuals : MonoBehaviour
 	{
 		if (to == WeatherKind.Rain)
 		{
-			ShowBanner("IT STARTS TO RAIN");
+			ShowBanner(Loc.T("IT STARTS TO RAIN"));
 		}
 		else if (to == WeatherKind.Snow)
 		{
-			ShowBanner("IT STARTS TO SNOW");
+			ShowBanner(Loc.T("IT STARTS TO SNOW"));
 		}
 		else if (from == WeatherKind.Rain)
 		{
-			ShowBanner("THE RAIN HAS STOPPED");
+			ShowBanner(Loc.T("THE RAIN HAS STOPPED"));
 		}
 		else if (from == WeatherKind.Snow)
 		{
-			ShowBanner("THE SNOW HAS STOPPED");
+			ShowBanner(Loc.T("THE SNOW HAS STOPPED"));
 		}
 	}
 

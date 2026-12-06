@@ -122,7 +122,7 @@ internal sealed class BuildBlocked : MonoBehaviour
 		VerticalLayoutGroup layout = window.GetComponent<VerticalLayoutGroup>();
 		layout.padding = new RectOffset(10, 12, 6, 8);
 		layout.spacing = 2f;
-		_title = CreateText(CreateRow(window.transform, 20f), "Not being built", 14, Red, TextAnchor.MiddleLeft);
+		_title = CreateText(CreateRow(window.transform, 20f), Loc.T("Not being built"), 14, Red, TextAnchor.MiddleLeft);
 		_body = CreateText(window.transform, string.Empty, 13, TextColor, TextAnchor.UpperLeft);
 		_body.horizontalOverflow = HorizontalWrapMode.Wrap;
 		_canvas.SetActive(false);
@@ -187,7 +187,7 @@ internal sealed class BuildBlocked : MonoBehaviour
 		}
 		if (!goal.Commited)
 		{
-			reasons.Add("Its task is still being edited: click away from the task to start it.");
+			reasons.Add(Loc.T("Its task is still being edited: click away from the task to start it."));
 			return reasons;
 		}
 		if (!blueprint.State.HasFlag(PlacementFlags.valid))
@@ -195,33 +195,33 @@ internal sealed class BuildBlocked : MonoBehaviour
 			List<string> what = new List<string>();
 			Obstructions(blueprint, cells, what);
 			reasons.Add(what.Count > 0
-				? "In the way (marked red): " + string.Join(", ", what.ToArray()) + "."
-				: "It cannot stand here: nothing holds it up and nothing it rests on is planned.");
+				? Loc.F("In the way (marked red): {0}.", string.Join(", ", what.ToArray()))
+				: Loc.T("It cannot stand here: nothing holds it up and nothing it rests on is planned."));
 		}
 		else if (!blueprint.State.HasFlag(PlacementFlags.buildable))
 		{
-			reasons.Add("Waiting for support: what it rests on or hangs from has to be built first.");
+			reasons.Add(Loc.T("Waiting for support: what it rests on or hangs from has to be built first."));
 		}
 		else if (UnreachableTasks.IsMarked(goal))
 		{
-			reasons.Add("No bricktron can get to it: a builder has to stand right next to it, so it needs stairs, a ramp, a ladder or a floor to stand on.");
+			reasons.Add(Loc.T("No bricktron can get to it: a builder has to stand right next to it, so it needs stairs, a ramp, a ladder or a floor to stand on."));
 		}
 		if (project != null && !project.IsNullOrReleased())
 		{
 			if (project.PriorityBias == ProjectPriority.Bias.Locked)
 			{
-				reasons.Add("Its task is paused (locked priority).");
+				reasons.Add(Loc.T("Its task is paused (locked priority)."));
 			}
 			else if (project.CrewCount() == 0)
 			{
-				reasons.Add("Its task has no bricktrons: add some to it.");
+				reasons.Add(Loc.T("Its task has no bricktrons: add some to it."));
 			}
 			if (reasons.Count > 0)
 			{
 				int stuck = Unreachable(project);
 				if (stuck > 0 && !UnreachableTasks.IsMarked(goal))
 				{
-					reasons.Add(stuck + (stuck == 1 ? " blueprint" : " blueprints") + " of this task no bricktron can get to; what rests on them waits for them.");
+					reasons.Add((stuck == 1) ? Loc.F("{0} blueprint of this task no bricktron can get to; what rests on them waits for them.", stuck) : Loc.F("{0} blueprints of this task no bricktron can get to; what rests on them waits for them.", stuck));
 				}
 			}
 		}
@@ -265,16 +265,16 @@ internal sealed class BuildBlocked : MonoBehaviour
 		{
 			if (!voxel.IsNull && !voxel.IsCrust && voxel.IsTerrain)
 			{
-				return "the ground or a block";
+				return Loc.T("the ground or a block");
 			}
 		}
 		if (StockpileHeadroom.Blocks(cell, self))
 		{
-			return "a stockpile's goods";
+			return Loc.T("a stockpile's goods");
 		}
 		if (TreeRegistry.Instance != null && TreeRegistry.Instance.IsNearATree(cell))
 		{
-			return "a tree";
+			return Loc.T("a tree");
 		}
 		foreach (IVolume other in VolumeRegistry.VolumesWithPropertyAtExcluding(cell, mask, volume))
 		{
@@ -282,7 +282,7 @@ internal sealed class BuildBlocked : MonoBehaviour
 			{
 				if (other.Faction == faction)
 				{
-					return "another blueprint";
+					return Loc.T("another blueprint");
 				}
 				continue;
 			}
@@ -293,11 +293,11 @@ internal sealed class BuildBlocked : MonoBehaviour
 			}
 			if (go.GetComponentInParent<Labor>() != null)
 			{
-				return "a bricktron";
+				return Loc.T("a bricktron");
 			}
 			return go.name.Replace("(Clone)", string.Empty).Trim();
 		}
-		return "something";
+		return Loc.T("something");
 	}
 
 	// The task's buildable blueprints no bricktron can get to.

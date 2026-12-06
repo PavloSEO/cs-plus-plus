@@ -65,7 +65,7 @@ internal class TaskCrewSizeLobby : MonoBehaviour
 
 		Transform header = CreateRow(panel.transform, 28f);
 		// Smaller than "CHEATS": the name fits on one line next to the buttons.
-		Text title = CreateText(header, "MAX BRICKTRONS PER TASK", 17, Yellow, TextAnchor.MiddleLeft);
+		Text title = CreateText(header, Loc.T("MAX BRICKTRONS PER TASK"), 17, Yellow, TextAnchor.MiddleLeft);
 		title.fontStyle = FontStyle.Bold;
 		Flexible(title.gameObject);
 		_less = CreateButton(header, "-", 28f, () => Step(-1));
@@ -122,7 +122,7 @@ internal class TaskCrewSizeLobby : MonoBehaviour
 		}
 		_less.interactable = host && value > 1;
 		_more.interactable = host && value < TaskCrewSize.Most;
-		_info.text = "A task holds up to " + value + " bricktrons, free workers fill it by themselves (the game: " + TaskCrewSize.GameValue + ")." + (host ? " Host only." : " The host decides.");
+		_info.text = Loc.F("A task holds up to {0} bricktrons, free workers fill it by themselves (the game: {1}).", value, TaskCrewSize.GameValue) + (host ? Loc.T(" Host only.") : Loc.T(" The host decides."));
 	}
 }
 

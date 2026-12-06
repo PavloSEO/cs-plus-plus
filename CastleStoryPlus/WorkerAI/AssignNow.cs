@@ -127,7 +127,7 @@ internal sealed class AssignNow : MonoBehaviour
 			return;
 		}
 		project.CanHire(labor, out Thought thought);
-		string reason = (thought != null) ? Text(thought.GetLabel()) : "the task cannot take it";
+		string reason = (thought != null) ? Text(thought.GetLabel()) : Loc.T("the task cannot take it");
 		Add(labor, project, reason);
 		Flush();
 	}
@@ -199,12 +199,12 @@ internal sealed class AssignNow : MonoBehaviour
 #if !ESSENTIALS
 		if (PauseTasks.IsPaused(project))
 		{
-			return "the task is paused";
+			return Loc.T("the task is paused");
 		}
 #endif
 		if (!project.HasGoals())
 		{
-			return "the task has nothing to do right now";
+			return Loc.T("the task has nothing to do right now");
 		}
 		string best = null;
 		int most = 0;
@@ -223,9 +223,9 @@ internal sealed class AssignNow : MonoBehaviour
 		Task current = labor.CurrentTask;
 		if (current != null && !current.CanInterrupt)
 		{
-			return "it is still busy with " + (string.IsNullOrEmpty(current.Description) ? "another task" : current.Description);
+			return string.IsNullOrEmpty(current.Description) ? Loc.T("it is still busy with another task") : Loc.F("it is still busy with {0}", current.Description);
 		}
-		return "it found nothing in the task it could do (see the problems log, F9)";
+		return Loc.T("it found nothing in the task it could do (see the problems log, F9)");
 	}
 
 	private static void Add(Labor labor, Project project, string reason)
@@ -257,8 +257,7 @@ internal sealed class AssignNow : MonoBehaviour
 			{
 				text.Append('\n');
 			}
-			text.Append((names.Count == 1) ? names[0] : (names.Count + " bricktrons (" + string.Join(", ", names.ToArray()) + ")"))
-				.Append(" can't start ").Append(parts[0]).Append(": ").Append(parts[1]);
+			text.Append(Loc.F("{0} can't start {1}: {2}", (names.Count == 1) ? names[0] : Loc.F("{0} bricktrons ({1})", names.Count, string.Join(", ", names.ToArray())), parts[0], parts[1]));
 		}
 		Reports.Clear();
 		if (_instance != null)

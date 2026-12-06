@@ -44,7 +44,7 @@ internal class GiantPanel : MonoBehaviour
 		GameUi.GameMenuItems.Extend((GameUi.GameMenuModel menu) => menu.RightBar.Insert(menu.RightBar.IndexOf(menu.CallToArms) + 1, new GameUi.UiButton
 		{
 			Id = "giantbricktron",
-			Label = () => "Giant bricktron",
+			Label = () => Loc.T("Giant bricktron"),
 			Icon = () => GameUi.GameUiState.Icon(IconKeys.UI_Plus),
 			OnClick = (bool shift, bool ctrl) => Toggle()
 		}));
@@ -53,7 +53,7 @@ internal class GiantPanel : MonoBehaviour
 ---giant bricktron (Castle Story Plus: upgrade a worker by sacrificing another)
 do
 local h = ButtonHandle.New()
-h.Label = ||""giant bricktron""
+h.Label = ||""" + Loc.T("giant bricktron") + @"""
 h.Icon = ||IconKeys.UI_Plus:Get64()
 h.OnAction = ||CastleStoryPlus.GiantBricktron()
 h.hasHotkey = false
@@ -136,15 +136,15 @@ end
 		{
 			GiantBricktron.Order(selected[0], selected[1], out upgrade, out sacrifice);
 		}
-		_upgradeText.text = "Upgraded: " + ((upgrade != null) ? GiantBricktron.NameOf(upgrade) : "-");
-		_sacrificeText.text = "Sacrificed: " + ((sacrifice != null) ? GiantBricktron.NameOf(sacrifice) : "-");
+		_upgradeText.text = Loc.F("Upgraded: {0}", (upgrade != null) ? GiantBricktron.NameOf(upgrade) : "-");
+		_sacrificeText.text = Loc.F("Sacrificed: {0}", (sacrifice != null) ? GiantBricktron.NameOf(sacrifice) : "-");
 		Faction faction = User.LocalUser != null ? User.LocalUser.faction : null;
 		if (faction != null)
 		{
-			_limitText.text = "giant bricktrons: " + GiantBricktron.CountGiants(faction) + " / " + GiantBricktron.Limit(faction) + " (one per " + GiantBricktron.BricktronsPerGiant.Value + " bricktrons)";
+			_limitText.text = Loc.F("giant bricktrons: {0} / {1} (one per {2} bricktrons)", GiantBricktron.CountGiants(faction), GiantBricktron.Limit(faction), GiantBricktron.BricktronsPerGiant.Value);
 			_costText.text = GiantBricktron.CostText(faction);
 		}
-		string problem = (selected.Count == 2) ? GiantBricktron.Check(upgrade, sacrifice, out FireflyNest _, out int _) : "Select exactly 2 workers (" + selected.Count + " selected).";
+		string problem = (selected.Count == 2) ? GiantBricktron.Check(upgrade, sacrifice, out FireflyNest _, out int _) : Loc.F("Select exactly 2 workers ({0} selected).", selected.Count);
 		_upgradeButton.interactable = problem == null;
 		if (problem != null)
 		{
@@ -153,7 +153,7 @@ end
 		}
 		else if (_statusText.color == Bad)
 		{
-			_statusText.text = "Ready.";
+			_statusText.text = Loc.T("Ready.");
 			_statusText.color = Yellow;
 		}
 	}
@@ -168,7 +168,7 @@ end
 		GiantBricktron.Order(selected[0], selected[1], out Labor upgrade, out Labor sacrifice);
 		string name = GiantBricktron.NameOf(upgrade);
 		string problem = GiantNetwork.SendUpgrade(upgrade, sacrifice);
-		_statusText.text = (problem == null) ? (name + " is now a giant bricktron.") : problem;
+		_statusText.text = (problem == null) ? Loc.F("{0} is now a giant bricktron.", name) : problem;
 		_statusText.color = (problem == null) ? Yellow : Bad;
 		_nextRefresh = Time.unscaledTime + 1.5f;
 	}
@@ -185,18 +185,18 @@ end
 		windowRect.anchoredPosition = new Vector2(-64f, 0f);
 
 		Transform header = CreateRow(_window.transform, 30f);
-		Text title = CreateText(header, "GIANT BRICKTRON", 18, Yellow, TextAnchor.MiddleLeft);
+		Text title = CreateText(header, Loc.T("GIANT BRICKTRON"), 18, Yellow, TextAnchor.MiddleLeft);
 		title.fontStyle = FontStyle.Bold;
 		Flexible(title.gameObject);
 		CreateButton(header, "X", 28f, () => SetVisible(false));
 
-		AddNote("Select 2 workers. The one with the most experience becomes a giant bricktron: " + GiantBricktron.Size.Value + "x as big, everything it does " + GiantBricktron.Speed.Value + "x as fast, " + GiantBricktron.Health.Value + "x health, carries " + GiantBricktron.Carry.Value + "x as much, and it still counts as one bricktron. The other worker is sacrificed and does not come back.");
+		AddNote(Loc.F("Select 2 workers. The one with the most experience becomes a giant bricktron: {0}x as big, everything it does {1}x as fast, {2}x health, carries {3}x as much, and it still counts as one bricktron. The other worker is sacrificed and does not come back.", GiantBricktron.Size.Value, GiantBricktron.Speed.Value, GiantBricktron.Health.Value, GiantBricktron.Carry.Value));
 		_upgradeText = AddLine();
 		_sacrificeText = AddLine();
 		_costText = AddLine();
 		_limitText = AddLine();
 		Transform row = CreateRow(_window.transform, 30f);
-		_upgradeButton = CreateButton(row, "Upgrade", 0f, DoUpgrade);
+		_upgradeButton = CreateButton(row, Loc.T("Upgrade"), 0f, DoUpgrade);
 		Flexible(_upgradeButton.gameObject);
 		_statusText = AddNote(string.Empty);
 		_statusText.color = Yellow;

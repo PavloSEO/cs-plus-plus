@@ -103,12 +103,12 @@ internal static class BuildMenuTooltips
 		bool metallurgy = Plugin.IsEnabled(Features.Metallurgy);
 		if (key == "Furnace")
 		{
-			return metallurgy ? "Smelts raw iron into iron ingots and makes glass, and burns logs into coal." : "Smelts raw iron into iron ingots and makes glass.";
+			return metallurgy ? Loc.T("Smelts raw iron into iron ingots and makes glass, and burns logs into coal.") : Loc.T("Smelts raw iron into iron ingots and makes glass.");
 		}
 		if (key == "Forge")
 		{
-			return metallurgy ? "Metalworking: turns iron ingots into knight kits and cogs, and iron with coal into steel." : "Metalworking: turns iron ingots into knight kits and cogs.";
+			return metallurgy ? Loc.T("Metalworking: turns iron ingots into knight kits and cogs, and iron with coal into steel.") : Loc.T("Metalworking: turns iron ingots into knight kits and cogs.");
 		}
-		return Texts.TryGetValue(key, out string text) ? text : null;
+		return Texts.TryGetValue(key, out string text) ? Loc.T(text) : null;
 	}
 }

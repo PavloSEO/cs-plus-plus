@@ -127,7 +127,7 @@ internal class StockpileTooltip : MonoBehaviour
 
 	private void Fill(Recepteur recepteur)
 	{
-		_title.text = Title(recepteur) + FullText(recepteur) + (EmptyStockpile.Is(recepteur) ? "  (Emptying)" : string.Empty);
+		_title.text = Title(recepteur) + FullText(recepteur) + (EmptyStockpile.Is(recepteur) ? Loc.T("  (Emptying)") : string.Empty);
 		List<KeyValuePair<Ressource, int>> held = new List<KeyValuePair<Ressource, int>>();
 		foreach (KeyValuePair<System.Type, Adjectif> pair in recepteur.ContentDescription.DicoAdjectif)
 		{
@@ -150,7 +150,7 @@ internal class StockpileTooltip : MonoBehaviour
 			if (held.Count == 0)
 			{
 				_icons[i].enabled = false;
-				_names[i].text = "Empty";
+				_names[i].text = Loc.T("Empty");
 				_names[i].color = Grey;
 				_counts[i].text = string.Empty;
 				continue;
@@ -172,15 +172,15 @@ internal class StockpileTooltip : MonoBehaviour
 		Factory.AssetKey key = recepteur.AssetKey;
 		if (LargeStockpile.IsStockpileKey(key))
 		{
-			return LargeStockpile.IsLarge(recepteur) ? "Large stockpile" : "Stockpile";
+			return LargeStockpile.IsLarge(recepteur) ? Loc.T("Large stockpile") : Loc.T("Stockpile");
 		}
 		if (Warehouse.IsWarehouse(recepteur))
 		{
-			return "Warehouse";
+			return Loc.T("Warehouse");
 		}
 		if (key == ObjetsDynamiques.Toolrack || key == ObjetsDynamiques.SingleToolrack)
 		{
-			return "Weapon stand";
+			return Loc.T("Weapon stand");
 		}
 		return recepteur.gameObject.name.Replace("(Clone)", string.Empty).Trim();
 	}
@@ -199,7 +199,7 @@ internal class StockpileTooltip : MonoBehaviour
 		}
 		int used = recepteur.ContentDescription.Value(Adjectif.encombrement);
 		int percent = Mathf.Clamp(Mathf.RoundToInt(100f * used / capacity), 0, 100);
-		return "  " + percent + "% full";
+		return Loc.F("  {0}% full", percent);
 	}
 
 	private static string NameOf(Ressource resource, AdjectiveInfo info)

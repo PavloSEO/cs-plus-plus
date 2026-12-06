@@ -59,7 +59,7 @@ internal class AutoSave : MonoBehaviour
 
 	public static string Describe(int minutes)
 	{
-		return (minutes <= 0) ? "Off" : (minutes + " min");
+		return (minutes <= 0) ? Loc.T("Off") : Loc.F("{0} min", minutes);
 	}
 
 	private void Update()

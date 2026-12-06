@@ -156,18 +156,18 @@ internal class CsPeopleWindow : MonoBehaviour
 		_body.GetComponent<VerticalLayoutGroup>().childForceExpandWidth = true;
 
 		Transform header = UiKit.CreateRow(_body, 26f);
-		_title = LuiWidgets.Label(header, "My people", LuiStyle.TitleFontSize, LuiStyle.CastleYellow, TextAnchor.MiddleLeft, LuiStyle.Title);
+		_title = LuiWidgets.Label(header, Loc.T("My people"), LuiStyle.TitleFontSize, LuiStyle.CastleYellow, TextAnchor.MiddleLeft, LuiStyle.Title);
 		UiKit.Flexible(_title.gameObject);
 		Look(UiKit.CreateButton(header, "X", 26f, PeoplePanel.Close));
 		_summary = LuiWidgets.Label(_body, string.Empty, FontSize, UiTheme.TextMuted, TextAnchor.UpperLeft, LuiStyle.Regular);
 
 		Transform order = UiKit.CreateRow(_body, RowHeight);
-		Caption(order, "Sort by", 56f);
-		AddSort(order, "Level", PeopleSort.Level, -1, 70f);
-		AddSort(order, "Name", PeopleSort.Name, -1, 70f);
-		AddSort(order, "Lived", PeopleSort.Age, -1, 70f);
+		Caption(order, Loc.T("Sort by"), 56f);
+		AddSort(order, Loc.T("Level"), PeopleSort.Level, -1, 70f);
+		AddSort(order, Loc.T("Name"), PeopleSort.Name, -1, 70f);
+		AddSort(order, Loc.T("Lived"), PeopleSort.Age, -1, 70f);
 		Transform professions = UiKit.CreateRow(_body, RowHeight);
-		Caption(professions, "Best at", 56f);
+		Caption(professions, Loc.T("Best at"), 56f);
 		for (int slot = 0; slot < ProgressionRules.SlotCount; slot++)
 		{
 			AddSort(professions, ProgressionRules.NameOf(slot), PeopleSort.Profession, slot, 0f);
@@ -176,14 +176,14 @@ internal class CsPeopleWindow : MonoBehaviour
 		// The captions stand over the rows' columns: the list's and the row's own padding come first.
 		Transform captions = UiKit.CreateRow(_body, 16f);
 		captions.GetComponent<HorizontalLayoutGroup>().padding = new RectOffset(10, 10, 0, 0);
-		Caption(captions, "Name", NameWidth);
-		Caption(captions, "Occupation", JobWidth);
-		Caption(captions, "Level", LevelWidth + 6f + BarWidth);
+		Caption(captions, Loc.T("Name"), NameWidth);
+		Caption(captions, Loc.T("Occupation"), JobWidth);
+		Caption(captions, Loc.T("Level"), LevelWidth + 6f + BarWidth);
 		_masteryCaption = Caption(captions, string.Empty, 0f);
-		Caption(captions, "Talent", TalentWidth);
-		Caption(captions, "Task", TaskWidth);
-		Caption(captions, "Lived", AgeWidth);
-		Caption(captions, "Health", HealthWidth);
+		Caption(captions, Loc.T("Talent"), TalentWidth);
+		Caption(captions, Loc.T("Task"), TaskWidth);
+		Caption(captions, Loc.T("Lived"), AgeWidth);
+		Caption(captions, Loc.T("Health"), HealthWidth);
 		_list = LuiWidgets.ScrollList(_body, RowHeight, out _listSize);
 
 		_body.gameObject.SetActive(false);
@@ -331,9 +331,9 @@ internal class CsPeopleWindow : MonoBehaviour
 		_units.Clear();
 		PeopleRules.Sort(_people, _sort, _profession);
 
-		Set(_title, "My people (" + _people.Count + ")");
+		Set(_title, Loc.F("My people ({0})", _people.Count));
 		Set(_summary, PeopleRules.Summary(_people));
-		Set(_masteryCaption, (_sort == PeopleSort.Profession) ? ProgressionRules.NameOf(_profession) : "Best professions");
+		Set(_masteryCaption, (_sort == PeopleSort.Profession) ? ProgressionRules.NameOf(_profession) : Loc.T("Best professions"));
 		foreach (SortButton sort in _sorts)
 		{
 			bool chosen = sort.Sort == _sort && sort.Profession == _profession;
@@ -410,7 +410,7 @@ internal class CsPeopleWindow : MonoBehaviour
 		Project project = labor.Project;
 		if (project == null)
 		{
-			return "No task";
+			return Loc.T("No task");
 		}
 		Occupation occupation = labor.Occupation;
 		if (project is IdleProject && occupation != null && occupation.CurrentOccupation != Occupation.Type.Builder)

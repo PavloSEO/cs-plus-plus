@@ -308,10 +308,10 @@ internal static class QuarryLimit
 		int limit = Get(data, flag);
 		if (data == null || limit <= 0)
 		{
-			return "Dig " + Name(flag) + ": no limit";
+			return Loc.F("Dig {0}: no limit", Loc.T(Name(flag)));
 		}
 		int stock = Stock(Faction.GetFaction(data.gameObject), flag);
-		return "Dig " + Name(flag) + " until " + limit + " (" + stock + " now" + ((stock >= limit) ? ", paused" : string.Empty) + ")";
+		return (stock >= limit) ? Loc.F("Dig {0} until {1} ({2} now, paused)", Loc.T(Name(flag)), limit, stock) : Loc.F("Dig {0} until {1} ({2} now)", Loc.T(Name(flag)), limit, stock);
 	}
 
 	private static string LimitsText(QuarryData data)
@@ -319,7 +319,7 @@ internal static class QuarryLimit
 		Dictionary<int, int> limits = All(data);
 		if (limits == null || limits.Count == 0)
 		{
-			return "No dig limits (- and + by each resource)";
+			return Loc.T("No dig limits (- and + by each resource)");
 		}
 		Faction faction = Faction.GetFaction(data.gameObject);
 		List<string> parts = new List<string>();
@@ -328,10 +328,10 @@ internal static class QuarryLimit
 			if (limits.TryGetValue(flag, out int limit) && limit > 0)
 			{
 				int stock = Stock(faction, flag);
-				parts.Add(Name(flag) + " " + stock + "/" + limit + ((stock >= limit) ? " (paused)" : string.Empty));
+				parts.Add((stock >= limit) ? Loc.F("{0} {1}/{2} (paused)", Loc.T(Name(flag)), stock, limit) : (Loc.T(Name(flag)) + " " + stock + "/" + limit));
 			}
 		}
-		return "Dig until: " + string.Join(", ", parts.ToArray());
+		return Loc.F("Dig until: {0}", string.Join(", ", parts.ToArray()));
 	}
 
 	// Off, then 5 at a time under 50, 10 under 200, then 50.

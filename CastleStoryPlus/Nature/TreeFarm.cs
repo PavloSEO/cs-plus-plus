@@ -92,7 +92,7 @@ internal static class TreeFarm
 			+ "h.Icon = " + UI.BuildIcons.Lua("sapling_area", "_UI_Landscape") + "\n"
 			+ "h.IconColor = ||Project:ProjectUnderCap() and White or Gray\n"
 			+ "h.IconSize = ||32\n"
-			+ "h.Label = ||\"" + Name + "\"\n"
+			+ "h.Label = ||\"" + Loc.T(Name) + "\"\n"
 			+ "h.hasFgLabel = true\n"
 			+ "h.FrontImage_Width = ||64\n"
 			+ "h.FrontImage_Height = ||64\n"
@@ -146,7 +146,7 @@ internal static class TreeFarm
 		menu.NewTask.Find("newMiningTask").Insert("newLandscapeTask", new GameUi.UiButton
 		{
 			Id = "newTreeFarmTask",
-			Label = () => Name,
+			Label = () => Loc.T(Name),
 			Icon = () => UI.BuildIcons.SpriteFor("sapling_area") ?? Brix.UI.Icons.IconKeys._UI_Landscape.Get64(),
 			IconColor = () => GameUi.GameUiState.UnderTaskCap ? LuaUi.LuiStyle.White : LuaUi.LuiStyle.Gray,
 			Highlight = () => IsPlacingFarm,
@@ -188,7 +188,7 @@ internal static class TreeFarm
 	// The task list name of a farm, or null.
 	internal static string NameOf(Project project)
 	{
-		return IsFarm(project) ? Name : null;
+		return IsFarm(project) ? Loc.T(Name) : null;
 	}
 }
 

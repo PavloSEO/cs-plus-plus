@@ -170,7 +170,7 @@ end)
 		}
 		EnsureArrow();
 		SetVisible(true);
-		_label.text = _showing ? "NEXT WAVE " + Mathf.CeilToInt(Mathf.Max(0f, remaining)) + "s" : "WAVE";
+		_label.text = _showing ? Loc.F("NEXT WAVE {0}s", Mathf.CeilToInt(Mathf.Max(0f, remaining))) : Loc.T("WAVE");
 		Place(camera, _shown);
 	}
 

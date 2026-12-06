@@ -89,7 +89,7 @@ internal static class BaseRanges
 		{
 			Id = "idleTaskActions" + key + "Range",
 			Visible = () => NetworkServer.active,
-			Label = () => label,
+			Label = () => Loc.T(label),
 			Value = () =>
 			{
 				Range range = Find(key);
@@ -108,7 +108,7 @@ internal static class BaseRanges
 			+ "do\n"
 			+ "local h = MenuHandle.New()\n"
 			+ "h.Visible = ||CastleStoryPlus.BaseRangeEditable()\n"
-			+ "h.Label = ||\"" + label + "\"\n"
+			+ "h.Label = ||\"" + Loc.T(label) + "\"\n"
 			+ "h.Icon = ||IconKeys." + icon + ":Get64()\n"
 			+ "h.IconSize = ||32\n"
 			+ "h.IconColor = ||" + colour + "\n"
@@ -139,7 +139,7 @@ internal static class BaseRanges
 	internal static void RegisterWheel()
 	{
 		Instructions.conditions[WheelCondition] = () => AlwaysShow != null && NetworkServer.active;
-		Instructions.conditions[WheelLabel] = () => (AlwaysShow != null && AlwaysShow.Value) ? "Hide ranges" : "Show ranges";
+		Instructions.conditions[WheelLabel] = () => (AlwaysShow != null && AlwaysShow.Value) ? Loc.T("Hide ranges") : Loc.T("Show ranges");
 		Instructions.commendes[WheelEvent] = () =>
 		{
 			if (AlwaysShow != null && NetworkServer.active)
@@ -160,7 +160,7 @@ internal static class BaseRanges
 		RegisterWheel();
 		if (text.Contains("BUTTON Back To Work") && !text.Contains("BUTTON " + WheelButton))
 		{
-			return text + "\n\nBUTTON " + WheelButton + "\nName : Show ranges\nLabel : " + WheelLabel + "\nCondition : " + WheelCondition + "\nEffect : " + WheelEvent + "\nIcon : _Defend_Area\nSize : Native\nTooltip : Show the auto repair (green) and auto cleanup (blue) ranges around the crystal all the time, or again only while its task is selected.\n";
+			return text + "\n\nBUTTON " + WheelButton + "\nName : " + Loc.T("Show ranges") + "\nLabel : " + WheelLabel + "\nCondition : " + WheelCondition + "\nEffect : " + WheelEvent + "\nIcon : _Defend_Area\nSize : Native\nTooltip : " + Loc.T("Show the auto repair (green) and auto cleanup (blue) ranges around the crystal all the time, or again only while its task is selected.") + "\n";
 		}
 		if (!text.Contains("MENU Crystal") || text.Contains("Button: " + WheelButton))
 		{

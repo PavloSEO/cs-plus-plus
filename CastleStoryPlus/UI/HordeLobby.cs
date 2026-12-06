@@ -106,40 +106,40 @@ internal class HordeLobby : MonoBehaviour
 		panel.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
 		Transform header = CreateRow(panel.transform, 28f);
-		Text title = CreateText(header, "GAME SETTINGS", 22, Yellow, TextAnchor.MiddleLeft);
+		Text title = CreateText(header, Loc.T("GAME SETTINGS"), 22, Yellow, TextAnchor.MiddleLeft);
 		title.fontStyle = FontStyle.Bold;
 		Flexible(title.gameObject);
 
-		_gameHeading = CreateHeading(panel.transform, "Game");
+		_gameHeading = CreateHeading(panel.transform, Loc.T("Game"));
 		Transform capRow = Row(panel.transform, SettingScopeRules.Setting.PopulationCap);
-		Flexible(CreateText(capRow, "Population cap", 17, TextColor, TextAnchor.MiddleLeft).gameObject);
+		Flexible(CreateText(capRow, Loc.T("Population cap"), 17, TextColor, TextAnchor.MiddleLeft).gameObject);
 		_capLess = CreateButton(capRow, "-", 28f, () => ChangeCap(-1));
 		_cap = CreateText(capRow, string.Empty, 18, Yellow, TextAnchor.MiddleCenter);
 		Fixed(_cap.gameObject, 52f, 24f);
 		_capMore = CreateButton(capRow, "+", 28f, () => ChangeCap(1));
 
 		Transform crystalsRow = Row(panel.transform, SettingScopeRules.Setting.CrystalsTogether);
-		Flexible(CreateText(crystalsRow, "Crystals together", 17, TextColor, TextAnchor.MiddleLeft).gameObject);
+		Flexible(CreateText(crystalsRow, Loc.T("Crystals together"), 17, TextColor, TextAnchor.MiddleLeft).gameObject);
 		_crystals = CreateButton(crystalsRow, string.Empty, 80f, ToggleCrystals);
 
 		Transform separateRow = Row(panel.transform, SettingScopeRules.Setting.SeparateColours);
-		Flexible(CreateText(separateRow, "Separate colours", 17, TextColor, TextAnchor.MiddleLeft).gameObject);
+		Flexible(CreateText(separateRow, Loc.T("Separate colours"), 17, TextColor, TextAnchor.MiddleLeft).gameObject);
 		_separate = CreateButton(separateRow, string.Empty, 80f, ToggleSeparate);
 
 		Transform storageRow = Row(panel.transform, SettingScopeRules.Setting.SharedStorage);
-		Flexible(CreateText(storageRow, "Shared storage & racks", 17, TextColor, TextAnchor.MiddleLeft).gameObject);
+		Flexible(CreateText(storageRow, Loc.T("Shared storage & racks"), 17, TextColor, TextAnchor.MiddleLeft).gameObject);
 		_storage = CreateButton(storageRow, string.Empty, 80f, ToggleStorage);
 
-		_enemiesHeading = CreateHeading(panel.transform, "Enemies");
+		_enemiesHeading = CreateHeading(panel.transform, Loc.T("Enemies"));
 		Transform strengthRow = Row(panel.transform, SettingScopeRules.Setting.EnemyStrength);
-		Flexible(CreateText(strengthRow, "Horde strength", 17, TextColor, TextAnchor.MiddleLeft).gameObject);
+		Flexible(CreateText(strengthRow, Loc.T("Horde strength"), 17, TextColor, TextAnchor.MiddleLeft).gameObject);
 		_strengthLess = CreateButton(strengthRow, "-", 28f, () => ChangeStrength(-1));
 		_strength = CreateText(strengthRow, string.Empty, 18, Yellow, TextAnchor.MiddleCenter);
 		Fixed(_strength.gameObject, 52f, 24f);
 		_strengthMore = CreateButton(strengthRow, "+", 28f, () => ChangeStrength(1));
 
 		Transform perPlayerRow = Row(panel.transform, SettingScopeRules.Setting.PerPlayerStrength);
-		Flexible(CreateText(perPlayerRow, "More per player", 17, TextColor, TextAnchor.MiddleLeft).gameObject);
+		Flexible(CreateText(perPlayerRow, Loc.T("More per player"), 17, TextColor, TextAnchor.MiddleLeft).gameObject);
 		_perPlayerLess = CreateButton(perPlayerRow, "-", 28f, () => ChangePerPlayer(-1));
 		_perPlayer = CreateText(perPlayerRow, string.Empty, 18, Yellow, TextAnchor.MiddleCenter);
 		Fixed(_perPlayer.gameObject, 52f, 24f);
@@ -293,14 +293,14 @@ internal class HordeLobby : MonoBehaviour
 			_playersAt = Time.unscaledTime;
 			_players = HordeStrength.PlayerCount();
 		}
-		SetText(_effective, "Strength now: " + HordeStrengthRules.Describe(strength, perPlayer, _players));
+		SetText(_effective, Loc.T("Strength now: ") + HordeStrengthRules.Describe(strength, perPlayer, _players));
 		_perPlayerLess.interactable = host && perPlayer > HordeRules.LeastPerPlayer + 0.001f;
 		_perPlayerMore.interactable = host && perPlayer < HordeRules.MostPerPlayer - 0.001f;
 		_capLess.interactable = host && cap > HordeRules.GameCap;
 		_capMore.interactable = host && cap < HordeRules.MostCap;
 		_strengthLess.interactable = host && strength > HordeRules.LeastStrength + 0.001f;
 		_strengthMore.interactable = host && strength < HordeRules.MostStrength - 0.001f;
-		SetText(_info, "Population cap: bricktrons per home crystal before research (the game: " + HordeRules.GameCap + "); the horde's health, damage and size scale with its strength, and grow with every extra player." + (host ? " Host only." : " The host decides."));
+		SetText(_info, Loc.F("Population cap: bricktrons per home crystal before research (the game: {0}); the horde's health, damage and size scale with its strength, and grow with every extra player.", HordeRules.GameCap) + (host ? Loc.T(" Host only.") : Loc.T(" The host decides.")));
 	}
 
 	private static void SetActive(GameObject go, bool active)
@@ -322,7 +322,7 @@ internal class HordeLobby : MonoBehaviour
 	private static void SetOnOff(Button button, bool on, bool host)
 	{
 		Text text = button.GetComponentInChildren<Text>();
-		SetText(text, on ? "ON" : "OFF");
+		SetText(text, on ? Loc.T("ON") : Loc.T("OFF"));
 		text.color = on ? Yellow : TextColor;
 		button.interactable = host;
 	}

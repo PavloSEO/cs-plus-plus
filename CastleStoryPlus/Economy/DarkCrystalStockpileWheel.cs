@@ -45,7 +45,7 @@ internal static class DarkCrystalStockpileWheel
 		{
 			DarkCrystals.EnsureIcons();
 			string icon = (DarkCrystals.Icon != null) ? DarkCrystals.Icon.Name : "_Raw_Blue_Crystal";
-			return text + "\n\nBUTTON " + Button + "\nName : Dark crystal\nEffect: " + Event + "\nCondition : Condition_CanChangeSettings\nIcon : " + icon + "\nTooltip : Only dark crystal is brought to this stockpile.\n";
+			return text + "\n\nBUTTON " + Button + "\nName : " + Loc.T("Dark crystal") + "\nEffect: " + Event + "\nCondition : Condition_CanChangeSettings\nIcon : " + icon + "\nTooltip : " + Loc.T("Only dark crystal is brought to this stockpile.") + "\n";
 		}
 		if (!text.Contains(Hub) || text.Contains("Button: " + Button))
 		{

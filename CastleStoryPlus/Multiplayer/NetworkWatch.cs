@@ -113,7 +113,7 @@ internal sealed class NetworkWatch : MonoBehaviour
 			{
 				if (peer.Value.Check(now, _silentSeconds.Value) == PeerEvent.Silent)
 				{
-					ChatCommands.Local(NameOf(peer.Key) + " has not answered for " + Mathf.RoundToInt(peer.Value.SilentFor(now)) + " s.");
+					ChatCommands.Local(Loc.F("{0} has not answered for {1} s.", NameOf(peer.Key), Mathf.RoundToInt(peer.Value.SilentFor(now))));
 				}
 			}
 			return;
@@ -139,7 +139,7 @@ internal sealed class NetworkWatch : MonoBehaviour
 		}
 		if (Host.Check(now, _silentSeconds.Value) == PeerEvent.Silent)
 		{
-			ChatCommands.Local("The host has not answered for " + Mathf.RoundToInt(Host.SilentFor(now)) + " s.");
+			ChatCommands.Local(Loc.F("The host has not answered for {0} s.", Mathf.RoundToInt(Host.SilentFor(now))));
 		}
 	}
 
@@ -179,7 +179,7 @@ internal sealed class NetworkWatch : MonoBehaviour
 		}
 		if (watch.Heard(Time.unscaledTime) == PeerEvent.Back)
 		{
-			ChatCommands.Local(NameOf(id) + " answers again.");
+			ChatCommands.Local(Loc.F("{0} answers again.", NameOf(id)));
 		}
 	}
 
@@ -188,7 +188,7 @@ internal sealed class NetworkWatch : MonoBehaviour
 	{
 		if (!NetworkServer.active && Host.Heard(Time.unscaledTime) == PeerEvent.Back)
 		{
-			ChatCommands.Local("The host answers again.");
+			ChatCommands.Local(Loc.T("The host answers again."));
 		}
 	}
 
@@ -207,6 +207,6 @@ internal sealed class NetworkWatch : MonoBehaviour
 		catch (Exception)
 		{
 		}
-		return "A player";
+		return Loc.T("A player");
 	}
 }

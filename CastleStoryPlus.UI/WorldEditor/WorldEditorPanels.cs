@@ -3,6 +3,7 @@ using Brix.Engine;
 using Brix.Input;
 using Brix.Input.WorldEditor;
 using Brix.UI.Builder.Menu;
+using CastleStoryPlus.Core;
 using CastleStoryPlus.GameUi;
 using CastleStoryPlus.LuaUi;
 using UnityEngine;
@@ -215,7 +216,7 @@ internal static class WorldEditorPanels
 		section.Add(new UiText
 		{
 			Id = "we_not_yet",
-			Text = () => "Not drawn in C# yet. Switch [LuaUi] CsWorldEditor off to use this tab.",
+			Text = () => Loc.T("Not drawn in C# yet. Switch [LuaUi] CsWorldEditor off to use this tab."),
 			Color = () => LuiStyle.White
 		});
 		return panel;

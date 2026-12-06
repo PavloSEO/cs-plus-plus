@@ -56,11 +56,11 @@ internal static class NoGoZonesTool
 			menu.RightBar.Insert((at < 0) ? menu.RightBar.Count : at, new GameUi.UiButton
 			{
 				Id = "noGoZones",
-				Label = () => "No-go zones",
+				Label = () => Loc.T("No-go zones"),
 				Icon = () => GameUi.GameUiState.Icon(IconKeys._UI_Cancel),
 				Hotkey = () => "Ctrl+" + _key.Value,
 				Highlight = () => Drawing,
-				Tooltip = () => "No-go zones: drag on the ground to mark an area your team's units route round (no wall is built; a unit whose goal is inside still goes in). Shift+drag erases, right-click or Esc ends." + (string.IsNullOrEmpty(NoGoZones.LastRefusal) ? string.Empty : "\n" + NoGoZones.LastRefusal),
+				Tooltip = () => Loc.T("No-go zones: drag on the ground to mark an area your team's units route round (no wall is built; a unit whose goal is inside still goes in). Shift+drag erases, right-click or Esc ends.") + (string.IsNullOrEmpty(NoGoZones.LastRefusal) ? string.Empty : "\n" + NoGoZones.LastRefusal),
 				OnClick = (bool shift, bool ctrl) => Toggle()
 			});
 		});

@@ -23,7 +23,7 @@ internal static class CallToArmsLuaPatch
 		GameUi.GameMenuItems.Extend((GameUi.GameMenuModel menu) => menu.RightBar.Insert(menu.RightBar.IndexOf(menu.CallToArms) + 1, new GameUi.UiButton
 		{
 			Id = "calltoarmssettings",
-			Label = () => "Call to arms settings",
+			Label = () => Loc.T("Call to arms settings"),
 			Icon = () => GameUi.GameUiState.Icon(IconKeys._UI_Flag),
 			OnClick = (bool shift, bool ctrl) => CallToArmsPanel.Toggle()
 		}));
@@ -32,7 +32,7 @@ internal static class CallToArmsLuaPatch
 ---Call to Arms settings (Castle Story Plus: soldiers per class, rally points, worker roles)
 do
 local h = ButtonHandle.New()
-h.Label = ||""Call to arms settings""
+h.Label = ||""" + Loc.T("Call to arms settings") + @"""
 h.Icon = ||IconKeys._UI_Flag:Get64()
 h.OnAction = ||CastleStoryPlus.CallToArmsSettings()
 h.hasHotkey = false

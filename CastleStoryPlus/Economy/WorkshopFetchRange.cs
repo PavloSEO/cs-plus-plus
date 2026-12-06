@@ -70,9 +70,9 @@ internal static class WorkshopFetchRange
 		GameUi.GamePopupMenu.WorkshopSettings(menu.Popup).Add(new GameUi.UiStepper
 		{
 			Id = "workshopFetchRange",
-			Label = () => "Fetch within",
+			Label = () => Loc.T("Fetch within"),
 			Value = () => Shown(Get(Selected())),
-			Tooltip = () => "How far from this workshop, in blocks, its workers go for its ingredients, to stockpiles and loose items (Shift: " + ShiftStep + " at a time). Past " + Max + ": no limit.",
+			Tooltip = () => Loc.F("How far from this workshop, in blocks, its workers go for its ingredients, to stockpiles and loose items (Shift: {0} at a time). Past {1}: no limit.", ShiftStep, Max),
 			// -1 / +1, or -10 / +10 with Shift.
 			Step = (int delta) => StepSelected(Math.Sign(delta), Math.Abs(delta) > 1)
 		});
@@ -80,7 +80,7 @@ internal static class WorkshopFetchRange
 
 	internal static string Shown(int range)
 	{
-		return (range == NoLimit) ? "No limit" : range.ToString();
+		return (range == NoLimit) ? Loc.T("No limit") : range.ToString();
 	}
 
 	internal static int Get(CraftingState state)
