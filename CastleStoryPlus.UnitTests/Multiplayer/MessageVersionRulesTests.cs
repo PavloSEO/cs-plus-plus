@@ -11,6 +11,7 @@ public class MessageVersionRulesTests
 	[TestCase((short)217, 0, 3)]
 	[TestCase((short)218, 0, 3)]
 	[TestCase((short)220, 0, 3)]
+	[TestCase((short)221, 0, 3)]
 	public void EachMessageHasTheReleaseThatBroughtIt(short message, int major, int minor)
 	{
 		Assert.That(MessageVersionRules.Since(message, out int a, out int b), Is.True);
@@ -19,7 +20,7 @@ public class MessageVersionRulesTests
 
 	[TestCase((short)63)]
 	[TestCase((short)199)]
-	[TestCase((short)221)]
+	[TestCase((short)222)]
 	public void OtherNumbersAreNotTheMods(short message)
 	{
 		Assert.That(MessageVersionRules.Since(message, out _, out _), Is.False);

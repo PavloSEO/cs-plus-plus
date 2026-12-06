@@ -3,6 +3,10 @@
 All changes compared to the original Castle Story game. Every entry has one tag:
 `[ADD]` new feature, `[CHANGE]` changed behaviour, `[FIX]` bug fix, `[REMOVE]` removed feature.
 
+## Unreleased
+
+- [FIX] **Multiplayer: every player plays by the host's settings:** each player's game read the mod's settings from its own config file, so a player with a feature off or another value played by other rules (a recipe missing: brimstone could not be crafted until the player changed his own settings). A client now gets the host's game settings and feature switches when it joins (message 221, on request, in pieces) and again whenever the host changes one; they are used in memory only, the player's own config file is not changed and its values are back for single player and the games it hosts. Graphics, sounds, keys, windows, camera, debug and this machine's performance settings stay each player's own (the list: `docs/Configuration.md`). On a client the settings pages show the game's values as "set by the host", not editable, and a value changed by other means is put back. A host of an older version sends nothing and the client plays by its own file, as before.
+
 ## Castle Story++ 0.3.0-rc7 — 2026-12-06
 
 - [CHANGE] **Owner's banner instead of a tinted building (`OwnerTint`):** a storage or workshop keeps its own look and carries a small banner in its owner's colour on a corner (`[OwnerTint] Banner`); what lies on it (planks, rope, cloth, blocks) is never tinted. Tinting the wood is optional (`[OwnerTint] TintWood`, off).
