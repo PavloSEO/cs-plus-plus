@@ -65,7 +65,24 @@ internal class GiantBricktron : MonoBehaviour
 	{
 		Speed = Plugin.Cfg.Bind("GiantBricktron", "Speed", 2f, "Speed of everything a giant bricktron does (work, walking, climbing, attacks).");
 		Health = Plugin.Cfg.Bind("GiantBricktron", "Health", 2f, "Health of a giant bricktron (it takes 1/Health of the damage).");
-		Size = Plugin.Cfg.Bind("GiantBricktron", "Size", 1.25f, "Drawn size of a giant bricktron. It still walks in one voxel.");
+		Size = Plugin.Cfg.Bind("GiantBricktron", "Size", 1.3f, new ConfigDescription("Drawn size of a giant bricktron (1 to 1.6). It still walks in one voxel. Applies to every giant at once."));
+		Core.DefaultChanges.Raise(Size, 1.25f, 3);
+		// A size set far too big (a giant out of all proportion) comes back to the default.
+		if (Size.Value < 1f || Size.Value > 1.6f)
+		{
+			Size.Value = (float)Size.DefaultValue;
+		}
+		// Every giant takes a new size at once.
+		Size.SettingChanged += (object sender, System.EventArgs e) =>
+		{
+			foreach (Applied applied in AppliedTo.Values)
+			{
+				if (applied.Scaled != null)
+				{
+					applied.Scaled.localScale = applied.OriginalScale * Size.Value;
+				}
+			}
+		};
 		Carry = Plugin.Cfg.Bind("GiantBricktron", "Carry", 2.5f, "How much a giant bricktron carries, times what a worker carries.");
 		CostMultiplier = Plugin.Cfg.Bind("GiantBricktron", "CostMultiplier", 1.5f, "Upgrade cost without the DarkCrystals feature: the energy of this many new bricktrons, paid from the home crystal (plus one sacrificed worker).");
 		DarkCrystalCost = Plugin.Cfg.Bind("GiantBricktron", "DarkCrystalCost", 50, "Upgrade cost with the DarkCrystals feature: dark crystals taken from the stockpiles (plus one sacrificed worker).");

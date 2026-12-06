@@ -169,7 +169,7 @@ internal static class Features
 
 	public const string GiantBricktron = "GiantBricktron";
 
-	public const string GiantBricktronInfo = "Giant bricktrons: select two workers and upgrade one (1.25x size, 2x speed for everything it does, 2x health, 2.5x carrying) for 50 dark crystals (with DarkCrystals; otherwise 1.5x the energy of a new bricktron); the other is sacrificed. One giant bricktron per 5 bricktrons. With Upgrades, Giant Bricktrons must first be researched at the research station.";
+	public const string GiantBricktronInfo = "Giant bricktrons: select two workers and upgrade one (1.3x size, 2x speed for everything it does, 2x health, 2.5x carrying) for 50 dark crystals (with DarkCrystals; otherwise 1.5x the energy of a new bricktron); the other is sacrificed. One giant bricktron per 5 bricktrons. With Upgrades, Giant Bricktrons must first be researched at the research station.";
 
 	public const string EnergyHint = "EnergyHint";
 
@@ -505,7 +505,7 @@ internal static class Features
 
 	public const string StuckReset = "StuckReset";
 
-	public const string StuckResetInfo = "Failsafe for a hanging worker: one that has not moved for 10 seconds in a walking task (60 in any other) has its task cancelled and puts down what it carries, then starts afresh ([StuckReset] Seconds, LongSeconds). Also: a worker whose tasks fail four times in a row lets go of them (and is taken off its task when it happens again), a task whose target fell off the map ends, and the settings page has a button that resets all bricktrons. A task that ignores every cancel (a worker stood by a weapon stand for 15 minutes) is dropped by force and the worker's behaviour restarted: after [StuckReset] HardSeconds (30) on a cancelled task, 3 seconds after the reset, and when a player's order waits behind a task that can be interrupted.";
+	public const string StuckResetInfo = "Failsafe for a hanging worker: one that has not moved for 10 seconds in a walking task (60 in any other) has its task cancelled and puts down what it carries, then starts afresh ([StuckReset] Seconds, LongSeconds). A free worker with no task for 30 seconds has its search for work restarted ([StuckReset] IdleSeconds). Also: a worker whose tasks fail four times in a row lets go of them (and is taken off its task when it happens again), a task whose target fell off the map ends, and the settings page has a button that resets all bricktrons. A task that ignores every cancel (a worker stood by a weapon stand for 15 minutes) is dropped by force and the worker's behaviour restarted: after [StuckReset] HardSeconds (30) on a cancelled task, 3 seconds after the reset, and when a player's order waits behind a task that can be interrupted.";
 
 	public const string LoadRelief = "LoadRelief";
 
@@ -724,7 +724,7 @@ internal static class Features
 	public const string CrystalsTogetherInfo = "Allied players with a colour each (co-op Invasion, Conquest COOP, 2 against 2): with \"crystals together\" on (the host's choice in the lobby, [Horde] CrystalsTogether), the starting crystals of a team's factions, their bricktrons and gather points are placed in a ring four voxels around the team's first, on free ground at about the same height, so the friends build one castle; different teams stay apart. A wave aims at a random crystal as before. Single player and the setting off: as the game does.";
 	public const string OwnerTint = "OwnerTint";
 
-	public const string OwnerTintInfo = "Stockpiles, warehouses, weapon racks and workshops take a light tint of their owner's colour, so with several players everyone sees whose storage is whose ([OwnerTint] Strength).";
+	public const string OwnerTintInfo = "Stockpiles, warehouses, weapon racks and workshops carry a small banner in their owner's colour, so with several players everyone sees whose is whose ([OwnerTint] Banner); tinting their wood is optional ([OwnerTint] TintWood, Strength).";
 
 	public const string TeamBodies = "TeamBodies";
 

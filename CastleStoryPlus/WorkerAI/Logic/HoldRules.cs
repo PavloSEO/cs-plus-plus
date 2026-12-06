@@ -12,7 +12,7 @@ internal static class HoldRules
 	public const float DigSeconds = 10f;
 
 	// The default of [WorkerAI] MoveHoldSeconds: after a move order (issue #211).
-	public const float MoveSeconds = 60f;
+	public const float MoveSeconds = 20f;
 
 	// Why a bricktron waits after an order, if it does.
 	public enum Kind

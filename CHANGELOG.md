@@ -11,6 +11,15 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 - [ADD] **Launcher: Report a problem:** words, an optional voice note from the microphone and the launcher and game logs go as one zip to the report inbox (kept 3 days); optionally a GitHub issue opens in the browser with the words filled in. A report that cannot be sent is saved on the PC.
 - [FIX] **Launcher: notes of the wrong pre-release:** all v0.3.0-rcN tags counted as one version, so "What's new" between pre-releases was empty and the notes of rc5 showed rc6's. Tags are now compared with their suffix (rc10 after rc9); the notes follow the picked release, with every release since the installed one.
 
+## Castle Story++ 0.3.0-rc7 — 2026-12-06
+
+- [CHANGE] **Owner's banner instead of a tinted building (`OwnerTint`):** a storage or workshop keeps its own look and carries a small banner in its owner's colour on a corner (`[OwnerTint] Banner`); what lies on it (planks, rope, cloth, blocks) is never tinted. Tinting the wood is optional (`[OwnerTint] TintWood`, off).
+- [FIX] **Workers idle for a minute or two with work around:** a free worker without a task for `[StuckReset] IdleSeconds` (30) has its search for work restarted; once a minute the log says how many and the longest wait. A bricktron the player moved stays put 20 s instead of 60 (`[WorkerAI] MoveHoldSeconds`; a config of rc6 gets the new value once).
+- [FIX] **Giant bricktron with dark crystals in an ally's storage:** the window counted the shared storage but the upgrade took crystals only from the player's own pallets and racks, so it failed; it now takes them from every storage the team shares (pallets, large pallets, warehouses, racks).
+- [CHANGE] **Giant bricktrons 1.3x as big, set on the settings page:** `[GiantBricktron] Size` defaults to 1.3 (was 1.25), goes from 1 to 1.6 (a bigger value in the config comes back to 1.3), is on the settings page and applies to every giant at once.
+- [CHANGE] **General level counts double:** each general level above 1 gives +2% (was +1%) to walking speed, health, carrying and work speed: level 10 is +18% (`[Progression] GeneralBonusPerLevel` 0.02; a config with the old 0.01 gets it once).
+- [CHANGE] **Rain sounds like rain:** an 8-second stereo sound with a patter of drops instead of a 3-second hiss loop, a little quieter; `[Rain] Sound` turns it off. The mod's settings page has a RAIN section: the sound, the days between rains, and a button that stops the rain now (host).
+
 ## Castle Story++ 0.3.0-rc6 — 2026-12-05
 
 - [FIX] **Soldiers fight again:** armed bricktrons (archers too) engage enemies on their own at the game's pace; a soldier walking to a new spot reaches it.
@@ -21,7 +30,7 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 ## Castle Story++ 0.3.0-rc5 — 2026-12-05
 
 - [CHANGE] **Yellow bricktrons again, with a team band (`TeamBodies`):** the bodies stay yellow as in the game; whose bricktrons are whose shows by the scarf in the team colour again and a new cloth band round the head in the same colour, knotted at the back (hidden under a helmet). `[TeamBodies] Band`; the tinted bodies of rc4 are still there behind `[TeamBodies] Bodies` (off). A config of rc4 gets its scarves back in colour (`NeutralScarves` true -> false, once).
-- [ADD] **Whose storage is whose (`OwnerTint`):** stockpiles, warehouses, weapon racks and workshops (workbench, forge, smithy...) take a light tint of their owner's colour, so with several players everyone sees whose storage is whose; the items on them keep their look (`[OwnerTint] Strength` 0.5).
+- [ADD] **Whose storage is whose (`OwnerTint`):** stockpiles, warehouses, weapon racks and workshops carry a small banner in their owner's colour on a corner (`[OwnerTint] Banner`), so with several players everyone sees whose is whose; the building and what lies on it keep their own look. Tinting the wood towards the owner's colour is optional (`[OwnerTint] TintWood`, off; `Strength`).
 - [CHANGE] **Starting crystals in a square:** with crystals together, two teams stand in a row, three in a right-angled triangle (half a square), four in a square, the side 4 voxels; five and more in a ring as before.
 
 ## Castle Story++ 0.3.0-rc4 — 2026-12-05

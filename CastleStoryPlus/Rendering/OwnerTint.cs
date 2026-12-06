@@ -27,6 +27,10 @@ internal sealed class OwnerTint : MonoBehaviour
 
 	private static ConfigEntry<float> _strength;
 
+	private static ConfigEntry<bool> _banner;
+
+	private static ConfigEntry<bool> _wood;
+
 	private sealed class Tinted
 	{
 		public Color Colour;
@@ -42,6 +46,8 @@ internal sealed class OwnerTint : MonoBehaviour
 
 	private readonly List<Renderer> _renderers = new List<Renderer>();
 
+	private readonly HashSet<Transform> _contents = new HashSet<Transform>();
+
 	private readonly List<Recepteur> _stations = new List<Recepteur>();
 
 	private int _next;
@@ -49,6 +55,8 @@ internal sealed class OwnerTint : MonoBehaviour
 	private static void Enable()
 	{
 		_strength = Plugin.Cfg.Bind("OwnerTint", "Strength", 0.5f, new ConfigDescription("How far a stockpile, warehouse or weapon rack goes towards its owner's colour (0.5: half way).", new AcceptableValueRange<float>(0.05f, 1f)));
+		_banner = Plugin.Cfg.Bind("OwnerTint", "Banner", true, "A small banner in the owner's colour on a corner of every storage and workshop.");
+		_wood = Plugin.Cfg.Bind("OwnerTint", "TintWood", false, "Also tint the building's own wood towards the owner's colour (Strength).");
 		Plugin.Root.AddComponent<OwnerTint>();
 		GameSession.OnLeave(() => Done.Clear());
 	}
@@ -121,9 +129,29 @@ internal sealed class OwnerTint : MonoBehaviour
 		tinted.At = Time.time;
 		// Its own renderers: not those of an item on it (an item has a body of its own).
 		go.GetComponentsInChildren(true, _renderers);
+		Contents(go);
+		bool any = false;
+		Bounds bounds = default;
 		foreach (Renderer renderer in _renderers)
 		{
-			if (renderer is ParticleSystemRenderer || renderer is TrailRenderer || renderer is LineRenderer || IsItem(renderer.transform, go.transform))
+			if (renderer is ParticleSystemRenderer || renderer is TrailRenderer || renderer is LineRenderer || IsItem(renderer.transform, go.transform, _contents))
+			{
+				continue;
+			}
+			if (!renderer.enabled || !renderer.gameObject.activeInHierarchy)
+			{
+				continue;
+			}
+			if (!any)
+			{
+				bounds = renderer.bounds;
+				any = true;
+			}
+			else
+			{
+				bounds.Encapsulate(renderer.bounds);
+			}
+			if (!_wood.Value)
 			{
 				continue;
 			}
@@ -135,18 +163,47 @@ internal sealed class OwnerTint : MonoBehaviour
 			}
 			TeamTint.Apply(renderer, tinted.Renderers[index].Value, colour, _strength.Value, hue: true);
 		}
+		if (any && _banner.Value)
+		{
+			OwnerBanner.Place(go, bounds, colour);
+		}
 		_renderers.Clear();
+		_contents.Clear();
 		tinted.Renderers.RemoveAll((KeyValuePair<Renderer, Material[]> r) => r.Key == null);
+	}
+
+	// What the storage shows of its content: the display elements that appear when it holds a resource (the stacked
+	// planks, rope coils, cloth rolls...). The mod's own content drawings are named CSP_ (IsItem).
+	private void Contents(GameObject go)
+	{
+		foreach (RecepteurDisplay display in go.GetComponentsInChildren<RecepteurDisplay>(true))
+		{
+			foreach (RecepteurDisplay.DisplayElement element in display.displayElements)
+			{
+				if (!Building.MixedStockpileDisplayPatch.ShowsResource(element))
+				{
+					continue;
+				}
+				if (element.targetObject is GameObject shown)
+				{
+					_contents.Add(shown.transform);
+				}
+				else if (element.targetObject is Component part)
+				{
+					_contents.Add(part.transform);
+				}
+			}
+		}
 	}
 
 	// Whether the renderer draws what is stored rather than the storage: a stockpile draws its content under "Content"
 	// and "Blocks" (RecepteurDisplay, next to its own "Base"), and a stored item with a body or a game component of its
 	// own (a kit on a rack) is not the storage either.
-	private static bool IsItem(Transform transform, Transform storage)
+	private static bool IsItem(Transform transform, Transform storage, HashSet<Transform> contents)
 	{
 		for (Transform t = transform; t != null && t != storage; t = t.parent)
 		{
-			if (t.name == "Content" || t.name == "Blocks" || t.GetComponent<Rigidbody>() != null)
+			if (contents.Contains(t) || t.name.StartsWith("CSP_") || t.name == "Content" || t.name == "Blocks" || t.GetComponent<Rigidbody>() != null)
 			{
 				return true;
 			}

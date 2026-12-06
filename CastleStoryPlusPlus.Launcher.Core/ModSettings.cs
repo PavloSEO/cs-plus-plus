@@ -23,7 +23,7 @@ public static class ModSettings
 		new SettingDef("Economy", "EnergyMultiplier", "Energy per firefly", SettingKind.Number, "2", 0.5, 10, 0.5, "Energy per brewed firefly, relative to the blue crystal it costs."),
 		new SettingDef("Features", "Rain", "Rain", SettingKind.Switch, "true", Hint: "Now and then it rains (the host decides). Applies after a restart of the game."),
 		new SettingDef("Rain", "DaysBetween", "Days between rains", SettingKind.Number, "3", 0, 30, 1, "Game days between rains on average; 0: no rain by itself."),
-		new SettingDef("GiantBricktron", "Size", "Giant size", SettingKind.Number, "1.25", 1, 2, 0.05, "Drawn size of a giant bricktron."),
+		new SettingDef("GiantBricktron", "Size", "Giant size", SettingKind.Number, "1.3", 1, 1.6, 0.05, "Drawn size of a giant bricktron."),
 		new SettingDef("Horde", "StrengthMultiplier", "Horde strength", SettingKind.Number, "1", 0.5, 3, 0.1, "Corruptron health, damage and wave size relative to the game's own."),
 		new SettingDef("Horde", "PerPlayerStrength", "Strength per extra player", SettingKind.Number, "0.5", 0, 1, 0.05, "Enemies get this much stronger for every player beyond the first."),
 		new SettingDef("Horde", "PopulationCap", "Bricktrons per player", SettingKind.Number, "15", 15, 30, 1, "Before research (the game's own cap is 15)."),

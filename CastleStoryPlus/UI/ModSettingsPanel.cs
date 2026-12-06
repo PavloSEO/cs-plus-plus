@@ -381,11 +381,29 @@ end
 			AddFloatStepper("Extra price halves every (minutes)", MarketPrices.RecoveryMinutes, 1f, 1f, 60f, "0");
 		}
 
+#if !ESSENTIALS
+		if (Weather.Rain.SoundEntry != null)
+		{
+			AddSection("RAIN");
+			AddToggleRow("Rain sound", Weather.Rain.SoundEntry);
+			AddFloatStepper("Game days between rains (0: none)", Weather.Rain.DaysBetweenEntry, 1f, 0f, 30f, "0");
+			Transform rainRow = CreateRow(_body, 26f);
+			Flexible(CreateRect("Spacer", rainRow).gameObject);
+			Button stop = CreateButton(rainRow, "Stop the rain now (host)", 230f, () =>
+			{
+				Weather.Rain.Begin(Weather.WeatherKind.None, 0f);
+				Refresh();
+			});
+			_refreshers.Add(() => stop.interactable = UnityEngine.Networking.NetworkServer.active);
+		}
+#endif
+
 		if (GiantBricktron.Speed != null)
 		{
 			AddSection("GIANT BRICKTRON");
 			AddFloatStepper("Speed of everything it does", GiantBricktron.Speed, 0.5f, 1f, 5f, "x0.0");
 			AddFloatStepper("Health", GiantBricktron.Health, 0.5f, 1f, 5f, "x0.0");
+			AddFloatStepper("Size", GiantBricktron.Size, 0.05f, 1f, 1.6f, "x0.00");
 			if (GiantBricktron.UsesDarkCrystals)
 			{
 				AddIntStepper("Cost (dark crystals)", GiantBricktron.DarkCrystalCost, 5, 0, 500);

@@ -70,7 +70,7 @@ public class HoldRulesTests
 	[Test]
 	public void TheMoveHoldDefaultsToAMinute()
 	{
-		Assert.That(HoldRules.MoveSeconds, Is.EqualTo(60f));
+		Assert.That(HoldRules.MoveSeconds, Is.EqualTo(20f));
 	}
 
 	[Test]

@@ -26,7 +26,7 @@ internal sealed class RainVisuals : MonoBehaviour
 
 	private const float VeilAlpha = 0.26f;
 
-	private const float RainVolume = 0.35f;
+	private const float RainVolume = 0.25f;
 
 	private const int SampleRate = 44100;
 
@@ -263,7 +263,7 @@ internal sealed class RainVisuals : MonoBehaviour
 	private void UpdateParticles()
 	{
 		Camera camera = Camera.main;
-		bool wantRain = _shown == WeatherKind.Rain && _strength > 0f;
+		bool wantRain = _shown == WeatherKind.Rain && _strength > 0f && Rain.Sound;
 		bool wantSnow = _shown == WeatherKind.Snow && _strength > 0f;
 		if (wantRain && _rain == null)
 		{
@@ -377,7 +377,7 @@ internal sealed class RainVisuals : MonoBehaviour
 
 	private void UpdateSound()
 	{
-		bool wantRain = _shown == WeatherKind.Rain && _strength > 0f;
+		bool wantRain = _shown == WeatherKind.Rain && _strength > 0f && Rain.Sound;
 		if (_sound == null)
 		{
 			if (!wantRain)
@@ -402,44 +402,54 @@ internal sealed class RainVisuals : MonoBehaviour
 		ModAudio.Need(this, _sound.isPlaying);
 	}
 
-	// Three seconds of rain: noise, low-passed to a hiss with the lowest rumble taken off, and now and then a drop;
-	// the end is crossfaded into the start so the loop has no seam.
+	// Eight seconds of rain in stereo, each ear its own: a soft hiss (noise, low-passed, the rumble taken off), a dense
+	// patter of tiny drops of different sizes and now and then a heavier one; the end is crossfaded into the start so
+	// the loop has no seam. Long and two-eared so the repeat is not heard.
 	private static AudioClip MakeRainClip()
 	{
-		int length = SampleRate * 3;
-		int blend = SampleRate / 4;
-		float[] raw = new float[length + blend];
-		System.Random random = new System.Random(7);
-		float fast = 0f;
-		float slow = 0f;
-		float drop = 0f;
-		for (int i = 0; i < raw.Length; i++)
+		int length = SampleRate * 8;
+		int blend = SampleRate / 2;
+		float[] data = new float[length * 2];
+		for (int channel = 0; channel < 2; channel++)
 		{
-			float noise = (float)(random.NextDouble() * 2.0 - 1.0);
-			fast += 0.32f * (noise - fast);
-			slow += 0.012f * (fast - slow);
-			if (random.NextDouble() < 0.0012)
+			float[] raw = new float[length + blend];
+			System.Random random = new System.Random(7 + channel * 101);
+			float fast = 0f;
+			float slow = 0f;
+			float drop = 0f;
+			float decay = 0.8f;
+			for (int i = 0; i < raw.Length; i++)
 			{
-				drop = (float)(0.4 + random.NextDouble() * 0.6);
+				float noise = (float)(random.NextDouble() * 2.0 - 1.0);
+				fast += 0.22f * (noise - fast);
+				slow += 0.01f * (fast - slow);
+				double roll = random.NextDouble();
+				if (roll < 0.004)
+				{
+					drop = (float)(0.15 + random.NextDouble() * 0.35);
+					decay = 0.55f + (float)random.NextDouble() * 0.3f;
+				}
+				else if (roll < 0.0042)
+				{
+					drop = (float)(0.6 + random.NextDouble() * 0.4);
+					decay = 0.92f;
+				}
+				drop *= decay;
+				raw[i] = (fast - slow) * 0.7f + drop * noise;
 			}
-			drop *= 0.93f;
-			raw[i] = (fast - slow) + drop * (float)(random.NextDouble() * 2.0 - 1.0) * 0.6f;
+			float peak = 0.0001f;
+			for (int i = 0; i < length; i++)
+			{
+				float sample = (i < blend) ? Mathf.Lerp(raw[length + i], raw[i], i / (float)blend) : raw[i];
+				data[i * 2 + channel] = sample;
+				peak = Mathf.Max(peak, Mathf.Abs(sample));
+			}
+			for (int i = 0; i < length; i++)
+			{
+				data[i * 2 + channel] = data[i * 2 + channel] / peak * 0.7f;
+			}
 		}
-		float[] data = new float[length];
-		for (int i = 0; i < length; i++)
-		{
-			data[i] = (i < blend) ? Mathf.Lerp(raw[length + i], raw[i], i / (float)blend) : raw[i];
-		}
-		float peak = 0.0001f;
-		foreach (float sample in data)
-		{
-			peak = Mathf.Max(peak, Mathf.Abs(sample));
-		}
-		for (int i = 0; i < length; i++)
-		{
-			data[i] = data[i] / peak * 0.8f;
-		}
-		AudioClip clip = AudioClip.Create("CSP Rain", length, 1, SampleRate, false);
+		AudioClip clip = AudioClip.Create("CSP Rain", length, 2, SampleRate, false);
 		clip.SetData(data, 0);
 		return clip;
 	}
