@@ -9,6 +9,7 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 - [FIX] **Workers idle for a minute or two with work around:** a free worker without a task for `[StuckReset] IdleSeconds` (30) has its search for work restarted; once a minute the log says how many and the longest wait. A bricktron the player moved stays put 20 s instead of 60 (`[WorkerAI] MoveHoldSeconds`; a config of rc6 gets the new value once).
 - [FIX] **Giant bricktron with dark crystals in an ally's storage:** the window counted the shared storage but the upgrade took crystals only from the player's own pallets and racks, so it failed; it now takes them from every storage the team shares (pallets, large pallets, warehouses, racks).
 - [CHANGE] **Giant bricktrons 1.3x as big, set on the settings page:** `[GiantBricktron] Size` defaults to 1.3 (was 1.25), goes from 1 to 1.6 (a bigger value in the config comes back to 1.3), is on the settings page and applies to every giant at once.
+- [CHANGE] **General level counts double:** each general level above 1 gives +2% (was +1%) to walking speed, health, carrying and work speed: level 10 is +18% (`[Progression] GeneralBonusPerLevel` 0.02; a config with the old 0.01 gets it once).
 - [CHANGE] **Rain sounds like rain:** an 8-second stereo sound with a patter of drops instead of a 3-second hiss loop, a little quieter; `[Rain] Sound` turns it off. The mod's settings page has a RAIN section: the sound, the days between rains, and a button that stops the rain now (host).
 
 ## Castle Story++ 0.3.0-rc6 — 2026-12-05

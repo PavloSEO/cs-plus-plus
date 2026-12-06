@@ -30,7 +30,8 @@ internal static class ProgressionSettings
 
 	private static void Enable()
 	{
-		GeneralBonusPerLevel = Plugin.Cfg.Bind("Progression", "GeneralBonusPerLevel", 0.01f, "General level (all XP, 1-10): bonus per level above 1 to walking speed, health, carrying capacity and work speed.");
+		GeneralBonusPerLevel = Plugin.Cfg.Bind("Progression", "GeneralBonusPerLevel", 0.02f, "General level (all XP, 1-10): bonus per level above 1 to walking speed, health, carrying capacity and work speed.");
+		Core.DefaultChanges.Raise(GeneralBonusPerLevel, 0.01f, 3);
 		ApprenticeBonus = Plugin.Cfg.Bind("Progression", "ApprenticeBonus", 0.10f, "Apprentice tier of a profession or of fighting: bonus to its work speed or damage and attack speed.");
 		MasterBonus = Plugin.Cfg.Bind("Progression", "MasterBonus", 0.15f, "Master tier bonus.");
 		GrandmasterBonus = Plugin.Cfg.Bind("Progression", "GrandmasterBonus", 0.20f, "Grandmaster tier bonus.");
