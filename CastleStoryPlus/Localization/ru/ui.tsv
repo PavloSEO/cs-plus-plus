@@ -586,10 +586,8 @@ Pressing a group's key twice quickly moves the camera to the group.	Двойно
 Held with a profession's key (None: the key alone).	Зажимается вместе с клавишей профессии (None — только сама клавиша).
 Energy carried by each brewed firefly, relative to the blue crystal it costs. 2 = new workers arrive twice as fast as in the game.	Энергия каждого сваренного светлячка относительно потраченного на него синего кристалла. 2 = новые рабочие появляются вдвое быстрее, чем в игре.
 # Priorities window
-Priorities	Приоритеты
 Priorities and targets	Приоритеты и цели
 Minimum: under it the work that yields the resource is wanted most. Maximum: over it that work waits. Both at "-": as before.	Минимум: ниже него работа, которая даёт ресурс, важнее всего. Максимум: выше него эта работа ждёт. Оба «-»: как раньше.
-Workshops	Мастерские
 Queue recipes themselves	Сами ставят рецепты
 Priority only	Только приоритет
 A workshop that can make a resource under its minimum queues the recipe on its own, up to the maximum, and takes it off again when there is enough. Recipes you queued are left alone.	Мастерская, которая умеет делать ресурс ниже минимума, сама ставит рецепт до максимума и снимает его, когда хватает. Ваши рецепты не трогаются.
