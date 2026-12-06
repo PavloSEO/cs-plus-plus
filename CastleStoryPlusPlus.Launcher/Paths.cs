@@ -21,6 +21,11 @@ internal static class Paths
 
 	public static string LogFile => Path.Combine(Home, "launcher.log");
 
+	// The addon's settings (BepInEx's config folder) and its log, inside the addon folder.
+	public static string ConfigDir(string installDir) => Path.Combine(installDir, "BepInEx", "config");
+
+	public static string AddonLog(string installDir) => Path.Combine(installDir, "BepInEx", "LogOutput.log");
+
 	public static string OwnExe => Environment.ProcessPath ?? InstalledExe;
 
 	// 0.3.0-rc1+abc123 for a pre-release build; OwnVersion has the numbers only.

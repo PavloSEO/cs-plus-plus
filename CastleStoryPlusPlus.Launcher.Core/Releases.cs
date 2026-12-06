@@ -102,7 +102,13 @@ public static class ReleaseSelector
 	// pre-releases only on request. Not "latest": the fork's tags collide with upstream's.
 	public static Candidate? PickAddon(IEnumerable<AddonRelease> releases, Edition edition, bool includePrerelease)
 	{
-		Candidate? best = null;
+		return Installable(releases, edition, includePrerelease).FirstOrDefault();
+	}
+
+	// Every release this edition can install, newest first: what the release picker lists.
+	public static List<Candidate> Installable(IEnumerable<AddonRelease> releases, Edition edition, bool includePrerelease)
+	{
+		var result = new List<Candidate>();
 		foreach (AddonRelease release in releases)
 		{
 			if (release.Draft || (release.Prerelease && !includePrerelease))
@@ -110,16 +116,13 @@ public static class ReleaseSelector
 				continue;
 			}
 			ReleaseAsset? package = release.Assets.Where(a => IsPackage(a.Name, edition, release.Version)).OrderBy(a => IsLegacyName(a.Name)).FirstOrDefault();
-			if (package == null)
+			if (package != null && !result.Any(c => string.Equals(c.Release.Tag, release.Tag, StringComparison.OrdinalIgnoreCase)))
 			{
-				continue;
-			}
-			if (best == null || UpdateRules.IsNewer(release.Tag, best.Release.Tag))
-			{
-				best = new Candidate(release, package, release.Assets.FirstOrDefault(a => a.Name == SumsName), release.Assets.FirstOrDefault(a => a.Name == ManifestName));
+				result.Add(new Candidate(release, package, release.Assets.FirstOrDefault(a => a.Name == SumsName), release.Assets.FirstOrDefault(a => a.Name == ManifestName)));
 			}
 		}
-		return best;
+		result.Sort((x, y) => TagVersion.Compare(y.Release.Tag, x.Release.Tag));
+		return result;
 	}
 
 	// The launcher of the newest eligible release that carries one.
@@ -146,25 +149,7 @@ public static class UpdateRules
 {
 	public static bool IsNewer(string? latestTag, string? installedTag)
 	{
-		Version? latest = TagVersion.Parse(latestTag);
-		Version? installed = TagVersion.Parse(installedTag);
-		if (latest == null)
-		{
-			return false;
-		}
-		if (installed == null || latest != installed)
-		{
-			return installed == null || latest > installed;
-		}
-		// The same numbers: the release is newer than its own pre-release (v0.3.0 after v0.3.0-rc1), and a later
-		// pre-release than an earlier one (-rc2 after -rc1).
-		string latestSuffix = TagVersion.Suffix(latestTag);
-		string installedSuffix = TagVersion.Suffix(installedTag);
-		if (latestSuffix.Length == 0)
-		{
-			return installedSuffix.Length > 0;
-		}
-		return installedSuffix.Length > 0 && string.CompareOrdinal(latestSuffix, installedSuffix) > 0;
+		return TagVersion.Parse(latestTag) != null && TagVersion.Compare(latestTag, installedTag) > 0;
 	}
 
 	// The launcher is replaced when the release is newer than it and its file differs (SHA256SUMS lists the launcher's

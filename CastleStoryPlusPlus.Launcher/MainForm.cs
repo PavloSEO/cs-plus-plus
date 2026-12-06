@@ -13,17 +13,20 @@ internal sealed class MainForm : Form
 
 	private readonly HeaderBar _header = new HeaderBar { Dock = DockStyle.Top, Height = 84 };
 	private readonly Label _installed = Value();
-	private readonly Label _latest = Value();
-	private readonly Label _game = Value();
-	private readonly Label _folder = Value();
+	private readonly ComboBox _release = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, FlatStyle = FlatStyle.Flat, BackColor = Theme.Background, ForeColor = Theme.Text, Dock = DockStyle.Fill, Margin = new Padding(0, 3, 0, 3), IntegralHeight = false, MaxDropDownItems = 12 };
+	private readonly PathLabel _game = new PathLabel();
+	private readonly PathLabel _folder = new PathLabel();
+	private readonly PathLabel _config = new PathLabel();
+	private readonly PathLabel _addonLog = new PathLabel();
+	private readonly PathLabel _launcherLog = new PathLabel();
+	private readonly ThemedButton _changeGame = Tiny("Change");
+	private readonly ToolTip _tips = new ToolTip();
 	private readonly StatusPanel _status = new StatusPanel { Dock = DockStyle.Fill, Font = new Font(Theme.FontName, 10f) };
 	private readonly GoldProgress _progress = new GoldProgress { Dock = DockStyle.Fill, Margin = new Padding(0, 0, 0, 10) };
 	private readonly ThemedButton _play = new ThemedButton { Text = "PLAY", Kind = ButtonKind.Primary, Font = new Font(Theme.FontName, 18f, FontStyle.Bold), Dock = DockStyle.Fill };
 	private readonly ThemedButton _update = new ThemedButton { Text = "Install", Kind = ButtonKind.Outline, Font = new Font(Theme.FontName, 11f, FontStyle.Bold), Dock = DockStyle.Top, Height = 46 };
 	private readonly ThemedButton _check = Small("Check for updates");
-	private readonly ThemedButton _gameFolder = Small("Game folder...");
 	private readonly ThemedButton _uninstall = Small("Uninstall", ButtonKind.Danger);
-	private readonly ThemedButton _logs = Small("Open logs");
 	private readonly ThemedButton _sourceButton = Small("");
 	private readonly ContextMenuStrip _sourceMenu = new ContextMenuStrip { ShowImageMargin = false, BackColor = Theme.Panel, ForeColor = Theme.Text, Renderer = new ToolStripProfessionalRenderer(new DarkMenuColors()), Font = new Font(Theme.FontName, 9.5f) };
 	private readonly Label _notesHeader = new Label { AutoSize = false, Dock = DockStyle.Top, Height = 32, TextAlign = ContentAlignment.MiddleLeft, Font = new Font(Theme.FontName, 13f, FontStyle.Bold), ForeColor = Theme.Gold };
@@ -38,6 +41,13 @@ internal sealed class MainForm : Form
 	private bool _installedFits = true;
 	private bool? _latestFits;
 	private bool _busy;
+
+	// The release the player picked in the list (null: the newest), and that the list is being filled, not clicked.
+	private string? _chosenTag;
+	private bool _filling;
+
+	// The release whose fit with the game _latestFits tells.
+	private string? _fitsTag;
 	private CancellationTokenSource? _cancel;
 
 	// The Update button (or --update) is at work: a launcher that replaces itself on the way goes on with the update.
@@ -68,8 +78,8 @@ internal sealed class MainForm : Form
 		AutoScaleMode = AutoScaleMode.Dpi;
 		AutoScaleDimensions = new SizeF(96f, 96f);
 		StartPosition = FormStartPosition.CenterScreen;
-		ClientSize = new Size(1040, 720);
-		MinimumSize = SizeFromClientSize(new Size(860, 690));
+		ClientSize = new Size(1100, 780);
+		MinimumSize = SizeFromClientSize(new Size(940, 760));
 		using (Stream? icon = typeof(MainForm).Assembly.GetManifestResourceStream("app.ico"))
 		{
 			if (icon != null)
@@ -96,8 +106,8 @@ internal sealed class MainForm : Form
 		_update.Click += async (_, _) => await UpdateClickedAsync();
 		_sourceButton.Click += (_, _) => _sourceMenu.Show(_sourceButton, new Point(0, _sourceButton.Height));
 		_check.Click += async (_, _) => await RefreshAsync(true);
-		_gameFolder.Click += async (_, _) => await ChooseGameFolderAsync();
-		_logs.Click += (_, _) => OpenLogs();
+		_changeGame.Click += async (_, _) => await ChooseGameFolderAsync();
+		_release.SelectedIndexChanged += (_, _) => ReleaseChosen();
 		_uninstall.Click += async (_, _) => await UninstallAsync();
 		_pre.CheckedChanged += async (_, _) =>
 		{
@@ -116,6 +126,11 @@ internal sealed class MainForm : Form
 	private static Label Value()
 	{
 		return new Label { AutoSize = false, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, AutoEllipsis = true, ForeColor = Theme.Text };
+	}
+
+	private static ThemedButton Tiny(string text)
+	{
+		return new ThemedButton { Text = text, Kind = ButtonKind.Quiet, Font = new Font(Theme.FontName, 8.5f), Size = new Size(62, 24), Margin = new Padding(4, 2, 0, 2) };
 	}
 
 	private static ThemedButton Small(string text, ButtonKind kind = ButtonKind.Quiet)
@@ -178,27 +193,30 @@ internal sealed class MainForm : Form
 	{
 		SuspendLayout();
 		var body = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, Padding = new Padding(22, 20, 22, 20), BackColor = Theme.Background };
-		body.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 400));
+		body.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 500));
 		body.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
 		body.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
 		var left = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, BackColor = Theme.Background, Margin = new Padding(0) };
 		left.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-		left.RowStyles.Add(new RowStyle(SizeType.Absolute, 140));
+		left.RowStyles.Add(new RowStyle(SizeType.Absolute, 236));
 		left.RowStyles.Add(new RowStyle(SizeType.Absolute, 104));
 		left.RowStyles.Add(new RowStyle(SizeType.Absolute, 22));
 		left.RowStyles.Add(new RowStyle(SizeType.Absolute, 74));
 		left.RowStyles.Add(new RowStyle(SizeType.AutoSize));
-		left.RowStyles.Add(new RowStyle(SizeType.Absolute, 92));
+		left.RowStyles.Add(new RowStyle(SizeType.Absolute, 46));
 		left.RowStyles.Add(new RowStyle(SizeType.Absolute, 46));
 		left.RowStyles.Add(new RowStyle(SizeType.AutoSize));
 		left.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 
-		TableLayoutPanel info = NewTable();
+		TableLayoutPanel info = NewTable(7);
 		AddRow(info, 0, "Addon installed", _installed);
-		AddRow(info, 1, "Latest release", _latest);
-		AddRow(info, 2, "Castle Story", _game);
-		AddRow(info, 3, "Addon folder", _folder);
+		AddRow(info, 1, "Release", _release);
+		AddRow(info, 2, "Castle Story", _game, OpenButton(_game), _changeGame);
+		AddRow(info, 3, "Addon folder", _folder, OpenButton(_folder));
+		AddRow(info, 4, "Settings", _config, OpenButton(_config));
+		AddRow(info, 5, "Addon log", _addonLog, OpenButton(_addonLog));
+		AddRow(info, 6, "Launcher log", _launcherLog, OpenButton(_launcherLog));
 		left.Controls.Add(Card(info), 0, 0);
 
 		left.Controls.Add(Card(_status), 0, 1);
@@ -209,19 +227,14 @@ internal sealed class MainForm : Form
 		_update.Margin = new Padding(0, 0, 0, 10);
 		left.Controls.Add(_update, 0, 4);
 
-		var grid = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 2, BackColor = Theme.Background, Margin = new Padding(0) };
+		var grid = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, BackColor = Theme.Background, Margin = new Padding(0) };
 		grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
 		grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
-		grid.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
-		grid.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
-		_check.Margin = new Padding(0, 0, 5, 5);
-		_gameFolder.Margin = new Padding(5, 0, 0, 5);
-		_logs.Margin = new Padding(0, 5, 5, 0);
-		_uninstall.Margin = new Padding(5, 5, 0, 0);
+		grid.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+		_check.Margin = new Padding(0, 0, 5, 0);
+		_uninstall.Margin = new Padding(5, 0, 0, 0);
 		grid.Controls.Add(_check, 0, 0);
-		grid.Controls.Add(_gameFolder, 1, 0);
-		grid.Controls.Add(_logs, 0, 1);
-		grid.Controls.Add(_uninstall, 1, 1);
+		grid.Controls.Add(_uninstall, 1, 0);
 		left.Controls.Add(grid, 0, 5);
 		_sourceButton.Margin = new Padding(0, 10, 0, 0);
 		left.Controls.Add(_sourceButton, 0, 6);
@@ -250,22 +263,78 @@ internal sealed class MainForm : Form
 		return card;
 	}
 
-	private static TableLayoutPanel NewTable()
+	// Caption, value, and the row's small buttons (Open, Change) on the right.
+	private static TableLayoutPanel NewTable(int rows)
 	{
-		var table = new TableLayoutPanel { ColumnCount = 2, RowCount = 4, BackColor = Theme.Panel };
-		table.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 118));
+		var table = new TableLayoutPanel { ColumnCount = 3, RowCount = rows, BackColor = Theme.Panel };
+		table.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 100));
 		table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
-		for (int i = 0; i < 4; i++)
+		table.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
+		for (int i = 0; i < rows; i++)
 		{
-			table.RowStyles.Add(new RowStyle(SizeType.Percent, 25));
+			table.RowStyles.Add(new RowStyle(SizeType.Percent, 100f / rows));
 		}
 		return table;
 	}
 
-	private static void AddRow(TableLayoutPanel table, int row, string caption, Label value)
+	private static void AddRow(TableLayoutPanel table, int row, string caption, Control value, params Control[] buttons)
 	{
 		table.Controls.Add(new Label { Text = caption, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, ForeColor = Theme.Muted }, 0, row);
 		table.Controls.Add(value, 1, row);
+		if (buttons.Length == 0)
+		{
+			table.SetColumnSpan(value, 2);
+			return;
+		}
+		var strip = new FlowLayoutPanel { AutoSize = true, WrapContents = false, BackColor = Theme.Panel, Margin = new Padding(0), Anchor = AnchorStyles.Right };
+		strip.Controls.AddRange(buttons);
+		table.Controls.Add(strip, 2, row);
+	}
+
+	private ThemedButton OpenButton(PathLabel path)
+	{
+		ThemedButton button = Tiny("Open");
+		button.Click += (_, _) => OpenInExplorer(path.Path);
+		return button;
+	}
+
+	// The paths on screen; the whole of each in its tooltip.
+	private void ShowPaths()
+	{
+		void Set(PathLabel label, string? path, string missing)
+		{
+			label.Path = path ?? "";
+			label.Text = path ?? missing;
+			_tips.SetToolTip(label, path ?? missing);
+		}
+		Set(_game, _gameDir, "not found (choose it with Change)");
+		Set(_folder, _installDir, "");
+		Set(_config, Paths.ConfigDir(_installDir), "");
+		Set(_addonLog, Paths.AddonLog(_installDir), "");
+		Set(_launcherLog, Paths.LogFile, "");
+	}
+
+	// Explorer at the file (selected) or the folder; a path not made yet opens the nearest folder that is there.
+	private static void OpenInExplorer(string path)
+	{
+		if (string.IsNullOrEmpty(path))
+		{
+			return;
+		}
+		if (File.Exists(path))
+		{
+			Process.Start(new ProcessStartInfo("explorer.exe", "/select,\"" + path + "\"") { UseShellExecute = true });
+			return;
+		}
+		string? dir = path;
+		while (dir != null && !Directory.Exists(dir))
+		{
+			dir = Path.GetDirectoryName(dir);
+		}
+		if (dir != null)
+		{
+			Process.Start(new ProcessStartInfo("explorer.exe", "\"" + dir + "\"") { UseShellExecute = true });
+		}
 	}
 
 	// --screenshot: the window with made-up data, no network and no files read, for the pictures of the release.
@@ -276,12 +345,13 @@ internal sealed class MainForm : Form
 		bool update = sample != "ready";
 		_installDir = folder;
 		_installed.Text = update ? "v0.2.0" : "v0.3.0-rc1";
-		_latest.Text = "v0.3.0-rc1 (pre-release)";
-		_game.Text = @"D:\SteamLibrary\steamapps\common\Castle Story  (compatible)";
-		_folder.Text = folder;
+		_gameDir = @"D:\SteamLibrary\steamapps\common\Castle Story";
+		ShowPaths();
 		_pre.Checked = true;
 		const string body = "## Added\r\n* **Horde** sync for multiplayer games\r\n* **Furnace fuel choice:** coal only, crystal only or auto\r\n* A new launcher with release notes\r\n\r\n## Fixed\r\n* Crash when leaving a long multiplayer game\r\n* Overhead icons while a second game loads\r\n* The launcher offers the final release to a pre-release install";
 		var release = new AddonRelease("v0.3.0-rc1", new Version(0, 3, 0), false, true, "", new List<ReleaseAsset>(), body);
+		_release.Items.Add(new ReleaseItem(new Candidate(release, new ReleaseAsset("", "", 0), null, null), "v0.3.0-rc1 (pre-release), newest" + (update ? "" : ", installed")));
+		_release.SelectedIndex = 0;
 		_notesHeader.Text = update ? "What's new since v0.2.0" : "Release notes of v0.3.0-rc1";
 		_update.Text = "Update to v0.3.0-rc1";
 		switch (sample)
@@ -402,7 +472,8 @@ internal sealed class MainForm : Form
 	{
 		_busy = busy;
 		_check.Enabled = !busy;
-		_gameFolder.Enabled = !busy;
+		_changeGame.Enabled = !busy;
+		_release.Enabled = !busy;
 		_uninstall.Enabled = !busy;
 		_pre.Enabled = !busy;
 		_sourceButton.Enabled = !busy;
@@ -459,9 +530,7 @@ internal sealed class MainForm : Form
 		{
 			string? installedTag = PackageLayout.InstalledVersion(_installDir);
 			_installed.Text = installedTag ?? "not installed";
-			_folder.Text = _installDir;
-			_game.Text = _gameDir ?? "not found (choose it with Game folder...)";
-			_latest.Text = "checking...";
+			ShowPaths();
 			ShowStatus("Checking for updates...", StatusKind.Busy);
 
 			_check_ = null;
@@ -471,14 +540,13 @@ internal sealed class MainForm : Form
 			}
 			catch (Exception ex) when (ex is HttpRequestException || ex is IOException || ex is TaskCanceledException || ex is InvalidDataException || ex is System.Text.Json.JsonException)
 			{
-				_latest.Text = "could not check";
 				Log.Write("check failed: " + ex.Message);
 				ShowStatus("Could not check for updates (" + ex.Message.TrimEnd('.') + "). The installed addon still works.", StatusKind.Problem);
 			}
 
+			FillReleases();
 			if (_check_ != null)
 			{
-				_latest.Text = _check_.Latest == null ? "no release has a package yet" : _check_.Latest.Release.Tag + (_check_.Latest.Release.Prerelease ? " (pre-release)" : "");
 				await UpdateLauncherAsync();
 			}
 
@@ -503,6 +571,8 @@ internal sealed class MainForm : Form
 	{
 		_installedFits = true;
 		_latestFits = null;
+		Candidate? chosen = Chosen();
+		_fitsTag = chosen?.Release.Tag;
 		if (_gameDir == null)
 		{
 			return;
@@ -516,9 +586,9 @@ internal sealed class MainForm : Form
 				List<string> problems = await Task.Run(() => UpdateService.VerifyGame(GameManifest.Parse(File.ReadAllText(manifestFile)), game, _state, null, CancellationToken.None));
 				_installedFits = problems.Count == 0;
 			}
-			if (_check_?.Latest != null && (_check_.UpdateAvailable || !File.Exists(manifestFile)))
+			if (chosen != null && (TagVersion.Compare(chosen.Release.Tag, PackageLayout.InstalledVersion(_installDir)) != 0 || !File.Exists(manifestFile)))
 			{
-				List<string>? problems = await _service.CheckGameAsync(_check_.Latest, game, _state, null, CancellationToken.None);
+				List<string>? problems = await _service.CheckGameAsync(chosen, game, _state, null, CancellationToken.None);
 				if (problems != null)
 				{
 					_latestFits = problems.Count == 0;
@@ -532,6 +602,7 @@ internal sealed class MainForm : Form
 		}
 		bool fits = File.Exists(manifestFile) ? _installedFits : _latestFits != false;
 		_game.Text = game + (fits ? "  (compatible)" : "  (changed by Steam)");
+		_tips.SetToolTip(_game, _game.Text);
 	}
 
 	private void ShowOffer(bool announce)
@@ -542,7 +613,7 @@ internal sealed class MainForm : Form
 		void Say(string text, StatusKind kind) => ShowStatus(text, kind, Footnote());
 		if (_gameDir == null)
 		{
-			Say("Castle Story was not found in your Steam libraries. Choose its folder with Game folder... (in Steam: Castle Story > Manage > Browse local files).", StatusKind.Problem);
+			Say("Castle Story was not found in your Steam libraries. Choose its folder with Change (in Steam: Castle Story > Manage > Browse local files).", StatusKind.Problem);
 		}
 		else if (_check_?.Latest != null && (!installed || _check_.UpdateAvailable))
 		{
@@ -574,8 +645,8 @@ internal sealed class MainForm : Form
 		}
 	}
 
-	// "What's new": the notes of the releases not installed yet; once after an update, the notes of the release just
-	// installed ("Updated to ..."); else those of the installed one.
+	// "What's new" for the release picked in the list: from the installed one up to it, every release's notes in between;
+	// the installed one's own notes (once after an install: "Updated to ..."); an older one's notes.
 	private void ShowNotes()
 	{
 		string? installedTag = PackageLayout.InstalledVersion(_installDir);
@@ -585,43 +656,129 @@ internal sealed class MainForm : Form
 			_notes.Text = "The release notes need a connection to GitHub.";
 			return;
 		}
-		Edition edition = PackageLayout.InstalledEdition(_installDir);
 		if (installedTag != null && _state.SeenVersion != installedTag)
 		{
 			AddonRelease? release = ReleaseNotes.Find(_check_.Releases, installedTag);
-			_updatedPanel = (_state.SeenVersion == null ? "Installed " : "Updated to ") + installedTag;
+			string verb = _state.SeenVersion == null ? "Installed " : TagVersion.Compare(installedTag, _state.SeenVersion) < 0 ? "Rolled back to " : "Updated to ";
+			_updatedPanel = verb + installedTag;
 			_updatedNotes = release == null ? "(no release notes)" : ReleaseNotes.Render(new[] { release });
 			_state.SeenVersion = installedTag;
 			_state.Save(Paths.StateFile);
 		}
-		if (_updatedPanel != null && _updatedPanel.EndsWith(installedTag ?? "-", StringComparison.Ordinal))
+		Candidate? chosen = Chosen();
+		int order = chosen == null ? 0 : TagVersion.Compare(chosen.Release.Tag, installedTag);
+		// Right after an install the panel says so, until the player picks another release.
+		if (_updatedPanel != null && _updatedPanel.EndsWith(installedTag ?? "-", StringComparison.Ordinal) && order == 0)
 		{
 			_notesHeader.Text = _updatedPanel;
 			_notes.Text = _updatedNotes;
 			return;
 		}
-		List<AddonRelease> newer = ReleaseNotes.Newer(_check_.Releases, installedTag, edition, _pre.Checked);
-		if (installedTag == null)
+		if (chosen == null)
 		{
-			newer = newer.Take(1).ToList();
-		}
-		if (newer.Count > 0)
-		{
-			_notesHeader.Text = "What's new" + (installedTag == null ? "" : " since " + installedTag);
-			_notes.Text = ReleaseNotes.Render(newer);
+			AddonRelease? current = ReleaseNotes.Find(_check_.Releases, installedTag);
+			_notesHeader.Text = installedTag == null ? "What's new" : "Release notes of " + installedTag;
+			_notes.Text = current == null ? "No release has a package yet." : ReleaseNotes.Render(new[] { current });
 			return;
 		}
-		AddonRelease? current = ReleaseNotes.Find(_check_.Releases, installedTag);
-		_notesHeader.Text = installedTag == null ? "What's new" : "Release notes of " + installedTag;
-		_notes.Text = current == null ? "" : ReleaseNotes.Render(new[] { current });
+		string tag = chosen.Release.Tag;
+		if (installedTag != null && order > 0)
+		{
+			List<AddonRelease> newer = ReleaseNotes.Newer(_check_.Releases, installedTag, PackageLayout.InstalledEdition(_installDir), true, tag);
+			_notesHeader.Text = "What's new since " + installedTag + (newer.Count > 1 ? " (" + newer.Count + " releases)" : "");
+			_notes.Text = ReleaseNotes.Render(newer.Count > 0 ? newer : new List<AddonRelease> { chosen.Release });
+			return;
+		}
+		_notesHeader.Text = "Release notes of " + tag + (installedTag != null && order < 0 ? " (older than yours)" : "");
+		_notes.Text = ReleaseNotes.Render(new[] { chosen.Release });
+	}
+
+	// The list of releases to install: every one with this edition's package, newest first; the pick survives a refresh.
+	private void FillReleases()
+	{
+		_filling = true;
+		try
+		{
+			_release.Items.Clear();
+			if (_check_ == null)
+			{
+				_release.Items.Add("could not check");
+				_release.SelectedIndex = 0;
+				return;
+			}
+			string? installedTag = PackageLayout.InstalledVersion(_installDir);
+			List<Candidate> list = ReleaseSelector.Installable(_check_.Releases, PackageLayout.InstalledEdition(_installDir), _pre.Checked);
+			if (list.Count == 0)
+			{
+				_release.Items.Add("no release has a package yet");
+				_release.SelectedIndex = 0;
+				return;
+			}
+			int selected = 0;
+			for (int i = 0; i < list.Count; i++)
+			{
+				string tag = list[i].Release.Tag;
+				var marks = new List<string>();
+				if (i == 0)
+				{
+					marks.Add("newest");
+				}
+				if (TagVersion.Compare(tag, installedTag) == 0)
+				{
+					marks.Add("installed");
+				}
+				_release.Items.Add(new ReleaseItem(list[i], tag + (list[i].Release.Prerelease ? " (pre-release)" : "") + (marks.Count > 0 ? ", " + string.Join(", ", marks) : "")));
+				if (_chosenTag != null && TagVersion.Compare(tag, _chosenTag) == 0)
+				{
+					selected = i;
+				}
+			}
+			if (selected == 0)
+			{
+				_chosenTag = null;
+			}
+			_release.SelectedIndex = selected;
+		}
+		finally
+		{
+			_filling = false;
+		}
+	}
+
+	// The release picked in the list, else the newest.
+	private Candidate? Chosen()
+	{
+		return (_release.SelectedItem as ReleaseItem)?.Candidate ?? _check_?.Latest;
+	}
+
+	private void ReleaseChosen()
+	{
+		if (_filling || _busy || _release.SelectedItem is not ReleaseItem item)
+		{
+			return;
+		}
+		// The newest is what the launcher offers anyway: picking it goes back to following new releases.
+		_chosenTag = _release.SelectedIndex == 0 ? null : item.Candidate.Release.Tag;
+		if (_fitsTag != item.Candidate.Release.Tag)
+		{
+			_latestFits = null;
+			_fitsTag = item.Candidate.Release.Tag;
+		}
+		Log.Write("release picked: " + item.Candidate.Release.Tag);
+		ShowNotes();
+		ShowButtons();
 	}
 
 	private void ShowButtons()
 	{
-		bool installed = PackageLayout.InstalledVersion(_installDir) != null;
+		string? installedTag = PackageLayout.InstalledVersion(_installDir);
+		bool installed = installedTag != null;
+		Candidate? chosen = Chosen();
+		int order = chosen == null ? 0 : TagVersion.Compare(chosen.Release.Tag, installedTag);
 		// With no answer to the check the button tries again; after an install that broke off, too.
-		_update.Visible = _check_ == null || (_check_.Latest != null && _gameDir != null && (!installed || _check_.UpdateAvailable));
-		_update.Text = _check_ == null || _installFailed ? "Try again" : installed ? "Update to " + _check_.Latest?.Release.Tag : "Install " + _check_.Latest?.Release.Tag;
+		_update.Visible = _check_ == null || (chosen != null && _gameDir != null && (!installed || order != 0));
+		string tag = chosen?.Release.Tag ?? "";
+		_update.Text = _check_ == null || _installFailed ? "Try again" : !installed ? "Install " + tag : order > 0 ? "Update to " + tag : "Roll back to " + tag;
 		_update.Enabled = _check_ == null || _latestFits != false;
 		_play.Enabled = !_busy && installed;
 		_uninstall.Enabled = installed || File.Exists(Paths.InstalledExe);
@@ -692,25 +849,36 @@ internal sealed class MainForm : Form
 		{
 			_updating = false;
 		}
-		bool installed = PackageLayout.InstalledVersion(_installDir) != null;
-		if (_check_?.Latest != null && _gameDir != null && _latestFits != false && (!installed || _check_.UpdateAvailable))
+		string? installedTag = PackageLayout.InstalledVersion(_installDir);
+		Candidate? chosen = Chosen();
+		int order = chosen == null ? 0 : TagVersion.Compare(chosen.Release.Tag, installedTag);
+		if (chosen == null || _gameDir == null || _latestFits == false || (installedTag != null && order == 0))
 		{
-			await InstallOrCancelAsync();
+			return;
 		}
+		if (installedTag != null && order < 0)
+		{
+			string text = "Roll back from " + installedTag + " to " + chosen.Release.Tag + "?\n\nThe addon's settings and the converted game content are kept. To go forward again, pick a newer release in the list.";
+			if (MessageBox.Show(this, text, Branding.LauncherName, MessageBoxButtons.OKCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.OK)
+			{
+				return;
+			}
+		}
+		await InstallOrCancelAsync(chosen);
 	}
 
-	private async Task InstallOrCancelAsync()
+	private async Task InstallOrCancelAsync(Candidate? chosen = null)
 	{
 		if (_cancel != null)
 		{
 			_cancel.Cancel();
 			return;
 		}
-		if (_check_?.Latest == null || _gameDir == null)
+		Candidate? candidate = chosen ?? _check_?.Latest;
+		if (candidate == null || _gameDir == null)
 		{
 			return;
 		}
-		Candidate candidate = _check_.Latest;
 		SetBusy(true);
 		_cancel = new CancellationTokenSource();
 		_update.Text = "Cancel";
@@ -832,18 +1000,6 @@ internal sealed class MainForm : Form
 		await RefreshAsync(false);
 	}
 
-	private static void OpenLogs()
-	{
-		if (File.Exists(Paths.LogFile))
-		{
-			Process.Start(new ProcessStartInfo("explorer.exe", "/select,\"" + Paths.LogFile + "\"") { UseShellExecute = true });
-		}
-		else
-		{
-			Process.Start(new ProcessStartInfo(Paths.Home) { UseShellExecute = true });
-		}
-	}
-
 	private async Task UninstallAsync()
 	{
 		string text = "Remove " + Branding.ProductName + "?\n\nThis deletes the addon folder (" + _installDir + "), its shortcuts and this launcher. Castle Story itself, your saves and Steam's Play are not touched. The addon's settings go with the folder.";
@@ -889,7 +1045,33 @@ internal sealed class MainForm : Form
 		{
 			_source.Dispose();
 			_sourceMenu.Dispose();
+			_tips.Dispose();
 		}
 		base.Dispose(disposing);
+	}
+}
+
+// An entry of the release list.
+internal sealed record ReleaseItem(Candidate Candidate, string Label)
+{
+	public override string ToString() => Label;
+}
+
+// A path that keeps its start and its end when it does not fit (D:\SteamLibrary\...\BepInEx\config).
+internal sealed class PathLabel : Label
+{
+	public string Path { get; set; } = "";
+
+	public PathLabel()
+	{
+		AutoSize = false;
+		Dock = DockStyle.Fill;
+		ForeColor = Theme.Text;
+	}
+
+	protected override void OnPaint(PaintEventArgs e)
+	{
+		e.Graphics.Clear(BackColor);
+		TextRenderer.DrawText(e.Graphics, Text, Font, ClientRectangle, ForeColor, TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.PathEllipsis | TextFormatFlags.SingleLine | TextFormatFlags.NoPrefix);
 	}
 }
