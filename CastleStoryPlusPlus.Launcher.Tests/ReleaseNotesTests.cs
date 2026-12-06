@@ -107,3 +107,14 @@ public class PreReleaseTagTests
 		Assert.That(UpdateRules.IsNewer("latest", null), Is.False);
 	}
 }
+
+public class LauncherPickTests
+{
+	[Test]
+	public void TheLauncherOfTheLatestPreReleaseIsTakenWhateverTheOrder()
+	{
+		string Rel(string tag) => "{\"tag_name\":\"" + tag + "\",\"prerelease\":true,\"assets\":[{\"name\":\"CastleStoryPlusPlusLauncher.exe\",\"browser_download_url\":\"https://e/" + tag + "\"}]}";
+		List<AddonRelease> releases = ReleaseParser.Parse("[" + Rel("v0.3.0-rc1") + "," + Rel("v0.3.0-rc7") + "," + Rel("v0.3.0-rc6") + "]");
+		Assert.That(ReleaseSelector.PickLauncher(releases, true)!.Value.Release.Tag, Is.EqualTo("v0.3.0-rc7"));
+	}
+}

@@ -136,7 +136,8 @@ public static class ReleaseSelector
 				continue;
 			}
 			ReleaseAsset? asset = release.Assets.Where(a => IsLauncher(a.Name)).OrderBy(a => IsLegacyName(a.Name)).FirstOrDefault();
-			if (asset != null && (best == null || release.Version > best.Value.Item1.Version))
+			// By the whole tag: with the same numbers rc7 wins over rc1 whatever the order of the list.
+			if (asset != null && (best == null || TagVersion.Compare(release.Tag, best.Value.Item1.Tag) > 0))
 			{
 				best = (release, asset);
 			}
@@ -152,14 +153,17 @@ public static class UpdateRules
 		return TagVersion.Parse(latestTag) != null && TagVersion.Compare(latestTag, installedTag) > 0;
 	}
 
-	// The launcher is replaced when the release is newer than it and its file differs (SHA256SUMS lists the launcher's
-	// hash; without the entry the version alone decides).
+	// The launcher is replaced when the release's launcher is another file (SHA256SUMS lists its hash) and not older than
+	// this one. Pre-releases share their numbers (every v0.3.0-rcN launcher is 0.3.0), so with the same numbers a different
+	// file decides; without the hash, only a release with higher numbers does.
 	public static bool LauncherNeedsUpdate(Version releaseVersion, Version own, string? ownHash, string? releaseHash)
 	{
-		if (releaseVersion <= own)
+		int order = releaseVersion.CompareTo(own);
+		if (order < 0)
 		{
 			return false;
 		}
-		return releaseHash == null || ownHash == null || !string.Equals(releaseHash, ownHash, StringComparison.OrdinalIgnoreCase);
+		bool different = releaseHash == null || ownHash == null || !string.Equals(releaseHash, ownHash, StringComparison.OrdinalIgnoreCase);
+		return order > 0 ? different : releaseHash != null && ownHash != null && different;
 	}
 }
