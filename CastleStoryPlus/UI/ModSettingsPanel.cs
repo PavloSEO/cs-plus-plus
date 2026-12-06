@@ -387,9 +387,9 @@ end
 			AddSection("RAIN");
 			AddToggleRow("Rain sound", Weather.Rain.SoundEntry);
 			AddFloatStepper("Game days between rains (0: none)", Weather.Rain.DaysBetweenEntry, 1f, 0f, 30f, "0");
-			Transform row = CreateRow(_body, 26f);
-			Flexible(CreateRect("Spacer", row).gameObject);
-			Button stop = CreateButton(row, "Stop the rain now (host)", 230f, () =>
+			Transform rainRow = CreateRow(_body, 26f);
+			Flexible(CreateRect("Spacer", rainRow).gameObject);
+			Button stop = CreateButton(rainRow, "Stop the rain now (host)", 230f, () =>
 			{
 				Weather.Rain.Begin(Weather.WeatherKind.None, 0f);
 				Refresh();
