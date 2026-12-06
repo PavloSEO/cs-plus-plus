@@ -6,6 +6,7 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 ## Unreleased
 
 - [CHANGE] **Priorities from 1 to 7, from the targets:** "Now" goes from 1 (far over the maximum) to 7 (under half the minimum), 4 neutral, in place of 1 to 5, so a resource far short really outranks the rest: its work rises up to 6 steps of task priority (a medium task over a high one) and its blocks and items weigh up to 4 times a neutral one.
+- [FIX] **Raising a target queued nothing more** when every workshop already held orders of that resource; the missing ones are now added to them, evenly.
 - [ADD] **Orders move to a new workshop:** when a furnace or loom that can make a resource is built (or put back in the auto queue), it takes half of the waiting orders of the busiest one (ten ingots become five and five).
 - [FIX] **Resource targets weigh a task by what it mostly yields:** a quarry on an iron vein also holds some stone, so with stone under its minimum it got the same +2 as a stone quarry and the workers went on digging iron far over its maximum. A task's steps are now each yielded kind's steps weighed by how many of its goals yield it.
 - [FIX] **"Now" showed 5 on resources without a target:** the old shortage boost (+2 at an empty stock) still raised them; once a team has targets, a resource without one stays neutral.
