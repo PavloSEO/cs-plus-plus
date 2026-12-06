@@ -3,6 +3,12 @@
 All changes compared to the original Castle Story game. Every entry has one tag:
 `[ADD]` new feature, `[CHANGE]` changed behaviour, `[FIX]` bug fix, `[REMOVE]` removed feature.
 
+## Unreleased
+
+- [ADD] **Launcher: where everything is:** the game, addon, settings and log folders are shown in full (whole path in the tooltip), each with Open (Explorer); Change picks the game folder.
+- [ADD] **Launcher: pick a release:** a list of every release with a package (pre-releases with the checkbox) installs the one picked, an older one too (roll back, asked first; settings and converted content kept).
+- [FIX] **Launcher: notes of the wrong pre-release:** all v0.3.0-rcN tags counted as one version, so "What's new" between pre-releases was empty and the notes of rc5 showed rc6's. Tags are now compared with their suffix (rc10 after rc9); the notes follow the picked release, with every release since the installed one.
+
 ## Castle Story++ 0.3.0-rc6 — 2026-12-05
 
 - [FIX] **Soldiers fight again:** armed bricktrons (archers too) engage enemies on their own at the game's pace; a soldier walking to a new spot reaches it.
