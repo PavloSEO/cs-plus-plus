@@ -3,6 +3,10 @@
 All changes compared to the original Castle Story game. Every entry has one tag:
 `[ADD]` new feature, `[CHANGE]` changed behaviour, `[FIX]` bug fix, `[REMOVE]` removed feature.
 
+## Unreleased
+
+- [ADD] **Russian:** the whole game in Russian, the mod's texts and the game's own (menus, tasks, tooltips, help, tutorial: all 1983 texts of the game's table). The mod brings Russian as a language pack of the game (written to `Info/UGC/Languages/Russian` at the start, also offered in the game's language list) and has Russian lines for its own windows, messages, feature and setting descriptions (`Localization/ru/*.tsv`; a text without a line stays English). The language: `[General] Language` (Auto, English, Russian); on Auto the launcher's RU/EN choice (`BepInEx/config/CastleStoryPlus.language`, `ru` or `en`), else the language the game is set to. The game's fonts have no Cyrillic letters, so in Russian they get system fonts as fallback and the whole alphabet is put into the font textures when a scene has loaded, instead of letter by letter while playing (the lag Russian had).
+
 ## Castle Story++ 0.3.0-rc7 — 2026-12-06
 
 - [CHANGE] **Owner's banner instead of a tinted building (`OwnerTint`):** a storage or workshop keeps its own look and carries a small banner in its owner's colour on a corner (`[OwnerTint] Banner`); what lies on it (planks, rope, cloth, blocks) is never tinted. Tinting the wood is optional (`[OwnerTint] TintWood`, off).

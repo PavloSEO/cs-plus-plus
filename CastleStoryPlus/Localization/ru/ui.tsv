@@ -76,6 +76,11 @@ Extra price halves every (minutes)	Наценка уменьшается вдв�
 GIANT BRICKTRON	БРИКТРОН-ВЕЛИКАН
 Speed of everything it does	Скорость всех его действий
 Health	Здоровье
+Size	Размер
+RAIN	ДОЖДЬ
+Rain sound	Звук дождя
+Game days between rains (0: none)	Игровых дней между дождями (0: без дождя)
+Stop the rain now (host)	Остановить дождь (хост)
 Cost (dark crystals)	Цена (тёмные кристаллы)
 Cost (energy of new bricktrons)	Цена (энергия новых бриктронов)
 Bricktrons per giant bricktron	Бриктронов на одного великана

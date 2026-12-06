@@ -5,6 +5,7 @@ The first start creates `BepInEx/config/com.tricky12321.castlestoryplus.cfg`. Ed
 | Setting | Default | Meaning |
 |---|---|---|
 | `[Features]` | | one `true`/`false` switch per feature (see [Features](Features.md)) |
+| `[General] Language` | Auto | language of the mod's texts and of the game: `Auto` (the launcher's RU/EN choice in `BepInEx/config/CastleStoryPlus.language`, else the language the game is set to), `English` or `Russian`; read when the game starts |
 | `[Economy] EnergyMultiplier` | `2` | energy per brewed firefly, relative to the blue crystal it costs |
 | `[Saving] AutosaveMinutes` | `2` | minutes of play between autosaves, `0` = off |
 | `[Building] MoveStructureKey`, `CopyKey`, `PasteKey` | M, Ctrl+C, Ctrl+V | keys for moving buildings and copy/paste |

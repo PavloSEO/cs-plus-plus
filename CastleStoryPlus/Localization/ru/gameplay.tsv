@@ -620,7 +620,12 @@ While it rains, grass spreads onto bare earth and worn paths grow over this many
 While it rains, plants seed and grow this many times faster (WildPlants).	Во время дождя растения всходят и растут во столько раз быстрее (WildPlants).
 Speed of everything a giant bricktron does (work, walking, climbing, attacks).	Скорость всего, что делает бриктрон-великан (работа, ходьба, лазание, атаки).
 Health of a giant bricktron (it takes 1/Health of the damage).	Здоровье бриктрона-великана (он получает 1/Health урона).
-Drawn size of a giant bricktron. It still walks in one voxel.	Видимый размер бриктрона-великана. Ходит он по-прежнему в пределах одного вокселя.
+Drawn size of a giant bricktron (1 to 1.6). It still walks in one voxel. Applies to every giant at once.	Видимый размер бриктрона-великана (от 1 до 1.6). Ходит он по-прежнему в пределах одного вокселя. Применяется сразу ко всем великанам.
+A free worker (not fighting, not at a workshop, not held by an order) that has had no task this long has its search for work restarted; once a minute the log says how many and the longest wait (0: off).	Свободному рабочему (не в бою, не у мастерской, не удержанному приказом), который столько времени остаётся без задачи, поиск работы перезапускается; раз в минуту в журнал пишется, сколько таких и самое долгое ожидание (0: выкл.).
+A small banner in the owner's colour on a corner of every storage and workshop.	Флажок цвета владельца на углу каждого склада, хранилища и мастерской.
+Also tint the building's own wood towards the owner's colour (Strength).	Дополнительно окрашивать древесину самой постройки в цвет владельца (Strength).
+The sound of the rain.	Звук дождя.
+The language of the mod's texts and of the game: Auto (the launcher's RU/EN switch, else the language the game is set to), English or Russian. Read when the game starts.	Язык текстов мода и самой игры: Auto (переключатель RU/EN в лаунчере, иначе язык, выбранный в игре), English или Russian. Читается при запуске игры.
 How much a giant bricktron carries, times what a worker carries.	Сколько носит бриктрон-великан: множитель к тому, что носит рабочий.
 Upgrade cost without the DarkCrystals feature: the energy of this many new bricktrons, paid from the home crystal (plus one sacrificed worker).	Цена улучшения без функции DarkCrystals: энергия стольких новых бриктронов, берётся из Домашнего кристалла (плюс один принесённый в жертву рабочий).
 Upgrade cost with the DarkCrystals feature: dark crystals taken from the stockpiles (plus one sacrificed worker).	Цена улучшения с функцией DarkCrystals: тёмные кристаллы со складов (плюс один принесённый в жертву рабочий).
