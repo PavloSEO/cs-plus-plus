@@ -49,7 +49,7 @@ internal static class OwnerBanner
 		return flag;
 	}
 
-	// In world units (a block is one): a pole 1.5 high, a gold tip, a flag 0.6 by 0.38 hanging from its top.
+	// In world units (a block is one): a pole 2 high (above a full stockpile), a gold tip, a flag 0.6 by 0.38 hanging from its top.
 	private static Mesh Mesh()
 	{
 		if (_mesh != null)
@@ -61,12 +61,12 @@ internal static class OwnerBanner
 		Material gold = ArmourMaterials.Get(ArmourMaterials.Gold, 1);
 		Material cloth = ArmourMaterials.Get(ArmourMaterials.Cloth, 1);
 		Matrix4x4 place = Matrix4x4.identity;
-		mesh.Cylinder(wood, place, 0.035f, 0.045f, 1.5f, 8, new Vector3(0f, 0.75f, 0f));
-		mesh.Octahedron(gold, place, 0.07f, new Vector3(0f, 1.55f, 0f));
-		mesh.Box(cloth, place, new Vector3(0.6f, 0.38f, 0.03f), new Vector3(0.33f, 1.27f, 0f));
+		mesh.Cylinder(wood, place, 0.035f, 0.045f, 2f, 8, new Vector3(0f, 1f, 0f));
+		mesh.Octahedron(gold, place, 0.07f, new Vector3(0f, 2.05f, 0f));
+		mesh.Box(cloth, place, new Vector3(0.6f, 0.38f, 0.03f), new Vector3(0.33f, 1.77f, 0f));
 		// The flag's swallowtail: a notch of two small boxes at the free end.
-		mesh.Box(cloth, place, new Vector3(0.14f, 0.13f, 0.03f), new Vector3(0.68f, 1.39f, 0f));
-		mesh.Box(cloth, place, new Vector3(0.14f, 0.13f, 0.03f), new Vector3(0.68f, 1.15f, 0f));
+		mesh.Box(cloth, place, new Vector3(0.14f, 0.13f, 0.03f), new Vector3(0.68f, 1.89f, 0f));
+		mesh.Box(cloth, place, new Vector3(0.14f, 0.13f, 0.03f), new Vector3(0.68f, 1.65f, 0f));
 		_mesh = mesh.Bake("owner banner", null);
 		return _mesh;
 	}
