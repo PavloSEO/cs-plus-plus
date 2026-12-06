@@ -54,9 +54,9 @@ public static class UpdateSources
 	{
 		return source switch
 		{
-			UpdateSource.Mirror => "Mirror only (spiderhead.dev)",
-			UpdateSource.GitHub => "GitHub only",
-			_ => "Auto (mirror first, then GitHub)"
+			UpdateSource.Mirror => Lang.T("Mirror only (spiderhead.dev)"),
+			UpdateSource.GitHub => Lang.T("GitHub only"),
+			_ => Lang.T("Auto (mirror first, then GitHub)")
 		};
 	}
 
@@ -64,9 +64,9 @@ public static class UpdateSources
 	{
 		return source switch
 		{
-			UpdateSource.Mirror => "Mirror",
+			UpdateSource.Mirror => Lang.T("Mirror"),
 			UpdateSource.GitHub => "GitHub",
-			_ => "Auto"
+			_ => Lang.T("Auto")
 		};
 	}
 
@@ -74,9 +74,9 @@ public static class UpdateSources
 	{
 		return source switch
 		{
-			UpdateSource.Mirror => "Downloads come from the project's server only. Files are checked against GitHub's SHA256SUMS; if GitHub cannot be reached, against the server's copy of it.",
-			UpdateSource.GitHub => "Downloads come from GitHub only. Can be slow with some providers.",
-			_ => "Downloads come from the project's server, and from GitHub when the server fails. Files are always checked against GitHub's SHA256SUMS."
+			UpdateSource.Mirror => Lang.T("Downloads come from the project's server only. Files are checked against GitHub's SHA256SUMS; if GitHub cannot be reached, against the server's copy of it."),
+			UpdateSource.GitHub => Lang.T("Downloads come from GitHub only. Can be slow with some providers."),
+			_ => Lang.T("Downloads come from the project's server, and from GitHub when the server fails. Files are always checked against GitHub's SHA256SUMS.")
 		};
 	}
 }
@@ -119,7 +119,7 @@ public sealed class MirroredReleaseSource : IReleaseSource
 			{
 				return null;
 			}
-			return "GitHub could not be reached: " + (SumsFromMirror ? "files are checked against the mirror's copy of SHA256SUMS." : "the release list is the mirror's copy.");
+			return SumsFromMirror ? Lang.T("GitHub could not be reached: files are checked against the mirror's copy of SHA256SUMS.") : Lang.T("GitHub could not be reached: the release list is the mirror's copy.");
 		}
 	}
 
@@ -146,12 +146,12 @@ public sealed class MirroredReleaseSource : IReleaseSource
 			}
 			catch (Exception inner) when (!cancel.IsCancellationRequested)
 			{
-				throw new IOException("neither GitHub (" + ex.Message + ") nor the mirror (" + inner.Message + ") gave the release list");
+				throw new IOException(Lang.T("neither GitHub ({0}) nor the mirror ({1}) gave the release list", ex.Message, inner.Message));
 			}
 			// The copy may only name this repository's release files, so it cannot send a download elsewhere.
 			if (ReleaseParser.Parse(json).Any(r => r.Assets.Any(a => MirrorRules.MirrorUrl(a.Url) == null)))
 			{
-				throw new InvalidDataException("the mirror's release list names a file outside the project's releases");
+				throw new InvalidDataException(Lang.T("the mirror's release list names a file outside the project's releases"));
 			}
 			_gitHubDown = true;
 			ListFromMirror = true;
@@ -189,7 +189,7 @@ public sealed class MirroredReleaseSource : IReleaseSource
 		{
 			if (mirror == null)
 			{
-				throw new IOException("the mirror has no copy of " + url + "; choose another download source");
+				throw new IOException(Lang.T("the mirror has no copy of {0}; choose another download source", url));
 			}
 			DownloadingFrom = "the mirror";
 			try
@@ -198,7 +198,7 @@ public sealed class MirroredReleaseSource : IReleaseSource
 			}
 			catch (Exception ex) when (ex is not OperationCanceledException)
 			{
-				throw new IOException("the mirror failed (" + ex.Message + "). Choose Auto or GitHub as the download source to get the file from GitHub.");
+				throw new IOException(Lang.T("the mirror failed ({0}). Choose Auto or GitHub as the download source to get the file from GitHub.", ex.Message));
 			}
 			Log.Write("downloaded from the mirror: " + mirror);
 			return;
@@ -236,7 +236,7 @@ public sealed class MirroredReleaseSource : IReleaseSource
 		}
 		catch (OperationCanceledException) when (!cancel.IsCancellationRequested)
 		{
-			throw new IOException("no answer in " + (int)GitHubPatience.TotalSeconds + " s");
+			throw new IOException(Lang.T("no answer in {0} s", (int)GitHubPatience.TotalSeconds));
 		}
 	}
 }

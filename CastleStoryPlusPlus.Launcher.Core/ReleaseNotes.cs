@@ -6,20 +6,26 @@ namespace CastleStoryPlusPlus.Launcher.Core;
 // "What's new": the bodies of the releases the player does not have yet (or of the one just installed), as plain text.
 public static class ReleaseNotes
 {
-	// Releases with this edition's package that are newer than the installed one, newest first.
-	public static List<AddonRelease> Newer(IEnumerable<AddonRelease> releases, string? installedTag, Edition edition, bool includePrerelease)
+	// Releases with this edition's package that are newer than the installed one (by the whole tag: v0.3.0-rc6 is newer
+	// than v0.3.0-rc5), up to and including upTo when it is given, newest first.
+	public static List<AddonRelease> Newer(IEnumerable<AddonRelease> releases, string? installedTag, Edition edition, bool includePrerelease, string? upTo = null)
 	{
-		Version? installed = TagVersion.Parse(installedTag);
 		return releases
-			.Where(r => !r.Draft && (includePrerelease || !r.Prerelease) && (installed == null || r.Version > installed) && r.Assets.Any(a => ReleaseSelector.IsPackage(a.Name, edition, r.Version)))
-			.OrderByDescending(r => r.Version)
+			.Where(r => !r.Draft && (includePrerelease || !r.Prerelease) && (installedTag == null || TagVersion.Compare(r.Tag, installedTag) > 0) && (upTo == null || TagVersion.Compare(r.Tag, upTo) <= 0) && r.Assets.Any(a => ReleaseSelector.IsPackage(a.Name, edition, r.Version)))
+			.OrderByDescending(r => r, Comparer<AddonRelease>.Create((x, y) => TagVersion.Compare(x.Tag, y.Tag)))
 			.ToList();
 	}
 
+	// The release of this tag: the same tag, else (an install recorded before tags carried a suffix) the same numbers.
 	public static AddonRelease? Find(IEnumerable<AddonRelease> releases, string? tag)
 	{
-		Version? version = TagVersion.Parse(tag);
-		return version == null ? null : releases.Where(r => !r.Draft && r.Version == version).OrderBy(r => r.Prerelease).FirstOrDefault();
+		if (TagVersion.Parse(tag) == null)
+		{
+			return null;
+		}
+		List<AddonRelease> list = releases.Where(r => !r.Draft).ToList();
+		return list.FirstOrDefault(r => string.Equals(r.Tag, tag!.Trim(), StringComparison.OrdinalIgnoreCase))
+			?? list.Where(r => TagVersion.Compare(r.Tag, tag) == 0).FirstOrDefault();
 	}
 
 	public static string Render(IEnumerable<AddonRelease> releases)
@@ -32,8 +38,8 @@ public static class ReleaseNotes
 				text.Append("\r\n\r\n");
 			}
 			string body = ToPlainText(release.Body);
-			text.Append(release.Tag).Append(release.Prerelease ? " (pre-release)" : "").Append("\r\n");
-			text.Append(body.Length == 0 ? "(no release notes)" : body);
+			text.Append(release.Prerelease ? Lang.T("{0} (pre-release)", release.Tag) : release.Tag).Append("\r\n");
+			text.Append(body.Length == 0 ? Lang.T("(no release notes)") : body);
 		}
 		return text.ToString();
 	}

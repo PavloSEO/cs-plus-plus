@@ -102,7 +102,13 @@ public static class ReleaseSelector
 	// pre-releases only on request. Not "latest": the fork's tags collide with upstream's.
 	public static Candidate? PickAddon(IEnumerable<AddonRelease> releases, Edition edition, bool includePrerelease)
 	{
-		Candidate? best = null;
+		return Installable(releases, edition, includePrerelease).FirstOrDefault();
+	}
+
+	// Every release this edition can install, newest first: what the release picker lists.
+	public static List<Candidate> Installable(IEnumerable<AddonRelease> releases, Edition edition, bool includePrerelease)
+	{
+		var result = new List<Candidate>();
 		foreach (AddonRelease release in releases)
 		{
 			if (release.Draft || (release.Prerelease && !includePrerelease))
@@ -110,16 +116,13 @@ public static class ReleaseSelector
 				continue;
 			}
 			ReleaseAsset? package = release.Assets.Where(a => IsPackage(a.Name, edition, release.Version)).OrderBy(a => IsLegacyName(a.Name)).FirstOrDefault();
-			if (package == null)
+			if (package != null && !result.Any(c => string.Equals(c.Release.Tag, release.Tag, StringComparison.OrdinalIgnoreCase)))
 			{
-				continue;
-			}
-			if (best == null || UpdateRules.IsNewer(release.Tag, best.Release.Tag))
-			{
-				best = new Candidate(release, package, release.Assets.FirstOrDefault(a => a.Name == SumsName), release.Assets.FirstOrDefault(a => a.Name == ManifestName));
+				result.Add(new Candidate(release, package, release.Assets.FirstOrDefault(a => a.Name == SumsName), release.Assets.FirstOrDefault(a => a.Name == ManifestName)));
 			}
 		}
-		return best;
+		result.Sort((x, y) => TagVersion.Compare(y.Release.Tag, x.Release.Tag));
+		return result;
 	}
 
 	// The launcher of the newest eligible release that carries one.
@@ -133,7 +136,8 @@ public static class ReleaseSelector
 				continue;
 			}
 			ReleaseAsset? asset = release.Assets.Where(a => IsLauncher(a.Name)).OrderBy(a => IsLegacyName(a.Name)).FirstOrDefault();
-			if (asset != null && (best == null || release.Version > best.Value.Item1.Version))
+			// By the whole tag: with the same numbers rc7 wins over rc1 whatever the order of the list.
+			if (asset != null && (best == null || TagVersion.Compare(release.Tag, best.Value.Item1.Tag) > 0))
 			{
 				best = (release, asset);
 			}
@@ -146,35 +150,20 @@ public static class UpdateRules
 {
 	public static bool IsNewer(string? latestTag, string? installedTag)
 	{
-		Version? latest = TagVersion.Parse(latestTag);
-		Version? installed = TagVersion.Parse(installedTag);
-		if (latest == null)
-		{
-			return false;
-		}
-		if (installed == null || latest != installed)
-		{
-			return installed == null || latest > installed;
-		}
-		// The same numbers: the release is newer than its own pre-release (v0.3.0 after v0.3.0-rc1), and a later
-		// pre-release than an earlier one (-rc2 after -rc1).
-		string latestSuffix = TagVersion.Suffix(latestTag);
-		string installedSuffix = TagVersion.Suffix(installedTag);
-		if (latestSuffix.Length == 0)
-		{
-			return installedSuffix.Length > 0;
-		}
-		return installedSuffix.Length > 0 && string.CompareOrdinal(latestSuffix, installedSuffix) > 0;
+		return TagVersion.Parse(latestTag) != null && TagVersion.Compare(latestTag, installedTag) > 0;
 	}
 
-	// The launcher is replaced when the release is newer than it and its file differs (SHA256SUMS lists the launcher's
-	// hash; without the entry the version alone decides).
+	// The launcher is replaced when the release's launcher is another file (SHA256SUMS lists its hash) and not older than
+	// this one. Pre-releases share their numbers (every v0.3.0-rcN launcher is 0.3.0), so with the same numbers a different
+	// file decides; without the hash, only a release with higher numbers does.
 	public static bool LauncherNeedsUpdate(Version releaseVersion, Version own, string? ownHash, string? releaseHash)
 	{
-		if (releaseVersion <= own)
+		int order = releaseVersion.CompareTo(own);
+		if (order < 0)
 		{
 			return false;
 		}
-		return releaseHash == null || ownHash == null || !string.Equals(releaseHash, ownHash, StringComparison.OrdinalIgnoreCase);
+		bool different = releaseHash == null || ownHash == null || !string.Equals(releaseHash, ownHash, StringComparison.OrdinalIgnoreCase);
+		return order > 0 ? different : releaseHash != null && ownHash != null && different;
 	}
 }

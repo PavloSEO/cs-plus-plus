@@ -145,7 +145,10 @@ public class ReleaseTests
 		var v2 = new Version(0, 3, 1);
 		Assert.That(UpdateRules.LauncherNeedsUpdate(v2, v1, "aa", "bb"), Is.True);
 		Assert.That(UpdateRules.LauncherNeedsUpdate(v2, v1, "aa", "AA"), Is.False, "the same file in a newer release");
-		Assert.That(UpdateRules.LauncherNeedsUpdate(v1, v1, "aa", "bb"), Is.False, "not newer");
+		Assert.That(UpdateRules.LauncherNeedsUpdate(v1, v1, "aa", "bb"), Is.True, "the next pre-release: same numbers, another file");
+		Assert.That(UpdateRules.LauncherNeedsUpdate(v1, v1, "aa", "AA"), Is.False, "the same file");
+		Assert.That(UpdateRules.LauncherNeedsUpdate(v1, v1, "aa", null), Is.False, "same numbers, no hash: kept");
+		Assert.That(UpdateRules.LauncherNeedsUpdate(v1, v2, "aa", "bb"), Is.False, "older");
 		Assert.That(UpdateRules.LauncherNeedsUpdate(v2, v1, "aa", null), Is.True, "no hash listed: the version decides");
 	}
 }
