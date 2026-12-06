@@ -10,7 +10,7 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 - [CHANGE] **Workshops that queue recipes themselves make up to the maximum:** as in a settlement game, a workshop keeps making a resource while its stock is under the maximum (or the minimum when there is no maximum) and stops there, instead of waiting for the stock to fall under the minimum. It holds one recipe of its own at a time, the one short most, and a resource whose orders you took off (or whose queue you cleared) is left alone for 10 minutes.
 - [FIX] **A bricks target did nothing:** bricks are not dug, the stockpiles turn stones into them (20 to 1), so no task yielded bricks. The bricks' stock now counts the stones in store as bricks, and bricks under their minimum make the work that yields stones wanted.
 - [ADD] **Start targets:** a new game starts with small minimums on the basics (wood, planks, bricks and plants 20; stone, rope, fabric, raw iron, iron and brimstone 10) and none on steel, cogs, glass, coal and blue crystal (`[ResourcePriority] StartTargets`); a saved game keeps its own.
-- [FIX] **Owner banner:** none on saplings.
+- [FIX] **Owner banner:** none on saplings; a workshop's banner rises from its roof, so workshops set side by side no longer hide one another's.
 - [FIX] **Lobby:** a setting row's icon could sit outside the panel on the left (rows refreshed before the game laid them out); it now stays beside its arrow.
 - [FIX] **coop-smoke `--update-build`** copies every mod assembly (the UI one was left old).
 

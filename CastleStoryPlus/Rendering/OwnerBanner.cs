@@ -29,7 +29,9 @@ internal static class OwnerBanner
 			banner.AddComponent<MeshRenderer>();
 			banner.transform.SetParent(go.transform, worldPositionStays: false);
 		}
-		Vector3 corner = new Vector3(bounds.max.x - 0.12f, bounds.min.y, bounds.max.z - 0.12f);
+		// From just under the roof: a workshop's banner rises over its roof, so workshops set side by side do not hide
+		// it; a stockpile's low base keeps its banner over the stacked content.
+		Vector3 corner = new Vector3(bounds.max.x - 0.12f, Mathf.Max(bounds.min.y, bounds.max.y - 0.4f), bounds.max.z - 0.12f);
 		banner.transform.SetPositionAndRotation(corner, Quaternion.identity);
 		banner.transform.localScale = new Vector3(1f / Mathf.Max(0.001f, go.transform.lossyScale.x), 1f / Mathf.Max(0.001f, go.transform.lossyScale.y), 1f / Mathf.Max(0.001f, go.transform.lossyScale.z));
 		banner.GetComponent<MeshRenderer>().sharedMaterials = new Material[] { ArmourMaterials.Get(ArmourMaterials.WoodDark, 1), ArmourMaterials.Get(ArmourMaterials.Gold, 1), Flag(colour) };
