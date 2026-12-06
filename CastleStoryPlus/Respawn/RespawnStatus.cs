@@ -104,6 +104,11 @@ internal class RespawnStatus : MonoBehaviour
 		{
 			return Loc.F("respawn in {0} s", Mathf.CeilToInt(firefly.captureTimer.RemainingSeconds()));
 		}
+		float wait = RespawnCost.Enabled ? RespawnCost.Wait(nest) : 0f;
+		if (wait > 0f)
+		{
+			return Loc.F("respawn in {0} s", Mathf.CeilToInt(wait));
+		}
 		int required = RespawnCost.Enabled ? RespawnCost.Energy : GeneralRules.Main.GetHomeCrystalSpawnRequiredEnergy(nest.GetActiveOrSpawnableCharacterCount());
 		int missing = required - nest.GetAvailablePurifiedEnergy();
 		return (missing > 0) ? Loc.F("needs {0} energy", missing) : Loc.T("respawning");

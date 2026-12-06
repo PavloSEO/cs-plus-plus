@@ -47,11 +47,11 @@ internal class ModSettingsPanel : MonoBehaviour
 	}
 
 #if !ESSENTIALS
-	private const float EnergyStep = 0.05f;
+	private const float EnergyStep = 0.25f;
 
 	private const float EnergyMin = 1f;
 
-	private const float EnergyMax = 3f;
+	private const float EnergyMax = 10f;
 #endif
 
 	private static readonly Color On = new Color(0.45f, 0.85f, 0.4f, 1f);

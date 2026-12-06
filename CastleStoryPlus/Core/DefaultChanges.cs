@@ -8,7 +8,9 @@ internal static class DefaultChanges
 {
 	// 1: rc4 raised RichIron Bonus 0.25 -> 1, EnergyMultiplier 1.3 -> 2, SharedStorageRange 48 -> 300.
 	// 2: rc5 gave the bricktrons their yellow back: TeamBodies NeutralScarves true -> false.
-	private const int Version = 3;
+	// 3: rc7 giant Size 1.25 -> 1.3, HoldRules MoveSeconds 60 -> 20, GeneralBonusPerLevel 0.01 -> 0.02.
+	// 4: 0.4.0 EnergyMultiplier 2 -> 5, a new bricktron's price grows 70% as fast, respawns free and one a minute.
+	private const int Version = 4;
 
 	private static ConfigEntry<int> _seen;
 

@@ -72,8 +72,9 @@ public class Plugin : BaseUnityPlugin
 		// First: the features build their menus and texts in the language this decides.
 		GameLanguage.Start(config);
 #if !ESSENTIALS
-		EnergyMultiplier = config.Bind("Economy", "EnergyMultiplier", 2f, "Energy carried by each brewed firefly, relative to the blue crystal it costs. 2 = new workers arrive twice as fast as in the game.");
+		EnergyMultiplier = config.Bind("Economy", "EnergyMultiplier", 5f, "Energy carried by each brewed firefly, relative to the blue crystal it costs. 5 = new workers arrive five times as fast as in the game.");
 		Core.DefaultChanges.Raise(EnergyMultiplier, 1.3f);
+		Core.DefaultChanges.Raise(EnergyMultiplier, 2f, 4);
 #endif
 		Horde.HordeSettings.Bind(config);
 		Harmony harmony = new Harmony(Guid);

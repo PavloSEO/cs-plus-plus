@@ -81,7 +81,7 @@ internal static class Features
 
 	public const string RespawnCost = "RespawnCost";
 
-	public const string RespawnCostInfo = "A dead worker's firefly respawns for a flat 100 energy instead of the price of a new bricktron; it carries no refund, so the respawn costs exactly that.";
+	public const string RespawnCostInfo = "A dead worker comes back for free, one a minute at each crystal (see [Respawn]), and a new bricktron's price grows 70% as fast as in the game (see [Economy] SpawnPriceGrowth).";
 
 	public const string Experience = "Experience";
 
