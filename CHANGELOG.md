@@ -3,6 +3,15 @@
 All changes compared to the original Castle Story game. Every entry has one tag:
 `[ADD]` new feature, `[CHANGE]` changed behaviour, `[FIX]` bug fix, `[REMOVE]` removed feature.
 
+## Unreleased
+
+- [FIX] **Resource targets weigh a task by what it mostly yields:** a quarry on an iron vein also holds some stone, so with stone under its minimum it got the same +2 as a stone quarry and the workers went on digging iron far over its maximum. A task's steps are now each yielded kind's steps weighed by how many of its goals yield it.
+- [CHANGE] **"Priorities" window: no manual priority column:** you set a minimum and a maximum, the priority ("Now") follows from them.
+- [CHANGE] **Workshops that queue recipes themselves make up to the maximum:** as in a settlement game, a workshop keeps making a resource while its stock is under the maximum (or the minimum when there is no maximum) and stops there, instead of waiting for the stock to fall under the minimum. It holds one recipe of its own at a time, the one short most, and a resource whose orders you took off (or whose queue you cleared) is left alone for 10 minutes.
+- [FIX] **Owner banner:** none on saplings.
+- [FIX] **Lobby:** a setting row's icon could sit outside the panel on the left (rows refreshed before the game laid them out); it now stays beside its arrow.
+- [FIX] **coop-smoke `--update-build`** copies every mod assembly (the UI one was left old).
+
 ## Castle Story++ 0.4.0 — 2026-12-06
 
 - [ADD] **Resource targets and the "Priorities" window (`ResourcePriority`):** the "Priorities" button on the right-hand bar opens a window with one row per resource: stock, a minimum and a maximum ("-"/"+", in steps of 5 and 10), a bar of the stock against the target (red under the minimum, green in range, grey over the maximum), the priority 0 to 5 (the old table, now a column) and the priority the workers go by now. A resource under its minimum is wanted most (+2 steps), over its maximum it waits (-2 steps, never down to "never"); that also weighs the tasks against each other, so with iron under its minimum the iron mine wins over a harvest area of the same priority instead of the task made first (a locked task stays locked). A resource with a target no longer gets the scarcity boost on top. Workshops: "Queue recipes themselves" makes a workshop that can make a resource under its minimum queue the recipe up to the maximum and take it off again when there is enough (only the orders it queued); "Priority only" just weighs the recipes you queued. "Reset targets" clears them. Rope, fabric, steel, cogs and glass joined the table. Targets and the mode are per team, saved with the world and synced; a client sets its own team's. Host and clients must run the same build.
