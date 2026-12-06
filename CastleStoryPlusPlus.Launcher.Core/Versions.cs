@@ -67,16 +67,25 @@ public static class TagVersion
 			{
 				int si = i, sj = j;
 				while (i < a.Length && char.IsDigit(a[i])) i++;
-				while (j < b.Length && char.IsDigit(b[j])) j++;
+				while (j < b.Length && char.IsDigit(b[j]))
+				{
+					j++;
+				}
 				string na = a.Substring(si, i - si).TrimStart('0');
 				string nb = b.Substring(sj, j - sj).TrimStart('0');
 				int c = na.Length != nb.Length ? na.Length.CompareTo(nb.Length) : string.CompareOrdinal(na, nb);
-				if (c != 0) return c;
+				if (c != 0)
+				{
+					return c;
+				}
 			}
 			else
 			{
 				int c = char.ToLowerInvariant(a[i]).CompareTo(char.ToLowerInvariant(b[j]));
-				if (c != 0) return c;
+				if (c != 0)
+				{
+					return c;
+				}
 				i++;
 				j++;
 			}
