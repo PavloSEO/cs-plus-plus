@@ -24,6 +24,18 @@ internal static class Program
 		if (options.Screenshot != null)
 		{
 			ApplicationConfiguration.Initialize();
+			if (options.Sample == "report")
+			{
+				using var report = new ReportForm(@"C:\nowhere");
+				report.Opacity = 0;
+				report.ShowInTaskbar = false;
+				report.Show();
+				Application.DoEvents();
+				using var shot = new Bitmap(report.Width, report.Height);
+				report.DrawToBitmap(shot, new Rectangle(0, 0, report.Width, report.Height));
+				shot.Save(options.Screenshot, System.Drawing.Imaging.ImageFormat.Png);
+				return 0;
+			}
 			using var form = new MainForm(options);
 			form.ShowSample(options.Sample);
 			using Bitmap picture = form.Render(new Size(1160, 780));
@@ -115,7 +127,7 @@ internal sealed class Options
 
 	public bool Pre { get; private set; }
 
-	// --screenshot <file.png> [--sample ready|update|downloading|error]: renders the window with made-up data and exits (no network).
+	// --screenshot <file.png> [--sample ready|update|downloading|error|settings|report]: renders the window with made-up data and exits (no network).
 	public string? Screenshot { get; private set; }
 
 	public string Sample { get; private set; } = "ready";

@@ -21,6 +21,11 @@ internal sealed class MainForm : Form
 	private readonly PathLabel _launcherLog = new PathLabel();
 	private readonly ThemedButton _changeGame = Tiny("Change");
 	private readonly ToolTip _tips = new ToolTip();
+	private readonly ThemedButton _report = Small("Report a problem");
+	private readonly ThemedButton _notesTab = Small("What's new");
+	private readonly ThemedButton _settingsTab = Small("Settings");
+	private readonly SettingsPanel _settings = new SettingsPanel { Dock = DockStyle.Fill, Visible = false };
+	private Panel? _notesPage;
 	private readonly StatusPanel _status = new StatusPanel { Dock = DockStyle.Fill, Font = new Font(Theme.FontName, 10f) };
 	private readonly GoldProgress _progress = new GoldProgress { Dock = DockStyle.Fill, Margin = new Padding(0, 0, 0, 10) };
 	private readonly ThemedButton _play = new ThemedButton { Text = "PLAY", Kind = ButtonKind.Primary, Font = new Font(Theme.FontName, 18f, FontStyle.Bold), Dock = DockStyle.Fill };
@@ -108,6 +113,13 @@ internal sealed class MainForm : Form
 		_sourceButton.Click += (_, _) => _sourceMenu.Show(_sourceButton, new Point(0, _sourceButton.Height));
 		_check.Click += async (_, _) => await RefreshAsync(true);
 		_changeGame.Click += async (_, _) => await ChooseGameFolderAsync();
+		_report.Click += (_, _) =>
+		{
+			using var form = new ReportForm(_installDir);
+			form.ShowDialog(this);
+		};
+		_notesTab.Click += (_, _) => ShowTab(false);
+		_settingsTab.Click += (_, _) => ShowTab(true);
 		_release.SelectedIndexChanged += (_, _) => ReleaseChosen();
 		_uninstall.Click += async (_, _) => await UninstallAsync();
 		_pre.CheckedChanged += async (_, _) =>
@@ -240,14 +252,17 @@ internal sealed class MainForm : Form
 		_update.Margin = new Padding(0, 0, 0, 10);
 		left.Controls.Add(_update, 0, 4);
 
-		var grid = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, BackColor = Theme.Background, Margin = new Padding(0) };
-		grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
-		grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
+		var grid = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 3, RowCount = 1, BackColor = Theme.Background, Margin = new Padding(0) };
+		grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 34));
+		grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33));
+		grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33));
 		grid.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
 		_check.Margin = new Padding(0, 0, 5, 0);
+		_report.Margin = new Padding(5, 0, 5, 0);
 		_uninstall.Margin = new Padding(5, 0, 0, 0);
 		grid.Controls.Add(_check, 0, 0);
-		grid.Controls.Add(_uninstall, 1, 0);
+		grid.Controls.Add(_report, 1, 0);
+		grid.Controls.Add(_uninstall, 2, 0);
 		left.Controls.Add(grid, 0, 5);
 		_sourceButton.Margin = new Padding(0, 10, 0, 0);
 		left.Controls.Add(_sourceButton, 0, 6);
@@ -256,10 +271,23 @@ internal sealed class MainForm : Form
 		var notesBox = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Panel, Padding = new Padding(4, 8, 0, 0) };
 		notesBox.Controls.Add(_notes);
 		var divider = new Panel { Dock = DockStyle.Top, Height = 1, BackColor = Theme.Border };
-		var right = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Panel, Padding = new Padding(22, 16, 18, 16), Margin = new Padding(22, 0, 0, 0) };
-		right.Controls.Add(notesBox);
-		right.Controls.Add(divider);
-		right.Controls.Add(_notesHeader);
+		_notesPage = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Panel };
+		_notesPage.Controls.Add(notesBox);
+		_notesPage.Controls.Add(divider);
+		_notesPage.Controls.Add(_notesHeader);
+		var tabs = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 40, BackColor = Theme.Panel, Padding = new Padding(0, 0, 0, 6) };
+		foreach (ThemedButton tab in new[] { _notesTab, _settingsTab })
+		{
+			tab.Dock = DockStyle.None;
+			tab.Size = new Size(130, 32);
+			tab.Margin = new Padding(0, 0, 8, 0);
+			tabs.Controls.Add(tab);
+		}
+		var right = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Panel, Padding = new Padding(22, 12, 18, 16), Margin = new Padding(22, 0, 0, 0) };
+		right.Controls.Add(_notesPage);
+		right.Controls.Add(_settings);
+		right.Controls.Add(tabs);
+		ShowTab(false);
 
 		body.Controls.Add(left, 0, 0);
 		body.Controls.Add(right, 1, 0);
@@ -274,6 +302,24 @@ internal sealed class MainForm : Form
 		var card = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Panel, Padding = new Padding(16, 10, 16, 10), Margin = new Padding(0, 0, 0, 10) };
 		card.Controls.Add(content);
 		return card;
+	}
+
+	// The right side shows the release notes or the mod's settings; the tab shown is gold-edged.
+	private void ShowTab(bool settings)
+	{
+		_settings.Visible = settings;
+		if (_notesPage != null)
+		{
+			_notesPage.Visible = !settings;
+		}
+		_notesTab.Kind = settings ? ButtonKind.Quiet : ButtonKind.Outline;
+		_settingsTab.Kind = settings ? ButtonKind.Outline : ButtonKind.Quiet;
+		_notesTab.Invalidate();
+		_settingsTab.Invalidate();
+		if (settings)
+		{
+			_settings.Load(_installDir);
+		}
 	}
 
 	// Caption, value, and the row's small buttons (Open, Change) on the right.
@@ -355,7 +401,7 @@ internal sealed class MainForm : Form
 	internal void ShowSample(string sample)
 	{
 		const string folder = @"D:\SteamLibrary\steamapps\common\Castle Story\CastleStoryPlusPlus";
-		bool update = sample != "ready";
+		bool update = sample != "ready" && sample != "settings";
 		_installDir = folder;
 		_installed.Text = update ? "v0.2.0" : "v0.3.0-rc1";
 		_gameDir = @"D:\SteamLibrary\steamapps\common\Castle Story";
@@ -388,6 +434,10 @@ internal sealed class MainForm : Form
 		_notes.Text = ReleaseNotes.Render(new[] { release });
 		_update.Visible = update;
 		_play.Enabled = sample != "downloading";
+		if (sample == "settings")
+		{
+			ShowTab(true);
+		}
 		_uninstall.Enabled = true;
 	}
 
