@@ -9,7 +9,7 @@ public enum SettingKind
 	Number
 }
 
-// One setting of the mod's config file the launcher offers: where it is, what it is called on screen, its bounds.
+// One setting of the mod's config file the launcher offers: where it is, what it is called on screen, its bounds. Label and Hint are English templates: the settings panel shows them through Lang.T.
 public sealed record SettingDef(string Section, string Key, string Label, SettingKind Kind, string Default, double Min = 0, double Max = 0, double Step = 1, string Hint = "");
 
 public static class ModSettings

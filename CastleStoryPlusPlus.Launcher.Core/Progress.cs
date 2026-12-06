@@ -63,30 +63,30 @@ public static class ByteText
 	{
 		if (bytes < 1024 * 1024)
 		{
-			return Math.Max(0, bytes / 1024).ToString(CultureInfo.InvariantCulture) + " KB";
+			return Math.Max(0, bytes / 1024).ToString(CultureInfo.InvariantCulture) + Lang.T(" KB");
 		}
-		return (bytes / 1048576.0).ToString("0.0", CultureInfo.InvariantCulture) + " MB";
+		return (bytes / 1048576.0).ToString("0.0", CultureInfo.InvariantCulture) + Lang.T(" MB");
 	}
 
 	public static string Duration(double seconds)
 	{
 		int whole = (int)Math.Ceiling(seconds);
-		return whole < 60 ? whole + " s" : whole / 60 + " min " + whole % 60 + " s";
+		return whole < 60 ? Lang.T("{0} s", whole) : Lang.T("{0} min {1} s", whole / 60, whole % 60);
 	}
 
 	// "23.4 MB of 51.0 MB, 3.2 MB/s, 9 s left"; the speed and the time only once they are known, the total only when the
 	// release tells the size.
 	public static string Progress(DownloadMeter meter, long total)
 	{
-		string text = Size(meter.Bytes) + (total > 0 ? " of " + Size(total) : "");
+		string text = total > 0 ? Lang.T("{0} of {1}", Size(meter.Bytes), Size(total)) : Size(meter.Bytes);
 		double speed = meter.BytesPerSecond;
 		if (speed > 0)
 		{
-			text += ", " + Size((long)speed) + "/s";
+			text += ", " + Lang.T("{0}/s", Size((long)speed));
 			double? left = meter.SecondsLeft(total);
 			if (left != null)
 			{
-				text += ", " + Duration(left.Value) + " left";
+				text += ", " + Lang.T("{0} left", Duration(left.Value));
 			}
 		}
 		return text;

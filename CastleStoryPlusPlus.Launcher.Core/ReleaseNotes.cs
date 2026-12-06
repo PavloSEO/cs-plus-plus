@@ -38,8 +38,8 @@ public static class ReleaseNotes
 				text.Append("\r\n\r\n");
 			}
 			string body = ToPlainText(release.Body);
-			text.Append(release.Tag).Append(release.Prerelease ? " (pre-release)" : "").Append("\r\n");
-			text.Append(body.Length == 0 ? "(no release notes)" : body);
+			text.Append(release.Prerelease ? Lang.T("{0} (pre-release)", release.Tag) : release.Tag).Append("\r\n");
+			text.Append(body.Length == 0 ? Lang.T("(no release notes)") : body);
 		}
 		return text.ToString();
 	}

@@ -8,11 +8,15 @@ internal sealed class SettingsPanel : Panel
 {
 	private readonly TableLayoutPanel _table = new TableLayoutPanel { Dock = DockStyle.Top, AutoSize = true, ColumnCount = 2, BackColor = Theme.Panel, Padding = new Padding(0, 6, 0, 6) };
 	private readonly Label _note = new Label { Dock = DockStyle.Bottom, Height = 48, ForeColor = Theme.Muted, TextAlign = ContentAlignment.MiddleLeft };
-	private readonly ThemedButton _save = new ThemedButton { Text = "Save settings", Kind = ButtonKind.Outline, Size = new Size(150, 34), Margin = new Padding(0, 0, 8, 0) };
-	private readonly ThemedButton _defaults = new ThemedButton { Text = "Defaults", Kind = ButtonKind.Quiet, Size = new Size(100, 34) };
+	private readonly ThemedButton _save = new ThemedButton { Kind = ButtonKind.Outline, Size = new Size(150, 34), Margin = new Padding(0, 0, 8, 0) };
+	private readonly ThemedButton _defaults = new ThemedButton { Kind = ButtonKind.Quiet, Size = new Size(100, 34) };
 	private readonly ToolTip _tips = new ToolTip();
 	private readonly Dictionary<SettingDef, Control> _inputs = new Dictionary<SettingDef, Control>();
+	private readonly Dictionary<SettingDef, Label> _labels = new Dictionary<SettingDef, Label>();
 	private string _installDir = "";
+
+	// What the note under the settings says, kept as a recipe so a change of language can say it again.
+	private Func<string> _say = () => "";
 
 	public SettingsPanel()
 	{
@@ -23,11 +27,10 @@ internal sealed class SettingsPanel : Panel
 		foreach (SettingDef def in ModSettings.Common)
 		{
 			Control input = def.Kind == SettingKind.Switch
-				? new CheckBox { Text = "on", AutoSize = true, FlatStyle = FlatStyle.Flat, ForeColor = Theme.Text, Margin = new Padding(0, 6, 0, 6) }
+				? new CheckBox { AutoSize = true, FlatStyle = FlatStyle.Flat, ForeColor = Theme.Text, Margin = new Padding(0, 6, 0, 6) }
 				: new NumericUpDown { Minimum = (decimal)def.Min, Maximum = (decimal)def.Max, Increment = (decimal)def.Step, DecimalPlaces = Places(def.Step), Width = 110, BackColor = Theme.Background, ForeColor = Theme.Text, BorderStyle = BorderStyle.FixedSingle, Margin = new Padding(0, 4, 0, 4) };
-			var label = new Label { Text = def.Label, AutoSize = false, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, ForeColor = Theme.Text };
-			_tips.SetToolTip(label, def.Hint + "  [" + def.Section + "] " + def.Key);
-			_tips.SetToolTip(input, def.Hint);
+			var label = new Label { AutoSize = false, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, ForeColor = Theme.Text };
+			_labels[def] = label;
 			_table.Controls.Add(label);
 			_table.Controls.Add(input);
 			_inputs[def] = input;
@@ -46,8 +49,34 @@ internal sealed class SettingsPanel : Panel
 			{
 				Show(def, def.Default);
 			}
-			_note.Text = "Defaults set; Save settings writes them.";
+			Say(() => Lang.T("Defaults set; Save settings writes them."));
 		};
+		ApplyTexts();
+	}
+
+	// The texts in the language chosen.
+	public void ApplyTexts()
+	{
+		_save.Text = Lang.T("Save settings");
+		_defaults.Text = Lang.T("Defaults");
+		foreach (SettingDef def in ModSettings.Common)
+		{
+			_labels[def].Text = Lang.T(def.Label);
+			string hint = Lang.T(def.Hint);
+			_tips.SetToolTip(_labels[def], hint + "  [" + def.Section + "] " + def.Key);
+			_tips.SetToolTip(_inputs[def], hint);
+			if (_inputs[def] is CheckBox box)
+			{
+				box.Text = Lang.T("on");
+			}
+		}
+		_note.Text = _say();
+	}
+
+	private void Say(Func<string> make)
+	{
+		_say = make;
+		_note.Text = make();
 	}
 
 	private static int Places(double step) => step >= 1 ? 0 : step >= 0.1 ? 1 : 2;
@@ -64,7 +93,7 @@ internal sealed class SettingsPanel : Panel
 		}
 		bool installed = PackageLayout.InstalledVersion(installDir) != null;
 		_save.Enabled = installed;
-		_note.Text = !installed ? "Install the addon first." : File.Exists(path) ? "Read from " + path + ". Close the game before saving: it keeps its own copy while it runs." : "The game writes this file on its first start with the addon; saving makes it now.";
+		Say(() => !installed ? Lang.T("Install the addon first.") : File.Exists(path) ? Lang.T("Read from {0}. Close the game before saving: it keeps its own copy while it runs.", path) : Lang.T("The game writes this file on its first start with the addon; saving makes it now."));
 	}
 
 	private void Show(SettingDef def, string value)
@@ -85,7 +114,7 @@ internal sealed class SettingsPanel : Panel
 	{
 		if (ProcessWatch.IsRunningFrom(_installDir))
 		{
-			_note.Text = "The game is running: close it first, or it writes its own values over these.";
+			Say(() => Lang.T("The game is running: close it first, or it writes its own values over these."));
 			return;
 		}
 		string path = ModSettings.FilePath(_installDir);
@@ -99,11 +128,12 @@ internal sealed class SettingsPanel : Panel
 			}
 			cfg.Save(path);
 			Log.Write("settings saved to " + path);
-			_note.Text = "Saved. They apply the next time the game starts.";
+			Say(() => Lang.T("Saved. They apply the next time the game starts."));
 		}
 		catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
 		{
-			_note.Text = "Could not save: " + ex.Message;
+			string reason = ex.Message;
+			Say(() => Lang.T("Could not save: {0}", reason));
 		}
 	}
 

@@ -37,7 +37,7 @@ public sealed class GitHubReleaseSource : IReleaseSource, IDisposable
 		using HttpResponseMessage response = await _http.GetAsync(url, cancel).ConfigureAwait(false);
 		if ((int)response.StatusCode == 403 || (int)response.StatusCode == 429)
 		{
-			throw new IOException("GitHub refused the request (too many requests from this address); try again in a few minutes");
+			throw new IOException(Lang.T("GitHub refused the request (too many requests from this address); try again in a few minutes"));
 		}
 		response.EnsureSuccessStatusCode();
 		return await response.Content.ReadAsStringAsync(cancel).ConfigureAwait(false);
@@ -70,7 +70,7 @@ public sealed class GitHubReleaseSource : IReleaseSource, IDisposable
 	{
 		if (!url.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
 		{
-			throw new InvalidOperationException("only https downloads are made: " + url);
+			throw new InvalidOperationException(Lang.T("only https downloads are made: {0}", url));
 		}
 	}
 
@@ -163,8 +163,8 @@ public sealed class UpdateService
 		string workDir = Path.GetFullPath(target) + ".dl";
 		try
 		{
-			progress(InstallStep.CheckingGame, "Checking the game files", 0);
-			List<string>? early = await CheckGameAsync(candidate, gameDir, state, new Progress<double>(p => progress(InstallStep.CheckingGame, "Checking the game files", p)), cancel).ConfigureAwait(false);
+			progress(InstallStep.CheckingGame, Lang.T("Checking the game files"), 0);
+			List<string>? early = await CheckGameAsync(candidate, gameDir, state, new Progress<double>(p => progress(InstallStep.CheckingGame, Lang.T("Checking the game files"), p)), cancel).ConfigureAwait(false);
 			if (early is { Count: > 0 })
 			{
 				return Incompatible(candidate, early);
@@ -177,40 +177,40 @@ public sealed class UpdateService
 			}
 			Directory.CreateDirectory(workDir);
 			string zip = Path.Combine(workDir, "addon.zip");
-			progress(InstallStep.Downloading, "Downloading " + candidate.Release.Tag, 0);
-			await _source.DownloadAsync(candidate.Package.Url, zip, new Progress<double>(p => progress(InstallStep.Downloading, "Downloading " + candidate.Release.Tag, p)), cancel).ConfigureAwait(false);
+			progress(InstallStep.Downloading, Lang.T("Downloading {0}", candidate.Release.Tag), 0);
+			await _source.DownloadAsync(candidate.Package.Url, zip, new Progress<double>(p => progress(InstallStep.Downloading, Lang.T("Downloading {0}", candidate.Release.Tag), p)), cancel).ConfigureAwait(false);
 			await VerifyDownloadAsync(candidate, zip, cancel).ConfigureAwait(false);
 
-			progress(InstallStep.Unpacking, "Unpacking", 0);
+			progress(InstallStep.Unpacking, Lang.T("Unpacking"), 0);
 			string unpacked = Path.Combine(workDir, "x");
 			ZipFile.ExtractToDirectory(zip, unpacked);
 			File.Delete(zip);
-			string port = PackageLayout.FindPort(unpacked) ?? throw new InvalidDataException("unexpected release layout: no " + PackageLayout.PortDir + " in the package");
+			string port = PackageLayout.FindPort(unpacked) ?? throw new InvalidDataException(Lang.T("unexpected release layout: no {0} in the package", PackageLayout.PortDir));
 			string manifestFile = Path.Combine(port, PackageLayout.ShippedManifest);
 			if (!File.Exists(manifestFile))
 			{
-				throw new InvalidDataException("the package has no " + PackageLayout.ShippedManifest);
+				throw new InvalidDataException(Lang.T("the package has no {0}", PackageLayout.ShippedManifest));
 			}
 
 			// The manifest inside the package is the one that counts (the small asset is only the early look).
-			progress(InstallStep.CheckingGame, "Checking the game files", 0);
-			List<string> problems = VerifyGame(GameManifest.Parse(File.ReadAllText(manifestFile)), gameDir, state, new Progress<double>(p => progress(InstallStep.CheckingGame, "Checking the game files", p)), cancel);
+			progress(InstallStep.CheckingGame, Lang.T("Checking the game files"), 0);
+			List<string> problems = VerifyGame(GameManifest.Parse(File.ReadAllText(manifestFile)), gameDir, state, new Progress<double>(p => progress(InstallStep.CheckingGame, Lang.T("Checking the game files"), p)), cancel);
 			if (problems.Count > 0)
 			{
 				return Incompatible(candidate, problems);
 			}
 
-			progress(InstallStep.Comparing, "Comparing with the installed version", 0);
+			progress(InstallStep.Comparing, Lang.T("Comparing with the installed version"), 0);
 			string fingerprint = PackageLayout.Fingerprint(port, cancel);
 			string manifestHash = FileHash.Sha256(manifestFile);
 
 			if (_isRunning(target))
 			{
-				progress(InstallStep.WaitingForGame, "Waiting for the game to close", 0);
+				progress(InstallStep.WaitingForGame, Lang.T("Waiting for the game to close"), 0);
 				await WaitUntilClosedAsync(target, TimeSpan.FromMinutes(10), cancel).ConfigureAwait(false);
 			}
 
-			progress(InstallStep.Installing, "Installing " + candidate.Release.Tag, 0);
+			progress(InstallStep.Installing, Lang.T("Installing {0}", candidate.Release.Tag), 0);
 			InstallResult result = await Task.Run(() => AddonInstaller.Install(new InstallRequest
 			{
 				StagedPort = port,
@@ -221,12 +221,12 @@ public sealed class UpdateService
 				ManifestHash = manifestHash,
 				Log = Log.Write
 			}), cancel).ConfigureAwait(false);
-			progress(InstallStep.Done, "Done", 1);
-			return new InstallOutcome(InstallStatus.Installed, "Installed " + candidate.Release.Tag + (result.KeptContent ? "; the converted game content was kept." : "; the first start converts the game again (about a minute)."), result);
+			progress(InstallStep.Done, Lang.T("Done"), 1);
+			return new InstallOutcome(InstallStatus.Installed, result.KeptContent ? Lang.T("Installed {0}; the converted game content was kept.", candidate.Release.Tag) : Lang.T("Installed {0}; the first start converts the game again (about a minute).", candidate.Release.Tag), result);
 		}
 		catch (OperationCanceledException)
 		{
-			return new InstallOutcome(InstallStatus.Cancelled, "Cancelled; nothing was changed.", null);
+			return new InstallOutcome(InstallStatus.Cancelled, Lang.T("Cancelled; nothing was changed."), null);
 		}
 		finally
 		{
@@ -268,7 +268,7 @@ public sealed class UpdateService
 		if (expected != null && !string.Equals(FileHash.Sha256(destination), expected, StringComparison.Ordinal))
 		{
 			File.Delete(destination);
-			throw new HashMismatchException("the downloaded launcher does not match SHA256SUMS; not updating it");
+			throw new HashMismatchException(Lang.T("the downloaded launcher does not match SHA256SUMS; not updating it"));
 		}
 		if (sumsAsset == null)
 		{
@@ -280,7 +280,7 @@ public sealed class UpdateService
 	private static InstallOutcome Incompatible(Candidate candidate, List<string> problems)
 	{
 		Log.Write("game files do not match " + candidate.Release.Tag + ": " + string.Join(", ", problems.Take(10)));
-		return new InstallOutcome(InstallStatus.GameIncompatible, "Steam has changed Castle Story, so " + candidate.Release.Tag + " does not fit it yet (" + problems.Count + " files differ). Waiting for a compatible addon release; nothing was changed, the addon you have keeps working with the game it was made for.", null);
+		return new InstallOutcome(InstallStatus.GameIncompatible, Lang.T("Steam has changed Castle Story, so {0} does not fit it yet ({1} files differ). Waiting for a compatible addon release; nothing was changed, the addon you have keeps working with the game it was made for.", candidate.Release.Tag, problems.Count), null);
 	}
 
 	// Against the release's SHA256SUMS when it has one: a mismatch or a missing line refuses the install.
@@ -296,13 +296,13 @@ public sealed class UpdateService
 		if (expected == null)
 		{
 			File.Delete(zip);
-			throw new HashMismatchException("SHA256SUMS of " + candidate.Release.Tag + " has no line for " + candidate.Package.Name + "; not installing");
+			throw new HashMismatchException(Lang.T("SHA256SUMS of {0} has no line for {1}; not installing", candidate.Release.Tag, candidate.Package.Name));
 		}
 		string actual = FileHash.Sha256(zip);
 		if (!string.Equals(actual, expected, StringComparison.Ordinal))
 		{
 			File.Delete(zip);
-			throw new HashMismatchException("the download of " + candidate.Package.Name + " does not match SHA256SUMS (" + actual + " instead of " + expected + "); not installing");
+			throw new HashMismatchException(Lang.T("the download of {0} does not match SHA256SUMS ({1} instead of {2}); not installing", candidate.Package.Name, actual, expected));
 		}
 		Log.Write("SHA256 of " + candidate.Package.Name + " matches SHA256SUMS");
 	}
@@ -314,7 +314,7 @@ public sealed class UpdateService
 		{
 			if (watch.Elapsed > limit)
 			{
-				throw new IOException("the addon is still running; close it and try again");
+				throw new IOException(Lang.T("the addon is still running; close it and try again"));
 			}
 			await Task.Delay(1000, cancel).ConfigureAwait(false);
 		}

@@ -8,13 +8,13 @@ namespace CastleStoryPlusPlus.Launcher;
 internal sealed class ReportForm : Form
 {
 	private readonly TextBox _text = new TextBox { Multiline = true, ScrollBars = ScrollBars.Vertical, Dock = DockStyle.Fill, BackColor = Theme.Background, ForeColor = Theme.Text, BorderStyle = BorderStyle.FixedSingle, Font = new Font(Theme.FontName, 10f) };
-	private readonly ThemedButton _record = new ThemedButton { Text = "Record a voice note", Kind = ButtonKind.Quiet, Size = new Size(190, 32) };
+	private readonly ThemedButton _record = new ThemedButton { Text = Lang.T("Record a voice note"), Kind = ButtonKind.Quiet, Size = new Size(190, 32) };
 	private readonly Label _voice = new Label { AutoSize = true, ForeColor = Theme.Muted, Margin = new Padding(8, 9, 0, 0) };
-	private readonly CheckBox _logs = new CheckBox { Text = "Attach the logs (launcher.log, LogOutput.log; they show folder names on this PC)", Checked = true, AutoSize = true, FlatStyle = FlatStyle.Flat, ForeColor = Theme.Text };
-	private readonly CheckBox _issue = new CheckBox { Text = "Also open a GitHub issue in the browser", AutoSize = true, FlatStyle = FlatStyle.Flat, ForeColor = Theme.Text };
+	private readonly CheckBox _logs = new CheckBox { Text = Lang.T("Attach the logs (launcher.log, LogOutput.log; they show folder names on this PC)"), Checked = true, AutoSize = true, FlatStyle = FlatStyle.Flat, ForeColor = Theme.Text };
+	private readonly CheckBox _issue = new CheckBox { Text = Lang.T("Also open a GitHub issue in the browser"), AutoSize = true, FlatStyle = FlatStyle.Flat, ForeColor = Theme.Text };
 	private readonly Label _status = new Label { Dock = DockStyle.Fill, ForeColor = Theme.Muted, TextAlign = ContentAlignment.MiddleLeft };
-	private readonly ThemedButton _send = new ThemedButton { Text = "Send", Kind = ButtonKind.Primary, Size = new Size(120, 36) };
-	private readonly ThemedButton _close = new ThemedButton { Text = "Close", Kind = ButtonKind.Quiet, Size = new Size(100, 36) };
+	private readonly ThemedButton _send = new ThemedButton { Text = Lang.T("Send"), Kind = ButtonKind.Primary, Size = new Size(120, 36) };
+	private readonly ThemedButton _close = new ThemedButton { Text = Lang.T("Close"), Kind = ButtonKind.Quiet, Size = new Size(100, 36) };
 	private readonly System.Windows.Forms.Timer _tick = new System.Windows.Forms.Timer { Interval = 500 };
 	private readonly VoiceRecorder _recorder = new VoiceRecorder();
 	private readonly Stopwatch _recorded = new Stopwatch();
@@ -25,7 +25,7 @@ internal sealed class ReportForm : Form
 	public ReportForm(string installDir)
 	{
 		_installDir = installDir;
-		Text = "Report a problem";
+		Text = Lang.T("Report a problem");
 		Font = new Font(Theme.FontName, 9.5f);
 		BackColor = Theme.Panel;
 		ForeColor = Theme.Text;
@@ -45,7 +45,7 @@ internal sealed class ReportForm : Form
 		layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 28));
 		layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 34));
 		layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 44));
-		layout.Controls.Add(new Label { Text = "What happened? What did you do just before?", Dock = DockStyle.Fill, ForeColor = Theme.Gold, Font = new Font(Theme.FontName, 11f, FontStyle.Bold) });
+		layout.Controls.Add(new Label { Text = Lang.T("What happened? What did you do just before?"), Dock = DockStyle.Fill, ForeColor = Theme.Gold, Font = new Font(Theme.FontName, 11f, FontStyle.Bold) });
 		layout.Controls.Add(_text);
 		var voiceRow = new FlowLayoutPanel { Dock = DockStyle.Fill, BackColor = Theme.Panel, Padding = new Padding(0, 6, 0, 0) };
 		voiceRow.Controls.Add(_record);
@@ -79,7 +79,7 @@ internal sealed class ReportForm : Form
 			_recorder.Start();
 			_recorded.Restart();
 			_tick.Start();
-			_record.Text = "Stop recording";
+			_record.Text = Lang.T("Stop recording");
 			ShowRecording();
 		}
 		catch (InvalidOperationException ex)
@@ -95,8 +95,8 @@ internal sealed class ReportForm : Form
 		_recorded.Stop();
 		_recorder.Stop(_voiceFile);
 		_hasVoice = File.Exists(_voiceFile);
-		_record.Text = "Record again";
-		_voice.Text = _hasVoice ? "Voice note: " + (int)_recorded.Elapsed.TotalSeconds + " s" : "No voice note was saved.";
+		_record.Text = Lang.T("Record again");
+		_voice.Text = _hasVoice ? Lang.T("Voice note: {0} s", (int)_recorded.Elapsed.TotalSeconds) : Lang.T("No voice note was saved.");
 	}
 
 	private void ShowRecording()
@@ -106,7 +106,7 @@ internal sealed class ReportForm : Form
 			StopRecording();
 			return;
 		}
-		_voice.Text = "Recording... " + (int)_recorded.Elapsed.TotalSeconds + " s (at most " + (int)VoiceRecorder.Longest.TotalMinutes + " min)";
+		_voice.Text = Lang.T("Recording... {0} s (at most {1} min)", (int)_recorded.Elapsed.TotalSeconds, (int)VoiceRecorder.Longest.TotalMinutes);
 	}
 
 	private async Task SendAsync()
@@ -114,7 +114,7 @@ internal sealed class ReportForm : Form
 		string text = _text.Text.Trim();
 		if (text.Length == 0 && !_hasVoice)
 		{
-			_status.Text = "Write a few words or record a voice note first.";
+			_status.Text = Lang.T("Write a few words or record a voice note first.");
 			return;
 		}
 		if (_recorder.Recording)
@@ -122,7 +122,7 @@ internal sealed class ReportForm : Form
 			StopRecording();
 		}
 		_send.Enabled = false;
-		_status.Text = "Sending...";
+		_status.Text = Lang.T("Sending...");
 		string version = PackageLayout.InstalledVersion(_installDir) ?? "not installed";
 		var info = new Dictionary<string, string>
 		{
@@ -149,7 +149,7 @@ internal sealed class ReportForm : Form
 			using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(2) };
 			http.DefaultRequestHeaders.UserAgent.ParseAdd("CastleStoryPlusPlusLauncher/" + Paths.OwnVersion);
 			id = await ProblemReport.SendAsync(http, zip, CancellationToken.None);
-			_status.Text = "Sent, thank you. Report " + id + ".";
+			_status.Text = Lang.T("Sent, thank you. Report {0}.", id);
 			Log.Write("problem report sent: " + id);
 		}
 		catch (Exception ex) when (ex is HttpRequestException || ex is TaskCanceledException || ex is InvalidDataException)
@@ -158,7 +158,7 @@ internal sealed class ReportForm : Form
 			string saved = Path.Combine(Paths.Home, "reports", "report-" + DateTime.Now.ToString("yyyyMMdd-HHmmss") + ".zip");
 			Directory.CreateDirectory(Path.GetDirectoryName(saved)!);
 			File.WriteAllBytes(saved, zip);
-			_status.Text = "Could not send (" + ex.Message.TrimEnd('.') + "). Saved as " + saved + ".";
+			_status.Text = Lang.T("Could not send ({0}). Saved as {1}.", ex.Message.TrimEnd('.'), saved);
 			Log.Write("problem report not sent: " + ex.Message + "; saved " + saved);
 		}
 		finally

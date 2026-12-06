@@ -19,26 +19,31 @@ internal sealed class MainForm : Form
 	private readonly PathLabel _config = new PathLabel();
 	private readonly PathLabel _addonLog = new PathLabel();
 	private readonly PathLabel _launcherLog = new PathLabel();
-	private readonly ThemedButton _changeGame = Tiny("Change");
+	private readonly ThemedButton _changeGame = Tiny("");
 	private readonly ToolTip _tips = new ToolTip();
-	private readonly ThemedButton _report = Small("Report a problem");
-	private readonly ThemedButton _notesTab = Small("What's new");
-	private readonly ThemedButton _settingsTab = Small("Settings");
+	private readonly ThemedButton _report = Small("");
+	private readonly ThemedButton _notesTab = Small("");
+	private readonly ThemedButton _settingsTab = Small("");
 	private readonly SettingsPanel _settings = new SettingsPanel { Dock = DockStyle.Fill, Visible = false };
 	private Panel? _notesPage;
 	private readonly StatusPanel _status = new StatusPanel { Dock = DockStyle.Fill, Font = new Font(Theme.FontName, 10f) };
 	private readonly GoldProgress _progress = new GoldProgress { Dock = DockStyle.Fill, Margin = new Padding(0, 0, 0, 10) };
-	private readonly ThemedButton _play = new ThemedButton { Text = "PLAY", Kind = ButtonKind.Primary, Font = new Font(Theme.FontName, 18f, FontStyle.Bold), Dock = DockStyle.Fill };
-	private readonly ThemedButton _update = new ThemedButton { Text = "Install", Kind = ButtonKind.Outline, Font = new Font(Theme.FontName, 11f, FontStyle.Bold), Dock = DockStyle.Top, Height = 46 };
-	private readonly ThemedButton _check = Small("Check for updates");
-	private readonly ThemedButton _uninstall = Small("Uninstall", ButtonKind.Danger);
+	private readonly ThemedButton _play = new ThemedButton { Kind = ButtonKind.Primary, Font = new Font(Theme.FontName, 18f, FontStyle.Bold), Dock = DockStyle.Fill };
+	private readonly ThemedButton _update = new ThemedButton { Kind = ButtonKind.Outline, Font = new Font(Theme.FontName, 11f, FontStyle.Bold), Dock = DockStyle.Top, Height = 46 };
+	private readonly ThemedButton _check = Small("");
+	private readonly ThemedButton _uninstall = Small("", ButtonKind.Danger);
 	private readonly ThemedButton _sourceButton = Small("");
+	private readonly ThemedButton _lang = Small("");
+	private readonly List<(Label Label, string Key)> _captions = new List<(Label, string)>();
+	private readonly List<ThemedButton> _openButtons = new List<ThemedButton>();
 	private readonly ContextMenuStrip _sourceMenu = new ContextMenuStrip { ShowImageMargin = false, BackColor = Theme.Panel, ForeColor = Theme.Text, Renderer = new ToolStripProfessionalRenderer(new DarkMenuColors()), Font = new Font(Theme.FontName, 9.5f) };
 	private readonly Label _notesHeader = new Label { AutoSize = false, Dock = DockStyle.Top, Height = 32, TextAlign = ContentAlignment.MiddleLeft, Font = new Font(Theme.FontName, 13f, FontStyle.Bold), ForeColor = Theme.Gold };
 	private readonly TextBox _notes = new TextBox { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, BackColor = Theme.Panel, ForeColor = Theme.Text, BorderStyle = BorderStyle.None, Dock = DockStyle.Fill, Font = new Font(Theme.FontName, 10f), TabStop = false };
-	private string? _updatedPanel;
-	private string _updatedNotes = "";
-	private readonly CheckBox _pre = new CheckBox { Text = "Include pre-releases", AutoSize = true, FlatStyle = FlatStyle.Flat, ForeColor = Theme.Muted, Cursor = Cursors.Hand, Margin = new Padding(2, 6, 0, 0) };
+	// After an install the notes panel says so: 0 Installed, 1 Rolled back to, 2 Updated to (the release's tag) and its notes.
+	private int? _updatedKind;
+	private string? _updatedTag;
+	private string? _updatedNotes;
+	private readonly CheckBox _pre = new CheckBox { AutoSize = true, FlatStyle = FlatStyle.Flat, ForeColor = Theme.Muted, Cursor = Cursors.Hand, Margin = new Padding(2, 6, 0, 0) };
 
 	private string? _gameDir;
 	private string _installDir = "";
@@ -71,6 +76,7 @@ internal sealed class MainForm : Form
 	{
 		_options = options;
 		_state = LauncherState.Load(Paths.StateFile);
+		Lang.Russian = Lang.DefaultRussian(_state.Language);
 		_mirror = new MirroredReleaseSource(_source, UpdateSources.Parse(_state.Source));
 		_service = new UpdateService(_mirror, ProcessWatch.IsRunningFrom);
 		// A pre-release launcher (0.3.0-rc1) takes pre-releases by default, so it never installs an older stable release.
@@ -93,12 +99,12 @@ internal sealed class MainForm : Form
 			}
 		}
 		_header.VersionText = "v" + Paths.OwnInformationalVersion.Split('+')[0];
-		_header.Tagline = "Keeps Castle Story++ installed and up to date. Steam's Play still starts the original game.";
 		// Nothing to offer until the first check has answered.
 		_update.Visible = false;
 		_release.DrawItem += DrawRelease;
 		BuildLayout();
 		BuildSourceMenu();
+		ApplyTexts();
 		Theme.DarkScrollBars(_notes);
 
 		if (options.Screenshot != null)
@@ -111,6 +117,7 @@ internal sealed class MainForm : Form
 		_play.Click += (_, _) => Play();
 		_update.Click += async (_, _) => await UpdateClickedAsync();
 		_sourceButton.Click += (_, _) => _sourceMenu.Show(_sourceButton, new Point(0, _sourceButton.Height));
+		_lang.Click += async (_, _) => await ToggleLanguageAsync();
 		_check.Click += async (_, _) => await RefreshAsync(true);
 		_changeGame.Click += async (_, _) => await ChooseGameFolderAsync();
 		_report.Click += (_, _) =>
@@ -136,6 +143,46 @@ internal sealed class MainForm : Form
 		FormClosing += (_, _) => _cancel?.Cancel();
 	}
 
+	// Every fixed text of the window in the language chosen; the ones that depend on the check are made again by RefreshAsync.
+	private void ApplyTexts()
+	{
+		_header.Tagline = Lang.T("Keeps Castle Story++ installed and up to date. Steam's Play still starts the original game.");
+		_header.Invalidate();
+		foreach ((Label label, string key) in _captions)
+		{
+			label.Text = Lang.T(key);
+		}
+		_changeGame.Text = Lang.T("Change");
+		foreach (ThemedButton open in _openButtons)
+		{
+			open.Text = Lang.T("Open");
+		}
+		_report.Text = Lang.T("Report a problem");
+		_notesTab.Text = Lang.T("What's new");
+		_settingsTab.Text = Lang.T("Settings");
+		_play.Text = Lang.T("PLAY");
+		_check.Text = Lang.T("Check for updates");
+		_uninstall.Text = Lang.T("Uninstall");
+		_pre.Text = Lang.T("Include pre-releases");
+		_lang.Text = Lang.Russian ? "English" : "Русский";
+		_settings.ApplyTexts();
+		ShowSource();
+	}
+
+	// The language button: the other language at once, kept for the next start.
+	private async Task ToggleLanguageAsync()
+	{
+		if (_busy)
+		{
+			return;
+		}
+		Lang.Russian = !Lang.Russian;
+		_state.Language = Lang.Russian ? "ru" : "en";
+		_state.Save(Paths.StateFile);
+		ApplyTexts();
+		await RefreshAsync(false);
+	}
+
 	private static Label Value()
 	{
 		return new Label { AutoSize = false, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, AutoEllipsis = true, ForeColor = Theme.Text };
@@ -155,7 +202,7 @@ internal sealed class MainForm : Form
 
 	private static ThemedButton Tiny(string text)
 	{
-		return new ThemedButton { Text = text, Kind = ButtonKind.Quiet, Font = new Font(Theme.FontName, 8.5f), Size = new Size(58, 24), Margin = new Padding(4, 2, 0, 2) };
+		return new ThemedButton { Text = text, Kind = ButtonKind.Quiet, Font = new Font(Theme.FontName, 8.5f), Size = new Size(68, 24), Margin = new Padding(4, 2, 0, 2) };
 	}
 
 	private static ThemedButton Small(string text, ButtonKind kind = ButtonKind.Quiet)
@@ -191,11 +238,12 @@ internal sealed class MainForm : Form
 
 	private void ShowSource()
 	{
-		_sourceButton.Text = "Download from: " + UpdateSources.ShortLabel(_mirror.Mode) + "  \u25BE";
+		_sourceButton.Text = Lang.T("Download from: {0}", UpdateSources.ShortLabel(_mirror.Mode)) + "  \u25BE";
 		foreach (ToolStripMenuItem item in _sourceMenu.Items)
 		{
 			var source = (UpdateSource)item.Tag!;
 			item.Text = (source == _mirror.Mode ? "\u25CF  " : "      ") + UpdateSources.Label(source);
+			item.ToolTipText = UpdateSources.Hint(source);
 		}
 	}
 
@@ -264,8 +312,16 @@ internal sealed class MainForm : Form
 		grid.Controls.Add(_report, 1, 0);
 		grid.Controls.Add(_uninstall, 2, 0);
 		left.Controls.Add(grid, 0, 5);
-		_sourceButton.Margin = new Padding(0, 10, 0, 0);
-		left.Controls.Add(_sourceButton, 0, 6);
+		// The download source and, next to it, the language.
+		var sourceRow = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, BackColor = Theme.Background, Margin = new Padding(0) };
+		sourceRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 75));
+		sourceRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25));
+		sourceRow.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+		_sourceButton.Margin = new Padding(0, 10, 5, 0);
+		_lang.Margin = new Padding(5, 10, 0, 0);
+		sourceRow.Controls.Add(_sourceButton, 0, 0);
+		sourceRow.Controls.Add(_lang, 1, 0);
+		left.Controls.Add(sourceRow, 0, 6);
 		left.Controls.Add(_pre, 0, 7);
 
 		var notesBox = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Panel, Padding = new Padding(4, 8, 0, 0) };
@@ -336,9 +392,11 @@ internal sealed class MainForm : Form
 		return table;
 	}
 
-	private static void AddRow(TableLayoutPanel table, int row, string caption, Control value, params Control[] buttons)
+	private void AddRow(TableLayoutPanel table, int row, string caption, Control value, params Control[] buttons)
 	{
-		table.Controls.Add(new Label { Text = caption, Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, ForeColor = Theme.Muted }, 0, row);
+		var label = new Label { Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, ForeColor = Theme.Muted };
+		_captions.Add((label, caption));
+		table.Controls.Add(label, 0, row);
 		table.Controls.Add(value, 1, row);
 		if (buttons.Length == 0)
 		{
@@ -352,7 +410,8 @@ internal sealed class MainForm : Form
 
 	private ThemedButton OpenButton(PathLabel path)
 	{
-		ThemedButton button = Tiny("Open");
+		ThemedButton button = Tiny("");
+		_openButtons.Add(button);
 		button.Click += (_, _) => OpenInExplorer(path.Path);
 		return button;
 	}
@@ -366,7 +425,7 @@ internal sealed class MainForm : Form
 			label.Text = path ?? missing;
 			_tips.SetToolTip(label, path ?? missing);
 		}
-		Set(_game, _gameDir, "not found (choose it with Change)");
+		Set(_game, _gameDir, Lang.T("not found (choose it with Change)"));
 		Set(_folder, _installDir, "");
 		Set(_config, Paths.ConfigDir(_installDir), "");
 		Set(_addonLog, Paths.AddonLog(_installDir), "");
@@ -403,6 +462,7 @@ internal sealed class MainForm : Form
 		const string folder = @"D:\SteamLibrary\steamapps\common\Castle Story\CastleStoryPlusPlus";
 		bool update = sample != "ready" && sample != "settings";
 		_installDir = folder;
+		ApplyTexts();
 		_installed.Text = update ? "v0.2.0" : "v0.3.0-rc1";
 		_gameDir = @"D:\SteamLibrary\steamapps\common\Castle Story";
 		ShowPaths();
@@ -522,7 +582,7 @@ internal sealed class MainForm : Form
 		var notes = new List<string>();
 		if (_options.AfterUpdate)
 		{
-			notes.Add("The launcher was updated to v" + Paths.OwnInformationalVersion.Split('+')[0] + ".");
+			notes.Add(Lang.T("The launcher was updated to v{0}.", Paths.OwnInformationalVersion.Split('+')[0]));
 		}
 		if (_mirror.Notice != null)
 		{
@@ -540,6 +600,7 @@ internal sealed class MainForm : Form
 		_uninstall.Enabled = !busy;
 		_pre.Enabled = !busy;
 		_sourceButton.Enabled = !busy;
+		_lang.Enabled = !busy;
 		_play.Enabled = !busy && File.Exists(Path.Combine(_installDir, PackageLayout.PortExe));
 		if (!busy)
 		{
@@ -570,7 +631,8 @@ internal sealed class MainForm : Form
 				_meter = new DownloadMeter();
 			}
 			_meter.Add(_clock.Elapsed.TotalSeconds, (long)(progress.Fraction * _downloadSize));
-			detail = (_downloadSize > 0 ? ByteText.Progress(_meter, _downloadSize) : (int)(progress.Fraction * 100) + "%") + (_mirror.DownloadingFrom.Length > 0 ? ", from " + _mirror.DownloadingFrom : "");
+			string from = _mirror.DownloadingFrom.Length == 0 ? "" : _mirror.DownloadingFrom == "GitHub" ? Lang.T(", from GitHub") : Lang.T(", from the mirror");
+			detail = (_downloadSize > 0 ? ByteText.Progress(_meter, _downloadSize) : (int)(progress.Fraction * 100) + "%") + from;
 		}
 		else if (progress.Fraction > 0 && progress.Fraction < 1)
 		{
@@ -592,9 +654,9 @@ internal sealed class MainForm : Form
 		try
 		{
 			string? installedTag = PackageLayout.InstalledVersion(_installDir);
-			_installed.Text = installedTag ?? "not installed";
+			_installed.Text = installedTag ?? Lang.T("not installed");
 			ShowPaths();
-			ShowStatus("Checking for updates...", StatusKind.Busy);
+			ShowStatus(Lang.T("Checking for updates..."), StatusKind.Busy);
 
 			_check_ = null;
 			try
@@ -604,7 +666,7 @@ internal sealed class MainForm : Form
 			catch (Exception ex) when (ex is HttpRequestException || ex is IOException || ex is TaskCanceledException || ex is InvalidDataException || ex is System.Text.Json.JsonException)
 			{
 				Log.Write("check failed: " + ex.Message);
-				ShowStatus("Could not check for updates (" + ex.Message.TrimEnd('.') + "). The installed addon still works.", StatusKind.Problem);
+				ShowStatus(Lang.T("Could not check for updates ({0}). The installed addon still works.", ex.Message.TrimEnd('.')), StatusKind.Problem);
 			}
 
 			FillReleases();
@@ -664,7 +726,7 @@ internal sealed class MainForm : Form
 			Log.Write("game check failed: " + ex.Message);
 		}
 		bool fits = File.Exists(manifestFile) ? _installedFits : _latestFits != false;
-		_game.Text = game + (fits ? "  (compatible)" : "  (changed by Steam)");
+		_game.Text = fits ? Lang.T("{0}  (compatible)", game) : Lang.T("{0}  (changed by Steam)", game);
 		_tips.SetToolTip(_game, _game.Text);
 	}
 
@@ -672,39 +734,38 @@ internal sealed class MainForm : Form
 	{
 		string? installedTag = PackageLayout.InstalledVersion(_installDir);
 		bool installed = installedTag != null;
-		string waiting = "Waiting for a compatible addon release; nothing is broken";
 		void Say(string text, StatusKind kind) => ShowStatus(text, kind, Footnote());
 		if (_gameDir == null)
 		{
-			Say("Castle Story was not found in your Steam libraries. Choose its folder with Change (in Steam: Castle Story > Manage > Browse local files).", StatusKind.Problem);
+			Say(Lang.T("Castle Story was not found in your Steam libraries. Choose its folder with Change (in Steam: Castle Story > Manage > Browse local files)."), StatusKind.Problem);
 		}
 		else if (_check_?.Latest != null && (!installed || _check_.UpdateAvailable))
 		{
 			string tag = _check_.Latest.Release.Tag;
 			if (_latestFits == false)
 			{
-				Say("Steam's Castle Story is not the version " + tag + " is made for. " + waiting + (installed ? ", the addon you have keeps its settings and files." : ", nothing was installed."), StatusKind.Problem);
+				Say(installed ? Lang.T("Steam's Castle Story is not the version {0} is made for. Waiting for a compatible addon release; nothing is broken, the addon you have keeps its settings and files.", tag) : Lang.T("Steam's Castle Story is not the version {0} is made for. Waiting for a compatible addon release; nothing is broken, nothing was installed.", tag), StatusKind.Problem);
 			}
 			else if (!installed)
 			{
-				Say("The addon is not installed. Install " + tag + " into " + _installDir + ".", StatusKind.Offer);
+				Say(Lang.T("The addon is not installed. Install {0} into {1}.", tag, _installDir), StatusKind.Offer);
 			}
 			else
 			{
-				Say("An update is ready: " + tag + " (you have " + installedTag + ")." + (_installedFits ? "" : " It fits the game Steam has now."), StatusKind.Offer);
+				Say(_installedFits ? Lang.T("An update is ready: {0} (you have {1}).", tag, installedTag!) : Lang.T("An update is ready: {0} (you have {1}). It fits the game Steam has now.", tag, installedTag!), StatusKind.Offer);
 			}
 		}
 		else if (installed && !_installedFits)
 		{
-			Say("Steam has updated Castle Story, so the installed addon " + installedTag + " does not match it. " + waiting + ". Check again later.", StatusKind.Problem);
+			Say(Lang.T("Steam has updated Castle Story, so the installed addon {0} does not match it. Waiting for a compatible addon release; nothing is broken. Check again later.", installedTag!), StatusKind.Problem);
 		}
 		else if (!installed)
 		{
-			Say("There is no addon release to install yet.", StatusKind.Info);
+			Say(Lang.T("There is no addon release to install yet."), StatusKind.Info);
 		}
 		else
 		{
-			Say(announce ? "You have the newest release, " + installedTag + "." : "Up to date, " + installedTag + ".", StatusKind.Ok);
+			Say(announce ? Lang.T("You have the newest release, {0}.", installedTag!) : Lang.T("Up to date, {0}.", installedTag!), StatusKind.Ok);
 		}
 	}
 
@@ -715,44 +776,44 @@ internal sealed class MainForm : Form
 		string? installedTag = PackageLayout.InstalledVersion(_installDir);
 		if (_check_ == null)
 		{
-			_notesHeader.Text = "What's new";
-			_notes.Text = "The release notes need a connection to GitHub.";
+			_notesHeader.Text = Lang.T("What's new");
+			_notes.Text = Lang.T("The release notes need a connection to GitHub.");
 			return;
 		}
 		if (installedTag != null && _state.SeenVersion != installedTag)
 		{
 			AddonRelease? release = ReleaseNotes.Find(_check_.Releases, installedTag);
-			string verb = _state.SeenVersion == null ? "Installed " : TagVersion.Compare(installedTag, _state.SeenVersion) < 0 ? "Rolled back to " : "Updated to ";
-			_updatedPanel = verb + installedTag;
-			_updatedNotes = release == null ? "(no release notes)" : ReleaseNotes.Render(new[] { release });
+			_updatedKind = _state.SeenVersion == null ? 0 : TagVersion.Compare(installedTag, _state.SeenVersion) < 0 ? 1 : 2;
+			_updatedTag = installedTag;
+			_updatedNotes = release == null ? null : ReleaseNotes.Render(new[] { release });
 			_state.SeenVersion = installedTag;
 			_state.Save(Paths.StateFile);
 		}
 		Candidate? chosen = Chosen();
 		int order = chosen == null ? 0 : TagVersion.Compare(chosen.Release.Tag, installedTag);
 		// Right after an install the panel says so, until the player picks another release.
-		if (_updatedPanel != null && _updatedPanel.EndsWith(installedTag ?? "-", StringComparison.Ordinal) && order == 0)
+		if (_updatedKind != null && _updatedTag == installedTag && order == 0)
 		{
-			_notesHeader.Text = _updatedPanel;
-			_notes.Text = _updatedNotes;
+			_notesHeader.Text = _updatedKind == 0 ? Lang.T("Installed {0}", installedTag!) : _updatedKind == 1 ? Lang.T("Rolled back to {0}", installedTag!) : Lang.T("Updated to {0}", installedTag!);
+			_notes.Text = _updatedNotes ?? Lang.T("(no release notes)");
 			return;
 		}
 		if (chosen == null)
 		{
 			AddonRelease? current = ReleaseNotes.Find(_check_.Releases, installedTag);
-			_notesHeader.Text = installedTag == null ? "What's new" : "Release notes of " + installedTag;
-			_notes.Text = current == null ? "No release has a package yet." : ReleaseNotes.Render(new[] { current });
+			_notesHeader.Text = installedTag == null ? Lang.T("What's new") : Lang.T("Release notes of {0}", installedTag);
+			_notes.Text = current == null ? Lang.T("No release has a package yet.") : ReleaseNotes.Render(new[] { current });
 			return;
 		}
 		string tag = chosen.Release.Tag;
 		if (installedTag != null && order > 0)
 		{
 			List<AddonRelease> newer = ReleaseNotes.Newer(_check_.Releases, installedTag, PackageLayout.InstalledEdition(_installDir), true, tag);
-			_notesHeader.Text = "What's new since " + installedTag + (newer.Count > 1 ? " (" + newer.Count + " releases)" : "");
+			_notesHeader.Text = newer.Count > 1 ? Lang.T("What's new since {0} ({1} releases)", installedTag, newer.Count) : Lang.T("What's new since {0}", installedTag);
 			_notes.Text = ReleaseNotes.Render(newer.Count > 0 ? newer : new List<AddonRelease> { chosen.Release });
 			return;
 		}
-		_notesHeader.Text = "Release notes of " + tag + (installedTag != null && order < 0 ? " (older than yours)" : "");
+		_notesHeader.Text = installedTag != null && order < 0 ? Lang.T("Release notes of {0} (older than yours)", tag) : Lang.T("Release notes of {0}", tag);
 		_notes.Text = ReleaseNotes.Render(new[] { chosen.Release });
 	}
 
@@ -765,7 +826,7 @@ internal sealed class MainForm : Form
 			_release.Items.Clear();
 			if (_check_ == null)
 			{
-				_release.Items.Add("could not check");
+				_release.Items.Add(Lang.T("could not check"));
 				_release.SelectedIndex = 0;
 				return;
 			}
@@ -773,7 +834,7 @@ internal sealed class MainForm : Form
 			List<Candidate> list = ReleaseSelector.Installable(_check_.Releases, PackageLayout.InstalledEdition(_installDir), _pre.Checked);
 			if (list.Count == 0)
 			{
-				_release.Items.Add("no release has a package yet");
+				_release.Items.Add(Lang.T("no release has a package yet"));
 				_release.SelectedIndex = 0;
 				return;
 			}
@@ -784,13 +845,13 @@ internal sealed class MainForm : Form
 				var marks = new List<string>();
 				if (i == 0)
 				{
-					marks.Add("newest");
+					marks.Add(Lang.T("newest"));
 				}
 				if (TagVersion.Compare(tag, installedTag) == 0)
 				{
-					marks.Add("installed");
+					marks.Add(Lang.T("installed"));
 				}
-				_release.Items.Add(new ReleaseItem(list[i], tag + (list[i].Release.Prerelease ? " (pre-release)" : "") + (marks.Count > 0 ? ", " + string.Join(", ", marks) : "")));
+				_release.Items.Add(new ReleaseItem(list[i], (list[i].Release.Prerelease ? Lang.T("{0} (pre-release)", tag) : tag) + (marks.Count > 0 ? ", " + string.Join(", ", marks) : "")));
 				if (_chosenTag != null && TagVersion.Compare(tag, _chosenTag) == 0)
 				{
 					selected = i;
@@ -841,7 +902,7 @@ internal sealed class MainForm : Form
 		// With no answer to the check the button tries again; after an install that broke off, too.
 		_update.Visible = _check_ == null || (chosen != null && _gameDir != null && (!installed || order != 0));
 		string tag = chosen?.Release.Tag ?? "";
-		_update.Text = _check_ == null || _installFailed ? "Try again" : !installed ? "Install " + tag : order > 0 ? "Update to " + tag : "Roll back to " + tag;
+		_update.Text = _check_ == null || _installFailed ? Lang.T("Try again") : !installed ? Lang.T("Install {0}", tag) : order > 0 ? Lang.T("Update to {0}", tag) : Lang.T("Roll back to {0}", tag);
 		_update.Enabled = _check_ == null || _latestFits != false;
 		_play.Enabled = !_busy && installed;
 		_uninstall.Enabled = installed || File.Exists(Paths.InstalledExe);
@@ -858,19 +919,19 @@ internal sealed class MainForm : Form
 		try
 		{
 			string fresh = Paths.InstalledExe + ".new";
-			string words = "Updating the launcher";
+			string words = Lang.T("Updating the launcher");
 			_downloading = false;
 			var progress = new Progress<double>(p => Report(new InstallProgress(InstallStep.Downloading, words, p)));
 			string? path = await _service.DownloadLauncherAsync(_check_.Releases, _pre.Checked, Paths.OwnVersion, FileHash.Sha256(Paths.OwnExe), fresh, CancellationToken.None, progress, (release, asset) =>
 			{
-				words = "Updating the launcher to " + release.Tag;
+				words = Lang.T("Updating the launcher to {0}", release.Tag);
 				_downloadSize = asset.Size;
 			});
 			if (path == null)
 			{
 				return;
 			}
-			ShowStatus("The launcher was updated; restarting.", StatusKind.Busy);
+			ShowStatus(Lang.T("The launcher was updated; restarting."), StatusKind.Busy);
 			SelfUpdate.Replace(Paths.InstalledExe, path);
 			Process.Start(new ProcessStartInfo(Paths.InstalledExe, SelfUpdate.RestartArguments(_updating, _options.Pre, _options.Restart)) { UseShellExecute = false });
 			Environment.Exit(0);
@@ -921,7 +982,7 @@ internal sealed class MainForm : Form
 		}
 		if (installedTag != null && order < 0)
 		{
-			string text = "Roll back from " + installedTag + " to " + chosen.Release.Tag + "?\n\nThe addon's settings and the converted game content are kept. To go forward again, pick a newer release in the list.";
+			string text = Lang.T("Roll back from {0} to {1}?\n\nThe addon's settings and the converted game content are kept. To go forward again, pick a newer release in the list.", installedTag, chosen.Release.Tag);
 			if (MessageBox.Show(this, text, Branding.LauncherName, MessageBoxButtons.OKCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.OK)
 			{
 				return;
@@ -944,7 +1005,7 @@ internal sealed class MainForm : Form
 		}
 		SetBusy(true);
 		_cancel = new CancellationTokenSource();
-		_update.Text = "Cancel";
+		_update.Text = Lang.T("Cancel");
 		_update.Visible = true;
 		_update.Enabled = true;
 		_installFailed = false;
@@ -957,7 +1018,7 @@ internal sealed class MainForm : Form
 		{
 			if (_options.WaitPid > 0)
 			{
-				ShowStatus("Waiting for the game to close...", StatusKind.Busy);
+				ShowStatus(Lang.T("Waiting for the game to close..."), StatusKind.Busy);
 				await Task.Run(() => WaitForProcess(_options.WaitPid));
 			}
 			outcome = await _service.InstallAsync(candidate, _installDir, _gameDir, _state, Report, _cancel.Token);
@@ -966,7 +1027,7 @@ internal sealed class MainForm : Form
 		{
 			Log.Write("install failed: " + ex);
 			_installFailed = true;
-			failure = "The update did not go through: " + ex.Message.TrimEnd('.') + ". The installed version was kept.";
+			failure = Lang.T("The update did not go through: {0}. The installed version was kept.", ex.Message.TrimEnd('.'));
 		}
 		finally
 		{
@@ -1028,18 +1089,18 @@ internal sealed class MainForm : Form
 		}
 		if (ProcessWatch.IsRunningFrom(_installDir))
 		{
-			ShowStatus("The addon is already running.", StatusKind.Info);
+			ShowStatus(Lang.T("The addon is already running."), StatusKind.Info);
 			return;
 		}
 		Process.Start(new ProcessStartInfo(exe) { WorkingDirectory = _installDir, UseShellExecute = true });
-		ShowStatus("Starting Castle Story with " + Branding.ProductName + "...", StatusKind.Ok);
+		ShowStatus(Lang.T("Starting Castle Story with {0}...", Branding.ProductName), StatusKind.Ok);
 	}
 
 	private async Task ChooseGameFolderAsync()
 	{
 		using var dialog = new FolderBrowserDialog
 		{
-			Description = "Choose the Castle Story folder (the one with Castle Story.exe and Castle Story_Data). In Steam: Castle Story > Manage > Browse local files.",
+			Description = Lang.T("Choose the Castle Story folder (the one with Castle Story.exe and Castle Story_Data). In Steam: Castle Story > Manage > Browse local files."),
 			UseDescriptionForTitle = true,
 			SelectedPath = _gameDir ?? ""
 		};
@@ -1049,7 +1110,7 @@ internal sealed class MainForm : Form
 		}
 		if (!SteamLocator.IsGameDir(dialog.SelectedPath))
 		{
-			MessageBox.Show(this, "That is not a Castle Story folder: it has no Castle Story.exe and Castle Story_Data.", Branding.LauncherName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+			MessageBox.Show(this, Lang.T("That is not a Castle Story folder: it has no Castle Story.exe and Castle Story_Data."), Branding.LauncherName, MessageBoxButtons.OK, MessageBoxIcon.Warning);
 			return;
 		}
 		_gameDir = dialog.SelectedPath;
@@ -1065,7 +1126,7 @@ internal sealed class MainForm : Form
 
 	private async Task UninstallAsync()
 	{
-		string text = "Remove " + Branding.ProductName + "?\n\nThis deletes the addon folder (" + _installDir + "), its shortcuts and this launcher. Castle Story itself, your saves and Steam's Play are not touched. The addon's settings go with the folder.";
+		string text = Lang.T("Remove {0}?\n\nThis deletes the addon folder ({1}), its shortcuts and this launcher. Castle Story itself, your saves and Steam's Play are not touched. The addon's settings go with the folder.", Branding.ProductName, _installDir);
 		if (MessageBox.Show(this, text, Branding.LauncherName, MessageBoxButtons.OKCancel, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.OK)
 		{
 			return;
@@ -1075,7 +1136,7 @@ internal sealed class MainForm : Form
 		{
 			if (ProcessWatch.IsRunningFrom(_installDir))
 			{
-				ShowStatus("Waiting for the addon to close...", StatusKind.Busy);
+				ShowStatus(Lang.T("Waiting for the addon to close..."), StatusKind.Busy);
 				await Task.Run(() =>
 				{
 					for (int i = 0; i < 60 && ProcessWatch.IsRunningFrom(_installDir); i++)
@@ -1091,14 +1152,14 @@ internal sealed class MainForm : Form
 		catch (IOException ex)
 		{
 			Log.Write("uninstall failed: " + ex.Message);
-			ShowStatus("Could not remove everything: " + ex.Message, StatusKind.Problem);
+			ShowStatus(Lang.T("Could not remove everything: {0}", ex.Message), StatusKind.Problem);
 			SetBusy(false);
 			return;
 		}
 		// This launcher's own folder goes once it has exited.
 		string command = "/c ping -n 3 127.0.0.1 >nul & rmdir /s /q \"" + Paths.Home + "\"";
 		Process.Start(new ProcessStartInfo("cmd.exe", command) { CreateNoWindow = true, UseShellExecute = false, WindowStyle = ProcessWindowStyle.Hidden });
-		MessageBox.Show(this, Branding.ProductName + " was removed. The game, your saves and Steam's Play were not touched.", Branding.LauncherName, MessageBoxButtons.OK, MessageBoxIcon.Information);
+		MessageBox.Show(this, Lang.T("{0} was removed. The game, your saves and Steam's Play were not touched.", Branding.ProductName), Branding.LauncherName, MessageBoxButtons.OK, MessageBoxIcon.Information);
 		Environment.Exit(0);
 	}
 

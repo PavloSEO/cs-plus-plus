@@ -21,6 +21,8 @@ internal static class Program
 		Log.FilePath = options.DryRun != null ? Path.Combine(options.DryRun, "launcher-dry-run.log") : options.Screenshot != null ? Path.Combine(Path.GetTempPath(), "CastleStoryPlusPlusLauncher-screenshot.log") : Paths.LogFile;
 		Log.Write(Branding.LauncherName + " " + Paths.OwnVersion + " " + string.Join(" ", args));
 
+		Lang.Russian = Lang.DefaultRussian(LauncherState.Load(Paths.StateFile).Language);
+
 		if (options.Screenshot != null)
 		{
 			ApplicationConfiguration.Initialize();
@@ -73,7 +75,7 @@ internal static class Program
 		}
 		if (!owned)
 		{
-			MessageBox.Show(Branding.LauncherName + " is already open.", Branding.LauncherName, MessageBoxButtons.OK, MessageBoxIcon.Information);
+			MessageBox.Show(Lang.T("{0} is already open.", Branding.LauncherName), Branding.LauncherName, MessageBoxButtons.OK, MessageBoxIcon.Information);
 			return 0;
 		}
 
