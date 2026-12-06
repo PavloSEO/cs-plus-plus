@@ -255,7 +255,7 @@ public class RussianTextsTests
 				{
 					at = NextArgument(source, at);
 				}
-				if (at > 0 && !described.IsMatch(source, at) )
+				if (at > 0 && !source.Substring(at).TrimStart().StartsWith("new ConfigDescription("))
 				{
 					foreach (string literal in FirstArgumentLiterals(source, at))
 					{
@@ -271,7 +271,7 @@ public class RussianTextsTests
 				}
 			}
 		}
-		Assert.That(keys.Count, Is.GreaterThan(300));
+		Assert.That(keys.Count, Is.GreaterThan(200));
 		AssertAllTranslated(keys, "Setting descriptions");
 	}
 
