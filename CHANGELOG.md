@@ -5,6 +5,7 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 
 ## Unreleased
 
+- [ADD] **Work set up on its own:** with "Set up work themselves" (was "Queue recipes themselves") a resource under its minimum that no task of the team yields gets a small harvest task at the nearest place round the home crystal: logs (trees), plants, stones (boulders), raw iron (iron rocks), brimstone (pyrite). It is taken away once the stock is at its goal; your own tasks are never touched, and one of these you delete leaves that resource alone for 10 minutes. Coal and blue crystal need a quarry and are not set up yet.
 - [CHANGE] **Priorities from 1 to 7, from the targets:** "Now" goes from 1 (far over the maximum) to 7 (under half the minimum), 4 neutral, in place of 1 to 5, so a resource far short really outranks the rest: its work rises up to 6 steps of task priority (a medium task over a high one) and its blocks and items weigh up to 4 times a neutral one.
 - [FIX] **Raising a target queued nothing more** when every workshop already held orders of that resource; the missing ones are now added to them, evenly.
 - [ADD] **Orders move to a new workshop:** when a furnace or loom that can make a resource is built (or put back in the auto queue), it takes half of the waiting orders of the busiest one (ten ingots become five and five).
