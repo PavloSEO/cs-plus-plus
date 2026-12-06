@@ -219,10 +219,12 @@ public class UpdateSourceTests
 		string? told = null;
 
 		string? fresh = await service.DownloadLauncherAsync(releases, false, new Version(0, 2, 0), "own-hash", box.Path_("fresh.exe"), CancellationToken.None, null, (release, asset) => told = release.Tag + " " + asset.Size);
-		string? none = await service.DownloadLauncherAsync(releases, false, new Version(0, 3, 0), "own-hash", box.Path_("none.exe"), CancellationToken.None);
+		string? none = await service.DownloadLauncherAsync(releases, false, new Version(0, 3, 0), FileHash.Sha256(exe), box.Path_("none.exe"), CancellationToken.None);
+		string? nextPre = await service.DownloadLauncherAsync(releases, false, new Version(0, 3, 0), "own-hash", box.Path_("pre.exe"), CancellationToken.None);
 
 		Assert.That(fresh, Is.Not.Null);
 		Assert.That(told, Is.EqualTo("v0.3.0 16"));
-		Assert.That(none, Is.Null, "the same version is not downloaded again");
+		Assert.That(none, Is.Null, "the same file is not downloaded again");
+		Assert.That(nextPre, Is.Not.Null, "the same numbers with another file (the next pre-release) is");
 	}
 }
