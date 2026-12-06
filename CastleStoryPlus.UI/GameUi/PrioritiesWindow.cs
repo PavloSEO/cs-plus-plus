@@ -337,7 +337,7 @@ internal class CsPrioritiesWindow : MonoBehaviour
 				row.Icon.sprite = sprite;
 			}
 			row.Icon.enabled = sprite != null;
-			Set(row.Name, CraftingCatalog.ResourceOrder.Contains(resource) ? CraftingCatalog.ResourceName(resource) : kinds[kind].Name);
+			Set(row.Name, CraftingCatalog.ResourceOrder.Contains(resource) ? CraftingCatalog.ResourceName(resource) : Core.Loc.T(kinds[kind].Name));
 			Set(row.Stock, stock.ToString());
 			Set(row.Min, (min > 0) ? min.ToString() : TargetTexts.None);
 			Set(row.Max, (max > 0) ? max.ToString() : TargetTexts.None);
