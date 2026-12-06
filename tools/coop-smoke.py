@@ -876,9 +876,12 @@ def overlay_build(player_dir):
         sys.exit("no build in %s and %s: run tools/build-windows.ps1 -NoInstall first" % (mod, devtools))
     plugins = os.path.join(player_dir, "BepInEx", "plugins")
     # Every assembly of the mod the build holds (the UI one too), not only the main one.
-    for name in os.listdir(mod):
-        if name.startswith("CastleStoryPlus") and name.endswith(".dll") and os.path.isfile(os.path.join(plugins, "CastleStoryPlus", name)):
-            shutil.copy2(os.path.join(mod, name), os.path.join(plugins, "CastleStoryPlus", name))
+    release = os.path.dirname(os.path.relpath(mod, os.path.join(REPO, "CastleStoryPlus")) + os.sep)
+    for project in os.listdir(REPO):
+        name = project + ".dll"
+        built = os.path.join(REPO, project, release, name)
+        if project.startswith("CastleStoryPlus") and os.path.isfile(built) and os.path.isfile(os.path.join(plugins, "CastleStoryPlus", name)):
+            shutil.copy2(built, os.path.join(plugins, "CastleStoryPlus", name))
     for folder in ("Lua", "Assets"):
         target = os.path.join(plugins, "CastleStoryPlus", folder)
         if os.path.isdir(os.path.join(mod, folder)):
