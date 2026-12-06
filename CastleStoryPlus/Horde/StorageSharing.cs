@@ -57,20 +57,20 @@ internal static class StorageSharing
 		});
 		GameUi.GameMenuItems.Extend((GameUi.GameMenuModel menu) =>
 		{
-			GameUi.UiSection section = menu.Settings.SectionAfter("settings", "sharedStorage", () => "Shared storage");
+			GameUi.UiSection section = menu.Settings.SectionAfter("settings", "sharedStorage", () => Loc.T("Shared storage"));
 			section.Visible = () => Available;
 			// The icon of the choice: the shared stockpile, or the same locked while this player keeps their storage to themselves.
 			section.Add(new GameUi.UiRow
 			{
 				Id = "shareMyStorageIcon",
 				Icon = () => CastleStoryPlus.UI.ModIcons.Get(Mine ? "shared-storage" : "share-my-storage-off", 32),
-				Text = () => Mine ? "Allies use your storage" : "Your storage is kept to you"
+				Text = () => Mine ? Loc.T("Allies use your storage") : Loc.T("Your storage is kept to you")
 			});
 			section.Add(new GameUi.UiChoice
 			{
 				Id = "shareMyStorage",
-				Label = () => "Share my storage",
-				Options = new[] { "On", "Off" },
+				Label = () => Loc.T("Share my storage"),
+				Options = new[] { Loc.T("On"), Loc.T("Off") },
 				Selected = () => Mine ? 0 : 1,
 				Select = (int option) => Mine = option == 0
 			});

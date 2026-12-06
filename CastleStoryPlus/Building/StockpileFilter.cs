@@ -87,7 +87,7 @@ internal static class StockpileFilter
 		{
 			if (kind.Resource.GetType() == resource.GetType())
 			{
-				return kind.Name;
+				return Loc.T(kind.Name);
 			}
 		}
 		return null;

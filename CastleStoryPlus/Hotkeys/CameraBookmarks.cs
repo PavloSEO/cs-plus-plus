@@ -77,7 +77,7 @@ internal sealed class CameraBookmarks : MonoBehaviour
 			{
 				case SlotAction.Assign:
 					Saved[slot] = new Bookmark { Set = true, Position = camera.transform.position, Rotation = camera.transform.rotation, Distance = camera.Distance };
-					ControlGroups.Say("Camera bookmark " + (slot + 1) + " kept");
+					ControlGroups.Say(Loc.F("Camera bookmark {0} kept", slot + 1));
 					break;
 				case SlotAction.Recall:
 					if (Saved[slot].Set)
@@ -86,7 +86,7 @@ internal sealed class CameraBookmarks : MonoBehaviour
 					}
 					else
 					{
-						ControlGroups.Say("Camera bookmark " + (slot + 1) + " is empty (Ctrl + its key keeps one)");
+						ControlGroups.Say(Loc.F("Camera bookmark {0} is empty (Ctrl + its key keeps one)", slot + 1));
 					}
 					break;
 			}

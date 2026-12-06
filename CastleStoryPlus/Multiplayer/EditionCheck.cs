@@ -104,7 +104,7 @@ internal static class EditionCheck
 				// Not a reason to leave: the editions are the same, so the game plays; the host's settings may not reach this player.
 				string warning = "This game's host has " + Plugin.Name + " " + hostVersion + ", you have " + Plugin.Version + ". Different releases may not understand each other (settings and shared storage can differ): every player should have the same version.";
 				Plugin.Log.LogWarning("EditionCheck: " + warning);
-				GameSignals.Invoke(UNetManager.LobbyNewChatMessage, "Castle Story++: " + warning);
+				GameSignals.Invoke(UNetManager.LobbyNewChatMessage, "Castle Story++: " + Loc.F("This game's host has {0} {1}, you have {2}. Different releases may not understand each other (settings and shared storage can differ): every player should have the same version.", Plugin.Name, hostVersion, Plugin.Version));
 			}
 			return;
 		}
@@ -118,7 +118,7 @@ internal static class EditionCheck
 		{
 			Plugin.Log.LogWarning("EditionCheck: could not tell the host: " + ex.Message);
 		}
-		Plugin.Root.AddComponent<EditionNotice>().Show(text);
+		Plugin.Root.AddComponent<EditionNotice>().Show(Loc.F("This game's host plays {0} {1}, you have {2} {3}. The two editions cannot play together: every player needs the same edition.", NameOf(hostEdition), hostVersion, Plugin.Name, Plugin.Version));
 	}
 
 	// The host: the handler for a client that left for the other edition (in a lobby or game hosted by this player).
@@ -141,7 +141,7 @@ internal static class EditionCheck
 		RefusedNetMessage message = netMsg.ReadMessage<RefusedNetMessage>();
 		string text = "A player with " + NameOf(message.Edition) + " " + message.Version + " left: this game is " + Plugin.Name + ", and every player needs the same edition.";
 		Plugin.Log.LogWarning("EditionCheck: " + text);
-		GameSignals.Invoke(UNetManager.LobbyNewChatMessage, "Castle Story++: " + text);
+		GameSignals.Invoke(UNetManager.LobbyNewChatMessage, "Castle Story++: " + Loc.F("A player with {0} {1} left: this game is {2}, and every player needs the same edition.", NameOf(message.Edition), message.Version, Plugin.Name));
 	}
 
 	private static string NameOf(string edition)
@@ -204,10 +204,10 @@ internal sealed class EditionNotice : MonoBehaviour
 		rect.anchorMax = new Vector2(0.5f, 0.5f);
 		rect.pivot = new Vector2(0.5f, 0.5f);
 		rect.anchoredPosition = Vector2.zero;
-		CreateText(window.transform, "Different Castle Story++ edition", 18, Yellow, TextAnchor.MiddleLeft);
+		CreateText(window.transform, Loc.T("Different Castle Story++ edition"), 18, Yellow, TextAnchor.MiddleLeft);
 		Text body = CreateText(window.transform, text, 14, TextColor, TextAnchor.UpperLeft);
 		body.verticalOverflow = VerticalWrapMode.Overflow;
-		CreateButton(window.transform, "OK", 0f, Close);
+		CreateButton(window.transform, Loc.T("OK"), 0f, Close);
 	}
 
 	private void Close()

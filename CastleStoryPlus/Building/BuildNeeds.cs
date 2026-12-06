@@ -55,7 +55,7 @@ internal static class BuildNeeds
 		_nextRefresh = Time.unscaledTime + RefreshSeconds;
 		// ShowBlueprintRequirement sets the title and opens the tooltip; the content is then replaced with the task's needs.
 		tooltip.ShowBlueprintRequirement(blueprint);
-		tooltip.Title.text = I2Helper.TryGet("##gamemenu_taskbar_required") + " (" + blueprints + " left to build)";
+		tooltip.Title.text = Loc.F("{0} ({1} left to build)", I2Helper.TryGet("##gamemenu_taskbar_required"), blueprints);
 		tooltip.StorageUi.SetBlueprintRecepteur(Needs);
 	}
 

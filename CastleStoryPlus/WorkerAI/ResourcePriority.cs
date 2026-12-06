@@ -151,7 +151,7 @@ internal static class ResourcePriority
 			menu.RightBar.Insert(index + 1, new GameUi.UiButton
 			{
 				Id = "resourcePriority",
-				Label = () => "Priorities",
+				Label = () => Loc.T("Priorities"),
 				Icon = () => GameUi.GameUiState.Icon(Brix.UI.Icons.IconKeys._UI_PriorityMedium_alt),
 				Highlight = () => Shown,
 				OnClick = (bool shift, bool ctrl) => ToggleShown()

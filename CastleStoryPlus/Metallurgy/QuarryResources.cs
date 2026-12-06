@@ -87,7 +87,7 @@ internal static class QuarryResources
 			+ "h.Icon = " + icon + "\n"
 			+ "h.IconColor = ||White\n"
 			+ "h.IconSize = ||64\n"
-			+ "h.Label = ||\"Keep " + (name == "Coal" ? "coal" : "blue crystal") + "\"\n"
+			+ "h.Label = ||\"" + (name == "Coal" ? Loc.T("Keep coal") : Loc.T("Keep blue crystal")) + "\"\n"
 			+ "h.OnAction = function() if not UIGame.IsPaused() and " + selected + " then Data.Project:GetSelected():ToggleResourceTypeFlag(" + flag + ") end end\n"
 			+ "h.Highlight = function() if " + selected + " and " + LuaKeeps(flag) + " then return HighlightMode.All end return HighlightMode.None end\n"
 			+ "h.TooltipPath = ||{\"Task\", \"Quarry\", \"KeepBrimstone\"}\n"
@@ -124,12 +124,12 @@ internal static class QuarryResources
 	{
 		if (coal)
 		{
-			GameUi.UiButton button = Button(prefix + "KeepCoal", "Keep coal", () => Metallurgy.SpriteFor("coal"), CoalOff, tunnel);
+			GameUi.UiButton button = Button(prefix + "KeepCoal", Loc.T("Keep coal"), () => Metallurgy.SpriteFor("coal"), CoalOff, tunnel);
 			section.Insert(prefix + "KeepBrimstone", button);
 		}
 		if (blue)
 		{
-			GameUi.UiButton button = Button(prefix + "KeepBlueCrystal", "Keep blue crystal", () => Brix.UI.Icons.IconKeys._Raw_Blue_Crystal.Get64(), BlueOff, tunnel);
+			GameUi.UiButton button = Button(prefix + "KeepBlueCrystal", Loc.T("Keep blue crystal"), () => Brix.UI.Icons.IconKeys._Raw_Blue_Crystal.Get64(), BlueOff, tunnel);
 			bool afterCoal = section.Items.Exists((GameUi.UiItem i) => i.Id == prefix + "KeepCoal");
 			section.Insert(afterCoal ? prefix + "KeepCoal" : prefix + "KeepBrimstone", button);
 		}

@@ -49,7 +49,7 @@ internal static class WorkLimit
 		{
 			Project project = (args.Count > 0 && !args[0].IsNil()) ? args.AsComponent<Project>(0, "WorkLimit", allowNil: true) : null;
 			int limit = Get(project);
-			return DynValue.NewString((project == null) ? string.Empty : ((limit == 0) ? "All" : limit.ToString()));
+			return DynValue.NewString((project == null) ? string.Empty : ((limit == 0) ? Loc.T("All") : limit.ToString()));
 		});
 		LuaInjection.AddFunction("WorkLimitStep", (ScriptExecutionContext context, CallbackArguments args) =>
 		{
@@ -61,7 +61,7 @@ internal static class WorkLimit
 do
 local h = MenuHandle.New()
 h.Visible = ||Data.Project:IsSelectedNotOfTypeIdle()
-h.Label = ||""Workers at a time""
+h.Label = ||""" + Loc.T("Workers at a time") + @"""
 h.Icon = ||IconKeys._Bricktron:Get64()
 h.IconSize = ||32
 h.OnAction = function() end
@@ -89,13 +89,13 @@ end
 		{
 			Id = "taskActionsWorkLimit",
 			Visible = () => GameUi.GameUiState.IsSelectedNotIdle,
-			Label = () => "Workers at a time",
+			Label = () => Loc.T("Workers at a time"),
 			Icon = () => GameUi.GameUiState.Icon(Brix.UI.Icons.IconKeys._Bricktron),
 			IconColor = () => LuaUi.LuiStyle.White,
 			Count = () =>
 			{
 				int limit = Get(GameUi.GameUiState.Selected);
-				return (limit == 0) ? "All" : limit.ToString();
+				return (limit == 0) ? Loc.T("All") : limit.ToString();
 			},
 			Step = (int direction) => GameUi.GameUiState.IsSelectedNotIdle && Step(GameUi.GameUiState.Selected, direction)
 		});

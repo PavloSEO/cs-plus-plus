@@ -42,22 +42,22 @@ internal static class WorkshopSetup
 
 	private static void AddToMenu(GameMenuModel menu)
 	{
-		UiSection section = menu.Popup.SectionAfter("operableQueue", "operableSetup", () => "Setup");
+		UiSection section = menu.Popup.SectionAfter("operableQueue", "operableSetup", () => Loc.T("Setup"));
 		section.Visible = () => GameUiState.Station != null;
 		section.CellSize = 40f;
 		section.Add(new UiButton
 		{
 			Id = "copySetup",
-			Label = () => "Copy setup",
+			Label = () => Loc.T("Copy setup"),
 			Icon = () => GameUiState.Icon(IconKeys._UI_CopyBlueprints),
 			IconColor = () => LuiStyle.CastleYellow,
-			Tooltip = () => "Copy setup: remember this workshop's queue, looping, stock limits and fetch range, to paste them into another workshop",
+			Tooltip = () => Loc.T("Copy setup: remember this workshop's queue, looping, stock limits and fetch range, to paste them into another workshop"),
 			OnClick = (bool shift, bool ctrl) => Copy(GameUiState.Station)
 		});
 		section.Add(new UiButton
 		{
 			Id = "pasteSetup",
-			Label = () => "Paste setup",
+			Label = () => Loc.T("Paste setup"),
 			Icon = () => GameUiState.Icon(IconKeys._UI_PasteBlueprints),
 			IconColor = () => CanPaste(GameUiState.Station) ? LuiStyle.CastleYellow : LuiStyle.Gray,
 			Enabled = () => CanPaste(GameUiState.Station),
@@ -136,19 +136,20 @@ internal static class WorkshopSetup
 	{
 		if (_copied == null)
 		{
-			return "Paste setup: copy a workshop's setup first";
+			return Loc.T("Paste setup: copy a workshop's setup first");
 		}
 		if (station == _copied.From)
 		{
-			return "Paste setup: this is the workshop the setup was copied from";
+			return Loc.T("Paste setup: this is the workshop the setup was copied from");
 		}
 		int fitting = Fitting(station);
 		if (fitting == 0)
 		{
-			return "Paste setup: this workshop makes none of the copied recipes";
+			return Loc.T("Paste setup: this workshop makes none of the copied recipes");
 		}
-		return "Paste setup: replace this workshop's queue with the copied one (" + fitting + " of " + _copied.Queue.Count + " queued recipes fit"
-			+ (_copied.Looping ? ", looping" : string.Empty) + ")";
+		return _copied.Looping
+			? Loc.F("Paste setup: replace this workshop's queue with the copied one ({0} of {1} queued recipes fit, looping)", fitting, _copied.Queue.Count)
+			: Loc.F("Paste setup: replace this workshop's queue with the copied one ({0} of {1} queued recipes fit)", fitting, _copied.Queue.Count);
 	}
 
 	private static void Paste(CraftingStation station)

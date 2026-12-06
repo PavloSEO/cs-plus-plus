@@ -79,13 +79,13 @@ internal static class UpgradeBuildings
 	private static void Enable()
 	{
 		UI.BuildIcons.Register();
-		GameUi.BuildCatalog.AddStructure(Features.Upgrades, SmithyName, SmithyName, GameUi.BuildCatalog.ModIcon("smithy", "_Forge"), 3, "MachineShop");
-		GameUi.BuildCatalog.AddStructure(Features.Upgrades, ArmouryName, ArmouryName, GameUi.BuildCatalog.ModIcon("armoury", "_Shield"), 3, SmithyName);
-		GameUi.BuildCatalog.AddStructure(Features.Upgrades, ResearchName, ResearchLabel, GameUi.BuildCatalog.ModIcon("research", "_Lab"), 3, ArmouryName);
+		GameUi.BuildCatalog.AddStructure(Features.Upgrades, SmithyName, Loc.T(SmithyName), GameUi.BuildCatalog.ModIcon("smithy", "_Forge"), 3, "MachineShop");
+		GameUi.BuildCatalog.AddStructure(Features.Upgrades, ArmouryName, Loc.T(ArmouryName), GameUi.BuildCatalog.ModIcon("armoury", "_Shield"), 3, SmithyName);
+		GameUi.BuildCatalog.AddStructure(Features.Upgrades, ResearchName, Loc.T(ResearchLabel), GameUi.BuildCatalog.ModIcon("research", "_Lab"), 3, ArmouryName);
 		LuaInjection.AddPatch(Features.Upgrades, "LUI/Meta/Meta_Structure.lua", "Hotkey = \"project_MachineShop\",\tgroupId = 3 })\n", LuaInjection.Mode.InsertAfter,
-			"_t.Add(AssetKey.New(\"Blueprints\", \"" + SmithyName + "\"),\t\t\t\t{ Name = ||\"" + SmithyName + "\",\t\t\tIcon = " + UI.BuildIcons.Lua("smithy", "_Forge") + ",\t\tHotkey = \"\",\tgroupId = 3 })\n"
-			+ "_t.Add(AssetKey.New(\"Blueprints\", \"" + ArmouryName + "\"),\t\t\t\t{ Name = ||\"" + ArmouryName + "\",\t\t\tIcon = " + UI.BuildIcons.Lua("armoury", "_Shield") + ",\t\tHotkey = \"\",\tgroupId = 3 })\n"
-			+ "_t.Add(AssetKey.New(\"Blueprints\", \"" + ResearchName + "\"),\t\t\t\t{ Name = ||\"" + ResearchLabel + "\",\t\t\tIcon = " + UI.BuildIcons.Lua("research", "_Lab") + ",\t\tHotkey = \"\",\tgroupId = 3 })\n");
+			"_t.Add(AssetKey.New(\"Blueprints\", \"" + SmithyName + "\"),\t\t\t\t{ Name = ||\"" + Loc.T(SmithyName) + "\",\t\t\tIcon = " + UI.BuildIcons.Lua("smithy", "_Forge") + ",\t\tHotkey = \"\",\tgroupId = 3 })\n"
+			+ "_t.Add(AssetKey.New(\"Blueprints\", \"" + ArmouryName + "\"),\t\t\t\t{ Name = ||\"" + Loc.T(ArmouryName) + "\",\t\t\tIcon = " + UI.BuildIcons.Lua("armoury", "_Shield") + ",\t\tHotkey = \"\",\tgroupId = 3 })\n"
+			+ "_t.Add(AssetKey.New(\"Blueprints\", \"" + ResearchName + "\"),\t\t\t\t{ Name = ||\"" + Loc.T(ResearchLabel) + "\",\t\t\tIcon = " + UI.BuildIcons.Lua("research", "_Lab") + ",\t\tHotkey = \"\",\tgroupId = 3 })\n");
 	}
 
 	internal static void AddToFactories()

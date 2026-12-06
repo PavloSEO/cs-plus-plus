@@ -34,7 +34,7 @@ internal static class AchievementPanel
 		UiPanel panel = new UiPanel
 		{
 			Id = "achievements",
-			Title = () => "Achievements " + AchievementTracker.UnlockedCount + "/" + AchievementList.All.Count,
+			Title = () => Loc.F("Achievements {0}/{1}", AchievementTracker.UnlockedCount, AchievementList.All.Count),
 			Group = menu.Right
 		};
 		panel.Section("state", null).Add(new UiText
@@ -50,7 +50,7 @@ internal static class AchievementPanel
 			if (!sections.TryGetValue(achievement.Category, out UiSection section))
 			{
 				string category = achievement.Category;
-				section = panel.Section("achievements" + category, () => category);
+				section = panel.Section("achievements" + category, () => Loc.T(category));
 				sections[category] = section;
 			}
 			AchievementInfo info = achievement;
@@ -58,14 +58,14 @@ internal static class AchievementPanel
 			{
 				Id = "achievement" + info.Id,
 				Icon = () => GameUiState.Icon(info.Icon),
-				Caption = () => info.Category,
-				Title = () => info.Name,
+				Caption = () => Loc.T(info.Category),
+				Title = () => Loc.T(info.Name),
 				Detail = () => DetailText(info),
 				Progress = () => Mathf.Clamp01(AchievementTracker.Progress(info) / (float)info.Goal),
 				Dimmed = () => !AchievementTracker.IsUnlocked(info),
 				FillPanel = true,
 				Value = () => AchievementTracker.Progress(info) + "/" + info.Goal,
-				Tooltip = () => info.Text
+				Tooltip = () => Loc.T(info.Text)
 			});
 		}
 		menu.ExtraPanels.Add(panel);
@@ -75,10 +75,10 @@ internal static class AchievementPanel
 		menu.RightBar.Insert((at < 0) ? menu.RightBar.Count : at, new UiButton
 		{
 			Id = "achievementsButton",
-			Label = () => "Achievements",
+			Label = () => Loc.T("Achievements"),
 			Icon = () => GameUiState.Icon(IconKeys.UI_Crown),
 			Selected = () => panel.IsOpen,
-			Tooltip = () => "Achievements: " + AchievementTracker.UnlockedCount + " of " + AchievementList.All.Count + " unlocked",
+			Tooltip = () => Loc.F("Achievements: {0} of {1} unlocked", AchievementTracker.UnlockedCount, AchievementList.All.Count),
 			OnClick = (bool shift, bool ctrl) => panel.Toggle()
 		});
 	}
@@ -88,14 +88,14 @@ internal static class AchievementPanel
 	{
 		if (AchievementTracker.IsUnlocked(info))
 		{
-			return info.Text + "\n<color=#FFCC40>Unlocked " + AchievementTracker.UnlockedAt(info) + "</color>";
+			return Loc.T(info.Text) + "\n<color=#FFCC40>" + Loc.F("Unlocked {0}", AchievementTracker.UnlockedAt(info)) + "</color>";
 		}
-		return info.Text;
+		return Loc.T(info.Text);
 	}
 
 	private static string StateText()
 	{
 		string why = AchievementTracker.Why();
-		return (why == null) ? "Counting in this game." : "Not counting in this game: " + why + ".";
+		return (why == null) ? Loc.T("Counting in this game.") : Loc.F("Not counting in this game: {0}.", AchievementTracker.Shown(why));
 	}
 }

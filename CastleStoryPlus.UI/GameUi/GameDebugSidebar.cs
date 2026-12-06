@@ -6,6 +6,7 @@ using Brix.Game.AI;
 using Brix.Game.Network;
 using Brix.Input;
 using Brix.UI.Icons;
+using CastleStoryPlus.Core;
 using CastleStoryPlus.LuaUi;
 using UnityEngine;
 
@@ -92,11 +93,11 @@ internal static class GameDebugSidebar
 			}
 		});
 		// The mod's developer reload: the menu's code from the newest build, without restarting the game.
-		panel.Section("developer", () => "Developer").Add(new UiButton
+		panel.Section("developer", () => Loc.T("Developer")).Add(new UiButton
 		{
 			Id = "debugReloadUi",
-			Label = () => "Reload UI",
-			Tooltip = () => "Reload UI: loads the menu's code again from the newest build (CastleStoryPlus.UI.dll) and builds the menu again.",
+			Label = () => Loc.T("Reload UI"),
+			Tooltip = () => Loc.T("Reload UI: loads the menu's code again from the newest build (CastleStoryPlus.UI.dll) and builds the menu again."),
 			Icon = () => GameUiState.Icon(IconKeys._UI_Wheel),
 			IconColor = () => LuiStyle.CastleYellow,
 			OnClick = (bool shift, bool ctrl) => UiAssembly.RequestReload()

@@ -541,12 +541,12 @@ end
 		units.GetComponent<VerticalLayoutGroup>().childForceExpandWidth = true;
 		Transform first = KindLine(units);
 		Transform second = KindLine(units);
-		_groupKills = Cell(first, IconKeys._Corruptrons_Group, 36f, Color.white, false, "Corrupted units killed (minitrons, corruptrons, healtrons and biftrons)", out _);
-		_minitronKills = KindCell(first, 0, "Minitrons killed", out _);
-		_corruptronKills = KindCell(first, 1, "Corruptrons killed", out _);
-		_biftronKills = KindCell(second, 3, "Biftrons killed", out _);
-		_magitronKills = KindCell(second, 4, "Warlocks killed", out _);
-		_healtronKills = KindCell(second, 2, "Healtrons killed", out _);
+		_groupKills = Cell(first, IconKeys._Corruptrons_Group, 36f, Color.white, false, Loc.T("Corrupted units killed (minitrons, corruptrons, healtrons and biftrons)"), out _);
+		_minitronKills = KindCell(first, 0, Loc.T("Minitrons killed"), out _);
+		_corruptronKills = KindCell(first, 1, Loc.T("Corruptrons killed"), out _);
+		_biftronKills = KindCell(second, 3, Loc.T("Biftrons killed"), out _);
+		_magitronKills = KindCell(second, 4, Loc.T("Warlocks killed"), out _);
+		_healtronKills = KindCell(second, 2, Loc.T("Healtrons killed"), out _);
 
 		// The waves still on the island: enemies left of each kind, of as many as were seen.
 		// As wide as the block (not as its rows want: "41/41" counters made it wider than the scoreboard).
@@ -568,7 +568,7 @@ end
 			Destroy(totals.GetComponent<ContentSizeFitter>());
 			totals.GetComponent<VerticalLayoutGroup>().childForceExpandWidth = true;
 			UiKit.Fixed(totals.gameObject, 84f, 44f);
-			Text totalName = LuiWidgets.Label(totals, "Enemies left", 12, LuiStyle.Gray, TextAnchor.MiddleRight, null);
+			Text totalName = LuiWidgets.Label(totals, Loc.T("Enemies left"), 12, LuiStyle.Gray, TextAnchor.MiddleRight, null);
 			totalName.horizontalOverflow = HorizontalWrapMode.Overflow;
 			_waveTotal = LuiWidgets.Label(totals, "0/0", 20, LuiStyle.White, TextAnchor.MiddleRight, null);
 			_waveTotal.horizontalOverflow = HorizontalWrapMode.Overflow;
@@ -940,7 +940,7 @@ end
 		row.SecondLine = second.gameObject;
 		for (int k = 0; k < KindCount; k++)
 		{
-			row.Kinds[k] = KindCell((k < 3) ? first : second, k, KindNames[k] + " left in the wave, of all that came", out row.Cells[k]);
+			row.Kinds[k] = KindCell((k < 3) ? first : second, k, Loc.T(KindNames[k] + " left in the wave, of all that came"), out row.Cells[k]);
 		}
 		return row;
 	}

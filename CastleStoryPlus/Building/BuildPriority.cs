@@ -114,7 +114,7 @@ internal static class BuildPriority
 	internal static void RegisterWheel()
 	{
 		Instructions.conditions[WheelCondition] = () => WheelTarget() != null;
-		Instructions.conditions[WheelLabel] = () => Has(WheelTarget()) ? "Normal priority" : "Top priority";
+		Instructions.conditions[WheelLabel] = () => Has(WheelTarget()) ? Loc.T("Normal priority") : Loc.T("Top priority");
 		Instructions.commendes[WheelEvent] = () =>
 		{
 			BuildGoal goal = WheelTarget();
@@ -140,7 +140,7 @@ internal static class BuildPriority
 		RegisterWheel();
 		if (text.Contains("BUTTON DeleteProject") && !text.Contains("BUTTON " + WheelButton))
 		{
-			return text + "\n\nBUTTON " + WheelButton + "\nName : Top priority\nLabel : " + WheelLabel + "\nCondition : " + WheelCondition + "\nEffect : " + WheelEvent + "\nIcon : UI_Star\nSize : Native\nTooltip : Build this blueprint before everything else (or again to build it as usual).\n";
+			return text + "\n\nBUTTON " + WheelButton + "\nName : " + Loc.T("Top priority") + "\nLabel : " + WheelLabel + "\nCondition : " + WheelCondition + "\nEffect : " + WheelEvent + "\nIcon : UI_Star\nSize : Native\nTooltip : " + Loc.T("Build this blueprint before everything else (or again to build it as usual).") + "\n";
 		}
 		if (!text.Contains("MENU Project") || text.Contains("Button: " + WheelButton))
 		{

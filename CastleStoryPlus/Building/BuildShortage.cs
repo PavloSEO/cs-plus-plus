@@ -574,10 +574,9 @@ internal sealed class BuildShortage : MonoBehaviour
 			Text[] cells = _rowTexts[i];
 			cells[0].text = GameUi.CraftingCatalog.ResourceName(shortage.Resource);
 			cells[1].text = shortage.Missing.ToString();
-			string from = hasSource
-				? ", from " + GameUi.CraftingCatalog.ResourceName(source) + " (" + sourceStock + ")"
-				: string.Empty;
-			cells[2].text = "In stock " + shortage.Stock + from;
+			cells[2].text = hasSource
+				? Loc.F("In stock {0}, from {1} ({2})", shortage.Stock, GameUi.CraftingCatalog.ResourceName(source), sourceStock)
+				: Loc.F("In stock {0}", shortage.Stock);
 		}
 		_height = TitleHeight + rows * RowHeight + 8f;
 		Place();
@@ -717,7 +716,7 @@ internal sealed class BuildShortage : MonoBehaviour
 			_chipIcons.Add(image);
 			_chipTexts.Add(count);
 		}
-		_title = UiKit.CreateText(_table, "Waiting for materials", 14, MissingColor, TextAnchor.MiddleLeft);
+		_title = UiKit.CreateText(_table, Loc.T("Waiting for materials"), 14, MissingColor, TextAnchor.MiddleLeft);
 		_title.fontStyle = FontStyle.Bold;
 		RectTransform title = _title.rectTransform;
 		title.anchorMin = new Vector2(0f, 1f);

@@ -61,7 +61,7 @@ internal static class ResourceList
 			menu.RightBar.Insert(settings + 1, new GameUi.UiButton
 			{
 				Id = "resourceList",
-				Label = () => "Resources",
+				Label = () => Loc.T("Resources"),
 				Icon = () => GameUi.GameUiState.Icon(Brix.UI.Icons.IconKeys.UI_Stockpile),
 				Highlight = () => _shown.Value,
 				OnClick = (bool shift, bool ctrl) => _shown.Value = !_shown.Value
@@ -111,7 +111,7 @@ _m.resourceList = p
 
 ---menu handle: show/hide the resource list (right bar, under the settings) - Castle Story Plus
 local h = ButtonHandle.New()
-h.Label = ||""Resources""
+h.Label = ||""" + Loc.T("Resources") + @"""
 h.Icon = ||IconKeys.UI_Stockpile:Get64()
 h.Highlight = function() if CastleStoryPlus.ResourceListShown() then return HighlightMode.All end return HighlightMode.None end
 h.hasHotkey = false

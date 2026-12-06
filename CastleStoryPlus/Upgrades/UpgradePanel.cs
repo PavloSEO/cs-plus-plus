@@ -146,10 +146,12 @@ internal class UpgradePanel : MonoBehaviour
 		{
 			_stock.TryGetValue(ResearchCrystal.GetType(), out int have);
 			int reserved = ResearchReservations.Reserved(faction, ResearchCrystal);
-			crystals.text = (Economy.DarkCrystals.IsOn() ? "Dark crystals: " : "Blue crystals: ") + have + ((reserved > 0) ? (" free (" + reserved + " reserved)") : string.Empty);
+			crystals.text = Economy.DarkCrystals.IsOn()
+				? ((reserved > 0) ? Loc.F("Dark crystals: {0} free ({1} reserved)", have, reserved) : Loc.F("Dark crystals: {0}", have))
+				: ((reserved > 0) ? Loc.F("Blue crystals: {0} free ({1} reserved)", have, reserved) : Loc.F("Blue crystals: {0}", have));
 		}
 		string reservedText = ResearchReservations.ReservedText(faction);
-		_reservedTexts[_hall].text = "Reserved for the team's research: " + ((reservedText.Length > 0) ? reservedText : "nothing");
+		_reservedTexts[_hall].text = Loc.F("Reserved for the team's research: {0}", (reservedText.Length > 0) ? reservedText : Loc.T("nothing"));
 	}
 
 	private static Ressource ResearchCrystal => UpgradeOrders.ResearchCrystal;
@@ -161,45 +163,45 @@ internal class UpgradePanel : MonoBehaviour
 		int queuedTier = QueuedTier(queue, line);
 		int next = tier + 1;
 		row.Icon.sprite = UpgradeOrders.IconFor(line, Mathf.Clamp(Mathf.Max(next, queuedTier), 1, line.Tiers));
-		row.Title.text = "<b>" + line.Name + "</b>  <color=#999999>" + line.Unit + "</color>  " + TierText(line, tier);
+		row.Title.text = "<b>" + Loc.T(line.Name) + "</b>  <color=#999999>" + Loc.T(line.Unit) + "</color>  " + TierText(line, tier);
 		if (next > line.Tiers)
 		{
 			row.Effect.text = line.Effect[tier];
 			row.Effect.color = Done;
-			row.Cost.text = "Fully researched.";
+			row.Cost.text = Loc.T("Fully researched.");
 			row.Research.interactable = false;
-			row.ResearchLabel.text = "Done";
+			row.ResearchLabel.text = Loc.T("Done");
 			return;
 		}
 		if (!UpgradeLines.IsEnabled(line))
 		{
-			row.Effect.text = "Switched off (the Sprint feature).";
+			row.Effect.text = Loc.T("Switched off (the Sprint feature).");
 			row.Effect.color = TextColor;
 			row.Cost.text = string.Empty;
 			row.Research.interactable = false;
-			row.ResearchLabel.text = "Off";
+			row.ResearchLabel.text = Loc.T("Off");
 			return;
 		}
-		row.Effect.text = ((tier > 0) ? (line.Effect[tier] + "  ->  ") : "Next: ") + line.Effect[next];
+		row.Effect.text = (tier > 0) ? (line.Effect[tier] + "  ->  " + line.Effect[next]) : Loc.F("Next: {0}", line.Effect[next]);
 		row.Effect.color = TextColor;
-		row.Cost.text = "Tier " + next + " (" + UpgradeLines.TierName(line, next) + "): " + CostText(line.Cost[next]);
+		row.Cost.text = Loc.F("Tier {0} ({1}): {2}", next, UpgradeLines.TierName(line, next), CostText(line.Cost[next]));
 		if (queuedTier > 0)
 		{
 			row.Research.interactable = false;
-			row.ResearchLabel.text = "Queued";
+			row.ResearchLabel.text = Loc.T("Queued");
 			return;
 		}
 		// Queued at another of the team's stations: locked here until it is finished or cancelled there.
 		if (ResearchReservations.TryGetLock(faction, line.Index, out ResearchReservations.Lock busy) && busy.Station != _station)
 		{
-			row.Cost.text = "Tier " + busy.Tier + " " + (busy.Current ? "in progress" : "queued") + " at " + ResearchReservations.Describe(busy.Station, _station);
+			row.Cost.text = busy.Current ? Loc.F("Tier {0} in progress at {1}", busy.Tier, ResearchReservations.Describe(busy.Station, _station)) : Loc.F("Tier {0} queued at {1}", busy.Tier, ResearchReservations.Describe(busy.Station, _station));
 			row.Research.interactable = false;
-			row.ResearchLabel.text = "Busy";
+			row.ResearchLabel.text = Loc.T("Busy");
 			return;
 		}
 		bool affordable = Affordable(line.Cost[next]);
 		row.Research.interactable = queued < MaxQueue && line.Recipe[next] != null && affordable;
-		row.ResearchLabel.text = affordable ? "Research" : "Need more";
+		row.ResearchLabel.text = affordable ? Loc.T("Research", "button") : Loc.T("Need more");
 	}
 
 	// Whether the stockpiles hold the whole cost besides what is reserved (starting reserves it all at once).
@@ -225,9 +227,9 @@ internal class UpgradePanel : MonoBehaviour
 	{
 		if (tier == 0)
 		{
-			return "<color=#999999>not researched</color>";
+			return Loc.T("<color=#999999>not researched</color>");
 		}
-		return "<color=#ffcc40>Tier " + tier + " " + UpgradeLines.TierName(line, tier) + "</color>";
+		return Loc.F("<color=#ffcc40>Tier {0} {1}</color>", tier, UpgradeLines.TierName(line, tier));
 	}
 
 	// "6 iron, 4 planks", each count red when the stockpiles hold less that is not reserved.
@@ -242,7 +244,7 @@ internal class UpgradePanel : MonoBehaviour
 			}
 			_stock.TryGetValue(ingredient.Resource.GetType(), out int have);
 			bool enough = have >= ingredient.Count;
-			text.Append(enough ? "<color=#e0e0e0>" : "<color=#e64d38>").Append(ingredient.Count).Append(' ').Append(ingredient.Name).Append("</color>");
+			text.Append(enough ? "<color=#e0e0e0>" : "<color=#e64d38>").Append(ingredient.Count).Append(' ').Append(Loc.T(ingredient.Name)).Append("</color>");
 			text.Append(" <color=#999999>(").Append(have).Append(")</color>");
 		}
 		return text.ToString();
@@ -256,7 +258,7 @@ internal class UpgradePanel : MonoBehaviour
 		{
 			key.Append(queue[i].id).Append(',');
 		}
-		_queueTitles[_hall].text = "QUEUE (" + count + "/" + MaxQueue + ")";
+		_queueTitles[_hall].text = Loc.F("QUEUE ({0}/{1})", count, MaxQueue);
 		_queueEmpties[_hall].gameObject.SetActive(count == 0);
 		if (key.ToString() == _queueShown)
 		{
@@ -268,8 +270,8 @@ internal class UpgradePanel : MonoBehaviour
 		for (int i = 0; i < count; i++)
 		{
 			QueueRow row = CreateQueueRow(_queueLists[_hall], i);
-			string name = UpgradeLines.TryGetResearch(queue[i], out UpgradeLine line, out int tier) ? (line.Name + " tier " + tier + " (" + UpgradeLines.TierName(line, tier) + ")") : "?";
-			row.Text.text = name + ((i == 0) ? "  <color=#999999>now</color>" : string.Empty);
+			string name = UpgradeLines.TryGetResearch(queue[i], out UpgradeLine line, out int tier) ? Loc.F("{0} tier {1} ({2})", Loc.T(line.Name), tier, UpgradeLines.TierName(line, tier)) : "?";
+			row.Text.text = name + ((i == 0) ? "  <color=#999999>" + Loc.T("now") + "</color>" : string.Empty);
 			_queueRows.Add(row);
 		}
 	}
@@ -333,11 +335,11 @@ internal class UpgradePanel : MonoBehaviour
 		switch (hall)
 		{
 			case UpgradeHall.Smithy:
-				return "SMITHY";
+				return Loc.T("SMITHY");
 			case UpgradeHall.Armoury:
-				return "ARMOURY";
+				return Loc.T("ARMOURY");
 			default:
-				return "RESEARCH STATION";
+				return Loc.T("RESEARCH STATION");
 		}
 	}
 
@@ -346,11 +348,11 @@ internal class UpgradePanel : MonoBehaviour
 		switch (hall)
 		{
 			case UpgradeHall.Smithy:
-				return "Weapon upgrades for the whole team. Each tier is researched once and works for every bricktron at once.";
+				return Loc.T("Weapon upgrades for the whole team. Each tier is researched once and works for every bricktron at once.");
 			case UpgradeHall.Armoury:
-				return "Armour upgrades for the whole team. Each tier is researched once and works for every soldier at once.";
+				return Loc.T("Armour upgrades for the whole team. Each tier is researched once and works for every soldier at once.");
 			default:
-				return "Studies that improve the whole colony, paid in " + (Economy.DarkCrystals.IsOn() ? "dark crystals" : "blue crystal") + ". Each tier is researched once and works at once.";
+				return Economy.DarkCrystals.IsOn() ? Loc.T("Studies that improve the whole colony, paid in dark crystals. Each tier is researched once and works at once.") : Loc.T("Studies that improve the whole colony, paid in blue crystal. Each tier is researched once and works at once.");
 		}
 	}
 
@@ -396,7 +398,7 @@ internal class UpgradePanel : MonoBehaviour
 		reserved.color = Grey;
 		_reservedTexts[hall] = reserved;
 		Transform queueHeader = CreateRow(window.transform, 24f);
-		Text queueTitle = CreateText(queueHeader, "QUEUE", 12, Grey, TextAnchor.LowerLeft);
+		Text queueTitle = CreateText(queueHeader, Loc.T("QUEUE"), 12, Grey, TextAnchor.LowerLeft);
 		Flexible(queueTitle.gameObject);
 		_queueTitles[hall] = queueTitle;
 		RectTransform queueList = CreateRect("Queue", window.transform);
@@ -407,8 +409,8 @@ internal class UpgradePanel : MonoBehaviour
 		queueLayout.childForceExpandWidth = true;
 		queueLayout.childForceExpandHeight = false;
 		_queueLists[hall] = queueList;
-		_queueEmpties[hall] = AddNote(window.transform, "Nothing is being researched. Pick an upgrade above.");
-		Text note = AddNote(window.transform, "Starting a research reserves its whole cost from the stockpiles at once (the numbers in brackets are what is not reserved), and the same upgrade cannot be started at another station meanwhile; cancelling releases both. A worker brings the materials here and works on the research, one at a time. Higher tiers need the tier before. Upgrades are kept in the save.");
+		_queueEmpties[hall] = AddNote(window.transform, Loc.T("Nothing is being researched. Pick an upgrade above."));
+		Text note = AddNote(window.transform, Loc.T("Starting a research reserves its whole cost from the stockpiles at once (the numbers in brackets are what is not reserved), and the same upgrade cannot be started at another station meanwhile; cancelling releases both. A worker brings the materials here and works on the research, one at a time. Higher tiers need the tier before. Upgrades are kept in the save."));
 		note.color = Grey;
 		_windows[hall] = window;
 		return window;
@@ -435,7 +437,7 @@ internal class UpgradePanel : MonoBehaviour
 		textLayout.childForceExpandWidth = true;
 		textLayout.childForceExpandHeight = false;
 		Flexible(texts.gameObject);
-		Text title = CreateText(texts, line.Name, 14, TextColor, TextAnchor.MiddleLeft);
+		Text title = CreateText(texts, Loc.T(line.Name), 14, TextColor, TextAnchor.MiddleLeft);
 		title.supportRichText = true;
 		Text effect = CreateText(texts, string.Empty, 12, TextColor, TextAnchor.MiddleLeft);
 		effect.horizontalOverflow = HorizontalWrapMode.Wrap;
@@ -449,7 +451,7 @@ internal class UpgradePanel : MonoBehaviour
 			element.preferredHeight = 17f;
 		}
 
-		Button research = CreateButton(row, "Research", 96f, () => Research(line));
+		Button research = CreateButton(row, Loc.T("Research", "button"), 96f, () => Research(line));
 		return new LineRow
 		{
 			Line = line,

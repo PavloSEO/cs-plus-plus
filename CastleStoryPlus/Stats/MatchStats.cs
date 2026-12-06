@@ -145,7 +145,7 @@ internal static class MatchStats
 		{
 			Names();
 		}
-		return Tally.TeamCount == 0 && Tally.Waves == 0 ? "Nothing counted yet." : Tally.Format();
+		return Tally.TeamCount == 0 && Tally.Waves == 0 ? Loc.T("Nothing counted yet.") : Tally.Format();
 	}
 
 	private static void Names()
@@ -275,7 +275,7 @@ internal static class MatchStats
 			{
 				NetworkServer.SendToAll(Message, new StatsMessage { Reply = true, Print = true, Text = Tally.Serialize() });
 			}
-			ChatCommands.Local(won ? "The game is won. The match:" : "The game is lost. The match:");
+			ChatCommands.Local(won ? Loc.T("The game is won. The match:") : Loc.T("The game is lost. The match:"));
 			Print();
 		}
 		catch (Exception ex)

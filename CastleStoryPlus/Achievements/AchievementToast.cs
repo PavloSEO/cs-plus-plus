@@ -128,8 +128,8 @@ internal sealed class AchievementToast : MonoBehaviour
 		Sprite sprite = GameUiState.Icon(achievement.Icon);
 		_icon.sprite = sprite;
 		_icon.enabled = sprite != null;
-		_name.text = achievement.Name;
-		_text.text = achievement.Text;
+		_name.text = Loc.T(achievement.Name);
+		_text.text = Loc.T(achievement.Text);
 		_start = Time.unscaledTime;
 		_group.alpha = 0f;
 		_plate.SetActive(true);
@@ -169,7 +169,7 @@ internal sealed class AchievementToast : MonoBehaviour
 		layout.childControlHeight = true;
 		layout.childForceExpandWidth = true;
 		layout.childForceExpandHeight = false;
-		Text caption = UiKit.CreateText(texts, "ACHIEVEMENT UNLOCKED", 12, Gold, TextAnchor.MiddleLeft);
+		Text caption = UiKit.CreateText(texts, Loc.T("ACHIEVEMENT UNLOCKED"), 12, Gold, TextAnchor.MiddleLeft);
 		caption.fontStyle = FontStyle.Bold;
 		_name = UiKit.CreateText(texts, string.Empty, 22, Color.white, TextAnchor.MiddleLeft);
 		_name.fontStyle = FontStyle.Bold;

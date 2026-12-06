@@ -64,7 +64,7 @@ internal static class QuarryDepth
 			+ "h.Visible = ||Data.Project:IsSelectedOfTypeQuarry()\n"
 			+ "h.Icon = ||IconKeys._UI_Big_Arrow_Down:Get64()\n"
 			+ "h.IconSize = ||32\n"
-			+ "h.Label = ||\"Depth\"\n"
+			+ "h.Label = ||\"" + Loc.T("Depth") + "\"\n"
 			+ "h.OnAction = function() end\n"
 			+ "h.Count = function() if Data.Project:IsSelectedOfTypeQuarry() then return CastleStoryPlus.QuarryDepth(Data.Project:GetSelected()) end return \"\" end\n"
 			+ "h.CountColor = ||CastleYellow\n"
@@ -86,7 +86,7 @@ internal static class QuarryDepth
 		menu.Popup.Find("quarry").Insert("quarryStairs", new GameUi.UiButton
 		{
 			Id = "quarryDepth",
-			Label = () => "Depth",
+			Label = () => Loc.T("Depth"),
 			Icon = () => GameUi.GameUiState.Icon(Brix.UI.Icons.IconKeys._UI_Big_Arrow_Down),
 			Count = () =>
 			{

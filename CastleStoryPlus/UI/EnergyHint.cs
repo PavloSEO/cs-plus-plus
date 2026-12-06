@@ -109,10 +109,10 @@ internal class EnergyHint : MonoBehaviour
 				continue;
 			}
 			bool enemy = firefly.faction != nest.faction;
-			string source = enemy ? "enemy killed" : (firefly.IsNamed ? (firefly.laborName + " returns") : "unit returns");
+			string source = enemy ? Loc.T("enemy killed") : (firefly.IsNamed ? Loc.F("{0} returns", firefly.laborName) : Loc.T("unit returns"));
 			_stack.TryGetValue(nest, out int index);
 			_stack[nest] = index + 1;
-			Show(nest, "+" + energy + " energy", source, enemy ? EnemyColor : OwnColor, index);
+			Show(nest, Loc.F("+{0} energy", energy), source, enemy ? EnemyColor : OwnColor, index);
 		}
 	}
 

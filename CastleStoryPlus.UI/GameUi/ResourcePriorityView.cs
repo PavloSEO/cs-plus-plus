@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Brix.Game;
 using Brix.Game.Network;
+using CastleStoryPlus.Core;
 using CastleStoryPlus.GameUi;
 using CastleStoryPlus.LuaUi;
 using CastleStoryPlus.WorkerAI;
@@ -62,7 +63,7 @@ internal class ResourcePriorityView : MonoBehaviour
 
 	private void Build()
 	{
-		Text header = LuiWidgets.Label(_rect, "PRIORITY (0 = never)", 12, new Color(0.6f, 0.6f, 0.6f, 1f), TextAnchor.MiddleLeft, LuiStyle.Regular);
+		Text header = LuiWidgets.Label(_rect, Loc.T("PRIORITY (0 = never)"), 12, new Color(0.6f, 0.6f, 0.6f, 1f), TextAnchor.MiddleLeft, LuiStyle.Regular);
 		LayoutElement element = header.gameObject.AddComponent<LayoutElement>();
 		element.minHeight = RowHeight;
 		element.preferredHeight = RowHeight;

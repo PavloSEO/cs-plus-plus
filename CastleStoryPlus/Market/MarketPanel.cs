@@ -144,11 +144,11 @@ internal class MarketPanel : MonoBehaviour
 		RefreshTiles(_giveTiles, _give, _get, false);
 		RefreshTiles(_getTiles, _get, _give, true);
 		RefreshQueue();
-		_repeatLabel.text = "Repeat: " + (_station.Looping ? "on" : "off");
+		_repeatLabel.text = _station.Looping ? Loc.T("Repeat: on") : Loc.T("Repeat: off");
 		MarketPrices.Trade trade = CurrentTrade();
 		if (trade == null)
 		{
-			_tradeText.text = "No trades available.";
+			_tradeText.text = Loc.T("No trades available.");
 			_tradeText.color = Bad;
 			_priceText.text = string.Empty;
 			_queueButton.interactable = false;
@@ -156,9 +156,9 @@ internal class MarketPanel : MonoBehaviour
 		}
 		_tradeGiveIcon.sprite = trade.Give.Icon.Get64();
 		_tradeGetIcon.sprite = trade.Get.Icon.Get64();
-		_tradeText.text = trade.GiveAmount + " " + trade.Give.Name + "  ->  " + MarketPrices.Output(trade) + " " + trade.Get.Name;
+		_tradeText.text = Loc.F("{0} {1}  ->  {2} {3}", trade.GiveAmount, Loc.T(trade.Give.Name), MarketPrices.Output(trade), Loc.T(trade.Get.Name));
 		_tradeText.color = Yellow;
-		_priceText.text = "Price level: " + Level(trade.Give) + ", " + Level(trade.Get);
+		_priceText.text = Loc.F("Price level: {0}, {1}", Level(trade.Give), Level(trade.Get));
 		_queueButton.interactable = _station.QueueCount < MaxQueue;
 	}
 
@@ -184,7 +184,7 @@ internal class MarketPanel : MonoBehaviour
 		{
 			key.Append(queue[i].id).Append(',');
 		}
-		_queueTitle.text = "QUEUE (" + count + "/" + MaxQueue + ")";
+		_queueTitle.text = Loc.F("QUEUE ({0}/{1})", count, MaxQueue);
 		_queueEmpty.gameObject.SetActive(count == 0);
 		if (key.ToString() != _queueShown)
 		{
@@ -210,14 +210,14 @@ internal class MarketPanel : MonoBehaviour
 			}
 			row.GiveIcon.sprite = trade.Give.Icon.Get64();
 			row.GetIcon.sprite = trade.Get.Icon.Get64();
-			row.Text.text = trade.GiveAmount + " " + trade.Give.Name + "  ->  " + MarketPrices.Output(trade) + " " + trade.Get.Name + ((i == 0) ? "  <color=#999999>next</color>" : string.Empty);
+			row.Text.text = Loc.F("{0} {1}  ->  {2} {3}", trade.GiveAmount, Loc.T(trade.Give.Name), MarketPrices.Output(trade), Loc.T(trade.Get.Name)) + ((i == 0) ? "  <color=#999999>" + Loc.T("next") + "</color>" : string.Empty);
 		}
 	}
 
 	private static string Level(MarketPrices.Good good)
 	{
 		int markup = MarketPrices.Markup(good);
-		return good.Name + ((markup > 0) ? (" +" + markup + "%") : " normal");
+		return (markup > 0) ? (Loc.T(good.Name) + " +" + markup + "%") : Loc.F("{0} normal", Loc.T(good.Name));
 	}
 
 	private int Stock(MarketPrices.Good good)
@@ -350,18 +350,18 @@ internal class MarketPanel : MonoBehaviour
 		windowRect.anchoredPosition = new Vector2(-64f, 0f);
 
 		Transform header = CreateRow(_window.transform, 30f);
-		Text title = CreateText(header, "MARKET", 18, Yellow, TextAnchor.MiddleLeft);
+		Text title = CreateText(header, Loc.T("MARKET"), 18, Yellow, TextAnchor.MiddleLeft);
 		title.fontStyle = FontStyle.Bold;
 		Flexible(title.gameObject);
 		CreateButton(header, "X", 28f, Close);
 
 		Transform giveHeader = CreateRow(_window.transform, 24f);
-		Text giveLabel = CreateText(giveHeader, "GIVE", 12, Grey, TextAnchor.LowerLeft);
+		Text giveLabel = CreateText(giveHeader, Loc.T("GIVE"), 12, Grey, TextAnchor.LowerLeft);
 		Flexible(giveLabel.gameObject);
-		CreateButton(giveHeader, "Swap", 70f, Swap);
+		CreateButton(giveHeader, Loc.T("Swap"), 70f, Swap);
 		AddGrid(_giveTiles, true);
 
-		AddSection("GET");
+		AddSection(Loc.T("GET"));
 		AddGrid(_getTiles, false);
 
 		Transform tradeRow = CreateRow(_window.transform, 34f);
@@ -374,13 +374,13 @@ internal class MarketPanel : MonoBehaviour
 		_priceText.color = TextColor;
 
 		Transform buttons = CreateRow(_window.transform, 30f);
-		_queueButton = CreateButton(buttons, "Add to queue", 0f, QueueTrade);
+		_queueButton = CreateButton(buttons, Loc.T("Add to queue"), 0f, QueueTrade);
 		Flexible(_queueButton.gameObject);
-		Button repeat = CreateButton(buttons, "Repeat: off", 110f, ToggleRepeat);
+		Button repeat = CreateButton(buttons, Loc.T("Repeat: off"), 110f, ToggleRepeat);
 		_repeatLabel = repeat.GetComponentInChildren<Text>();
-		CreateButton(buttons, "Clear", 70f, ClearQueue);
+		CreateButton(buttons, Loc.T("Clear"), 70f, ClearQueue);
 
-		_queueTitle = AddSection("QUEUE");
+		_queueTitle = AddSection(Loc.T("QUEUE"));
 		_queueList = CreateRect("Queue", _window.transform);
 		VerticalLayoutGroup queueLayout = _queueList.gameObject.AddComponent<VerticalLayoutGroup>();
 		queueLayout.spacing = 2f;
@@ -388,9 +388,9 @@ internal class MarketPanel : MonoBehaviour
 		queueLayout.childControlHeight = true;
 		queueLayout.childForceExpandWidth = true;
 		queueLayout.childForceExpandHeight = false;
-		_queueEmpty = AddNote("The queue is empty. Pick what to give and what to get, then add the trade.");
+		_queueEmpty = AddNote(Loc.T("The queue is empty. Pick what to give and what to get, then add the trade."));
 
-		Text note = AddNote("A worker brings what you give to the market and trades it. Every trade costs a " + Mathf.RoundToInt(MarketPrices.Fee.Value * 100f) + "% fee, and a resource gets more expensive the more it is traded, back to normal over about " + MarketPrices.RecoveryMinutes.Value.ToString("0.#") + " minutes (half way). You always get less value back than you give.");
+		Text note = AddNote(Loc.F("A worker brings what you give to the market and trades it. Every trade costs a {0}% fee, and a resource gets more expensive the more it is traded, back to normal over about {1} minutes (half way). You always get less value back than you give.", Mathf.RoundToInt(MarketPrices.Fee.Value * 100f), MarketPrices.RecoveryMinutes.Value.ToString("0.#")));
 		note.color = Grey;
 	}
 
@@ -424,7 +424,7 @@ internal class MarketPanel : MonoBehaviour
 			Text stock = CreateText(rect, string.Empty, 12, Yellow, TextAnchor.UpperRight);
 			SetRect(stock.rectTransform, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(-4f, -3f), new Vector2(-8f, 16f));
 
-			Text name = CreateText(rect, good.Name, 11, TextColor, TextAnchor.LowerCenter);
+			Text name = CreateText(rect, Loc.T(good.Name), 11, TextColor, TextAnchor.LowerCenter);
 			name.horizontalOverflow = HorizontalWrapMode.Wrap;
 			SetRect(name.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0f, 10f), new Vector2(-4f, 18f));
 

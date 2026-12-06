@@ -98,10 +98,10 @@ internal sealed class ProfessionSelect : MonoBehaviour
 		}
 		if (units.Count == 0)
 		{
-			ControlGroups.Say("No " + Names[index].ToLowerInvariant());
+			ControlGroups.Say(Loc.T("No " + Names[index].ToLowerInvariant()));
 			return;
 		}
 		UIGameSelector.Select(units);
-		ControlGroups.Say(Names[index] + ": " + units.Count);
+		ControlGroups.Say(Loc.T(Names[index]) + ": " + units.Count);
 	}
 }

@@ -290,15 +290,15 @@ internal class AllSettingsPanel : MonoBehaviour
 			layout.childForceExpandHeight = false;
 		}
 		Transform header = CreateRow(root, 30f);
-		Text title = CreateText(header, "ALL SETTINGS", 18, Yellow, TextAnchor.MiddleLeft);
+		Text title = CreateText(header, Loc.T("ALL SETTINGS"), 18, Yellow, TextAnchor.MiddleLeft);
 		title.fontStyle = FontStyle.Bold;
 		Flexible(title.gameObject);
 		// Gets bricktrons out of a freeze (a task with nothing to do, a build out of material): host or, in multiplayer, the host for the player's own team (#121).
-		CreateButton(header, "Reset all bricktrons", 170f, () =>
+		CreateButton(header, Loc.T("Reset all bricktrons"), 170f, () =>
 		{
-			_feedback.text = Plugin.IsEnabled(Features.StuckReset) ? BricktronRecovery.Request() : "Switch on the StuckReset feature (Features section) to reset the bricktrons.";
+			_feedback.text = Plugin.IsEnabled(Features.StuckReset) ? BricktronRecovery.Request() : Loc.T("Switch on the StuckReset feature (Features section) to reset the bricktrons.");
 		});
-		_search = CreateInputField(header, "Search all settings", 260f);
+		_search = CreateInputField(header, Loc.T("Search all settings"), 260f);
 		_search.onValueChanged.AddListener((string text) => ShowValues());
 		if (!_embedded)
 		{
@@ -327,7 +327,7 @@ internal class AllSettingsPanel : MonoBehaviour
 		Fixed(_description.gameObject, _width - 28f, 54f);
 		_feedback = CreateText(root, string.Empty, 12, Yellow, TextAnchor.UpperLeft);
 		_feedback.horizontalOverflow = HorizontalWrapMode.Wrap;
-		Text note = CreateText(root, "Saved at once to BepInEx/config/com.tricky12321.castlestoryplus.cfg and used at once. A few values read when the game starts (graphics, menus) apply after a restart.", 12, Grey, TextAnchor.UpperLeft);
+		Text note = CreateText(root, Loc.T("Saved at once to BepInEx/config/com.tricky12321.castlestoryplus.cfg and used at once. A few values read when the game starts (graphics, menus) apply after a restart."), 12, Grey, TextAnchor.UpperLeft);
 		note.horizontalOverflow = HorizontalWrapMode.Wrap;
 	}
 
@@ -387,7 +387,7 @@ internal class AllSettingsPanel : MonoBehaviour
 		}
 		if (shown == 0)
 		{
-			CreateText(_values, searching ? "No setting matches \"" + search + "\"." : "No settings.", 13, Grey, TextAnchor.MiddleLeft);
+			CreateText(_values, searching ? Loc.F("No setting matches \"{0}\".", search) : Loc.T("No settings."), 13, Grey, TextAnchor.MiddleLeft);
 		}
 		_description.text = string.Empty;
 		Refresh();
@@ -418,11 +418,11 @@ internal class AllSettingsPanel : MonoBehaviour
 
 	private void Changed(Setting setting)
 	{
-		_feedback.text = setting.Orphan ? setting.Definition.Key + " applies when its feature is switched on." : string.Empty;
+		_feedback.text = setting.Orphan ? Loc.F("{0} applies when its feature is switched on.", setting.Definition.Key) : string.Empty;
 		if (setting.Definition.Section == "Features")
 		{
 			// The feature switched at once (FeatureToggle): its values are bound now, or left as text.
-			_feedback.text = setting.Definition.Key + " switched " + (((bool)setting.Entry.BoxedValue) ? "on" : "off") + ".";
+			_feedback.text = Loc.F(((bool)setting.Entry.BoxedValue) ? "{0} switched on." : "{0} switched off.", setting.Definition.Key);
 			FillSections();
 			ShowValues();
 			return;
@@ -541,7 +541,7 @@ internal class AllSettingsPanel : MonoBehaviour
 	// The description's first sentence, short enough for one line under the name.
 	private static string ShortDescription(Setting setting)
 	{
-		string text = (setting.Entry != null && setting.Entry.Description != null) ? setting.Entry.Description.Description : string.Empty;
+		string text = (setting.Entry != null && setting.Entry.Description != null) ? Loc.T(setting.Entry.Description.Description) : string.Empty;
 		if (string.IsNullOrEmpty(text))
 		{
 			return string.Empty;
@@ -614,13 +614,13 @@ internal class AllSettingsPanel : MonoBehaviour
 		string head = "[" + setting.Definition.Section + "] " + setting.Definition.Key;
 		if (setting.Orphan)
 		{
-			return head + ": its feature is off in this session, so the mod has not read it; the value is kept as text and applies when the feature is switched on.";
+			return head + Loc.T(": its feature is off in this session, so the mod has not read it; the value is kept as text and applies when the feature is switched on.");
 		}
 		ConfigEntryBase entry = setting.Entry;
-		string text = head + " (default " + TomlTypeConverter.ConvertToString(entry.DefaultValue, entry.SettingType) + ")";
+		string text = head + Loc.F(" (default {0})", TomlTypeConverter.ConvertToString(entry.DefaultValue, entry.SettingType));
 		if (entry.Description != null && !string.IsNullOrEmpty(entry.Description.Description))
 		{
-			text += ": " + entry.Description.Description;
+			text += ": " + Loc.T(entry.Description.Description);
 		}
 		return text;
 	}
@@ -637,7 +637,7 @@ internal class AllSettingsPanel : MonoBehaviour
 		_refreshers.Add(() =>
 		{
 			bool on = (bool)entry.BoxedValue;
-			value.text = _embedded ? (on ? "ENABLED" : "DISABLED") : (on ? "ON" : "OFF");
+			value.text = _embedded ? (on ? Loc.T("ENABLED") : Loc.T("DISABLED")) : (on ? Loc.T("ON") : Loc.T("OFF"));
 			value.color = on ? On : Off;
 		});
 	}
@@ -693,7 +693,7 @@ internal class AllSettingsPanel : MonoBehaviour
 		{
 			return CastleStoryPlus.Core.RefreshRateSetting.Label(rate).Replace("HZ", "Hz");
 		}
-		return string.IsNullOrEmpty(text) ? "Auto" : text;
+		return string.IsNullOrEmpty(text) ? Loc.T("Auto") : text;
 	}
 #endif
 
@@ -716,7 +716,7 @@ internal class AllSettingsPanel : MonoBehaviour
 			_capturing = entry;
 			_captureLabel = value;
 			_captureFrame = Time.frameCount;
-			value.text = "Press a key...";
+			value.text = Loc.T("Press a key...");
 		});
 		Shrinkable(button.gameObject, 100f);
 		value = button.GetComponentInChildren<Text>();
@@ -847,7 +847,7 @@ internal class AllSettingsPanel : MonoBehaviour
 		setting.Entry.SetSerializedValue(text);
 		if (Text(setting.Entry) == before && text.Trim() != before)
 		{
-			_feedback.text = "\"" + text + "\" is not a value " + setting.Definition.Key + " takes.";
+			_feedback.text = Loc.F("\"{0}\" is not a value {1} takes.", text, setting.Definition.Key);
 			Refresh();
 			return;
 		}

@@ -136,13 +136,13 @@ internal sealed class BricktronRecovery : MonoBehaviour
 		// The in-game settings sidebar (#142): the Escape menu, where the button was first, pauses a single player game.
 		GameUi.GameMenuItems.Extend((GameUi.GameMenuModel menu) =>
 		{
-			GameUi.UiSection section = menu.Settings.SectionAfter("buildtasks", "bricktrons", () => "Bricktrons");
+			GameUi.UiSection section = menu.Settings.SectionAfter("buildtasks", "bricktrons", () => Loc.T("Bricktrons"));
 			section.Add(new GameUi.UiButton
 			{
 				Id = "resetBricktrons",
-				Label = () => "Reset bricktrons",
+				Label = () => Loc.T("Reset bricktrons"),
 				Icon = () => GameUi.GameUiState.Icon(IconKeys.UI_Reset),
-				Tooltip = () => "Every bricktron of your team lets go of its task, queued task and reservations and looks for work afresh (what it carries stays in its hands). Use it when bricktrons stand frozen." + (string.IsNullOrEmpty(LastResult) ? string.Empty : "\n" + LastResult),
+				Tooltip = () => Loc.T("Every bricktron of your team lets go of its task, queued task and reservations and looks for work afresh (what it carries stays in its hands). Use it when bricktrons stand frozen.") + (string.IsNullOrEmpty(LastResult) ? string.Empty : "\n" + LastResult),
 				OnClick = (bool shift, bool ctrl) => LastResult = Request()
 			});
 		});
@@ -168,7 +168,7 @@ internal sealed class BricktronRecovery : MonoBehaviour
 		Faction team = (user != null) ? user.faction : null;
 		if (team == null)
 		{
-			return "No game is running.";
+			return Loc.T("No game is running.");
 		}
 		if (NetworkServer.active)
 		{
@@ -176,17 +176,17 @@ internal sealed class BricktronRecovery : MonoBehaviour
 			{
 				PendingResets.Add(team);
 				Plugin.Log.LogInfo("BricktronRecovery: reset of " + team.name + " asked for while paused: done when the game runs again");
-				return "The game is paused: your bricktrons are reset as soon as it runs again.";
+				return Loc.T("The game is paused: your bricktrons are reset as soon as it runs again.");
 			}
-			return "Reset " + ResetTeam(team) + " bricktrons.";
+			return Loc.F("Reset {0} bricktrons.", ResetTeam(team));
 		}
 		NetworkClient client = (UNetManager.instance != null) ? UNetManager.instance.LocalNetworkClient : null;
 		if (client == null)
 		{
-			return "Not connected to a host.";
+			return Loc.T("Not connected to a host.");
 		}
 		client.Send(ResetMessage, new ResetNetMessage());
-		return "Asked the host to reset your bricktrons (the host needs the StuckReset feature on).";
+		return Loc.T("Asked the host to reset your bricktrons (the host needs the StuckReset feature on).");
 	}
 
 	// Host: a client's button. Only the sender's own team is reset.
@@ -229,7 +229,7 @@ internal sealed class BricktronRecovery : MonoBehaviour
 			int count = ResetTeam(team);
 			if (User.LocalUser != null && User.LocalUser.faction == team)
 			{
-				LastResult = "Reset " + count + " bricktrons.";
+				LastResult = Loc.F("Reset {0} bricktrons.", count);
 			}
 		}
 	}

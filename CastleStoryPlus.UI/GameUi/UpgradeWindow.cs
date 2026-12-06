@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Brix.Game;
 using Brix.Game.AI;
 using Brix.Game.Components;
+using CastleStoryPlus.Core;
 using CastleStoryPlus.LuaUi;
 using CastleStoryPlus.UI;
 using CastleStoryPlus.Upgrades;
@@ -119,13 +120,13 @@ internal class CsUpgradeWindow : CsStationWindow
 		switch (hall)
 		{
 			case UpgradeHall.Smithy:
-				window.Setup(parent, "CS smithy", BuildCatalog.ModIcon("smithy", "_Forge"), "Smithy");
+				window.Setup(parent, "CS smithy", BuildCatalog.ModIcon("smithy", "_Forge"), Loc.T("Smithy"));
 				break;
 			case UpgradeHall.Armoury:
-				window.Setup(parent, "CS armoury", BuildCatalog.ModIcon("armoury", "_Shield"), "Armoury");
+				window.Setup(parent, "CS armoury", BuildCatalog.ModIcon("armoury", "_Shield"), Loc.T("Armoury"));
 				break;
 			default:
-				window.Setup(parent, "CS research", BuildCatalog.ModIcon("research", "_Lab"), "Research Station");
+				window.Setup(parent, "CS research", BuildCatalog.ModIcon("research", "_Lab"), Loc.T("Research Station"));
 				break;
 		}
 		_windows++;
@@ -188,18 +189,18 @@ internal class CsUpgradeWindow : CsStationWindow
 		switch (_hall)
 		{
 			case UpgradeHall.Smithy:
-				AddGroup("Melee", UpgradeLines.SharpenedBlades, UpgradeLines.HeavyBlades);
-				AddGroup("Ranged", UpgradeLines.Fletching, UpgradeLines.SteadyAim, UpgradeLines.Winch);
+				AddGroup(Loc.T("Melee"), UpgradeLines.SharpenedBlades, UpgradeLines.HeavyBlades);
+				AddGroup(Loc.T("Ranged"), UpgradeLines.Fletching, UpgradeLines.SteadyAim, UpgradeLines.Winch);
 				break;
 			case UpgradeHall.Armoury:
-				AddGroup("Body", UpgradeLines.Chainmail, UpgradeLines.Gambeson, UpgradeLines.WardedPlate);
-				AddGroup("Helm and shield", UpgradeLines.Helmet, UpgradeLines.ShieldRims);
+				AddGroup(Loc.T("Body"), UpgradeLines.Chainmail, UpgradeLines.Gambeson, UpgradeLines.WardedPlate);
+				AddGroup(Loc.T("Helm and shield"), UpgradeLines.Helmet, UpgradeLines.ShieldRims);
 				break;
 			default:
-				AddGroup("Colony", UpgradeLines.Housing, UpgradeLines.Stacking, UpgradeLines.Scouting);
-				AddGroup("Workers", UpgradeLines.WorkMethods, UpgradeLines.EfficientMining);
-				AddGroup("Speed", UpgradeLines.LightBoots, UpgradeLines.Sprint);
-				AddGroup("Crystal", UpgradeLines.CrystalAttunement, UpgradeLines.FireflyLore, UpgradeLines.Giants);
+				AddGroup(Loc.T("Colony"), UpgradeLines.Housing, UpgradeLines.Stacking, UpgradeLines.Scouting);
+				AddGroup(Loc.T("Workers"), UpgradeLines.WorkMethods, UpgradeLines.EfficientMining);
+				AddGroup(Loc.T("Speed"), UpgradeLines.LightBoots, UpgradeLines.Sprint);
+				AddGroup(Loc.T("Crystal"), UpgradeLines.CrystalAttunement, UpgradeLines.FireflyLore, UpgradeLines.Giants);
 				break;
 		}
 		// An upgrade of the building that no group names (added later) goes in the last group.
@@ -263,7 +264,7 @@ internal class CsUpgradeWindow : CsStationWindow
 		}
 		Line(Body);
 		BuildQueue();
-		Note(Body, "Starting a research reserves its price from the stockpiles at once; a worker brings it here and works on it, one at a time. Each tier needs the one before and works for the whole " + ((_hall == UpgradeHall.Research) ? "colony" : "team") + ".");
+		Note(Body, ((_hall == UpgradeHall.Research) ? Loc.T("Starting a research reserves its price from the stockpiles at once; a worker brings it here and works on it, one at a time. Each tier needs the one before and works for the whole colony.") : Loc.T("Starting a research reserves its price from the stockpiles at once; a worker brings it here and works on it, one at a time. Each tier needs the one before and works for the whole team.")));
 		Choose(0);
 	}
 
@@ -387,7 +388,7 @@ internal class CsUpgradeWindow : CsStationWindow
 	private void BuildQueue()
 	{
 		Transform row = Row(Body, 32f, 6f);
-		Text caption = Caption(row, "Queue");
+		Text caption = Caption(row, Loc.T("Queue"));
 		UiKit.Fixed(caption.gameObject, 44f, 32f);
 		for (int i = 0; i < UpgradeOrders.MaxQueue; i++)
 		{
@@ -398,7 +399,7 @@ internal class CsUpgradeWindow : CsStationWindow
 			Clickable(slot.gameObject, () => Cancel(index), () => QueueTooltip(index));
 			_queueSlots.Add(icon);
 		}
-		_queueEmpty = LuiWidgets.Label(row, "Nothing under way", LuiStyle.SmallFontSize, UiTheme.TextDim, TextAnchor.MiddleLeft, LuiStyle.Regular);
+		_queueEmpty = LuiWidgets.Label(row, Loc.T("Nothing under way"), LuiStyle.SmallFontSize, UiTheme.TextDim, TextAnchor.MiddleLeft, LuiStyle.Regular);
 		UiKit.Flexible(_queueEmpty.gameObject);
 		_bar = UiKit.CreateRect("Bar", row);
 		LayoutElement barSize = _bar.gameObject.AddComponent<LayoutElement>();
@@ -439,7 +440,7 @@ internal class CsUpgradeWindow : CsStationWindow
 		{
 			Ressource crystal = UpgradeOrders.ResearchCrystal;
 			int reserved = ResearchReservations.Reserved(faction, crystal);
-			SetChip(_crystal, UpgradeOrders.Free(faction, crystal) + ((reserved > 0) ? ("  <color=" + UiTheme.Hex(UiTheme.TextMuted) + ">(" + reserved + " reserved)</color>") : string.Empty));
+			SetChip(_crystal, UpgradeOrders.Free(faction, crystal) + ((reserved > 0) ? ("  <color=" + UiTheme.Hex(UiTheme.TextMuted) + ">" + Loc.F("({0} reserved)", reserved) + "</color>") : string.Empty));
 			ChipText.supportRichText = true;
 		}
 		for (int i = 0; i < _tabs.Count; i++)
@@ -475,7 +476,7 @@ internal class CsUpgradeWindow : CsStationWindow
 		Sprite icon = UpgradeOrders.IconFor(line, Mathf.Clamp(Mathf.Max(tier + 1, queued), 1, line.Tiers));
 		card.Icon.sprite = icon;
 		card.Icon.enabled = icon != null;
-		CsRowParts.SetText(card.Name, UpgradeLines.IsEnabled(line) ? line.Name : (line.Name + " (off)"));
+		CsRowParts.SetText(card.Name, UpgradeLines.IsEnabled(line) ? line.Name : Loc.F("{0} (off)", line.Name));
 		bool selected = line == _line;
 		card.Background.color = selected ? UiTheme.BgSelectedRow : UiTheme.BgBlock;
 		card.Name.color = selected ? LuiStyle.CastleYellow : LuiStyle.White;
@@ -519,39 +520,39 @@ internal class CsUpgradeWindow : CsStationWindow
 			Ingredient[] price = line.Cost[number];
 			if (number <= tier)
 			{
-				SetTier(view, UiTheme.BgBlock, new Color(UiTheme.Good.r, UiTheme.Good.g, UiTheme.Good.b, 0.18f), "Done", UiTheme.Good, null);
+				SetTier(view, UiTheme.BgBlock, new Color(UiTheme.Good.r, UiTheme.Good.g, UiTheme.Good.b, 0.18f), Loc.T("Done"), UiTheme.Good, null);
 			}
 			else if (number == queued)
 			{
-				SetTier(view, UiTheme.BgSelectedRow, UiTheme.BgSlot, current ? "Under way" : "Queued", UiTheme.TextMuted, null);
-				view.Tooltip += "\n" + (current ? "Being researched now." : "Waiting in the queue.") + " Click it in the queue below to cancel it.";
+				SetTier(view, UiTheme.BgSelectedRow, UiTheme.BgSlot, current ? Loc.T("Under way") : Loc.T("Queued"), UiTheme.TextMuted, null);
+				view.Tooltip += "\n" + (current ? Loc.T("Being researched now.") : Loc.T("Waiting in the queue.")) + Loc.T(" Click it in the queue below to cancel it.");
 			}
 			else if (number == tier + 1 && queued == 0)
 			{
 				if (off)
 				{
-					SetTier(view, UiTheme.BgBlock, UiTheme.BgSlot, "Off", UiTheme.TextDim, null);
-					view.Tooltip += "\nSwitched off: the Sprint feature is off in the settings.";
+					SetTier(view, UiTheme.BgBlock, UiTheme.BgSlot, Loc.T("Off"), UiTheme.TextDim, null);
+					view.Tooltip += "\n" + Loc.T("Switched off: the Sprint feature is off in the settings.");
 				}
 				else if (lockedElsewhere)
 				{
-					SetTier(view, UiTheme.BgSelectedRow, UiTheme.BgSlot, "Busy", UiTheme.TextMuted, null);
-					view.Tooltip += "\nTier " + busy.Tier + " is " + (busy.Current ? "under way" : "queued") + " at " + ResearchReservations.Describe(busy.Station, station) + ".";
+					SetTier(view, UiTheme.BgSelectedRow, UiTheme.BgSlot, Loc.T("Busy"), UiTheme.TextMuted, null);
+					view.Tooltip += "\n" + Loc.F(busy.Current ? "Tier {0} is under way at {1}." : "Tier {0} is queued at {1}.", busy.Tier, ResearchReservations.Describe(busy.Station, station));
 				}
 				else if (!UpgradeOrders.Affordable(faction, line.Cost[number]))
 				{
 					SetTier(view, UiTheme.BgSelectedRow, UiTheme.BgSlot, null, Bad, price);
-					view.Tooltip += "\nCosts " + UpgradeLines.CostText(line.Cost[number]) + ": the stockpiles do not hold that much that is not reserved.";
+					view.Tooltip += "\n" + Loc.F("Costs {0}: the stockpiles do not hold that much that is not reserved.", UpgradeLines.CostText(line.Cost[number]));
 				}
 				else if (full)
 				{
 					SetTier(view, UiTheme.BgSelectedRow, UiTheme.BgSlot, null, UiTheme.TextMuted, price);
-					view.Tooltip += "\nThe queue is full.";
+					view.Tooltip += "\n" + Loc.T("The queue is full.");
 				}
 				else
 				{
 					SetTier(view, UiTheme.BgSelectedRow, LuiStyle.CastleYellow, null, UiTheme.TextOnYellow, price);
-					view.Tooltip += "\nClick to research it for " + UpgradeLines.CostText(line.Cost[number]) + ".";
+					view.Tooltip += "\n" + Loc.F("Click to research it for {0}.", UpgradeLines.CostText(line.Cost[number]));
 					view.Click = () =>
 					{
 						if (UpgradeOrders.Research(station, line))
@@ -564,7 +565,7 @@ internal class CsUpgradeWindow : CsStationWindow
 			else
 			{
 				SetTier(view, UiTheme.BgBlock, UiTheme.BgSlot, null, UiTheme.TextDim, price);
-				view.Tooltip += "\nCosts " + UpgradeLines.CostText(line.Cost[number]) + ", after tier " + (number - 1) + ".";
+				view.Tooltip += "\n" + Loc.F("Costs {0}, after tier {1}.", UpgradeLines.CostText(line.Cost[number]), number - 1);
 			}
 		}
 	}
@@ -595,7 +596,7 @@ internal class CsUpgradeWindow : CsStationWindow
 			return string.Empty;
 		}
 		string first = effect.Split(' ')[0];
-		return (first.StartsWith("+") || first.StartsWith("-")) ? first : "Unlock";
+		return (first.StartsWith("+") || first.StartsWith("-")) ? first : Loc.T("Unlock");
 	}
 
 	private void ReadQueue(UpgradeStation station, List<RecipeInfo> queue)
@@ -629,7 +630,7 @@ internal class CsUpgradeWindow : CsStationWindow
 		{
 			return null;
 		}
-		return line.Name + " " + UpgradeLines.TierName(line, tier) + ((index == 0) ? " (under way)" : " (queued)") + ": click to cancel it; its price is released.";
+		return Loc.F((index == 0) ? "{0} {1} (under way): click to cancel it; its price is released." : "{0} {1} (queued): click to cancel it; its price is released.", line.Name, UpgradeLines.TierName(line, tier));
 	}
 
 	private void Cancel(int index)

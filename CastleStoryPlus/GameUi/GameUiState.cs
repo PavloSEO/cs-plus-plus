@@ -252,7 +252,7 @@ internal static class GameUiState
 		}
 		if (Missing.TryGetValue(key, out string english))
 		{
-			return english;
+			return CastleStoryPlus.Core.Loc.T(english);
 		}
 		string[] words = key.Substring(2).Split('_');
 		string tail = (words.Length >= 2) ? words[words.Length - 2] + " " + words[words.Length - 1] : words[words.Length - 1];

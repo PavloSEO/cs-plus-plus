@@ -52,12 +52,12 @@ internal static class GlobalBuildJob
 		_combine = Plugin.Cfg.Bind("Building", "CombineBuildTasks", false, "One build task per team: every placed blueprint goes into it and other build tasks are merged into it. Off: build tasks stay separate (the build button makes a new one).");
 		GameUi.GameMenuItems.Extend((GameUi.GameMenuModel menu) =>
 		{
-			GameUi.UiSection section = menu.Settings.SectionAfter("settings", "buildtasks", () => "Build tasks");
+			GameUi.UiSection section = menu.Settings.SectionAfter("settings", "buildtasks", () => Loc.T("Build tasks"));
 			section.Add(new GameUi.UiChoice
 			{
 				Id = "combineBuildTasks",
-				Label = () => "Blueprints go to",
-				Options = new[] { "One task", "Separate" },
+				Label = () => Loc.T("Blueprints go to"),
+				Options = new[] { Loc.T("One task"), Loc.T("Separate") },
 				Selected = () => Combine ? 0 : 1,
 				Select = (int option) => Combine = option == 0
 			});

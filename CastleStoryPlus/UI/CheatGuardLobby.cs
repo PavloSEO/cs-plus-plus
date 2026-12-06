@@ -58,7 +58,7 @@ internal class CheatGuardLobby : MonoBehaviour
 		panel.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
 		Transform header = CreateRow(panel.transform, 28f);
-		Text title = CreateText(header, "CHEATS", 22, Yellow, TextAnchor.MiddleLeft);
+		Text title = CreateText(header, Loc.T("CHEATS"), 22, Yellow, TextAnchor.MiddleLeft);
 		title.fontStyle = FontStyle.Bold;
 		Flexible(title.gameObject);
 		_button = CreateButton(header, string.Empty, 120f, Toggle);
@@ -100,11 +100,11 @@ internal class CheatGuardLobby : MonoBehaviour
 	{
 		bool allowed = CheatGuard.HostAllows;
 		bool host = CheatGuard.CanChoose;
-		_value.text = allowed ? "ALLOWED" : "OFF";
+		_value.text = allowed ? Loc.T("ALLOWED") : Loc.T("OFF");
 		_value.color = allowed ? Yellow : TextColor;
 		_button.interactable = host;
-		_info.text = (allowed ? "Every player may use the debug menu's cheats, instant build and spawning in this game." : "No debug cheats for anyone in this game: instant build, spawning, resources, energy, waves, fog of war and x-ray are refused.")
-			+ (host ? " Click to change (host only)." : " The host decides.");
+		_info.text = (allowed ? Loc.T("Every player may use the debug menu's cheats, instant build and spawning in this game.") : Loc.T("No debug cheats for anyone in this game: instant build, spawning, resources, energy, waves, fog of war and x-ray are refused."))
+			+ (host ? Loc.T(" Click to change (host only).") : Loc.T(" The host decides."));
 	}
 }
 

@@ -188,11 +188,11 @@ internal class CallToArmsPanel : MonoBehaviour
 			int quota = CallToArmsSettings.GetQuota(job);
 			_quotaTexts[job].text = quota.ToString();
 			_quotaTexts[job].color = (quota > sets[job]) ? MeleeColor : Yellow;
-			_setTexts[job].text = sets[job] + " sets";
+			_setTexts[job].text = Loc.F("{0} sets", sets[job]);
 			_plusButtons[job].interactable = quota < sets[job];
 		}
-		_rangedStatus.text = CallToArmsSettings.HasRanged ? "Ranged: set" : "Ranged: not set (crystal)";
-		_meleeStatus.text = CallToArmsSettings.HasMelee ? "Melee: set" : "Melee: not set (crystal)";
+		_rangedStatus.text = CallToArmsSettings.HasRanged ? Loc.T("Ranged: set") : Loc.T("Ranged: not set (crystal)");
+		_meleeStatus.text = CallToArmsSettings.HasMelee ? Loc.T("Melee: set") : Loc.T("Melee: not set (crystal)");
 		HashSet<Labor> selected = SelectedWorkers();
 		_selectionText.text = SelectionSummary(selected);
 		foreach (RoleButton roleButton in _roleButtons)
@@ -262,10 +262,10 @@ internal class CallToArmsPanel : MonoBehaviour
 			string name = WorkerName(row.Labor);
 			if (showLevels)
 			{
-				name += "  <color=#999999>Lv " + WorkerExperience.WorkLevel(row.Labor) + "/" + WorkerExperience.CombatLevel(row.Labor) + "</color>";
+				name += "  " + Loc.F("<color=#999999>Lv {0}/{1}</color>", WorkerExperience.WorkLevel(row.Labor), WorkerExperience.CombatLevel(row.Labor));
 			}
 			row.Name.text = name;
-			row.Job.text = (row.Labor.Occupation != null) ? row.Labor.Occupation.CurrentOccupation.ToString() : string.Empty;
+			row.Job.text = (row.Labor.Occupation != null) ? Loc.T(row.Labor.Occupation.CurrentOccupation.ToString()) : string.Empty;
 			int role = CallToArms.RoleOf(row.Labor);
 			row.Role.text = RoleName(role);
 			row.Role.color = (role == CallToArms.RoleAuto) ? TextColor : Yellow;
@@ -323,13 +323,13 @@ internal class CallToArmsPanel : MonoBehaviour
 			int role = RoleOrder[((index + direction * step) % RoleOrder.Length + RoleOrder.Length) % RoleOrder.Length];
 			if (CallToArms.AssignRole(single, role) > 0)
 			{
-				_feedbackText.text = WorkerName(labor) + " set to " + RoleName(role) + ".";
+				_feedbackText.text = Loc.F("{0} set to {1}.", WorkerName(labor), RoleName(role));
 				// The role arrives through the network, so refresh a little later.
 				_nextRefresh = Time.unscaledTime + 0.1f;
 				return;
 			}
 		}
-		_feedbackText.text = "No free sets for any class.";
+		_feedbackText.text = Loc.T("No free sets for any class.");
 	}
 
 	private static HashSet<Labor> SelectedWorkers()
@@ -365,7 +365,7 @@ internal class CallToArmsPanel : MonoBehaviour
 	{
 		if (selected.Count == 0)
 		{
-			return "Select workers to set their role.";
+			return Loc.T("Select workers to set their role.");
 		}
 		Dictionary<int, int> roles = new Dictionary<int, int>();
 		foreach (Labor worker in selected)
@@ -374,7 +374,7 @@ internal class CallToArmsPanel : MonoBehaviour
 			roles[role] = (roles.TryGetValue(role, out int count) ? count : 0) + 1;
 		}
 		StringBuilder text = new StringBuilder();
-		text.Append(selected.Count).Append(" selected: ");
+		text.Append(Loc.F("{0} selected: ", selected.Count));
 		bool first = true;
 		foreach (KeyValuePair<int, int> pair in roles)
 		{
@@ -392,13 +392,13 @@ internal class CallToArmsPanel : MonoBehaviour
 	{
 		if (role == CallToArms.RoleAuto)
 		{
-			return "Auto";
+			return Loc.T("Auto");
 		}
 		if (role == CallToArms.RoleStayAtWork)
 		{
-			return "Stay at work";
+			return Loc.T("Stay at work");
 		}
-		return ((Occupation.Job)role).ToString();
+		return Loc.T(((Occupation.Job)role).ToString());
 	}
 
 	// ---- actions
@@ -424,11 +424,11 @@ internal class CallToArmsPanel : MonoBehaviour
 		int assigned = CallToArms.AssignRole(selected, role);
 		if (assigned < selected.Count)
 		{
-			_feedbackText.text = "Only " + assigned + " of " + selected.Count + " got " + RoleName(role) + ": not enough sets.";
+			_feedbackText.text = Loc.F("Only {0} of {1} got {2}: not enough sets.", assigned, selected.Count, RoleName(role));
 		}
 		else
 		{
-			_feedbackText.text = selected.Count + " set to " + RoleName(role) + ".";
+			_feedbackText.text = Loc.F("{0} set to {1}.", selected.Count, RoleName(role));
 		}
 		// The role arrives through the network, so refresh a little later.
 		_nextRefresh = Time.unscaledTime + 0.1f;
@@ -439,7 +439,7 @@ internal class CallToArmsPanel : MonoBehaviour
 		_placing = placing;
 		_placingFrame = Time.frameCount;
 		_window.SetActive(false);
-		_hintText.text = "Left click to place the " + ((placing == Placing.Ranged) ? "RANGED" : "MELEE") + " rally point. Right click or Esc cancels.";
+		_hintText.text = (placing == Placing.Ranged) ? Loc.T("Left click to place the RANGED rally point. Right click or Esc cancels.") : Loc.T("Left click to place the MELEE rally point. Right click or Esc cancels.");
 		_hint.SetActive(true);
 		if (Picking.Instance != null)
 		{
@@ -527,7 +527,7 @@ internal class CallToArmsPanel : MonoBehaviour
 		image.color = color;
 		image.raycastTarget = false;
 		SetRect(image.rectTransform, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(25f, 0f), new Vector2(44f, 44f));
-		Text title = CreateText(label.transform, text, 30, color, TextAnchor.MiddleLeft);
+		Text title = CreateText(label.transform, Loc.T(text), 30, color, TextAnchor.MiddleLeft);
 		title.fontStyle = FontStyle.Bold;
 		SetRect(title.rectTransform, new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(26f, 0f), new Vector2(-52f, 0f));
 		Outline outline = title.gameObject.AddComponent<Outline>();
@@ -623,23 +623,23 @@ internal class CallToArmsPanel : MonoBehaviour
 		windowRect.anchoredPosition = new Vector2(-64f, 0f);
 
 		Transform header = CreateRow(_window.transform, 30f);
-		Text title = CreateText(header, "CALL TO ARMS", 18, Yellow, TextAnchor.MiddleLeft);
+		Text title = CreateText(header, Loc.T("CALL TO ARMS"), 18, Yellow, TextAnchor.MiddleLeft);
 		title.fontStyle = FontStyle.Bold;
 		Flexible(title.gameObject);
 		CreateButton(header, "X", 28f, () => SetVisible(false));
 
-		AddSection("SOLDIERS PER CLASS");
-		AddNote("Workers called when the alarm sounds. Limited by the weapon/armour sets you own. All 0 = everyone takes any kit.");
+		AddSection(Loc.T("SOLDIERS PER CLASS"));
+		AddNote(Loc.T("Workers called when the alarm sounds. Limited by the weapon/armour sets you own. All 0 = everyone takes any kit."));
 		foreach (Occupation.Job job in CallToArms.SoldierJobs)
 		{
 			AddQuotaRow(job);
 		}
 
-		AddSection("RALLY POINTS");
+		AddSection(Loc.T("RALLY POINTS"));
 		_rangedStatus = AddRallyRow(Placing.Ranged, RangedColor);
 		_meleeStatus = AddRallyRow(Placing.Melee, MeleeColor);
 
-		AddSection("ROLE OF SELECTED WORKERS");
+		AddSection(Loc.T("ROLE OF SELECTED WORKERS"));
 		_selectionText = AddNote(string.Empty);
 		int[] roles = RoleOrder;
 		Transform row = null;
@@ -660,8 +660,8 @@ internal class CallToArmsPanel : MonoBehaviour
 			});
 		}
 
-		AddSection("ALL WORKERS");
-		AddNote("Set the call to arms role of each worker with < and >. Classes without a free weapon/armour set are skipped.");
+		AddSection(Loc.T("ALL WORKERS"));
+		AddNote(Loc.T("Set the call to arms role of each worker with < and >. Classes without a free weapon/armour set are skipped."));
 		_workerList = CreateScrollList(_window.transform, out _workerListSize);
 
 		_feedbackText = AddNote(string.Empty);
@@ -691,7 +691,7 @@ internal class CallToArmsPanel : MonoBehaviour
 		icon.color = ranged ? RangedColor : MeleeColor;
 		icon.raycastTarget = false;
 		Fixed(icon.gameObject, 20f, 20f);
-		Text name = CreateText(row, job.ToString(), 14, TextColor, TextAnchor.MiddleLeft);
+		Text name = CreateText(row, Loc.T(job.ToString()), 14, TextColor, TextAnchor.MiddleLeft);
 		Flexible(name.gameObject);
 		Text sets = CreateText(row, string.Empty, 12, Grey, TextAnchor.MiddleRight);
 		Fixed(sets.gameObject, 64f, 26f);
@@ -709,8 +709,8 @@ internal class CallToArmsPanel : MonoBehaviour
 		Transform row = CreateRow(_window.transform, 28f);
 		Text status = CreateText(row, string.Empty, 14, color, TextAnchor.MiddleLeft);
 		Flexible(status.gameObject);
-		CreateButton(row, "Set", 56f, () => StartPlacing(placing));
-		CreateButton(row, "Clear", 56f, () =>
+		CreateButton(row, Loc.T("Set"), 56f, () => StartPlacing(placing));
+		CreateButton(row, Loc.T("Clear"), 56f, () =>
 		{
 			CallToArmsSettings.ClearRally(placing == Placing.Ranged);
 			Refresh();

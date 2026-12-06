@@ -123,7 +123,7 @@ internal class SpeedKeys : MonoBehaviour
 			ClockConfig.SetTimeScale(speed);
 		}
 		float value = ClockConfig.GetClockSpeedTimeScale(speed);
-		GameSignals.Invoke(GameSignals.OnAutoFadeDialog, "Game speed " + value.ToString("0.#") + "x" + (ClockConfig.Paused ? " (paused)" : string.Empty), 1f);
+		GameSignals.Invoke(GameSignals.OnAutoFadeDialog, Loc.F("Game speed {0}x", value.ToString("0.#")) + (ClockConfig.Paused ? Loc.T(" (paused)") : string.Empty), 1f);
 	}
 
 	private static bool FastKeys()

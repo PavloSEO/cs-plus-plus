@@ -376,7 +376,7 @@ internal class CriticalHits : MonoBehaviour
 			_canvas = UiKit.CreateCanvas("CastleStoryPlusCriticalHits", transform, 0).GetComponent<Canvas>();
 			_canvas.GetComponent<GraphicRaycaster>().enabled = false;
 		}
-		Text label = UiKit.CreateText(_canvas.transform, "2x damage", 24, TextRed, TextAnchor.MiddleCenter);
+		Text label = UiKit.CreateText(_canvas.transform, Loc.T("2x damage"), 24, TextRed, TextAnchor.MiddleCenter);
 		label.fontStyle = FontStyle.Bold;
 		label.rectTransform.sizeDelta = new Vector2(200f, 36f);
 		Outline outline = label.gameObject.AddComponent<Outline>();

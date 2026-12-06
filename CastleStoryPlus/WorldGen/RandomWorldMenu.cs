@@ -73,7 +73,7 @@ internal static class RandomWorldMenu
 				if (SavedWorld(menu, out WorldSettings settings))
 				{
 					CastleStoryPlus.UI.SystemClipboard.Set(RandomWorld.ShareCode(settings));
-					panel._keyLabel.text = "Share code copied";
+					panel._keyLabel.text = Loc.T("Share code copied");
 					MenuSound.PlaySound(menu.SoundPrefix, MenuSound.Suffix.Select);
 				}
 			});
@@ -86,7 +86,7 @@ internal static class RandomWorldMenu
 				return;
 			}
 			panel.gameObject.SetActive(true);
-			panel._keyLabel.text = "Seed (click to copy the share code)";
+			panel._keyLabel.text = Loc.T("Seed (click to copy the share code)");
 			panel._keyLabel.color = BaseMenu.Colors.Black;
 			panel._label.text = settings.Seed.ToUpperInvariant();
 			panel._label.color = BaseMenu.Colors.Black;

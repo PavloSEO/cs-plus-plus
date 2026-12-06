@@ -176,7 +176,7 @@ internal sealed class ControlGroups : MonoBehaviour
 		{
 			Groups.Add(slot, units);
 		}
-		Say("Group " + (slot + 1) + ": " + Groups.SizeOf(slot) + " bricktrons");
+		Say(Loc.F("Group {0}: {1} bricktrons", slot + 1, Groups.SizeOf(slot)));
 	}
 
 	private static void Recall(int slot)
@@ -189,7 +189,7 @@ internal sealed class ControlGroups : MonoBehaviour
 		List<Labor> alive = Groups.Recall(slot, (Labor labor) => labor != null && labor.isActiveAndEnabled && labor.faction == team);
 		if (alive.Count == 0)
 		{
-			Say("Group " + (slot + 1) + " is empty");
+			Say(Loc.F("Group {0} is empty", slot + 1));
 			return;
 		}
 		List<GameObject> objects = new List<GameObject>(alive.Count);

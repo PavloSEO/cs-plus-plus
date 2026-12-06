@@ -86,7 +86,7 @@ internal class WorldSearch : MonoBehaviour
 		layout.childControlHeight = true;
 		layout.childForceExpandWidth = false;
 		layout.childForceExpandHeight = false;
-		Fixed(CreateText(_bar.transform, "Search", 15, Yellow, TextAnchor.MiddleLeft).gameObject, 56f, 26f);
+		Fixed(CreateText(_bar.transform, Loc.T("Search"), 15, Yellow, TextAnchor.MiddleLeft).gameObject, 56f, 26f);
 		_field = CreateInputField(_bar.transform, "bricktron, job, building, resource ...", 300f);
 		_field.onValueChanged.AddListener((string text) => _nextRefresh = 0f);
 		_count = CreateText(_bar.transform, string.Empty, 13, Grey, TextAnchor.MiddleRight);
@@ -230,7 +230,7 @@ internal class WorldSearch : MonoBehaviour
 				AddRing(go);
 			}
 		}
-		_count.text = (matches == 1) ? "1 match" : (matches + " matches");
+		_count.text = (matches == 1) ? Loc.T("1 match") : Loc.F("{0} matches", matches);
 	}
 
 	// What a thing can be found by: its type, and for a bricktron its name, job and kind; for a blueprint what it

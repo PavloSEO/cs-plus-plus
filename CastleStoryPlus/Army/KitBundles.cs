@@ -152,14 +152,14 @@ internal static class KitBundles
 		foreach (Bundle bundle in All)
 		{
 			string icon = "IconKeys." + bundle.Icon.Name + ":Get64()";
-			entries += "_t:Add(Resource." + bundle.LuaName + ",\t{Name = ||\"" + bundle.DisplayName + "\",\tInfo = ||\"" + bundle.Info + "\",\tIcon = ||" + icon + ",\tStockpiledIcon = ||" + icon + "})\n";
+			entries += "_t:Add(Resource." + bundle.LuaName + ",\t{Name = ||\"" + Loc.T(bundle.DisplayName) + "\",\tInfo = ||\"" + Loc.T(bundle.Info) + "\",\tIcon = ||" + icon + ",\tStockpiledIcon = ||" + icon + "})\n";
 		}
 		LuaInjection.AddPatch(Features.KitBundles, "LUI/Meta/Meta_Resource.lua", "return _t", LuaInjection.Mode.InsertBefore, entries + "\n");
 		// The C# in-game menu's workshop needs and products.
 		foreach (Bundle bundle in All)
 		{
 			IconKey icon = bundle.Icon;
-			GameUi.CraftingCatalog.AddResource(bundle.LuaResource, bundle.DisplayName, () => icon.Get64());
+			GameUi.CraftingCatalog.AddResource(bundle.LuaResource, Loc.T(bundle.DisplayName), () => icon.Get64());
 		}
 	}
 
@@ -253,7 +253,7 @@ internal static class KitBundles
 		{
 			foreach (Bundle bundle in All)
 			{
-				Metallurgy.Metallurgy.SetUpInfo(adjectives, bundle.CodeName, "Sword", bundle.DisplayName, bundle.Icon, bundle.Icon);
+				Metallurgy.Metallurgy.SetUpInfo(adjectives, bundle.CodeName, "Sword", Loc.T(bundle.DisplayName), bundle.Icon, bundle.Icon);
 			}
 		}
 	}

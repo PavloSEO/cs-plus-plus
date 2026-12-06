@@ -50,7 +50,7 @@ internal static class ModOptionsTab
 			tab.containerPopulatorOperation = Operation;
 			tab.titleText = "&&" + Title;
 			tab.localizeTitle = tab.titleText;
-			tab.subtitleText = "&&Every setting of the mod";
+			tab.subtitleText = Loc.T("&&Every setting of the mod");
 			tab.localizeSubtitle = tab.subtitleText;
 			tab.instance = null;
 			tab.isDefaultInGroup = false;

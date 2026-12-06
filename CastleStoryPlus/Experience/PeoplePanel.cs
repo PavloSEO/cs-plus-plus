@@ -53,7 +53,7 @@ internal sealed class PeoplePanel : MonoBehaviour
 			menu.RightBar.Insert(index + 1, new GameUi.UiButton
 			{
 				Id = "people",
-				Label = () => "People",
+				Label = () => Loc.T("People"),
 				Icon = () => GameUi.GameUiState.Icon(Brix.UI.Icons.IconKeys._Bricktron),
 				Hotkey = () => (_key.Value != KeyCode.None) ? _key.Value.ToString() : null,
 				Highlight = () => Shown,

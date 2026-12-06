@@ -1,0 +1,582 @@
+# Castle Story++ UI strings (ru). Format: English<TAB>Russian; \t, \n, \\ escapes; # starts a comment.
+# UI
+ALL SETTINGS	ВСЕ НАСТРОЙКИ
+Reset all bricktrons	Сбросить всех бриктронов
+Switch on the StuckReset feature (Features section) to reset the bricktrons.	Включите функцию StuckReset (раздел Features), чтобы сбрасывать бриктронов.
+Search all settings	Поиск по всем настройкам
+Saved at once to BepInEx/config/com.tricky12321.castlestoryplus.cfg and used at once. A few values read when the game starts (graphics, menus) apply after a restart.	Сразу сохраняется в BepInEx/config/com.tricky12321.castlestoryplus.cfg и сразу применяется. Некоторые значения читаются при запуске игры (графика, меню) и вступают в силу после перезапуска.
+No setting matches "{0}".	Нет настроек по запросу «{0}».
+No settings.	Настроек нет.
+{0} applies when its feature is switched on.	{0} начнёт действовать, когда будет включена его функция.
+{0} switched on.	{0}: включено.
+{0} switched off.	{0}: выключено.
+: its feature is off in this session, so the mod has not read it; the value is kept as text and applies when the feature is switched on.	: его функция в этом сеансе выключена, поэтому мод его не читал; значение хранится как текст и начнёт действовать, когда функцию включат.
+ (default {0})	 (по умолчанию {0})
+ENABLED	ВКЛЮЧЕНО
+DISABLED	ВЫКЛЮЧЕНО
+ON	ВКЛ
+OFF	ВЫКЛ
+Auto	Авто
+Press a key...	Нажмите клавишу...
+"{0}" is not a value {1} takes.	«{0}» — недопустимое значение для {1}.
+CHEATS	ЧИТЫ
+ALLOWED	РАЗРЕШЕНЫ
+Every player may use the debug menu's cheats, instant build and spawning in this game.	В этой игре каждый игрок может пользоваться читами меню отладки, мгновенной стройкой и созданием объектов.
+No debug cheats for anyone in this game: instant build, spawning, resources, energy, waves, fog of war and x-ray are refused.	В этой игре читы отладки закрыты для всех: мгновенная стройка, создание объектов, ресурсы, энергия, волны, туман войны и рентген запрещены.
+ Click to change (host only).	 Нажмите, чтобы изменить (только хост).
+ The host decides.	 Решает хост.
+&&Enable debug mode	&&Включить режим отладки
+&&F7 performance, F8 debug menu, F9 system log	&&F7 — производительность, F8 — меню отладки, F9 — системный журнал
+enemy killed	враг убит
+{0} returns	{0} возвращается
+unit returns	юнит возвращается
++{0} energy	+{0} энергии
+GAME SETTINGS	НАСТРОЙКИ ИГРЫ
+Game	Игра
+Population cap	Лимит населения
+Crystals together	Кристаллы рядом
+Separate colours	Разные цвета
+Shared storage & racks	Общие склады и стойки
+Enemies	Враги
+Horde strength	Сила орды
+More per player	Прибавка за игрока
+Strength now: 	Сила сейчас: 
+Population cap: bricktrons per home crystal before research (the game: {0}); the horde's health, damage and size scale with its strength, and grow with every extra player.	Лимит населения — число бриктронов на один Домашний кристалл до исследований (в игре: {0}); здоровье, урон и размер орды зависят от её силы и растут с каждым дополнительным игроком.
+ Host only.	 Только хост.
+&&Every setting of the mod	&&Все настройки мода
+Castle Story++ settings	Настройки Castle Story++
+Restart the game to apply the feature changes.	Перезапустите игру, чтобы применить изменения функций.
+All settings (every value in the config file)...	Все настройки (каждое значение файла конфигурации)...
+SAVING	СОХРАНЕНИЕ
+Autosave every	Автосохранение каждые
+ECONOMY	ЭКОНОМИКА
+Energy per brewed firefly	Энергия за сваренного светлячка
+PATHFINDING	ПОИСК ПУТИ
+Route search (12 shortest, 45 game)	Поиск маршрута (12 — кратчайший, 45 — как в игре)
+Route straightening nodes (game 100)	Узлов для спрямления маршрута (в игре 100)
+Enemy route search (12 shortest, 45 game)	Поиск маршрута врагов (12 — кратчайший, 45 — как в игре)
+Enemy search steps per update (game 20)	Шагов поиска врагов за обновление (в игре 20)
+TASKS	ЗАДАЧИ
+Max bricktrons per task (game 8; multiplayer: the host's)	Макс. бриктронов на задачу (в игре 8; в сетевой игре — значение хоста)
+AUTO CLEANUP	АВТОУБОРКА
+Pick up loose items within (blocks)	Подбирать лежащие предметы в радиусе (блоков)
+WORKSHOPS	МАСТЕРСКИЕ
+Fetch ingredients within (blocks, 0 no limit)	Носить ингредиенты из радиуса (блоков, 0 — без ограничения)
+AUTO REPAIR	АВТОРЕМОНТ
+Repair damaged blocks within (blocks)	Чинить повреждённые блоки в радиусе (блоков)
+TREE STUMPS	ПНИ
+Work to remove, compared to a tree	Работа на удаление по сравнению с деревом
+Logs from a stump (a tree gives 3)	Брёвен с пня (дерево даёт 3)
+RETREAT (MELEE)	ОТСТУПЛЕНИЕ (БЛИЖНИЙ БОЙ)
+Retreat below health	Отступать при здоровье ниже
+Fight again at health	Возвращаться в бой при здоровье
+MARKET	РЫНОК
+Fee per trade	Комиссия за сделку
+Extra price halves every (minutes)	Наценка уменьшается вдвое каждые (минут)
+GIANT BRICKTRON	БРИКТРОН-ВЕЛИКАН
+Speed of everything it does	Скорость всех его действий
+Health	Здоровье
+Cost (dark crystals)	Цена (тёмные кристаллы)
+Cost (energy of new bricktrons)	Цена (энергия новых бриктронов)
+Bricktrons per giant bricktron	Бриктронов на одного великана
+GAME SPEED (SINGLE PLAYER)	СКОРОСТЬ ИГРЫ (ОДИНОЧНАЯ ИГРА)
+Speed of the second speed key	Скорость второй клавиши скорости
+Speed of the third speed key	Скорость третьей клавиши скорости
+GRAPHICS	ГРАФИКА
+Lanterns always lit at night (not limited by distance or count)	Фонари всегда горят ночью (без ограничений по расстоянию и числу)
+Ward lights shown at once, nearest first (0: all)	Огней оберегов одновременно, сначала ближние (0 — все)
+WARDS (YOUR VIEW ONLY, APPLY AT ONCE)	ОБЕРЕГИ (ТОЛЬКО У ВАС, ПРИМЕНЯЕТСЯ СРАЗУ)
+No sentinel defense animation (spin-up, glow, recoil)	Без анимации защиты часового (раскрутка, свечение, отдача)
+Fewer healing ward particles (a quarter)	Меньше частиц лечебного оберега (четверть)
+Ward and pylon lines do not sway	Линии оберегов и пилонов не качаются
+MISSING MATERIAL ICONS	ЗНАЧКИ НЕХВАТКИ МАТЕРИАЛОВ
+Icons over blueprints (Alt)	Значки над чертежами (Alt)
+ROUTES	МАРШРУТЫ
+Routes of the selected bricktrons (blue walk, amber climb, red stuck)	Маршруты выбранных бриктронов (синий — идёт, янтарный — лезет, красный — застрял)
+DEBUG	ОТЛАДКА
+Debug mode (F7, F8 and F9 windows)	Режим отладки (окна F7, F8 и F9)
+KEYS	КЛАВИШИ
+Move a building (hold + click)	Переместить постройку (удерживать + щелчок)
+Demolish a building (hold + click)	Снести постройку (удерживать + щелчок)
+Copy an area	Копировать область
+Paste the copy	Вставить копию
+Normal game speed	Обычная скорость игры
+Second game speed	Вторая скорость игры
+Third game speed	Третья скорость игры
+Show or hide the routes of the selected bricktrons	Показать или скрыть маршруты выбранных бриктронов
+FEATURES (APPLY AT ONCE; GAME MENUS AT THEIR NEXT LOAD)	ФУНКЦИИ (ПРИМЕНЯЮТСЯ СРАЗУ; МЕНЮ ИГРЫ — ПРИ СЛЕДУЮЩЕЙ ЗАГРУЗКЕ)
+Saved to BepInEx/config/com.tricky12321.castlestoryplus.cfg.	Сохраняется в BepInEx/config/com.tricky12321.castlestoryplus.cfg.
+UPDATES	ОБНОВЛЕНИЯ
+Check now	Проверить
+Show the update notice again	Снова показывать уведомление
+Save and restart now	Сохранить и перезапустить
+Could not restart (see the log); the choice applies at the next start.	Не удалось перезапустить (см. журнал); выбор применится при следующем запуске.
+Installed v{0}: 	Установлена v{0}: 
+Update to {0}	Обновить до {0}
+Renderer (now {0})	Рендерер (сейчас {0})
+Shared buildings	Общие постройки
+GAME	ИГРА
+ENEMIES	ВРАГИ
+Resources	Ресурсы
+  (Emptying)	  (опустошается)
+Empty	Пусто
+Large stockpile	Большой склад
+Stockpile	Склад
+Warehouse	Хранилище
+Weapon stand	Стойка для оружия
+  {0}% full	  заполнено на {0}%
+MAX BRICKTRONS PER TASK	МАКС. БРИКТРОНОВ НА ЗАДАЧУ
+A task holds up to {0} bricktrons, free workers fill it by themselves (the game: {1}).	На задаче может быть до {0} бриктронов, свободные рабочие сами её заполняют (в игре: {1}).
+NEXT WAVE {0}s	СЛЕДУЮЩАЯ ВОЛНА {0} с
+WAVE	ВОЛНА
+WAVE {0} CLEARED!	ВОЛНА {0} ОТБИТА!
+NEXT WAVE IN 1 MINUTE	СЛЕДУЮЩАЯ ВОЛНА ЧЕРЕЗ 1 МИНУТУ
+NEXT WAVE IN {0} SECONDS	СЛЕДУЮЩАЯ ВОЛНА ЧЕРЕЗ {0} СЕКУНД
+THE WAVE IS HERE!	ВОЛНА ПРИШЛА!
+NEXT WAVE IN {0}	СЛЕДУЮЩАЯ ВОЛНА ЧЕРЕЗ {0}
+Search	Поиск
+1 match	Найдено: 1
+{0} matches	Найдено: {0}
+# LuaUi
+Smelts raw iron into iron ingots and makes glass, and burns logs into coal.	Плавит железную руду в железные слитки, делает стекло и пережигает брёвна в уголь.
+Smelts raw iron into iron ingots and makes glass.	Плавит железную руду в железные слитки и делает стекло.
+Metalworking: turns iron ingots into knight kits and cogs, and iron with coal into steel.	Металлообработка: делает из железных слитков комплекты рыцаря и шестерни, а из железа с углём — сталь.
+Metalworking: turns iron ingots into knight kits and cogs.	Металлообработка: делает из железных слитков комплекты рыцаря и шестерни.
+Stores resources. The workers bring what they gather here and fetch from it for building and crafting.	Хранит ресурсы. Рабочие приносят сюда добытое и берут отсюда материалы для строительства и производства.
+Stores tools, weapons and unit kits for the bricktrons to take.	Хранит инструменты, оружие и комплекты снаряжения, которые берут бриктроны.
+Saws logs into planks, the main resource for wooden structures.	Распиливает брёвна на доски — основной материал для деревянных построек.
+Spins plant fibre into fabric and rope.	Делает из растительного волокна ткань и верёвку.
+Crafts halberdier kits, archer kits and lantern wards.	Изготавливает комплекты алебардщика, комплекты лучника и обереги-фонари.
+Crafts anything explosive: bombs, explosive barrels and alchemist kits.	Изготавливает всё взрывчатое: бомбы, взрывные бочки и комплекты алхимика.
+Crafts items drawing on the crystals' energy: artificer kits and the sentinel, healing, capture and pylon wards.	Изготавливает предметы на энергии кристаллов: комплекты механика, обереги-часовые, лечебные обереги, обереги захвата и обереги-пилоны.
+Crafts mechanical contraptions: arbalist kits and bear traps.	Изготавливает механические устройства: комплекты арбалетчика и медвежьи капканы.
+A rope bridge between two points, so bricktrons can walk across gaps.	Верёвочный мост между двумя точками, чтобы бриктроны могли переходить пропасти.
+A cheap, weak door. Your bricktrons walk through, enemies have to break it.	Дешёвая непрочная дверь. Ваши бриктроны проходят свободно, врагам приходится её ломать.
+A door in a wall. Your bricktrons walk through, enemies have to break it.	Дверь в стене. Ваши бриктроны проходят свободно, врагам приходится её ломать.
+A strong door that holds out longest against enemies. Your bricktrons walk through.	Прочная дверь, дольше всех сдерживает врагов. Ваши бриктроны проходят свободно.
+Siege weapon worked by a bricktron. Throws explosive barrels (crafted at the laboratory) at a target.	Осадное орудие, которым управляет бриктрон. Метает в цель взрывные бочки (их делают в лаборатории).
+An explosive barrel: ammunition for the catapult.	Взрывная бочка: снаряд для катапульты.
+Holds any enemy that steps on it in place for a while.	На время удерживает на месте любого врага, который на него наступит.
+Relays power from a crystal to other wards.	Передаёт энергию кристалла другим оберегам.
+Lights up its surroundings; brighter when connected to a power source.	Освещает всё вокруг; горит ярче, если подключён к источнику энергии.
+Attacks enemies near it.	Атакует врагов поблизости.
+Heals your bricktrons in its radius over time.	Постепенно лечит ваших бриктронов в своём радиусе.
+Placed beside a crystal shard, it captures the shard.	Если поставить рядом с осколком кристалла, захватывает его.
+Decoration: a window to set into a wall.	Украшение: окно, которое вставляется в стену.
+Decoration: a double window to set into a wall.	Украшение: двойное окно, которое вставляется в стену.
+Decoration: a knight statue.	Украшение: статуя рыцаря.
+Decoration: a small painting.	Украшение: маленькая картина.
+Decoration: a big painting.	Украшение: большая картина.
+Decoration: a wide painting.	Украшение: широкая картина.
+Decoration: a tall painting.	Украшение: высокая картина.
+A 3 x 3 stockpile holding three times as much as the normal one.	Склад 3 x 3, вмещает втрое больше обычного.
+A big storage hall holding 4500 resources of any kind; workers store and fetch inside. Can turn stored stone into bricks (a switch in its menu).	Большое хранилище на 4500 любых ресурсов; рабочие складывают и берут их внутри. Может превращать хранящийся камень в кирпичи (переключатель в его меню).
+Researches weapon upgrades for the whole team: melee, block and arrow damage, archer aim and crossbow reload, in three tiers.	Исследует улучшения оружия для всей команды: урон в ближнем бою, блок и урон стрел, меткость лучников и перезарядку арбалетов — в три ступени.
+Researches armour upgrades for the soldiers: less melee, arrow and magic damage taken, more health and better shields, in three tiers.	Исследует улучшения брони для солдат: меньше урона от ближнего боя, стрел и магии, больше здоровья и лучше щиты — в три ступени.
+Researches colony upgrades paid in dark crystals: more bricktrons, work and walking speed, storage room, cheaper bricktrons and more.	Исследует улучшения колонии за тёмные кристаллы: больше бриктронов, скорость работы и ходьбы, место на складах, более дешёвые бриктроны и другое.
+Trades any resource for another. Prices rise with trading and recover over time.	Меняет любой ресурс на другой. Цены растут от торговли и со временем возвращаются.
+Corrupted units killed (minitrons, corruptrons, healtrons and biftrons)	Убито порченых юнитов (минитроны, корраптроны, хилтроны и бифтроны)
+Minitrons killed	Убито минитронов
+Corruptrons killed	Убито корраптронов
+Biftrons killed	Убито бифтронов
+Warlocks killed	Убито чернокнижников
+Healtrons killed	Убито хилтронов
+Enemies left	Осталось врагов
+Minitrons left in the wave, of all that came	Минитронов осталось в волне, из всех пришедших
+Corruptrons left in the wave, of all that came	Корраптронов осталось в волне, из всех пришедших
+Healtrons (corruptrons that heal their allies) left in the wave, of all that came	Хилтронов (корраптронов, которые лечат союзников) осталось в волне, из всех пришедших
+Biftrons left in the wave, of all that came	Бифтронов осталось в волне, из всех пришедших
+Warlocks left in the wave, of all that came	Чернокнижников осталось в волне, из всех пришедших
+# GameUi
+Raise priority	Повысить приоритет
+Lower priority	Понизить приоритет
+# Menus
+&&CONTINUE	&&ПРОДОЛЖИТЬ
+CONTINUE	ПРОДОЛЖИТЬ
+&&LOAD GAME	&&ЗАГРУЗИТЬ ИГРУ
+LOAD GAME	ЗАГРУЗИТЬ ИГРУ
+No save game found.	Сохранений не найдено.
+&&SAVE AND RETURN TO MAIN MENU	&&СОХРАНИТЬ И ВЫЙТИ В ГЛАВНОЕ МЕНЮ
+&&SAVE AND QUIT GAME	&&СОХРАНИТЬ И ВЫЙТИ ИЗ ИГРЫ
+SAVE AND QUIT GAME	СОХРАНИТЬ И ВЫЙТИ ИЗ ИГРЫ
+The game will be saved and Castle Story will close.\nAre you sure?	Игра будет сохранена, и Castle Story закроется.\nВы уверены?
+&&SAVE AND QUIT	&&СОХРАНИТЬ И ВЫЙТИ
+Game speed {0}x	Скорость игры {0}x
+ (paused)	 (пауза)
+Waves every	Волны каждые
+{0} MIN	{0} МИН
+&&OK	&&ОК
+# Core
+&&Refresh rate	&&Частота обновления
+&&Wayland: your desktop sets the rate, only its own is listed	&&Wayland: частоту задаёт рабочий стол, в списке только она
+&&Set your screen's refresh rate (full screen)	&&Частота обновления экрана (полноэкранный режим)
+AUTO	АВТО
+# Horde
+Shared storage	Общие склады
+Allies use your storage	Союзники пользуются вашими складами
+Your storage is kept to you	Ваши склады только для вас
+Share my storage	Делиться моими складами
+On	Вкл
+Off	Выкл
+# Multiplayer
+World check: {0} area(s) of the world differed, corrected for {1}.	Проверка мира: расхождений в областях мира — {0}, исправлено у: {1}.
+World check: {0} area(s) of the world differed.	Проверка мира: расхождений в областях мира — {0}.
+the host	хост
+The host's world differed from the other players' in {0} area(s) and was corrected ({1} voxels and blocks).	Мир хоста отличался от мира остальных игроков в {0} обл. и был исправлен (вокселей и блоков: {1}).
+Your world differed from the other players' in {0} area(s) and was corrected ({1} voxels and blocks).	Ваш мир отличался от мира остальных игроков в {0} обл. и был исправлен (вокселей и блоков: {1}).
+ Further corrections are only written to the log.	 Дальнейшие исправления записываются только в журнал.
+This game's host has {0} {1}, you have {2}. Different releases may not understand each other (settings and shared storage can differ): every player should have the same version.	У хоста этой игры {0} {1}, у вас {2}. Разные выпуски могут не понимать друг друга (настройки и общие склады могут различаться): у всех игроков должна быть одна версия.
+This game's host plays {0} {1}, you have {2} {3}. The two editions cannot play together: every player needs the same edition.	Хост этой игры играет в {0} {1}, у вас {2} {3}. Две редакции не могут играть вместе: всем игрокам нужна одна и та же редакция.
+A player with {0} {1} left: this game is {2}, and every player needs the same edition.	Игрок с {0} {1} вышел: эта игра идёт на {2}, и всем игрокам нужна одна и та же редакция.
+Different Castle Story++ edition	Другая редакция Castle Story++
+/kick needs a name.	Для /kick нужно имя.
+More than one player fits "{0}": type more of the name.	Под «{0}» подходит несколько игроков: введите имя точнее.
+No player "{0}".	Игрока «{0}» нет.
+{0} has not answered for {1} s.	{0} не отвечает уже {1} с.
+The host has not answered for {0} s.	Хост не отвечает уже {0} с.
+{0} answers again.	{0} снова отвечает.
+The host answers again.	Хост снова отвечает.
+A player	Игрок
+{0} paused the game.	{0} ставит игру на паузу.
+{0} resumed the game.	{0} снимает игру с паузы.
+The host	Хост
+The host does not let other players pause.	Хост не разрешает другим игрокам ставить паузу.
+Cheats are off in this multiplayer game: the host did not allow them in the lobby.	В этой сетевой игре читы выключены: хост не разрешил их в лобби.
+OK	ОК
+# Updates
+{0} {1} is available (you have v{2}). Saves the game, closes it, installs the update and starts the game again.	Доступно обновление {0} {1} (у вас v{2}). Игра сохранится и закроется, обновление установится, и игра запустится снова.
+off	проверка выключена
+not checked yet	ещё не проверялось
+checking...	проверка...
+could not check ({0})	не удалось проверить ({0})
+up to date (checked {0})	обновлений нет (проверено в {0})
+{0} is available	доступна {0}
+{0} {1} is available	Доступно обновление {0} {1}
+You have v{0}. The update closes the game, installs and starts it again.	У вас v{0}. Обновление закроет игру, установится и запустит её снова.
+Update and restart	Обновить и перезапустить
+Downloading the installer...	Загрузка установщика...
+Later	Позже
+Don't show again	Больше не показывать
+# Loading
+Loading failed: {0}: {1} (see BepInEx/LogOutput.log)	Загрузка не удалась: {0}: {1} (см. BepInEx/LogOutput.log)
+ s	 с
+Building the interface ({0} menus left)	Сборка интерфейса (осталось меню: {0})
+Building the interface ({0} menus left: {1})	Сборка интерфейса (осталось меню: {0}; сейчас {1})
+Loading	Загрузка
+Preparing the map	Подготовка карты
+Loading the terrain	Загрузка ландшафта
+Waiting for the terrain engine	Ожидание движка ландшафта
+Checking terrain stability	Проверка устойчивости ландшафта
+Placing trees and plants	Расстановка деревьев и растений
+Building terrain meshes	Построение сеток ландшафта
+Loading buildings, units and items	Загрузка построек, юнитов и предметов
+Loading the grid guide	Загрузка направляющей сетки
+Preparing pathfinding	Подготовка поиска пути
+Starting the game	Запуск игры
+# Saving
+{0} min	{0} мин
+# Hotkeys
+Camera bookmark {0} kept	Закладка камеры {0} сохранена
+Camera bookmark {0} is empty (Ctrl + its key keeps one)	Закладка камеры {0} пуста (Ctrl + её клавиша — сохранить)
+Group {0}: {1} bricktrons	Группа {0}: бриктронов — {1}
+Group {0} is empty	Группа {0} пуста
+Builders	Строители
+No builders	Нет строителей
+Halberdiers	Алебардщики
+No halberdiers	Нет алебардщиков
+Knights	Рыцари
+No knights	Нет рыцарей
+Archers	Лучники
+No archers	Нет лучников
+Arbalists	Арбалетчики
+No arbalists	Нет арбалетчиков
+Alchemists	Алхимики
+No alchemists	Нет алхимиков
+Artificers	Механики
+No artificers	Нет механиков
+# Achievements
+Achievements {0}/{1}	Достижения {0}/{1}
+Achievements	Достижения
+Achievements: {0} of {1} unlocked	Достижения: получено {0} из {1}
+Unlocked {0}	Получено {0}
+Counting in this game.	В этой игре достижения засчитываются.
+Not counting in this game: {0}.	В этой игре не засчитываются: {0}.
+ACHIEVEMENT UNLOCKED	ДОСТИЖЕНИЕ ПОЛУЧЕНО
+Achievements no longer count in this game ({0})	В этой игре достижения больше не засчитываются ({0})
+Pedlar	Коробейник
+Trade 10 times at the market.	Совершите 10 сделок на рынке.
+Market	Рынок
+Merchant	Купец
+Trade 100 times at the market.	Совершите 100 сделок на рынке.
+Trade baron	Торговый магнат
+Trade 1000 times at the market.	Совершите 1000 сделок на рынке.
+Curious mind	Пытливый ум
+Finish a research.	Завершите исследование.
+Research	Исследования
+Colony complete	Колония в полном расцвете
+Research every upgrade of the colony (smithy, armoury and research station).	Исследуйте все улучшения колонии (оружейная мастерская, бронная мастерская и исследовательская станция).
+Holding the line	Держим оборону
+Survive 10 invasion waves in one game.	Переживите 10 волн вторжения за одну игру.
+Invasion	Вторжение
+Unbroken	Несломленные
+Survive 20 invasion waves in one game.	Переживите 20 волн вторжения за одну игру.
+Last bastion	Последний бастион
+Survive 40 invasion waves in one game.	Переживите 40 волн вторжения за одну игру.
+Corruption cleaner	Чистильщик порчи
+Defeat 100 enemies.	Победите 100 врагов.
+Combat	Бой
+Scourge of the corrupted	Гроза порченых
+Defeat 1000 enemies.	Победите 1000 врагов.
+To arms!	К оружию!
+Sound the call to arms 10 times.	Протрубите призыв к оружию 10 раз.
+Beast slayer	Убийца чудовищ
+Defeat a guardian of a treasure chest.	Победите стража сундука с сокровищами.
+Treasure	Сокровища
+Guardian hunter	Охотник на стражей
+Defeat 10 guardians.	Победите 10 стражей.
+Treasure found	Сокровище найдено
+Open a treasure chest.	Откройте сундук с сокровищами.
+Treasure hunter	Охотник за сокровищами
+Open 10 treasure chests.	Откройте 10 сундуков с сокровищами.
+Craftsman	Ремесленник
+Finish 100 orders in the workshops.	Выполните 100 заказов в мастерских.
+Workshops	Мастерские
+Master craftsman	Мастер-ремесленник
+Finish 1000 orders in the workshops.	Выполните 1000 заказов в мастерских.
+Singing in the rain	Поющие под дождём
+Live through 5 rains.	Переживите 5 дождей.
+Nature	Природа
+Builder	Строитель
+Build 1000 blocks.	Постройте 1000 блоков.
+Building	Строительство
+Architect	Архитектор
+Build 10000 blocks.	Постройте 10000 блоков.
+Miner	Шахтёр
+Dig 1000 blocks of ground.	Выкопайте 1000 блоков грунта.
+Mining	Добыча
+Gatherer	Собиратель
+Fell 250 trees and harvest plants.	Срубите деревья и соберите растения — всего 250.
+the Achievements feature is off	функция Achievements выключена
+no game is running	игра не запущена
+this is the world editor	это Редактор мира
+this is a sandbox game	это игра в Песочнице
+cheats were used in this game ({0})	в этой игре использовались читы ({0})
+cheats are allowed in this multiplayer game	в этой сетевой игре разрешены читы
+this is a debug map	это отладочная карта
+you have no team in this game	у вас нет команды в этой игре
+it was cheated in before	в этом сохранении уже использовались читы
+instant build	мгновенная стройка
+the debug sidebar's pause of the day	остановка времени суток в панели отладки
+the debug sidebar's time of day	время суток в панели отладки
+the debug sidebar's spawning	создание объектов в панели отладки
+the spawn points	точки появления
+the fog of war switched off	отключённый туман войны
+100% critrate	100% шанс крита
+the x-ray	рентген
+the debug menu	меню отладки
+the debug menu's waves	волны из меню отладки
+# Stats
+Nothing counted yet.	Пока ничего не подсчитано.
+The game is won. The match:	Игра выиграна. Итоги матча:
+The game is lost. The match:	Игра проиграна. Итоги матча:
+Match	Матч
+The match so far: waves survived, enemies killed, bricktrons lost, what was built, dug and harvested (/stats in the chat prints it)	Матч на этот момент: пережитые волны, убитые враги, потерянные бриктроны, построенное, выкопанное и собранное (/stats в чате выводит это)
+# UI project: GameUi
+Trade	Обмен
+Give	Отдать
+Swap	Наоборот
+Turn the trade round: give what you would get.	Развернуть сделку: отдавать то, что вы получали бы.
+Get	Получить
+Times	Раз
+Queue	Очередь
+Nothing queued. Choose what to give and what to get, then Trade.	Очередь пуста. Выберите, что отдать и что получить, затем нажмите «Обмен».
+This queue repeats (standing trades from an older save).	Эта очередь повторяется (постоянные сделки из старого сохранения).
+Stop	Стоп
+change	сменить
+What the market takes from the stockpiles. Click to choose.	Что рынок забирает со складов. Нажмите, чтобы выбрать.
+What the market gives back. Click to choose.	Что рынок отдаёт взамен. Нажмите, чтобы выбрать.
+Fav	Избр.
+A favourite: it stays in this list. Click to take the mark off.	Избранная сделка: остаётся в этом списке. Нажмите, чтобы снять отметку.
+Make it a favourite: it stays at the top of this list.	Добавить в избранное: сделка останется вверху списка.
+Take this trade out of the list.	Убрать эту сделку из списка.
+Something that is no trade	Что-то, не являющееся сделкой
+How many times to make the trade (one queue slot each, {0} at most).	Сколько раз совершить сделку (каждая занимает место в очереди, не больше {0}).
+{0}: the stockpiles hold {1}.	{0}: на складах {1}.
+Choose this trade: give {0}, get {1}.	Выбрать эту сделку: отдать — {0}, получить — {1}.
+Take these {0} trades out of the queue.	Убрать эти сделки ({0}) из очереди.
+Take this trade out of the queue.	Убрать эту сделку из очереди.
+Trading {0} for {1}	Обмен: {0} на {1}
+Waiting for a worker	Ожидание рабочего
+Nothing to trade	Нет сделок
+in all <color={0}><b>{1}</b></color> → <b>{2}</b>	всего <color={0}><b>{1}</b></color> → <b>{2}</b>
+Choose two goods	Выберите два товара
+No trade between these	Эти товары не меняются
+The queue is full	Очередь заполнена
+Trade {0} times	Обменять {0} раз
+Trading...	Идёт обмен...
+Can't pay	Не хватает
+Waiting	Ожидание
+Choose	Выбрать
+have <b>{0}</b>	есть <b>{0}</b>
+close	закрыть
+{0} {1} for {2} {3} right now (the stockpiles hold {4} {5}). Every trade costs a {6}% fee, and a good gets dearer the more it is traded (back to normal over about {7} minutes), so trades further down the queue can cost a little more.	Сейчас {0} {1} за {2} {3} (на складах {4} {5}). С каждой сделки берётся комиссия {6}%, и товар дорожает, чем больше им торгуют (цена возвращается к обычной примерно за {7} мин), поэтому сделки дальше по очереди могут стоить чуть дороже.
+Smithy	Оружейная мастерская
+Armoury	Бронная мастерская
+Research Station	Исследовательская станция
+Melee	Ближний бой
+Ranged	Дальний бой
+Body	Тело
+Helm and shield	Шлем и щит
+Colony	Колония
+Workers	Рабочие
+Speed	Скорость
+Crystal	Кристалл
+Nothing under way	Ничего не исследуется
+Done	Готово
+Busy	Занято
+Unlock	Открыть
+Starting a research reserves its price from the stockpiles at once; a worker brings it here and works on it, one at a time. Each tier needs the one before and works for the whole colony.	При запуске исследования его цена сразу резервируется на складах; рабочий приносит её сюда и ведёт исследования по одному. Каждой ступени нужна предыдущая, и она действует на всю колонию.
+Starting a research reserves its price from the stockpiles at once; a worker brings it here and works on it, one at a time. Each tier needs the one before and works for the whole team.	При запуске исследования его цена сразу резервируется на складах; рабочий приносит её сюда и ведёт исследования по одному. Каждой ступени нужна предыдущая, и она действует на всю команду.
+({0} reserved)	(в резерве {0})
+{0} (off)	{0} (выкл.)
+Under way	Идёт
+Queued	В очереди
+Being researched now.	Исследуется сейчас.
+Waiting in the queue.	Ждёт в очереди.
+ Click it in the queue below to cancel it.	 Нажмите на него в очереди ниже, чтобы отменить.
+Switched off: the Sprint feature is off in the settings.	Отключено: функция Sprint выключена в настройках.
+Tier {0} is under way at {1}.	Ступень {0} исследуется: {1}.
+Tier {0} is queued at {1}.	Ступень {0} в очереди: {1}.
+Costs {0}: the stockpiles do not hold that much that is not reserved.	Цена: {0} — на складах нет столько незарезервированного.
+The queue is full.	Очередь заполнена.
+Click to research it for {0}.	Нажмите, чтобы исследовать. Цена: {0}.
+Costs {0}, after tier {1}.	Цена: {0}, после ступени {1}.
+{0} {1} (under way): click to cancel it; its price is released.	{0} {1} (идёт): нажмите, чтобы отменить; цена вернётся.
+{0} {1} (queued): click to cancel it; its price is released.	{0} {1} (в очереди): нажмите, чтобы отменить; цена вернётся.
+My people	Мои люди
+Sort by	Сортировка
+Level	Уровень
+Name	Имя
+Lived	Прожил
+Best at	Лучшие в
+Occupation	Занятие
+Talent	Талант
+Task	Задача
+No task	Без задачи
+My people ({0})	Мои люди ({0})
+Best professions	Лучшие профессии
+Priority	Приоритет
+Fetch within	Носить из радиуса
+How far from this building, in blocks, its workers go for what it needs, to stockpiles and loose items (Shift: 25 at a time). Past {0}: no limit.	Как далеко от этой постройки, в блоках, её рабочие ходят за нужным — к складам и лежащим предметам (Shift: по 25 за раз). Больше {0} — без ограничения.
+Coal	Уголь
+Making now	Изготавливается
+Nothing queued	Очередь пуста
+Click to take it out of the queue	Нажмите, чтобы убрать из очереди
+Pick a recipe below	Выберите рецепт ниже
+Next  ({0} queued)	Далее  (в очереди: {0})
+{0}: click to take it out of the queue	{0}: нажмите, чтобы убрать из очереди
+{0} of {1} worker	рабочих: {0} из {1}
+{0} of {1} workers	рабочих: {0} из {1}
+Auto spawn bricktrons	Автосоздание бриктронов
+Open the task's menu again (kept for this task)	Снова открыть меню задачи (запоминается для этой задачи)
+Minimize this task's menu (only this task: the others stay open)	Свернуть меню этой задачи (только её: остальные остаются открытыми)
+Developer	Разработчик
+Reload UI	Перезагрузить интерфейс
+Reload UI: loads the menu's code again from the newest build (CastleStoryPlus.UI.dll) and builds the menu again.	Перезагрузить интерфейс: заново загружает код меню из последней сборки (CastleStoryPlus.UI.dll) и строит меню заново.
+Gear the stand takes (click a class to let it in or leave it out; what is on the stand stays):	Снаряжение, которое принимает стойка (нажмите на класс, чтобы разрешить или запретить его; уже лежащее остаётся):
+Resources the stockpile takes (click one to let it in or leave it out; what is on it stays):	Ресурсы, которые принимает склад (нажмите на ресурс, чтобы разрешить или запретить его; уже лежащее остаётся):
+RESOURCES	РЕСУРСЫ
+Storage used	Занято на складах
+Storage free	Свободно на складах
+PRIORITY (0 = never)	ПРИОРИТЕТ (0 = никогда)
+# UI project: WorldEditor
+Not drawn in C# yet. Switch [LuaUi] CsWorldEditor off to use this tab.	Эта вкладка ещё не нарисована на C#. Выключите [LuaUi] CsWorldEditor, чтобы ею пользоваться.
+# Config descriptions
+How far out the camera can zoom, in blocks from the point it looks at (the game's own limit is used when it is higher).	Насколько далеко можно отдалить камеру, в блоках от точки, на которую она смотрит (если собственный предел игры больше, действует он).
+Skip the logo screens at startup (same as the -faststartup launch option).	Пропускать заставки с логотипами при запуске (то же, что параметр запуска -faststartup).
+Minimap zoom (1 = the whole island; 1.5, 2, 3, 4 or 6). Changed with the mouse wheel over the minimap.	Масштаб мини-карты (1 = весь остров; 1.5, 2, 3, 4 или 6). Меняется колёсиком мыши над мини-картой.
+Whether the resource list in the top-right corner is shown (the "Resources" button on the right-hand bar toggles it).	Показывать ли список ресурсов в правом верхнем углу (переключается кнопкой «Ресурсы» на правой панели).
+How strongly the ward range spheres are drawn (0.05 to 1; 1 = as the game draws them).	Насколько ярко рисуются сферы радиуса оберегов (от 0.05 до 1; 1 = как рисует игра).
+Seconds before the next wave the arrow to its spawn point shows.	За сколько секунд до следующей волны появляется стрелка к точке её появления.
+Seconds the arrow stays after the wave has arrived.	Сколько секунд стрелка остаётся после прихода волны.
+Draw the gamemode's top-right panel (wave timer, kills, crystals, players) in C#. Restart to apply.	Рисовать правую верхнюю панель режима игры (таймер волны, убийства, кристаллы, игроки) на C#. Нужен перезапуск.
+Draw the in-game top, left and right bars in C#. Restart to apply.	Рисовать верхнюю, левую и правую панели в игре на C#. Нужен перезапуск.
+Draw the new-task sidebar and the building and block catalogues in C#. Restart to apply.	Рисовать боковую панель новых задач и каталоги построек и блоков на C#. Нужен перезапуск.
+Draw the in-game settings sidebar and the paused overlay in C#. Restart to apply.	Рисовать боковую панель настроек в игре и экран паузы на C#. Нужен перезапуск.
+Draw the in-game tooltips and help articles in C#. Restart to apply.	Рисовать подсказки и справочные статьи в игре на C#. Нужен перезапуск.
+Draw the selected task's popup (options, recipes, queue) in C#. Restart to apply.	Рисовать всплывающее окно выбранной задачи (параметры, рецепты, очередь) на C#. Нужен перезапуск.
+Draw the task list in C#. Restart to apply.	Рисовать список задач на C#. Нужен перезапуск.
+Draw the blueprint library in C#. Restart to apply.	Рисовать библиотеку чертежей на C#. Нужен перезапуск.
+Draw the gamemodes' dialogs (intro, victory, defeat) in C#. Restart to apply.	Рисовать диалоги режимов игры (вступление, победа, поражение) на C#. Нужен перезапуск.
+Draw the title screen's menu buttons (main menu, play, multiplayer, options) in C#. Restart to apply.	Рисовать кнопки меню на титульном экране (главное меню, игра, сетевая игра, настройки) на C#. Нужен перезапуск.
+Draw the whole in-game menu (bars, build menus, task popup, task list, settings) in C# and do not load the game's Lua GameMenu at all. Restart to apply.	Рисовать всё игровое меню (панели, меню строительства, окно задачи, список задач, настройки) на C# и вообще не загружать Lua-меню GameMenu самой игры. Нужен перезапуск.
+Draw the world editor's menu in C# and do not load the game's Lua world editor menu (not every tab is done yet). Restart to apply.	Рисовать меню Редактора мира на C# и не загружать Lua-меню редактора самой игры (готовы ещё не все вкладки). Нужен перезапуск.
+Debug: show a C# copy of the in-game right bar below the game's own, to check the C# menus. Restart to apply.	Отладка: показывать копию правой панели на C# под панелью самой игры, чтобы проверять меню на C#. Нужен перезапуск.
+Which of the C# menus' default changes this config has had (set by the mod; do not change).	Какие изменения значений по умолчанию для меню на C# уже применены к этому конфигу (задаёт мод; не менять).
+The crystal's (idle group's) popup over the task list is minimized. Set with the popup's minimize button; other tasks keep their own choice for the game.	Всплывающее окно кристалла (группы без дела) над списком задач свёрнуто. Задаётся кнопкой сворачивания окна; у остальных задач свой выбор на время игры.
+How many times Ctrl+click on a recipe in the workshop menu queues it (1 to 20).	Сколько раз Ctrl+щелчок по рецепту в меню мастерской ставит его в очередь (от 1 до 20).
+Game speed of the second speed key.	Скорость игры для второй клавиши скорости.
+Game speed of the third speed key.	Скорость игры для третьей клавиши скорости.
+Key for normal game speed.	Клавиша обычной скорости игры.
+Key for game speed Speed2.	Клавиша скорости игры Speed2.
+Key for game speed Speed3.	Клавиша скорости игры Speed3.
+Game speed of the fourth speed key (only with the debug menu's fast speed keys on).	Скорость игры для четвёртой клавиши скорости (только при включённых быстрых клавишах скорости в меню отладки).
+Game speed of the fifth speed key (only with the debug menu's fast speed keys on).	Скорость игры для пятой клавиши скорости (только при включённых быстрых клавишах скорости в меню отладки).
+Key for game speed Speed4.	Клавиша скорости игры Speed4.
+Key for game speed Speed5.	Клавиша скорости игры Speed5.
+Key that selects every builder of the local player (with the modifier held). Not while typing or in a menu.	Клавиша, которая выбирает каждого строителя локального игрока (при зажатом модификаторе). Не работает при вводе текста и в меню.
+Key that selects every halberdier of the local player (with the modifier held). Not while typing or in a menu.	Клавиша, которая выбирает каждого алебардщика локального игрока (при зажатом модификаторе). Не работает при вводе текста и в меню.
+Key that selects every knight of the local player (with the modifier held). Not while typing or in a menu.	Клавиша, которая выбирает каждого рыцаря локального игрока (при зажатом модификаторе). Не работает при вводе текста и в меню.
+Key that selects every archer of the local player (with the modifier held). Not while typing or in a menu.	Клавиша, которая выбирает каждого лучника локального игрока (при зажатом модификаторе). Не работает при вводе текста и в меню.
+Key that selects every arbalist of the local player (with the modifier held). Not while typing or in a menu.	Клавиша, которая выбирает каждого арбалетчика локального игрока (при зажатом модификаторе). Не работает при вводе текста и в меню.
+Key that selects every alchemist of the local player (with the modifier held). Not while typing or in a menu.	Клавиша, которая выбирает каждого алхимика локального игрока (при зажатом модификаторе). Не работает при вводе текста и в меню.
+Key that selects every artificer of the local player (with the modifier held). Not while typing or in a menu.	Клавиша, которая выбирает каждого механика локального игрока (при зажатом модификаторе). Не работает при вводе текста и в меню.
+Key of camera bookmark 1: the camera goes back to the place kept there. With the save key held it keeps the camera's place instead. Not while typing or in a menu.	Клавиша закладки камеры 1: камера возвращается в сохранённое там место. При зажатой клавише сохранения — запоминает текущее место камеры. Не работает при вводе текста и в меню.
+Key of camera bookmark 2: the camera goes back to the place kept there. With the save key held it keeps the camera's place instead. Not while typing or in a menu.	Клавиша закладки камеры 2: камера возвращается в сохранённое там место. При зажатой клавише сохранения — запоминает текущее место камеры. Не работает при вводе текста и в меню.
+Key of camera bookmark 3: the camera goes back to the place kept there. With the save key held it keeps the camera's place instead. Not while typing or in a menu.	Клавиша закладки камеры 3: камера возвращается в сохранённое там место. При зажатой клавише сохранения — запоминает текущее место камеры. Не работает при вводе текста и в меню.
+Key of camera bookmark 4: the camera goes back to the place kept there. With the save key held it keeps the camera's place instead. Not while typing or in a menu.	Клавиша закладки камеры 4: камера возвращается в сохранённое там место. При зажатой клавише сохранения — запоминает текущее место камеры. Не работает при вводе текста и в меню.
+Key of camera bookmark 5: the camera goes back to the place kept there. With the save key held it keeps the camera's place instead. Not while typing or in a menu.	Клавиша закладки камеры 5: камера возвращается в сохранённое там место. При зажатой клавише сохранения — запоминает текущее место камеры. Не работает при вводе текста и в меню.
+Key of control group 1: it selects the group (twice quickly: the camera goes to it). With the assign key held it puts the selected bricktrons into the group. Not while typing or in a menu.	Клавиша группы 1: выбирает группу (дважды быстро — камера переходит к ней). При зажатой клавише назначения — помещает выбранных бриктронов в группу. Не работает при вводе текста и в меню.
+Key of control group 2: it selects the group (twice quickly: the camera goes to it). With the assign key held it puts the selected bricktrons into the group. Not while typing or in a menu.	Клавиша группы 2: выбирает группу (дважды быстро — камера переходит к ней). При зажатой клавише назначения — помещает выбранных бриктронов в группу. Не работает при вводе текста и в меню.
+Key of control group 3: it selects the group (twice quickly: the camera goes to it). With the assign key held it puts the selected bricktrons into the group. Not while typing or in a menu.	Клавиша группы 3: выбирает группу (дважды быстро — камера переходит к ней). При зажатой клавише назначения — помещает выбранных бриктронов в группу. Не работает при вводе текста и в меню.
+Key of control group 4: it selects the group (twice quickly: the camera goes to it). With the assign key held it puts the selected bricktrons into the group. Not while typing or in a menu.	Клавиша группы 4: выбирает группу (дважды быстро — камера переходит к ней). При зажатой клавише назначения — помещает выбранных бриктронов в группу. Не работает при вводе текста и в меню.
+Key of control group 5: it selects the group (twice quickly: the camera goes to it). With the assign key held it puts the selected bricktrons into the group. Not while typing or in a menu.	Клавиша группы 5: выбирает группу (дважды быстро — камера переходит к ней). При зажатой клавише назначения — помещает выбранных бриктронов в группу. Не работает при вводе текста и в меню.
+Key of control group 6: it selects the group (twice quickly: the camera goes to it). With the assign key held it puts the selected bricktrons into the group. Not while typing or in a menu.	Клавиша группы 6: выбирает группу (дважды быстро — камера переходит к ней). При зажатой клавише назначения — помещает выбранных бриктронов в группу. Не работает при вводе текста и в меню.
+Key of control group 7: it selects the group (twice quickly: the camera goes to it). With the assign key held it puts the selected bricktrons into the group. Not while typing or in a menu.	Клавиша группы 7: выбирает группу (дважды быстро — камера переходит к ней). При зажатой клавише назначения — помещает выбранных бриктронов в группу. Не работает при вводе текста и в меню.
+Key of control group 8: it selects the group (twice quickly: the camera goes to it). With the assign key held it puts the selected bricktrons into the group. Not while typing or in a menu.	Клавиша группы 8: выбирает группу (дважды быстро — камера переходит к ней). При зажатой клавише назначения — помещает выбранных бриктронов в группу. Не работает при вводе текста и в меню.
+Key of control group 9: it selects the group (twice quickly: the camera goes to it). With the assign key held it puts the selected bricktrons into the group. Not while typing or in a menu.	Клавиша группы 9: выбирает группу (дважды быстро — камера переходит к ней). При зажатой клавише назначения — помещает выбранных бриктронов в группу. Не работает при вводе текста и в меню.
+Allow the debug windows: performance (F7), debug menu (F8) and system log (F9). Can be switched in Settings > Castle Story++ settings or in Options > Gameplay.	Разрешить окна отладки: производительность (F7), меню отладки (F8) и системный журнал (F9). Переключается в «Настройки» > «Настройки Castle Story++» или в «Настройки» > «Игровой процесс».
+Which default changes this config has had (set by the mod; do not change).	Какие изменения значений по умолчанию уже применены к этому конфигу (задаёт мод; не менять).
+Refresh rate picked in Options > Graphics > Refresh rate, as numerator/denominator (e.g. 240000/1000). Empty: the system's.	Частота обновления, выбранная в «Настройки» > «Графика» > «Частота обновления», в виде числитель/знаменатель (например, 240000/1000). Пусто — системная.
+Graphics API of the Unity 6 port (Linux): Default (the player's first, OpenGL Core), OpenGL or Vulkan. Applies when the game starts; Settings > Castle Story++ settings can restart it at once.	Графический API порта на Unity 6 (Linux): Default (первый в списке игры, OpenGL Core), OpenGL или Vulkan. Применяется при запуске игры; в «Настройки» > «Настройки Castle Story++» можно сразу перезапустить.
+Bricktrons per player before research (the game's own cap is 15).	Бриктронов на игрока до исследований (собственный лимит игры — 15).
+Invasion with several players: every team's crystal spawns next to the others, so the castle is built together.	Вторжение с несколькими игроками: кристаллы всех команд появляются рядом, чтобы строить замок вместе.
+Allies use each other's stockpiles and weapon racks as their own.	Союзники пользуются складами и стойками для оружия друг друга как своими.
+Co-op Invasion: every player picks their own colour (own bricktrons and crystal), all in one team; the game's presets put everyone in one colour. Applies to multiplayer Invasion; a saved game with several colours always loads with them.	Совместное Вторжение: каждый игрок выбирает свой цвет (свои бриктроны и кристалл), все в одной команде; предустановки игры дают всем один цвет. Действует в сетевом Вторжении; сохранённая игра с несколькими цветами всегда загружается с ними.
+Allied players see each other's blueprints (build orders) as their own; each player keeps their own crystal.	Союзники видят чертежи (заказы на строительство) друг друга как свои; у каждого игрока остаётся свой кристалл.
+Corruptron health, damage and wave size relative to the game's own.	Здоровье и урон корраптронов и размер волн относительно значений самой игры.
+Enemies get this much stronger for every player beyond the first: strength x (1 + this x (players - 1)); 0.5 = +50 % per extra player, 0 = off. Applies to the enemy settings only (Invasion waves, Conquest raids).	Насколько враги становятся сильнее за каждого игрока сверх первого: сила x (1 + это значение x (игроки - 1)); 0.5 = +50 % за каждого дополнительного игрока, 0 = выключено. Действует только на настройки врагов (волны Вторжения, набеги Завоевания).
+Shared storage: the farthest (straight line, in blocks) a worker goes for an ally's stockpile or weapon rack; 0 = any distance.	Общие склады: как далеко (по прямой, в блоках) рабочий пойдёт к складу или стойке для оружия союзника; 0 = на любое расстояние.
+Most enemies a wave is made bigger to by a strength above 1 (a wave the game makes bigger by itself stays); enemies cost route searches and frame time.	До скольких врагов волна увеличивается при силе выше 1 (волна, которую игра сама делает больше, остаётся как есть); враги расходуют поиск маршрутов и время кадра.
+With a strength above 1 a wave comes from two sides: half of its raid presets spawn at a second spawn point, far from the first.	При силе выше 1 волна идёт с двух сторон: половина её отрядов появляется во второй точке появления, далеко от первой.
+Blocks (across the ground) a corruptron wave spawns at least from the nearest block a player has built, when the map has a spawn point that far; 0: off.	Не ближе скольких блоков (по земле) от ближайшего построенного игроком блока появляется волна корраптронов, если на карте есть настолько далёкая точка появления; 0 — выключено.
+Seconds between two comparisons of the players' worlds in a multiplayer game (the host asks; 0: no comparisons). A chunk is corrected after it differed in two comparisons in a row.	Секунд между сверками миров игроков в сетевой игре (запрашивает хост; 0 — без сверок). Участок исправляется, если он различался в двух сверках подряд.
+Show the chat box in a game. Off: no chat box, no chat messages or their sound, and the chat key does nothing (the lobby's chat stays).	Показывать окно чата в игре. Выключено: ни окна чата, ни сообщений, ни их звука, а клавиша чата ничего не делает (чат в лобби остаётся).
+Seconds a chat message stays in the chat box of a game; while the chat is open for typing the recent messages show again (0: messages stay, as in the game).	Сколько секунд сообщение остаётся в окне чата в игре; пока чат открыт для ввода, недавние сообщения видны снова (0 — сообщения остаются, как в игре).
+Players a hosted multiplayer game lets in, the host included (the game: 4). The host's setting applies.	Сколько игроков, включая хоста, пускает созданная сетевая игра (в игре: 4). Действует настройка хоста.
+Seconds between the heartbeat messages of a multiplayer game.	Секунд между контрольными сообщениями связи в сетевой игре.
+A player (or the host) that has sent no heartbeat for this many seconds is named in the chat.	Игрок (или хост), от которого столько секунд нет контрольных сообщений, называется в чате.
+Key that pauses and resumes a multiplayer game for every player (None: no key; /pause in the chat does the same). Not while typing in the chat.	Клавиша, которая ставит сетевую игру на паузу и снимает с неё для всех игроков (None — без клавиши; /pause в чате делает то же). Не работает при вводе в чат.
+The host's choice: other players may pause and resume the shared pause too. Off: only the host can.	Выбор хоста: другие игроки тоже могут ставить общую паузу и снимать её. Выключено — только хост.
+The release the title screen's update notice is not shown for ("Don't show again"). Empty: every new release is offered.	Выпуск, для которого уведомление об обновлении на титульном экране не показывается («Больше не показывать»). Пусто — предлагается каждый новый выпуск.
+Tooltip and help articles get their panels the first time they are shown instead of while a map loads (shorter loading, a tooltip's first showing builds it).	Панели подсказок и справочных статей создаются при первом показе, а не при загрузке карты (загрузка короче, подсказка строится при первом показе).
+While a map loads, a Lua file loaded again into the same script reuses its compiled code instead of parsing it again.	Пока загружается карта, Lua-файл, повторно загружаемый в тот же скрипт, использует уже скомпилированный код, а не разбирается заново.
+Lua files of 8 KB and more are compiled once and kept in BepInEx/cache/CastleStoryPlus/LuaCompile; later loads of the same text (with the mod's patches) copy the compiled code, line numbers included, instead of parsing the file again.	Lua-файлы от 8 КБ компилируются один раз и хранятся в BepInEx/cache/CastleStoryPlus/LuaCompile; при следующих загрузках того же текста (с патчами мода) скомпилированный код копируется вместе с номерами строк, а файл не разбирается заново.
+Minutes of play between autosaves (0 = off). Can also be changed in the game: Settings > Castle Story++ settings.	Минут игры между автосохранениями (0 = выключено). Можно менять и в игре: «Настройки» > «Настройки Castle Story++».
+Held with a bookmark's key: the camera's place is kept in that bookmark.	Зажатая вместе с клавишей закладки: место камеры сохраняется в эту закладку.
+Held with a group key: the selected bricktrons become that group (None: no assigning).	Зажатая вместе с клавишей группы: выбранные бриктроны становятся этой группой (None — без назначения).
+Held with the assign key and a group key: the selected bricktrons are added to the group instead.	Зажатая вместе с клавишей назначения и клавишей группы: выбранные бриктроны добавляются в группу.
+A group key pressed twice within this many seconds also moves the camera to the group.	Если клавиша группы нажата дважды за столько секунд, камера ещё и переходит к группе.
+Pressing a group's key twice quickly moves the camera to the group.	Двойное быстрое нажатие клавиши группы перемещает камеру к группе.
+Held with a profession's key (None: the key alone).	Зажимается вместе с клавишей профессии (None — только сама клавиша).
+Energy carried by each brewed firefly, relative to the blue crystal it costs. 2 = new workers arrive twice as fast as in the game.	Энергия каждого сваренного светлячка относительно потраченного на него синего кристалла. 2 = новые рабочие появляются вдвое быстрее, чем в игре.

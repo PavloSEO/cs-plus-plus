@@ -166,7 +166,7 @@ internal sealed class Sprint : MonoBehaviour
 		UpgradeLine line = UpgradeLines.All[UpgradeLines.Sprint];
 		for (int tier = 1; tier <= line.Tiers; tier++)
 		{
-			line.Effect[tier] = "+" + Mathf.RoundToInt(Bonus) + "% speed for " + SprintRules.Duration(tier, BaseDuration).ToString("0.#") + " s, " + SprintRules.Cooldown(tier, BaseCooldown).ToString("0.#") + " s cooldown";
+			line.Effect[tier] = Loc.F("+{0}% speed for {1} s, {2} s cooldown", Mathf.RoundToInt(Bonus), SprintRules.Duration(tier, BaseDuration).ToString("0.#"), SprintRules.Cooldown(tier, BaseCooldown).ToString("0.#"));
 		}
 	}
 

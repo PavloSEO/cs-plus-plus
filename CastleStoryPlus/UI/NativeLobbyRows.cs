@@ -115,7 +115,7 @@ internal static class NativeLobbyRows
 
 	private static string[] OnOff()
 	{
-		return new string[] { LobbyRowRules.OnOffLabel(false), LobbyRowRules.OnOffLabel(true) };
+		return new string[] { Loc.T(LobbyRowRules.OnOffLabel(false)), Loc.T(LobbyRowRules.OnOffLabel(true)) };
 	}
 
 	// After the difficulty (map, mode, difficulty, ...), before the list's spacer.
@@ -201,7 +201,7 @@ internal static class NativeLobbyRows
 		bool editable = HordeSync.CanChoose && menu.IsNotMultiplayerOrIsHost;
 		string[] options = row.Options();
 		int index = Mathf.Clamp(row.Current(), 0, options.Length - 1);
-		panel._keyLabel.text = row.Key;
+		panel._keyLabel.text = Loc.T(row.Key);
 		ShowIcon(panel, row.Icon);
 		panel._keyLabel.color = BaseMenu.Colors.Black;
 		panel._valueLabel.color = BaseMenu.Colors.Black;
@@ -317,7 +317,7 @@ internal static class NativeLobbyRows
 		{
 			return;
 		}
-		text.text = (group == SettingScopeRules.Group.Game) ? "GAME" : "ENEMIES";
+		text.text = (group == SettingScopeRules.Group.Game) ? Loc.T("GAME") : Loc.T("ENEMIES");
 		text.color = BaseMenu.Colors.Black;
 		text.fontStyle = FontStyle.Bold;
 		text.alignment = TextAnchor.MiddleLeft;
@@ -337,7 +337,7 @@ internal static class NativeLobbyRows
 		{
 			return;
 		}
-		string line = "Strength now: " + HordeStrengthRules.Describe(HordeSettings.CurrentStrengthMultiplier, HordeSettings.CurrentPerPlayerStrength, HordeStrength.PlayerCount());
+		string line = Loc.T("Strength now: ") + HordeStrengthRules.Describe(HordeSettings.CurrentStrengthMultiplier, HordeSettings.CurrentPerPlayerStrength, HordeStrength.PlayerCount());
 		if (text.text != line)
 		{
 			text.text = line;

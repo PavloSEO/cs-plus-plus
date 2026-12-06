@@ -349,7 +349,7 @@ internal static class GamePopupBuilder
 		{
 			Id = "harvestCoal",
 			Visible = () => Plugin.IsEnabled(Features.Metallurgy) && CastleStoryPlus.Metallurgy.Metallurgy.CoalIcon != null,
-			Label = () => "Coal",
+			Label = () => Loc.T("Coal"),
 			Icon = () => GameUiState.Icon(CastleStoryPlus.Metallurgy.Metallurgy.CoalIcon),
 			IconColor = () => LuiStyle.White,
 			Highlight = () => Sel is HarvestProject h && CoalHarvest.Accepts((int)h.data.AcceptedTypes),
@@ -470,19 +470,19 @@ internal static class GamePopupBuilder
 				LuaCrafting.LuaRecipe active = GamePopupMenu.ActiveRecipe();
 				return (active != LuaCrafting.LuaRecipe.None) ? CraftingCatalog.RecipeIcon(active) : GameUiState.Icon(GameUiState.Station.Icon);
 			},
-			Caption = () => (GamePopupMenu.ActiveRecipe() != LuaCrafting.LuaRecipe.None) ? "Making now" : "Waiting",
+			Caption = () => (GamePopupMenu.ActiveRecipe() != LuaCrafting.LuaRecipe.None) ? Loc.T("Making now") : Loc.T("Waiting"),
 			Title = () =>
 			{
 				LuaCrafting.LuaRecipe active = GamePopupMenu.ActiveRecipe();
-				return (active != LuaCrafting.LuaRecipe.None) ? CraftingCatalog.RecipeName(active) : "Nothing queued";
+				return (active != LuaCrafting.LuaRecipe.None) ? CraftingCatalog.RecipeName(active) : Loc.T("Nothing queued");
 			},
 			Detail = NowDetail,
 			Progress = Progress,
-			Tooltip = () => (GamePopupMenu.ActiveRecipe() != LuaCrafting.LuaRecipe.None) ? "Click to take it out of the queue" : "Pick a recipe below",
+			Tooltip = () => (GamePopupMenu.ActiveRecipe() != LuaCrafting.LuaRecipe.None) ? Loc.T("Click to take it out of the queue") : Loc.T("Pick a recipe below"),
 			OnClick = () => RemoveAt(0)
 		});
 
-		UiSection queue = popup.Section("operableQueue", () => "Next  (" + GameUiState.Station.QueueCount + " queued)");
+		UiSection queue = popup.Section("operableQueue", () => Loc.F("Next  ({0} queued)", GameUiState.Station.QueueCount));
 		queue.Visible = () => GameUiState.Station != null && GameUiState.Station.QueueCount > 0;
 		queue.CellSize = 40f;
 		for (int i = 1; i < QueueSlots; i++)
@@ -500,7 +500,7 @@ internal static class GamePopupBuilder
 				Label = () => CraftingCatalog.RecipeName(queued().Value),
 				Icon = () => CraftingCatalog.RecipeIcon(queued().Value),
 				IconColor = () => LuiStyle.White,
-				Tooltip = () => CraftingCatalog.RecipeName(queued().Value) + ": click to take it out of the queue",
+				Tooltip = () => Loc.F("{0}: click to take it out of the queue", CraftingCatalog.RecipeName(queued().Value)),
 				OnClick = (bool shift, bool ctrl) => RemoveAt(slot)
 			});
 		}
@@ -565,7 +565,7 @@ internal static class GamePopupBuilder
 			return string.Empty;
 		}
 		int most = station.MaximumCrewSize;
-		return station.CrewCount() + " of " + most + ((most == 1) ? " worker" : " workers");
+		return Loc.F((most == 1) ? "{0} of {1} worker" : "{0} of {1} workers", station.CrewCount(), most);
 	}
 
 	// The needs of the recipe being made as the workshop holds them: "Plant 11/10", green once there are enough.
@@ -701,7 +701,7 @@ internal static class GamePopupBuilder
 		actions.Add(new UiToggle
 		{
 			Id = "idleTaskActionsAutoSpawn",
-			Label = () => "Auto spawn bricktrons",
+			Label = () => Loc.T("Auto spawn bricktrons"),
 			Value = () => CastleStoryPlus.Workers.AutoSpawn.On,
 			Set = (bool on) => CastleStoryPlus.Workers.AutoSpawn.On = on,
 			// The popup is 320 wide with 10 of padding each side.

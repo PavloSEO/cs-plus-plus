@@ -671,7 +671,7 @@ internal class TreasureChests : MonoBehaviour
 			Faction local = (User.LocalUser != null) ? User.LocalUser.faction : null;
 			if (labor != null && local != null && labor.faction == local)
 			{
-				GameSignals.Invoke(GameSignals.OnAutoFadeDialog, HintText, 3f);
+				GameSignals.Invoke(GameSignals.OnAutoFadeDialog, Loc.T(HintText), 3f);
 			}
 		}
 		catch (Exception ex)

@@ -381,7 +381,7 @@ internal sealed class NoGoZones : MonoBehaviour
 				changed = NoGoRules.Add(list, rect);
 				if (!changed)
 				{
-					LastRefusal = "Too many no-go zones (at most " + NoGoRules.MaxRects + " rectangles); erase some first";
+					LastRefusal = Loc.F("Too many no-go zones (at most {0} rectangles); erase some first", NoGoRules.MaxRects);
 					return false;
 				}
 				Zones[faction] = list;

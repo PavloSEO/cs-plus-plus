@@ -1,0 +1,688 @@
+# Castle Story++ — Russian: gameplay areas (WorkerAI, Building, Upgrades, Army, Treasure, Metallurgy, WorldGen, Economy, Combat, Nature, Market, Experience, Weather, Giant, Respawn, Pathfinding, Rendering, Performance, Diagnostics config)
+# Worker AI: tasks, ranges, recovery
+the task cannot take it	задача не может его принять
+the task is paused	задача на паузе
+the task has nothing to do right now	в задаче сейчас нет работы
+it is still busy with another task	он ещё занят другой задачей
+it is still busy with {0}	он ещё занят: {0}
+it found nothing in the task it could do (see the problems log, F9)	он не нашёл в задаче работы для себя (см. журнал проблем, F9)
+{0} can't start {1}: {2}	{0} не может начать «{1}»: {2}
+{0} bricktrons ({1})	Бриктронов: {0} ({1})
+Auto cleanup	Автоуборка
+Auto repair	Авторемонт
+Auto cleanup range (blocks)	Радиус автоуборки (блоки)
+Auto repair range (blocks)	Радиус авторемонта (блоки)
+Hide ranges	Скрыть радиусы
+Show ranges	Показать радиусы
+Show the auto repair (green) and auto cleanup (blue) ranges around the crystal all the time, or again only while its task is selected.	Показывать радиусы авторемонта (зелёный) и автоуборки (синий) вокруг кристалла всё время или снова только при выбранной задаче кристалла.
+Bricktrons	Бриктроны
+Reset bricktrons	Сбросить бриктронов
+Every bricktron of your team lets go of its task, queued task and reservations and looks for work afresh (what it carries stays in its hands). Use it when bricktrons stand frozen.	Каждый бриктрон вашей команды бросает текущую задачу, задачу в очереди и резервы и заново ищет работу (то, что он несёт, остаётся в руках). Пригодится, когда бриктроны застыли на месте.
+No game is running.	Игра не запущена.
+The game is paused: your bricktrons are reset as soon as it runs again.	Игра на паузе: бриктроны будут сброшены, как только она продолжится.
+Reset {0} bricktrons.	Сброшено бриктронов: {0}.
+Not connected to a host.	Нет подключения к хосту.
+Asked the host to reset your bricktrons (the host needs the StuckReset feature on).	Хосту отправлена просьба сбросить ваших бриктронов (у хоста должна быть включена функция StuckReset).
+Resume task	Возобновить задачу
+Pause task	Приостановить задачу
+Priorities	Приоритеты
+Castle Story++: stockpiles are full for {0}, workers cannot store what they carry. Build more stockpiles or empty some.	Castle Story++: на складах нет места для ресурса «{0}», рабочим некуда сложить то, что они несут. Постройте ещё склады или освободите имеющиеся.
+Castle Story++: stockpiles are full, workers cannot store what they carry. Build more stockpiles or empty some.	Castle Story++: склады заполнены, рабочим некуда сложить то, что они несут. Постройте ещё склады или освободите имеющиеся.
+a spot	место
+{0}, {1} blocks away, {2} up	{0}, в {1} бл. отсюда, на {2} выше
+{0}, {1} blocks away, {2} down	{0}, в {1} бл. отсюда, на {2} ниже
+{0}, {1} blocks away	{0}, в {1} бл. отсюда
+All	Все
+Workers at a time	Рабочих одновременно
+# Building
+Not being built	Не строится
+Its task is still being edited: click away from the task to start it.	Задача ещё редактируется: щёлкните в стороне от неё, чтобы запустить.
+In the way (marked red): {0}.	Мешает (отмечено красным): {0}.
+It cannot stand here: nothing holds it up and nothing it rests on is planned.	Здесь это не устоит: опоры нет и не запланировано ничего, на что оно могло бы опереться.
+Waiting for support: what it rests on or hangs from has to be built first.	Ждёт опору: сначала нужно построить то, на что оно опирается или к чему крепится.
+No bricktron can get to it: a builder has to stand right next to it, so it needs stairs, a ramp, a ladder or a floor to stand on.	Ни один бриктрон не может сюда добраться: строителю нужно встать вплотную, поэтому нужны лестница, пандус, приставная лестница или пол, на котором можно стоять.
+Its task is paused (locked priority).	Задача на паузе (приоритет заблокирован).
+Its task has no bricktrons: add some to it.	В задаче нет бриктронов: назначьте их.
+{0} blueprint of this task no bricktron can get to; what rests on them waits for them.	Чертежей этой задачи, до которых не добраться ни одному бриктрону: {0}; всё, что на них опирается, ждёт их.
+{0} blueprints of this task no bricktron can get to; what rests on them waits for them.	Чертежей этой задачи, до которых не добраться ни одному бриктрону: {0}; всё, что на них опирается, ждёт их.
+the ground or a block	земля или блок
+a stockpile's goods	содержимое склада
+a tree	дерево
+another blueprint	другой чертёж
+a bricktron	бриктрон
+something	что-то
+{0} ({1} left to build)	{0} (осталось построить: {1})
+Normal priority	Обычный приоритет
+Top priority	Высший приоритет
+Build this blueprint before everything else (or again to build it as usual).	Построить этот чертёж раньше всего остального (повторное нажатие — строить как обычно).
+In stock {0}, from {1} ({2})	На складе {0}, делается из: {1} ({2})
+In stock {0}	На складе {0}
+Waiting for materials	Ожидание материалов
+Stop emptying	Прекратить опустошение
+Empty stockpile	Опустошить склад
+Take nothing new and have the workers carry everything to other storages (or again to use it as usual). It stays empty until switched off.	Ничего нового не принимать; рабочие перенесут всё в другие хранилища (повторное нажатие — использовать как обычно). Склад остаётся пустым, пока режим не выключен.
+Build tasks	Задачи строительства
+Blueprints go to	Чертежи идут в
+One task	Одну задачу
+Separate	Отдельные
+Large stockpile	Большой склад
+Warehouse	Хранилище
+Large brick 2x2	Большой кирпич 2x2
+Long brick 2x4	Длинный кирпич 2x4
+Long brick 1x3	Длинный кирпич 1x3
+Tall brick 1x1x2	Высокий кирпич 1x1x2
+Long brick 1x4	Длинный кирпич 1x4
+Wood slab 1x1	Деревянная плита 1x1
+Wood slab 2x1	Деревянная плита 2x1
+Wood slab 2x2	Деревянная плита 2x2
+Wood slab 2x4	Деревянная плита 2x4
+Wood slab 1x3	Деревянная плита 1x3
+Wood slab 1x5	Деревянная плита 1x5
+Wood slab 2x3	Деревянная плита 2x3
+Wood ladder	Деревянная приставная лестница
+Stone road	Каменная дорога
+# Stockpile filter kinds
+Stone	Камень
+Bricks	Кирпичи
+Wood	Древесина
+Planks	Доски
+Raw iron	Железная руда
+Iron	Железо
+Coal	Уголь
+Orange crystal	Оранжевый кристалл
+Blue crystal	Синий кристалл
+Plants	Растения
+Glass	Стекло
+Cogs	Шестерни
+Fabric	Ткань
+Rope	Верёвка
+# Upgrades and research
+Smithy	Оружейная мастерская
+Armoury	Бронная мастерская
+Research Station	Исследовательская станция
+SMITHY	ОРУЖЕЙНАЯ МАСТЕРСКАЯ
+ARMOURY	БРОННАЯ МАСТЕРСКАЯ
+RESEARCH STATION	ИССЛЕДОВАТЕЛЬСКАЯ СТАНЦИЯ
+another station	другая станция
+the {0}	{0}
+the {0} {1} m away	{0} в {1} м отсюда
++{0}% speed for {1} s, {2} s cooldown	+{0}% скорости на {1} с, перезарядка {2} с
+Unlocked	Открыто
+Steel	Сталь
+Crystal	Кристалл
+Novice	Новичок
+Adept	Адепт
+Master	Мастер
+Dark crystals: {0} free ({1} reserved)	Тёмные кристаллы: свободно {0} (в резерве {1})
+Dark crystals: {0}	Тёмные кристаллы: {0}
+Blue crystals: {0} free ({1} reserved)	Синие кристаллы: свободно {0} (в резерве {1})
+Blue crystals: {0}	Синие кристаллы: {0}
+Reserved for the team's research: {0}	В резерве под исследования команды: {0}
+nothing	ничего
+Fully researched.	Исследовано полностью.
+Done	Готово
+Switched off (the Sprint feature).	Выключено (функция Sprint).
+Off	Выкл
+Next: {0}	Далее: {0}
+Tier {0} ({1}): {2}	Ступень {0} ({1}): {2}
+Queued	В очереди
+Tier {0} in progress at {1}	Ступень {0} исследуется: {1}
+Tier {0} queued at {1}	Ступень {0} в очереди: {1}
+Busy	Занято
+Research|button	Исследовать
+Need more	Не хватает
+<color=#999999>not researched</color>	<color=#999999>не исследовано</color>
+<color=#ffcc40>Tier {0} {1}</color>	<color=#ffcc40>Ступень {0}: {1}</color>
+QUEUE ({0}/{1})	ОЧЕРЕДЬ ({0}/{1})
+{0} tier {1} ({2})	{0}, ступень {1} ({2})
+now	сейчас
+Weapon upgrades for the whole team. Each tier is researched once and works for every bricktron at once.	Улучшения оружия для всей команды. Каждая ступень исследуется один раз и сразу действует на всех бриктронов.
+Armour upgrades for the whole team. Each tier is researched once and works for every soldier at once.	Улучшения брони для всей команды. Каждая ступень исследуется один раз и сразу действует на всех солдат.
+Studies that improve the whole colony, paid in dark crystals. Each tier is researched once and works at once.	Исследования, улучшающие всю колонию; оплачиваются тёмными кристаллами. Каждая ступень исследуется один раз и действует сразу.
+Studies that improve the whole colony, paid in blue crystal. Each tier is researched once and works at once.	Исследования, улучшающие всю колонию; оплачиваются синим кристаллом. Каждая ступень исследуется один раз и действует сразу.
+QUEUE	ОЧЕРЕДЬ
+Nothing is being researched. Pick an upgrade above.	Ничего не исследуется. Выберите улучшение выше.
+Starting a research reserves its whole cost from the stockpiles at once (the numbers in brackets are what is not reserved), and the same upgrade cannot be started at another station meanwhile; cancelling releases both. A worker brings the materials here and works on the research, one at a time. Higher tiers need the tier before. Upgrades are kept in the save.	При запуске исследования вся его стоимость сразу резервируется на складах (в скобках — то, что не в резерве), и это же улучшение нельзя запустить на другой станции; отмена снимает и резерв, и блокировку. Рабочий приносит материалы сюда и ведёт исследования по одному. Старшие ступени требуют предыдущую. Улучшения сохраняются вместе с игрой.
+# Upgrade lines: names
+Sharpened Blades	Заточенные клинки
+Heavy Blades	Тяжёлые клинки
+Fletching	Оперение
+Steady Aim	Твёрдая рука
+Winch	Ворот
+Chainmail	Кольчуга
+Padded Gambeson	Стёганый гамбезон
+Reinforced Helmet	Усиленный шлем
+Shield Rims	Окантовка щита
+Warded Plate	Заговорённая кираса
+Housing	Жильё
+Work Methods	Приёмы работы
+Stacking	Укладка
+Crystal Attunement	Настройка кристалла
+Light Boots	Лёгкие сапоги
+Firefly Lore	Знания о светлячках
+Giant Bricktrons	Бриктроны-великаны
+Scouting	Разведка
+Efficient Mining	Эффективная добыча
+Sprint	Спринт
+# Upgrade lines: who it applies to
+Melee fighters	Бойцы ближнего боя
+All bricktrons	Все бриктроны
+Archers	Лучники
+Arbalists	Арбалетчики
+Soldiers	Солдаты
+Knights	Рыцари
+The colony	Колония
+Stockpiles	Склады
+Home crystal	Домашний кристалл
+Two workers	Двое рабочих
+Invasion	Вторжение
+Diggers	Землекопы
+# Upgrade lines: descriptions
+Keener edges on swords and axes. Every melee hit deals more damage.	Мечи и топоры заточены острее. Каждый удар в ближнем бою наносит больше урона.
+Heavier heads for breaking walls, gates and buildings.	Утяжелённое оружие, чтобы ломать стены, ворота и постройки.
+Better arrowheads and feathers. Arrows deal more damage.	Наконечники и оперение получше. Стрелы наносят больше урона.
+Archery drill. Shots that are not straight at a visible target spread less.	Стрелковая выучка. Выстрелы не по прямой видимой цели ложатся кучнее.
+A geared crank on the crossbow. Faster reload between bolts.	Зубчатый ворот на арбалете. Перезарядка между болтами быстрее.
+Riveted rings under the tabard. Takes the edge off sword and axe hits.	Клёпаные кольца под накидкой. Смягчают удары мечей и топоров.
+Quilted layers that catch arrows, bolts and thrown stones.	Стёганые слои, в которых вязнут стрелы, болты и брошенные камни.
+A thicker helm. Soldiers have more health.	Шлем потолще. У солдат больше здоровья.
+Metal rims and bosses. Blocks cost less stamina and cover a wider arc.	Металлическая окантовка и умбоны. Блок отнимает меньше выносливости и прикрывает более широкий сектор.
+A breastplate with a warding rune against magic and blasts.	Кираса с охранной руной от магии и взрывов.
+Plans for denser living quarters. The home crystal keeps more bricktrons.	Чертежи более плотного жилья. Домашний кристалл содержит больше бриктронов.
+Studied ways to dig, chop, build and craft. Every bricktron works faster.	Отработанные приёмы копки, рубки, стройки и ремесла. Каждый бриктрон работает быстрее.
+Better ways to stack goods. Every stockpile and warehouse holds more.	Грузы укладываются плотнее. Каждый склад и хранилище вмещают больше.
+The home crystal shapes new bricktrons from less energy.	Домашний кристалл создаёт новых бриктронов, тратя меньше энергии.
+Lighter boots with better soles. Bricktrons walk and run faster.	Лёгкие сапоги с хорошей подошвой. Бриктроны ходят и бегают быстрее.
+Knowledge of fireflies. Each brewed firefly carries more energy.	Знания о светлячках. Каждый выращенный светлячок несёт больше энергии.
+How to merge two workers into one giant bricktron. Needed before any giant can be made.	Как слить двух рабочих в одного бриктрона-великана. Без этого великана не создать.
+Scouts watch the corruptron spawn points and warn the colony early. More time between waves.	Разведчики следят за точками появления корраптронов и заранее предупреждают колонию. Между волнами проходит больше времени.
+Better ways to break rock. Digging out terrain and mining rocks and ore deposits gives more.	Породу ломают умнее. Копка земли и добыча камней и рудных залежей дают больше.
+Drills for short bursts of speed. A bricktron can sprint for a few seconds, then has to catch its breath. Soldiers sprint into a charge, fighters when they flee, and selected bricktrons on a key.	Тренировка коротких ускорений. Бриктрон может несколько секунд бежать изо всех сил, затем ему нужно отдышаться. Солдаты ускоряются, идя в атаку, бойцы — при отступлении, а выбранные бриктроны — по клавише.
+# Upgrade lines: effects
++{0}% melee damage	+{0}% урона в ближнем бою
++{0}% damage to blocks and buildings	+{0}% урона по блокам и постройкам
++{0}% arrow damage	+{0}% урона стрел
+-{0}% arrow spread	-{0}% разброса стрел
+-{0}% reload time	-{0}% времени перезарядки
+-{0}% melee damage taken	-{0}% получаемого урона в ближнем бою
+-{0}% arrow and bolt damage taken	-{0}% получаемого урона от стрел и болтов
++{0}% max health	+{0}% к максимуму здоровья
+-{0}% stamina per block, +{1} degrees block arc	-{0}% выносливости за блок, сектор блока +{1} град.
+-{0}% magic and explosion damage taken	-{0}% получаемого урона от магии и взрывов
++{2} bricktrons	+{2} бриктронов
++{0}% work speed	+{0}% скорости работы
++{0}% storage room	+{0}% вместимости хранения
+-{0}% energy for a new bricktron	-{0}% энергии на нового бриктрона
++{0}% walking speed	+{0}% скорости ходьбы
++{0}% energy per firefly	+{0}% энергии на светлячка
+giant bricktrons can be made	можно создавать бриктронов-великанов
++{0}% time between waves	+{0}% времени между волнами
++{0}% stone, ore and crystal from digging and mining	+{0}% камня, руды и кристаллов при копке и добыче
+sprint tier {2}	спринт, ступень {2}
+# Research cost: resource names after a number (genitive)
+iron	железа
+planks	досок
+logs	брёвен
+bricks	кирпичей
+plant fibre	растительного волокна
+rope	верёвки
+fabric	ткани
+cogs	шестерён
+glass	стекла
+orange crystal	оранжевого кристалла
+blue crystal	синего кристалла
+dark crystal	тёмного кристалла
+steel	стали
+coal	угля
+# Army: call to arms, kits, orders
+Call to arms settings	Настройки призыва к оружию
+{0} sets	Комплектов: {0}
+Ranged: set	Дальний бой: задана
+Ranged: not set (crystal)	Дальний бой: не задана (кристалл)
+Melee: set	Ближний бой: задана
+Melee: not set (crystal)	Ближний бой: не задана (кристалл)
+<color=#999999>Lv {0}/{1}</color>	<color=#999999>Ур. {0}/{1}</color>
+{0} set to {1}.	{0} — роль: {1}.
+No free sets for any class.	Нет свободных комплектов ни для одного класса.
+Select workers to set their role.	Выберите рабочих, чтобы задать им роль.
+{0} selected: 	Выбрано {0}: 
+Auto	Авто
+Stay at work	Остаться на работе
+Only {0} of {1} got {2}: not enough sets.	Роль «{2}» получили только {0} из {1}: не хватает комплектов.
+Left click to place the RANGED rally point. Right click or Esc cancels.	Щёлкните левой кнопкой, чтобы поставить точку сбора ДАЛЬНЕГО БОЯ. Правая кнопка или Esc — отмена.
+Left click to place the MELEE rally point. Right click or Esc cancels.	Щёлкните левой кнопкой, чтобы поставить точку сбора БЛИЖНЕГО БОЯ. Правая кнопка или Esc — отмена.
+RANGED	ДАЛЬНИЙ
+MELEE	БЛИЖНИЙ
+CALL TO ARMS	ПРИЗЫВ К ОРУЖИЮ
+SOLDIERS PER CLASS	СОЛДАТ В КАЖДОМ КЛАССЕ
+Workers called when the alarm sounds. Limited by the weapon/armour sets you own. All 0 = everyone takes any kit.	Сколько рабочих призывается по тревоге. Ограничено числом ваших комплектов оружия и брони. Все нули — каждый берёт любое снаряжение.
+RALLY POINTS	ТОЧКИ СБОРА
+ROLE OF SELECTED WORKERS	РОЛЬ ВЫБРАННЫХ РАБОЧИХ
+ALL WORKERS	ВСЕ РАБОЧИЕ
+Set the call to arms role of each worker with < and >. Classes without a free weapon/armour set are skipped.	Задайте роль каждого рабочего при призыве кнопками < и >. Классы без свободного комплекта оружия и брони пропускаются.
+Set	Задать
+Clear	Сброс
+Builder	Строитель
+Knight	Рыцарь
+Archer	Лучник
+Arbalist	Арбалетчик
+Alchemist	Алхимик
+Artificer	Механик
+Halberdier	Алебардщик
+Knight kit	Комплект рыцаря
+Archer kit	Комплект лучника
+Arbalist kit	Комплект арбалетчика
+Alchemist kit	Комплект алхимика
+Artificer kit	Комплект механика
+Halberdier kit	Комплект алебардщика
+A knight's sword, shield and helmet in one bundle. Stored on weapon stands; a bricktron that equips it unpacks it.	Меч, щит и шлем рыцаря в одном тюке. Хранится на оружейных стойках; бриктрон, который его берёт, распаковывает его.
+An archer's bow, quiver and cap in one bundle. Stored on weapon stands; a bricktron that equips it unpacks it.	Лук, колчан и шапка лучника в одном тюке. Хранится на оружейных стойках; бриктрон, который его берёт, распаковывает его.
+An arbalist's crossbow, pouch and kepi in one bundle. Stored on weapon stands; a bricktron that equips it unpacks it.	Арбалет, подсумок и кепи арбалетчика в одном тюке. Хранится на оружейных стойках; бриктрон, который его берёт, распаковывает его.
+An alchemist's backpack and bonnet in one bundle. Stored on weapon stands; a bricktron that equips it unpacks it.	Ранец и чепец алхимика в одном тюке. Хранится на оружейных стойках; бриктрон, который его берёт, распаковывает его.
+An artificer's staff, satchel and hat in one bundle. Stored on weapon stands; a bricktron that equips it unpacks it.	Посох, сумка и шляпа механика в одном тюке. Хранится на оружейных стойках; бриктрон, который его берёт, распаковывает его.
+A halberdier's poleaxe and kettle hat in one bundle. Stored on weapon stands; a bricktron that equips it unpacks it.	Алебарда и железная шляпа алебардщика в одном тюке. Хранится на оружейных стойках; бриктрон, который его берёт, распаковывает его.
+Stop guarding	Снять с охраны
+Guard here	Охранять здесь
+Set post	Назначить пост
+Back to post	Вернуться на пост
+Clear post	Снять пост
+Stay on this place and shoot every enemy in range from here: no running out to the enemy or to a better shot (or again to stop guarding).	Оставаться на этом месте и стрелять отсюда по всем врагам в радиусе: не выбегать к врагу или на более удобную позицию (повторное нажатие — снять с охраны).
+Each selected unit keeps the place it stands on as its post. A call to arms sends it there, and Back to post too.	Каждый выбранный юнит запоминает место, где стоит, как свой пост. Призыв к оружию отправляет его туда, как и «Вернуться на пост».
+Send the selected units to their posts.	Отправить выбранных юнитов на их посты.
+Forget the posts of the selected units: a call to arms sends them to the rally point of their class again.	Забыть посты выбранных юнитов: призыв к оружию снова отправит их к точке сбора их класса.
+2x damage	Урон x2
+# Treasure
+Defeat the animals guarding this chest first	Сначала победите зверей, охраняющих этот сундук
+# Metallurgy and resources
+Only coal is brought to this stockpile.	На этот склад приносят только уголь.
+Fuel	Топливо
+Auto: coal first, orange crystal when there is no coal	Авто: сначала уголь, оранжевый кристалл — когда угля нет
+Coal only: the furnace waits for coal and burns no orange crystal	Только уголь: печь ждёт уголь и не жжёт оранжевый кристалл
+Crystal only: no coal is fetched or burnt, coal in the furnace is carried out	Только кристалл: уголь не приносят и не жгут, уголь из печи выносят
+Mined from black veins in the deep rock, or burnt from logs in the furnace. Forged with iron into steel.	Добывается из чёрных жил в глубинной породе или выжигается из брёвен в печи. Вместе с железом переплавляется в сталь.
+Iron forged with coal at the forge. Used by the steel tier of the smithy and armoury upgrades.	Железо, перекованное с углём в кузнице. Нужно для стальной ступени улучшений оружейной и бронной мастерских.
+Charcoal	Древесный уголь
+Burns a log into {0} coal.	Пережигает бревно в уголь: {0} шт.
+Steel ingot	Стальной слиток
+Forges an iron ingot and {0} coal into a steel ingot.	Перековывает железный слиток и уголь ({0} шт.) в стальной слиток.
+Ore mine	Рудник
+Ore mine: bricktrons dig the ore in the sphere they can get at (in tunnel and quarry walls, caves), no stone	Рудник: бриктроны добывают руду, до которой могут добраться внутри сферы (в стенах туннелей и карьеров, в пещерах), камень не трогают
+Keep coal	Оставлять уголь
+Keep blue crystal	Оставлять синий кристалл
+Dark crystal	Тёмный кристалл
+Only dark crystal is brought to this stockpile.	На этот склад приносят только тёмный кристалл.
+Dropped by slain enemies. Used by the crystal tier of the upgrades and to make giant bricktrons.	Выпадает из убитых врагов. Нужен для кристальной ступени улучшений и для создания бриктронов-великанов.
+# Workshops and quarries
+Loop until stock: off. "+" keeps this many in stock while the queue loops.	Повтор до запаса: выкл. «+» задаёт, сколько держать на складе, пока очередь повторяется.
+Loop until {0} in stock	Повтор, пока на складе не станет {0}
+ ({0} now)	 (сейчас {0})
+ ({0} now, {1} being made, on the way or worn)	 (сейчас {0}; ещё {1} делается, в пути или надето)
+ ({0} now, {1} being made or on the way)	 (сейчас {0}; ещё {1} делается или в пути)
+, in steps of {0} (one order makes {0})	, шагами по {0} (один заказ даёт {0})
+: the recipe waits while there is enough.	: пока запаса хватает, рецепт ждёт.
+Loop until stock: off ({0})	Повтор до запаса: выкл. ({0})
+Loop until stock: {0}	Повтор до запаса: {0}
+Loop until stock: {0} ({1} now)	Повтор до запаса: {0} (сейчас {1})
+Depth	Глубина
+Dig {0}: no limit	Добыча {0}: без лимита
+Dig {0} until {1} ({2} now, paused)	Добыча {0}: до {1} (сейчас {2}, пауза)
+Dig {0} until {1} ({2} now)	Добыча {0}: до {1} (сейчас {2})
+No dig limits (- and + by each resource)	Лимитов добычи нет (кнопки - и + у каждого ресурса)
+{0} {1}/{2} (paused)	{0} {1}/{2} (пауза)
+Dig until: {0}	Лимиты добычи: {0}
+brimstone	серы
+raw iron	железной руды
+Fetch within	Носить из радиуса
+How far from this workshop, in blocks, its workers go for its ingredients, to stockpiles and loose items (Shift: {0} at a time). Past {1}: no limit.	Как далеко от мастерской (в блоках) её рабочие ходят за ингредиентами — к складам и лежащим предметам (Shift: шаг {0}). Больше {1}: без ограничения.
+No limit	Без лимита
+Priority: {0}	Приоритет: {0}
+Priority	Приоритет
+Locked	Блок
+Low	Низкий
+Medium	Средний
+High	Высокий
+locked	заблокирован
+low	низкий
+medium	средний
+high	высокий
+Setup	Настройка
+Copy setup	Копировать настройку
+Copy setup: remember this workshop's queue, looping, stock limits and fetch range, to paste them into another workshop	Копировать настройку: запомнить очередь, повтор, лимиты запаса и радиус подноса этой мастерской, чтобы вставить их в другую
+Paste setup	Вставить настройку
+Paste setup: copy a workshop's setup first	Вставить настройку: сначала скопируйте настройку какой-нибудь мастерской
+Paste setup: this is the workshop the setup was copied from	Вставить настройку: настройка скопирована из этой самой мастерской
+Paste setup: this workshop makes none of the copied recipes	Вставить настройку: эта мастерская не делает ничего из скопированных рецептов
+Paste setup: replace this workshop's queue with the copied one ({0} of {1} queued recipes fit, looping)	Вставить настройку: заменить очередь этой мастерской скопированной (подходит рецептов: {0} из {1}; с повтором)
+Paste setup: replace this workshop's queue with the copied one ({0} of {1} queued recipes fit)	Вставить настройку: заменить очередь этой мастерской скопированной (подходит рецептов: {0} из {1})
+# Random world
+{0} starting points (numbered on the picture), {1} {2}.	Стартовых точек: {0} (пронумерованы на картинке); размер: {1}, тип мира: {2}.
+small	малый
+large	большой
+archipelago	архипелаг
+continent	континент
+highlands	нагорье
+Share code copied	Код мира скопирован
+Seed (click to copy the share code)	Зерно (щёлкните, чтобы скопировать код мира)
+MAKING THE WORLD	СОЗДАНИЕ МИРА
+Making the world...	Создание мира...
+Share code copied: {0}	Код мира скопирован: {0}
+RANDOM WORLD	СЛУЧАЙНЫЙ МИР
+RANDOM	СЛУЧАЙНО
+POINT {0}	ТОЧКА {0}
+SEED	ЗЕРНО
+Type or paste a seed or share code...	Введите или вставьте зерно или код мира...
+COPY	КОПИЯ
+PASTE	ВСТАВКА
+NEW SEED	НОВОЕ ЗЕРНО
+WORLD	МИР
+SIZE	РАЗМЕР
+BIOME	БИОМ
+TREES	ДЕРЕВЬЯ
+BOULDERS	ВАЛУНЫ
+SURFACE ORE	РУДА НА ПОВЕРХНОСТИ
+DEEP ORE	ГЛУБИННАЯ РУДА
+START	СТАРТ
+ARCHIPELAGO	АРХИПЕЛАГ
+CONTINENT	КОНТИНЕНТ
+HIGHLANDS	НАГОРЬЕ
+SMALL	МАЛЫЙ
+MEDIUM	СРЕДНИЙ
+LARGE	БОЛЬШОЙ
+FOREST	ЛЕС
+WINTER	ЗИМА
+DESERT	ПУСТЫНЯ
+NONE	НЕТ
+FEW	МАЛО
+NORMAL	ОБЫЧНО
+MANY	МНОГО
+LOTS	ОЧЕНЬ МНОГО
+# Nature
+Tree sapling	Саженец дерева
+Tree farm	Лесоферма
+# Market
+Market	Рынок
+MARKET	РЫНОК
+Repeat: on	Повтор: вкл.
+Repeat: off	Повтор: выкл.
+No trades available.	Нет доступных сделок.
+{0} {1}  ->  {2} {3}	{1} x{0}  ->  {3} x{2}
+Price level: {0}, {1}	Уровень цен: {0}, {1}
+next	следующая
+{0} normal	{0} — норма
+GIVE	ОТДАТЬ
+Swap	Наоборот
+GET	ПОЛУЧИТЬ
+Add to queue	В очередь
+The queue is empty. Pick what to give and what to get, then add the trade.	Очередь пуста. Выберите, что отдать и что получить, затем добавьте сделку.
+A worker brings what you give to the market and trades it. Every trade costs a {0}% fee, and a resource gets more expensive the more it is traded, back to normal over about {1} minutes (half way). You always get less value back than you give.	Рабочий приносит на рынок то, что вы отдаёте, и совершает обмен. С каждой сделки берётся комиссия {0}%, а ресурс дорожает тем сильнее, чем больше им торгуют; надбавка спадает наполовину примерно за {1} мин. Вы всегда получаете меньше ценности, чем отдаёте.
+Log	Бревно
+Plank	Доска
+Raw stone	Необработанный камень
+Brick	Кирпич
+Plant fibre	Растительное волокно
+Cog	Шестерня
+# Experience
+LEVEL UP! {0}	НОВЫЙ УРОВЕНЬ! {0}
+People	Люди
+Lv {0}	Ур. {0}
+Woodcutting	Рубка леса
+Mining	Добыча
+Crafting	Ремесло
+Loom	Ткацкий станок
+Altar	Алтарь
+Forge	Кузница
+Building	Строительство
+Hauling	Переноска
+Melee	Ближний бой
+Archery	Стрельба
+Apprentice	Подмастерье
+Grandmaster	Грандмастер
+# Weather
+IT STARTS TO RAIN	НАЧИНАЕТСЯ ДОЖДЬ
+IT STARTS TO SNOW	НАЧИНАЕТСЯ СНЕГОПАД
+THE RAIN HAS STOPPED	ДОЖДЬ ПРЕКРАТИЛСЯ
+THE SNOW HAS STOPPED	СНЕГОПАД ПРЕКРАТИЛСЯ
+# Giant bricktron
+Cost: {0} dark crystals ({1} free in the stockpiles) + the sacrificed worker	Цена: тёмных кристаллов — {0} (свободно на складах: {1}) + принесённый в жертву рабочий
+Cost: {0} energy ({1} in the crystal) + the sacrificed worker	Цена: энергии — {0} (в кристалле: {1}) + принесённый в жертву рабочий
+Cost: no home crystal	Цена: нет Домашнего кристалла
+Select exactly 2 workers.	Выберите ровно 2 рабочих.
+Both workers must be alive.	Оба рабочих должны быть живы.
+A giant bricktron cannot be upgraded or sacrificed.	Бриктрона-великана нельзя ни улучшить, ни принести в жертву.
+Both workers must be yours.	Оба рабочих должны быть вашими.
+Research Giant Bricktrons at the research station first.	Сначала исследуйте «Бриктроны-великаны» на исследовательской станции.
+Limit reached: {0}/{1} (one per {2} bricktrons).	Достигнут лимит: {0}/{1} (один великан на {2} бриктронов).
+Not enough free dark crystals in the stockpiles: {0}/{1} (research reserves its cost at once).	На складах не хватает свободных тёмных кристаллов: {0}/{1} (исследование сразу резервирует свою стоимость).
+No home crystal found.	Домашний кристалл не найден.
+Not enough energy in the crystal: {0}/{1}.	В кристалле не хватает энергии: {0}/{1}.
+Only the host can upgrade.	Улучшать может только хост.
+Not enough dark crystals in the stockpiles.	На складах не хватает тёмных кристаллов.
+Giant bricktron	Бриктрон-великан
+giant bricktron	бриктрон-великан
+Upgraded: {0}	Станет великаном: {0}
+Sacrificed: {0}	В жертву: {0}
+giant bricktrons: {0} / {1} (one per {2} bricktrons)	Бриктронов-великанов: {0} / {1} (один на {2} бриктронов)
+Select exactly 2 workers ({0} selected).	Выберите ровно 2 рабочих (выбрано: {0}).
+Ready.	Готово.
+{0} is now a giant bricktron.	{0} теперь бриктрон-великан.
+GIANT BRICKTRON	БРИКТРОН-ВЕЛИКАН
+Select 2 workers. The one with the most experience becomes a giant bricktron: {0}x as big, everything it does {1}x as fast, {2}x health, carries {3}x as much, and it still counts as one bricktron. The other worker is sacrificed and does not come back.	Выберите 2 рабочих. Тот, у кого больше опыта, станет бриктроном-великаном: размер x{0}, скорость всех действий x{1}, здоровье x{2}, грузоподъёмность x{3}, при этом он по-прежнему считается одним бриктроном. Второй рабочий приносится в жертву и не возвращается.
+Upgrade	Улучшить
+# Respawn status over a firefly
+respawning	возрождается
+flying home, ~{0} s	летит домой, ~{0} с
+flying home	летит домой
+respawn in {0} s	возрождение через {0} с
+needs {0} energy	нужно энергии: {0}
+# No-go zones
+Too many no-go zones (at most {0} rectangles); erase some first	Слишком много запретных зон (не больше {0} прямоугольников); сначала сотрите часть
+No-go zones	Запретные зоны
+No-go zones: drag on the ground to mark an area your team's units route round (no wall is built; a unit whose goal is inside still goes in). Shift+drag erases, right-click or Esc ends.	Запретные зоны: протяните по земле, чтобы отметить область, которую юниты вашей команды будут обходить (стена не строится; юнит, у которого цель внутри, всё равно зайдёт). Shift+протягивание стирает, правая кнопка или Esc — выход.
+# Config descriptions
+Workers' own searches for material and storage take nothing no player owns further than this many blocks from the home crystal, the gather point and the team's stockpiles (task zones count as base too).	Когда рабочие сами ищут материалы и место хранения, они не берут ничейное дальше этого числа блоков от Домашнего кристалла, точки сбора и складов команды (зоны задач тоже считаются базой).
+How many blocks round a task's zone count as base area too.	Сколько блоков вокруг зоны задачи тоже считаются территорией базы.
+Workers' own searches take nothing with a living enemy within this many blocks of it (the team's own things in the base area excepted).	Когда рабочие ищут сами, они не берут то, рядом с чем (в пределах этого числа блоков) есть живой враг — кроме вещей своей команды на территории базы.
+Show the auto repair / auto cleanup rings around the home crystal (true: all the time, false: never). Also toggled on the crystal's context wheel.	Показывать кольца авторемонта и автоуборки вокруг Домашнего кристалла (true: всегда, false: никогда). Переключается и в контекстном колесе кристалла.
+Idle workers pick up loose items within this many blocks of the home crystal or a stockpile (5 to 60; also set on the home crystal's task).	Свободные рабочие подбирают лежащие предметы в пределах этого числа блоков от Домашнего кристалла или склада (от 5 до 60; задаётся также в задаче Домашнего кристалла).
+Idle builders repair damaged blocks within this many blocks of the home crystal or a stockpile (5 to 60; also set on the home crystal's task).	Свободные строители чинят повреждённые блоки в пределах этого числа блоков от Домашнего кристалла или склада (от 5 до 60; задаётся также в задаче Домашнего кристалла).
+A build task with blueprints and workers that has not finished a block this long is reset: blueprints tried again, its workers look for work afresh (0: off).	Задача строительства с чертежами и рабочими, в которой за это время не достроен ни один блок, сбрасывается: чертежи пробуются заново, её рабочие заново ищут работу (0: выкл.).
+Seconds a bricktron the player moved somewhere stays there before it looks for work again, unless the player gives it another task first (0: until the player's next order).	Сколько секунд бриктрон, которого игрок куда-то отправил, остаётся там, прежде чем снова искать работу, если игрок не даст ему другую задачу раньше (0: до следующего приказа игрока).
+Off: idle workers ask every task for work as the game does. Shadow: the same, and the performance window counts the asks the job board would skip (jobboard: ...). On: an ask that came to nothing is not repeated until something it depends on changes or a few seconds have passed.	Off: свободные рабочие спрашивают работу у каждой задачи, как в игре. Shadow: то же самое, а окно производительности считает запросы, которые доска заданий пропустила бы (jobboard: ...). On: запрос, который ничего не дал, не повторяется, пока не изменится то, от чего он зависит, или не пройдёт несколько секунд.
+How many times larger than the game's a task's area may be dragged (radius of a circle, side of a quarry or landscape).	Во сколько раз больше, чем в игре, можно растянуть область задачи (радиус круга, сторона карьера или ландшафта).
+How many times larger than the game's a flatten (landscape) task's area may be dragged.	Во сколько раз больше, чем в игре, можно растянуть область задачи выравнивания (ландшафт).
+A loaded worker that stood without work, idled or failed tasks this long without getting rid of any of its load is sent to store it or put it down (0: off).	Рабочий с грузом, который столько времени простоял без работы, бездельничал или проваливал задачи и так и не избавился от груза, отправляется сложить его на склад или положить на землю (0: выкл.).
+A workshop worker whose recipe did not progress this long has its task cancelled (0: off).	Если рецепт рабочего мастерской не продвигается столько времени, его задача отменяется (0: выкл.).
+A load nothing can store is put down near the gather point when that is at most this many blocks away, else where the worker stands.	Груз, который некуда сложить, кладётся у точки сбора, если до неё не больше этого числа блоков, иначе — там, где стоит рабочий.
+Experimental. A stockpile near a workshop that uses a resource (furnace: raw iron and fuel, workbench: logs...) is preferred for storing it. A resource nobody uses goes to the nearest stockpile as before.	Экспериментально. Для хранения ресурса предпочитается склад рядом с мастерской, которая его использует (печь: железная руда и топливо, верстак: брёвна...). Ресурс, который никому не нужен, идёт на ближайший склад, как и раньше.
+How near (blocks) a stockpile is to a workshop to count as its supply.	Как близко (в блоках) склад должен быть к мастерской, чтобы считаться её снабжением.
+How many blocks of walking a stockpile right at the workshop is worth.	Скольким блокам ходьбы равноценен склад вплотную к мастерской.
+How many times faster than the game's bricktrons dig out a quarry (1.3 = 30% faster): how many swings of the pick each swing counts as.	Во сколько раз быстрее, чем в игре, бриктроны копают карьер (1.3 = на 30% быстрее): за сколько ударов кирки засчитывается каждый удар.
+AI ticks a player's worker waits after a task before looking for the next (the game: 10).	Сколько тактов ИИ рабочий игрока ждёт после задачи, прежде чем искать следующую (в игре: 10).
+AI ticks a player's worker waits after a failed task before looking for the next (the game: 30).	Сколько тактов ИИ рабочий игрока ждёт после проваленной задачи, прежде чем искать следующую (в игре: 30).
+Whether the resource priority table beside the resource list is shown (the "Priorities" button on the right-hand bar toggles it).	Показывать ли таблицу приоритетов ресурсов рядом со списком ресурсов (переключается кнопкой «Приоритеты» на правой панели).
+A resource the team has none of in its stockpiles goes up 2 priority steps, one it has little of (under ScarceBelow) 1 step, so the workers get a bit of everything that is short going instead of sticking to one resource. 0 (never) stays never. Needs the ResourcePriority feature.	Ресурс, которого у команды на складах нет совсем, поднимается на 2 ступени приоритета, а которого мало (меньше ScarceBelow) — на 1, чтобы рабочие понемногу добывали всё недостающее, а не занимались одним ресурсом. 0 (никогда) остаётся «никогда». Нужна функция ResourcePriority.
+Under this many in stock a resource counts as short.	Если на складах меньше этого количества, ресурс считается дефицитным.
+In a large team a free worker prefers the tasks of the profession it has mastered (woodcutting, mining, building, hauling, workshops). A small team does everything as before.	В большой команде свободный рабочий предпочитает задачи той профессии, которой он овладел (рубка леса, добыча, строительство, переноска, мастерские). Маленькая команда делает всё как раньше.
+Up to this many workers in the team nobody specialises.	Пока рабочих в команде не больше этого числа, никто не специализируется.
+From this many workers on mastery counts in full.	Начиная с этого числа рабочих мастерство учитывается в полной мере.
+Task priority a grandmaster adds to its profession's tasks at full weight (2 = one priority step).	Сколько приоритета грандмастер добавляет задачам своей профессии при полном весе (2 = одна ступень приоритета).
+A resource is only moved into a stockpile (or weapon stand) holding at least this many more of it than the one it is taken from, so two about as full are left alone and nothing is carried back.	Ресурс переносится только на тот склад (или оружейную стойку), где его хотя бы на столько больше, чем там, откуда его берут; два примерно одинаково заполненных склада не трогаются, и ничего не носится обратно.
+Farthest (blocks) a load is carried from one stockpile to the other.	Наибольшее расстояние (в блоках), на которое груз переносится со склада на склад.
+Farthest (blocks) an idle worker walks to the stockpile it empties.	Наибольшее расстояние (в блоках), которое свободный рабочий проходит до склада, который он освобождает.
+Fewest items a trip carries, unless they are the last ones of the stockpile it empties.	Наименьшее число предметов за одну ходку, если только это не последние предметы освобождаемого склада.
+A stockpile that was given a load is not emptied for this many seconds.	Склад, на который только что принесли груз, не освобождается столько секунд.
+Longest (seconds) a planned move holds its items and room, in case its worker is taken off without letting go.	Сколько секунд самое большее запланированный перенос удерживает свои предметы и место — на случай, если рабочего сняли с него без освобождения резерва.
+After a look at the stockpiles found nothing to move, they are not looked at again for this many seconds.	Если проверка складов не нашла, что переносить, следующая проверка будет не раньше чем через столько секунд.
+Weapon stands are consolidated too (gear only goes from stand to stand, within each stand's class filter). Off by default: untried in game, loose kit pieces do not fit in a worker's hands (only kit bundles are moved) and a stand is emptied piece by piece, which splits its kits for a while.	Оружейные стойки тоже уплотняются (снаряжение переносится только со стойки на стойку, в рамках фильтра классов каждой стойки). По умолчанию выключено: в игре не проверено; отдельные части комплекта не помещаются в руки рабочего (переносятся только тюки с комплектами), а стойка освобождается по одной вещи, из-за чего её комплекты на время разбиваются.
+Storage failures (workers with nowhere to put what they carry) within the window that make the "stockpiles are full" notice.	Сколько неудач хранения (рабочим некуда положить то, что они несут) за окно времени вызывает уведомление «склады заполнены».
+The window (seconds) the failures are counted in.	Окно времени (в секундах), за которое считаются неудачи.
+Seconds before the notice for the same resource comes again.	Через сколько секунд уведомление о том же ресурсе может появиться снова.
+A worker that has not moved this long in a walking task has the task cancelled and puts down what it carries (0: off).	Если рабочий столько времени не двигается в задаче, где нужно идти, задача отменяется, а он кладёт то, что несёт (0: выкл.).
+The same for any other task (building, digging...), which may stand still longer (0: off).	То же для любой другой задачи (строительство, копка...), где стоять на месте можно дольше (0: выкл.).
+A worker that has not moved this long on a task this failsafe cancelled, that stays its task all the same (a step that does not listen for the cancel), has the task dropped by force and its behaviour restarted (0: off).	Если рабочий столько времени не двигается в задаче, которую эта защита уже отменила, но которая всё равно осталась его задачей (шаг, не реагирующий на отмену), задача снимается принудительно, а его поведение перезапускается (0: выкл.).
+The most bricktrons a task's crew can hold (the game: 8). Free workers fill a task up to this by themselves; "Workers at a time" on a task can lower it. In a multiplayer game the host's setting applies; the host can also change it in the lobby.	Наибольшее число бриктронов в бригаде одной задачи (в игре: 8). Свободные рабочие сами заполняют задачу до этого числа; «Рабочих одновременно» в задаче может его уменьшить. В сетевой игре действует настройка хоста; хост может изменить её и в лобби.
+Red rings over the marked tasks no worker can reach (dig voxels, trees, repairs, loose items). SelectedTask: only those of the selected task. All: every one (at most 200). Off: none. Marked blueprints are drawn red either way.	Красные кольца над отмеченными задачами, до которых не может добраться ни один рабочий (воксели копки, деревья, ремонт, лежащие предметы). SelectedTask: только у выбранной задачи. All: у всех (не больше 200). Off: никаких. Отмеченные чертежи в любом случае рисуются красным.
+In build mode: place the held block by its next cell (Shift: the one before). Choosing another block starts again.	В режиме строительства: ставить блок, который вы держите, за следующую его клетку (Shift: за предыдущую). При выборе другого блока отсчёт начинается заново.
+Whether the box of missing building materials is folded to a small strip of icons with the missing counts.	Свёрнуто ли окно недостающих стройматериалов в узкую полоску значков с недостающим количеством.
+When the icons over blueprints waiting for material show: Toggle (a press of Alt on its own shows and hides them), Hold (while Alt is held) or Always.	Когда показываются значки над чертежами, ожидающими материалы: Toggle (отдельное нажатие Alt показывает и скрывает их), Hold (пока удерживается Alt) или Always (всегда).
+With Ctrl held: start copying an area (drag it with the left mouse button).	С зажатым Ctrl: начать копирование области (растяните её левой кнопкой мыши).
+With Ctrl held: paste the copied area as blueprints.	С зажатым Ctrl: вставить скопированную область в виде чертежей.
+While placing one of the mod's bricks or slabs: choose the next corner of the block to place it by.	При установке кирпича или плиты из мода: выбрать следующий угол блока, за который он ставится.
+Hold this key and left-click one of your buildings to have the builders take it down (its materials go back to storage); the same on a marked building cancels it.	Удерживая эту клавишу, щёлкните левой кнопкой по своей постройке, чтобы строители её разобрали (материалы вернутся на склад); то же на уже отмеченной постройке отменяет разбор.
+One build task per team: every placed blueprint goes into it and other build tasks are merged into it. Off: build tasks stay separate (the build button makes a new one).	Одна задача строительства на команду: в неё попадает каждый поставленный чертёж, и с ней сливаются остальные задачи строительства. Выкл.: задачи строительства остаются отдельными (кнопка строительства создаёт новую).
+Weapons, props (shields, quivers...) and hats a weapon stand holds of each, all classes together; 0 = the stand's own room for one item (as many kits as before).	Сколько оружия, принадлежностей (щиты, колчаны...) и головных уборов каждого вида вмещает оружейная стойка, все классы вместе; 0 = собственная вместимость стойки для одного предмета (столько же комплектов, сколько раньше).
+Resources that always get a pallet of their own, comma separated (names as in the log line 'MixedStockpiles: pallet capacity').	Ресурсы, которым всегда выделяется отдельная палета, через запятую (названия — как в строке журнала 'MixedStockpiles: pallet capacity').
+Hold this key and left-click a building to move it.	Удерживая эту клавишу, щёлкните левой кнопкой по постройке, чтобы перенести её.
+How many wood blocks may hang out sideways into the air from a supported wood block.	На сколько деревянных блоков можно вынести конструкцию вбок в воздух от деревянного блока с опорой.
+How much faster (percent) a sprinting bricktron walks and runs; it multiplies with Light Boots and roads. In multiplayer the host's value counts.	На сколько процентов быстрее ходит и бегает бриктрон в спринте; перемножается с «Лёгкими сапогами» и дорогами. В сетевой игре действует значение хоста.
+How many seconds a sprint lasts at the first tier (the next tiers last 30% and 60% longer).	Сколько секунд длится спринт на первой ступени (на следующих — на 30% и 60% дольше).
+How many seconds a bricktron has to wait after a sprint at the first tier (the next tiers wait 25% and 50% less).	Сколько секунд бриктрон должен ждать после спринта на первой ступени (на следующих — на 25% и 50% меньше).
+Key that makes the selected bricktrons sprint (None: no key). 7 is not bound in the game or by the mod (G and the other letters are the game's). Not while typing or in a menu.	Клавиша, по которой выбранные бриктроны ускоряются в спринте (None: без клавиши). Клавиша 7 не занята ни игрой, ни модом (G и остальные буквы заняты игрой). Не работает при вводе текста и в меню.
+Soldiers sprint by themselves when sent at an enemy from some way off, and fighters sprint when they run to safety (Retreat).	Солдаты сами переходят на спринт, когда их отправляют на врага издалека, а бойцы — когда бегут в безопасное место (Retreat).
+A melee fighter sprints on its own at an enemy or an attack order only when it is at least this many blocks away.	Боец ближнего боя сам переходит на спринт к врагу или по приказу атаки, только если до цели не меньше этого числа блоков.
+When a game is loaded (host), loose kit pieces on all the weapon stands of a faction are combined into kit bundles: a kit split over several stands becomes one bundle, and 2 of the 3 pieces of a kit also make one (the missing piece is granted). Part of KitBundles.	При загрузке игры (у хоста) отдельные части комплектов на всех оружейных стойках фракции собираются в тюки: комплект, разбросанный по нескольким стойкам, становится одним тюком, и 2 части из 3 тоже дают тюк (недостающая часть добавляется). Часть функции KitBundles.
+Gear is brought to the weapon stand that already holds the same soldier class (an empty stand before a stand of another class), so one stand is filled with one class before the next. Off: the nearest stand, as in the game.	Снаряжение несут на ту оружейную стойку, где уже лежит снаряжение того же класса солдат (пустая стойка предпочтительнее стойки другого класса), так что стойка сначала заполняется одним классом. Выкл.: на ближайшую стойку, как в игре.
+How many blocks of walking a stand of the same class is worth.	Скольким блокам ходьбы равноценна стойка того же класса.
+How loud the guardians' sounds are (1: as made, 0: silent). The game's own sound volume and mute apply on top.	Громкость звуков стражей (1: как записаны, 0: без звука). Громкость и отключение звука самой игры действуют поверх.
+Spirestalker: takes 1/Health of the damage its base unit would.	Spirestalker: получает 1/Health урона, который получил бы его базовый юнит.
+Spirestalker: its hits do Damage times its base unit's.	Spirestalker: его удары наносят в Damage раз больше урона, чем у базового юнита.
+Spirestalker: walks and runs Speed times as fast as its base unit.	Spirestalker: ходит и бегает в Speed раз быстрее базового юнита.
+Cindermane: takes 1/Health of the damage its base unit would.	Cindermane: получает 1/Health урона, который получил бы его базовый юнит.
+Cindermane: its hits do Damage times its base unit's.	Cindermane: его удары наносят в Damage раз больше урона, чем у базового юнита.
+Cindermane: walks and runs Speed times as fast as its base unit.	Cindermane: ходит и бегает в Speed раз быстрее базового юнита.
+Boulderback: takes 1/Health of the damage its base unit would.	Boulderback: получает 1/Health урона, который получил бы его базовый юнит.
+Boulderback: its hits do Damage times its base unit's.	Boulderback: его удары наносят в Damage раз больше урона, чем у базового юнита.
+Boulderback: walks and runs Speed times as fast as its base unit.	Boulderback: ходит и бегает в Speed раз быстрее базового юнита.
+Ironhorn: takes 1/Health of the damage its base unit would.	Ironhorn: получает 1/Health урона, который получил бы его базовый юнит.
+Ironhorn: its hits do Damage times its base unit's.	Ironhorn: его удары наносят в Damage раз больше урона, чем у базового юнита.
+Ironhorn: walks and runs Speed times as fast as its base unit.	Ironhorn: ходит и бегает в Speed раз быстрее базового юнита.
+What a furnace burns unless set in its own menu: Auto (coal first, then orange crystal), Coal (coal only) or Crystal (orange crystal only).	Что жжёт печь, если не задано в её собственном меню: Auto (сначала уголь, затем оранжевый кристалл), Coal (только уголь) или Crystal (только оранжевый кристалл).
+Share of the coal from coal veins and coal deposits that is lost (0.3: 30% less on average).	Доля угля из угольных жил и залежей, которая теряется (0.3: в среднем на 30% меньше).
+Extra raw iron from iron ore and iron deposits, on average (1: twice as much, 0.25: a quarter more).	Дополнительная железная руда из рудных жил и залежей железа, в среднем (1: вдвое больше, 0.25: на четверть больше).
+Iron ore in the deep rock, times the game's (1.4: 40% more). Rock nobody has dug yet, from the next map load. Every player needs the same value: each machine makes the deep rock itself.	Железная руда в глубинной породе, множитель к игровому количеству (1.4: на 40% больше). Действует на ещё не раскопанную породу со следующей загрузки карты. У всех игроков значение должно совпадать: каждый компьютер создаёт глубинную породу сам.
+Where the deep rock would hold both, it holds iron ore instead of coal (coal took a fifth of the iron ore). Rock nobody has dug yet, from the next map load. Every player needs the same value.	Там, где в глубинной породе были бы и руда, и уголь, остаётся железная руда вместо угля (уголь занимал пятую часть железной руды). Действует на ещё не раскопанную породу со следующей загрузки карты. У всех игроков значение должно совпадать.
+Iron deposits on the surface of a new random world, times as many clusters (1.5: half as many again).	Залежи железа на поверхности нового случайного мира: множитель числа скоплений (1.5: в полтора раза больше).
+Seed of the random world: a UUID (or any text); the same seed and settings always make the same world. Empty: a new UUID.	Зерно случайного мира: UUID (или любой текст); одинаковые зерно и настройки всегда дают одинаковый мир. Пусто: новый UUID.
+Archipelago (many floating islands), Continent (one big island) or Highlands (one island with mountains).	Archipelago (много парящих островов), Continent (один большой остров) или Highlands (один остров с горами).
+Small, Medium or Large.	Small (малый), Medium (средний) или Large (большой).
+Green, Winter or Desert.	Green (зелёный), Winter (зима) или Desert (пустыня).
+How many trees: None, Few, Normal, Many or Lots.	Сколько деревьев: None (нет), Few (мало), Normal (обычно), Many (много) или Lots (очень много).
+How many boulders (stone on the surface): None, Few, Normal, Many or Lots.	Сколько валунов (камень на поверхности): None (нет), Few (мало), Normal (обычно), Many (много) или Lots (очень много).
+How much iron and pyrite on the surface: None, Few, Normal, Many or Lots.	Сколько железа и пирита на поверхности: None (нет), Few (мало), Normal (обычно), Many (много) или Lots (очень много).
+How much iron, crystal and coal in the deep rock: None, Few, Normal, Many or Lots.	Сколько железа, кристаллов и угля в глубинной породе: None (нет), Few (мало), Normal (обычно), Many (много) или Lots (очень много).
+Single player: the starting point to begin at, as numbered on the map's picture (0: a random one, as the gamemode picks).	Одиночная игра: стартовая точка, с которой начинать, по номеру на картинке карты (0: случайная, какую выберет режим игры).
+How far, in blocks from the workshop, its workers go for its ingredients (stockpiles and loose items), for every workshop not set in its own menu. 0: no limit.	Как далеко (в блоках от мастерской) её рабочие ходят за ингредиентами (склады и лежащие предметы) — для каждой мастерской, где это не задано в её собственном меню. 0: без ограничения.
+Chance that a corruptron hired into a raid is a Healtron.	Вероятность того, что корраптрон, набранный в набег, окажется хилтроном.
+Most Healtrons in one raid.	Наибольшее число хилтронов в одном набеге.
+Invasion: Healtrons come from this wave on (raids without a wave number, e.g. in conquest, always may have them).	Вторжение: хилтроны появляются начиная с этой волны (в набегах без номера волны, например в Завоевании, они возможны всегда).
+Seconds between two healing pulses of a Healtron.	Секунд между двумя лечащими импульсами хилтрона.
+Radius of the healing pulse in voxels.	Радиус лечащего импульса в вокселях.
+Share of an ally's maximum health that one pulse heals (0.08 = 8%).	Доля максимального здоровья союзника, которую лечит один импульс (0.08 = 8%).
+Range of the healing beam in voxels.	Дальность лечащего луча в вокселях.
+Share of the target's maximum health the beam heals per second (0.05 = 5%).	Доля максимального здоровья цели, которую луч лечит в секунду (0.05 = 5%).
+Damage of a Healtron's own attacks, times a corruptron's.	Урон собственных атак хилтрона, множитель к урону корраптрона.
+How far, in blocks walked, a ranged fighter whose shots would hit the castle or rock may go to find a place with a clear shot.	Как далеко (в блоках пути) боец дальнего боя, чьи выстрелы попали бы в замок или скалу, может отойти в поисках места с чистой линией огня.
+Set when MaxDistance was moved from the old default 8 to 5.	Отмечается, когда MaxDistance переведён со старого значения по умолчанию 8 на 5.
+Melee fighters retreat when their health drops below this fraction (0.3 = 30 %).	Бойцы ближнего боя отступают, когда их здоровье падает ниже этой доли (0.3 = 30 %).
+Retreating fighters return to normal at this fraction of their health.	Отступающие бойцы возвращаются к обычному поведению при этой доле здоровья.
+How far (blocks) a ranged fighter on a wall's edge leans out over it to shoot down.	Насколько (в блоках) боец дальнего боя на краю стены высовывается за неё, чтобы стрелять вниз.
+Route cost of a step beside a tree for enemies that fell trees in their way, on top of a flat step's 10 (the game weighs it as a flat step, so enemy waves cut straight through a forest though open ground ran beside it). 0: as the game.	Стоимость шага рядом с деревом в маршруте врагов, которые валят деревья на пути, сверх 10 за ровный шаг (игра считает его ровным шагом, поэтому волны врагов шли напролом через лес, хотя рядом было открытое место). 0: как в игре.
+Minutes of game time a planted sapling takes to grow into a full tree.	Сколько минут игрового времени посаженный саженец растёт до взрослого дерева.
+Blocks between the saplings a tree farm plants (trees need 2 at least).	Расстояние в блоках между саженцами, которые сажает лесоферма (деревьям нужно не меньше 2).
+Axe work to remove a tree stump, compared to felling a tree.	Работа топором для удаления пня по сравнению с валкой дерева.
+Logs a removed tree stump gives (a felled tree gives 3).	Сколько брёвен даёт удалённый пень (срубленное дерево даёт 3).
+How far units see through the fog of war, times the game's distance for the map size.	Как далеко юниты видят сквозь туман войны: множитель к игровой дальности для размера карты.
+Keep the fog of war on in every game mode (the sandbox switches it off otherwise).	Оставлять туман войны включённым во всех режимах игры (иначе Песочница его выключает).
+Columns tried each game minute for a new plant (more: meadows fill up faster); 0: no new plants.	Сколько столбцов проверяется каждую игровую минуту под новое растение (больше — луга зарастают быстрее); 0: новых растений нет.
+Game minutes a plant takes from nothing to full size; 0: plants keep their size.	Сколько игровых минут растение растёт с нуля до полного размера; 0: растения не меняют размер.
+Steps (fading with the half life) on a grass column that wear it down to earth.	Сколько шагов (затухающих с периодом полураспада) по столбцу травы вытаптывают его до земли.
+Game minutes in which the steps on a column fade to half; worn paths nobody walks grow over in about five half lives.	За сколько игровых минут шаги по столбцу затухают наполовину; тропы, по которым никто не ходит, зарастают примерно за пять таких периодов.
+Game minutes (on average) in which bare earth beside grass that nobody walks grows over; 0: grass does not spread.	За сколько игровых минут (в среднем) голая земля рядом с травой, по которой никто не ходит, зарастает; 0: трава не распространяется.
+Workers besides the market's own who may fetch goods for its current trade at the same time.	Сколько рабочих, помимо рабочего самого рынка, могут одновременно подносить товары для текущей сделки.
+The last trades queued at a market ("give>get" asset keys, newest first), offered again in the market's window.	Последние сделки, поставленные в очередь на рынке (ключи ассетов «give>get», новые первыми); снова предлагаются в окне рынка.
+The trades marked as favourites in the market's window ("give>get" asset keys).	Сделки, отмеченные как избранные в окне рынка (ключи ассетов «give>get»).
+Share of the value lost on every trade.	Доля ценности, которая теряется при каждой сделке.
+Minutes (game time) for the extra price of a traded resource to fall by half.	За сколько минут (игрового времени) надбавка к цене ресурса, которым торговали, падает вдвое.
+Key that opens and closes the "My people" window (None: the button on the right-hand bar only). Not while typing or in a menu.	Клавиша, открывающая и закрывающая окно «Мои люди» (None: только кнопка на правой панели). Не работает при вводе текста и в меню.
+General level (all XP, 1-10): bonus per level above 1 to walking speed, health, carrying capacity and work speed.	Общий уровень (весь опыт, 1–10): бонус за каждый уровень выше 1 к скорости ходьбы, здоровью, грузоподъёмности и скорости работы.
+Apprentice tier of a profession or of fighting: bonus to its work speed or damage and attack speed.	Ступень «Подмастерье» профессии или боя: бонус к скорости работы или к урону и скорости атаки.
+Master tier bonus.	Бонус ступени «Мастер».
+Grandmaster tier bonus.	Бонус ступени «Грандмастер».
+Mastery points for the first tier (Apprentice).	Очки мастерства для первой ступени («Подмастерье»).
+Every following tier needs this many times the points of the one before.	Каждая следующая ступень требует во столько раз больше очков, чем предыдущая.
+Mastery points for a finished task of a profession (woodcutting, mining, building, a workshop's work).	Очки мастерства за выполненную задачу профессии (рубка леса, добыча, строительство, работа в мастерской).
+Mastery points for a finished hauling task (they are far more frequent than the others).	Очки мастерства за выполненную задачу переноски (они случаются намного чаще остальных).
+Combat mastery points per hit on an enemy.	Очки боевого мастерства за каждое попадание по врагу.
+Combat mastery points per kill.	Очки боевого мастерства за каждое убийство.
+Game days between rains on average (the host rolls it; 0: no rain by itself).	Сколько игровых дней в среднем проходит между дождями (решает хост; 0: дождь сам не начинается).
+Game hours a rain lasts on average (each lasts 60% to 140% of this).	Сколько игровых часов в среднем длится дождь (каждый — от 60% до 140% этого времени).
+While it rains, grass spreads onto bare earth and worn paths grow over this many times faster (WornPaths).	Во время дождя трава распространяется на голую землю, а тропы зарастают во столько раз быстрее (WornPaths).
+While it rains, plants seed and grow this many times faster (WildPlants).	Во время дождя растения всходят и растут во столько раз быстрее (WildPlants).
+Speed of everything a giant bricktron does (work, walking, climbing, attacks).	Скорость всего, что делает бриктрон-великан (работа, ходьба, лазание, атаки).
+Health of a giant bricktron (it takes 1/Health of the damage).	Здоровье бриктрона-великана (он получает 1/Health урона).
+Drawn size of a giant bricktron. It still walks in one voxel.	Видимый размер бриктрона-великана. Ходит он по-прежнему в пределах одного вокселя.
+How much a giant bricktron carries, times what a worker carries.	Сколько носит бриктрон-великан: множитель к тому, что носит рабочий.
+Upgrade cost without the DarkCrystals feature: the energy of this many new bricktrons, paid from the home crystal (plus one sacrificed worker).	Цена улучшения без функции DarkCrystals: энергия стольких новых бриктронов, берётся из Домашнего кристалла (плюс один принесённый в жертву рабочий).
+Upgrade cost with the DarkCrystals feature: dark crystals taken from the stockpiles (plus one sacrificed worker).	Цена улучшения с функцией DarkCrystals: тёмные кристаллы со складов (плюс один принесённый в жертву рабочий).
+One giant bricktron allowed per this many bricktrons.	Один бриктрон-великан разрешён на столько бриктронов.
+Make a new bricktron whenever the home crystal has the energy for one (the home crystal's "Auto spawn bricktrons").	Создавать нового бриктрона, как только в Домашнем кристалле хватает на него энергии («Автосоздание бриктронов» у Домашнего кристалла).
+A* distance weight. A flat step costs 12: close to 12 gives the shortest routes, higher searches faster but takes detours (the game used 45).	Вес расстояния в A*. Ровный шаг стоит 12: значение около 12 даёт кратчайшие маршруты, большее ищет быстрее, но с крюками (в игре было 45).
+A* distance weight for enemies (AI factions). Lower finds better ways around cliffs and walls, but their searches take more steps.	Вес расстояния в A* для врагов (фракции ИИ). Меньшее значение находит лучшие обходы обрывов и стен, но поиск занимает больше шагов.
+Search steps per update for each enemy's route search (the game used 20). Higher finds routes sooner, at more CPU per enemy.	Шагов поиска за обновление для поиска маршрута каждого врага (в игре было 20). Больше — маршруты находятся раньше, но каждый враг сильнее нагружает процессор.
+Nodes the fine search may visit to straighten a coarse route (the game used 100). Higher finds the nearby stairs instead of a detour, at a little more CPU per search.	Сколько узлов может посетить точный поиск, спрямляя грубый маршрут (в игре было 100). Больше — находит ближнюю лестницу вместо крюка ценой небольшой нагрузки на процессор при каждом поиске.
+How fast bricktrons climb a ladder, in blocks per second (walking is about 3).	Как быстро бриктроны лезут по приставной лестнице, в блоках в секунду (ходьба — около 3).
+Route search cost of one block of ladder (a step of stairs is about 10, climbing a ledge 70 with the default [Pathfinding] ClimbCost): the higher, the more bricktrons prefer stairs.	Стоимость одного блока приставной лестницы при поиске маршрута (ступень обычной лестницы — около 10, подъём на уступ — 70 при стандартном [Pathfinding] ClimbCost): чем выше, тем охотнее бриктроны выбирают обычную лестницу.
+Unity 6 port only: builds Unity's navigation mesh from the route graph next to it and keeps it up to date; NavMeshRoutes routes the player's units over it (DevTools: /api/navmesh).	Только для порта на Unity 6: строит навигационную сетку Unity по графу маршрутов рядом с ним и поддерживает её в актуальном состоянии; NavMeshRoutes ведёт по ней юнитов игрока (DevTools: /api/navmesh).
+Unity 6 port only, needs NavMeshExperiment: routes of the player's own units are found on Unity's navigation mesh (well under a millisecond, in one go) instead of the game's search over the voxel graph, and turned back into the voxels the walk needs. Enemies, and any route the mesh cannot give, keep the game's search.	Только для порта на Unity 6, нужен NavMeshExperiment: маршруты юнитов игрока ищутся по навигационной сетке Unity (намного меньше миллисекунды, за один проход), а не игровым поиском по воксельному графу, и переводятся обратно в воксели, нужные для ходьбы. Враги и любые маршруты, которые сетка дать не может, остаются на игровом поиске.
+About how many blocks longer a route may get to keep out of a no-go zone; a zone is never closed, only dear. In multiplayer the host's value counts.	Примерно на сколько блоков маршрут может удлиниться, чтобы обойти запретную зону; зона никогда не закрыта, а только «дорога». В сетевой игре действует значение хоста.
+With Ctrl held: start or end drawing no-go zones (drag on the ground; Shift+drag erases).	С зажатым Ctrl: начать или закончить рисование запретных зон (протяните по земле; Shift+протягивание стирает).
+Show your team's no-go zones on the ground all the time (faint), not only while drawing them.	Показывать запретные зоны вашей команды на земле всегда (бледно), а не только во время рисования.
+How much faster (percent) every unit walks and runs on a stone road; in the Unity 6 port route searches favour roads by the same share. 0: roads are no faster than the ground. In multiplayer the host's value counts.	На сколько процентов быстрее каждый юнит ходит и бегает по каменной дороге; в порте на Unity 6 поиск маршрутов предпочитает дороги в той же мере. 0: дороги не быстрее земли. В сетевой игре действует значение хоста.
+Show the route overlay: a line along the rest of the route of each selected bricktron (light blue: walking, amber: climbing, red: stuck). Also switched with [RouteOverlay] Key.	Показывать маршруты: линия вдоль оставшегося маршрута каждого выбранного бриктрона (голубая: идёт, янтарная: лезет, красная: застрял). Переключается также клавишей [RouteOverlay] Key.
+Key that shows or hides the route overlay of the selected bricktrons (None: no key). Not while typing or in a menu.	Клавиша, показывающая и скрывающая маршруты выбранных бриктронов (None: без клавиши). Не работает при вводе текста и в меню.
+Milliseconds per frame all route searches together may take; the rest wait for the next frame. Lower keeps the frame rate even when many search at once, higher finds their routes a few frames sooner.	Сколько миллисекунд за кадр могут занять все поиски маршрутов вместе; остальные ждут следующего кадра. Меньше — частота кадров ровнее, когда ищут многие сразу; больше — маршруты находятся на несколько кадров раньше.
+Route cost of climbing up a ledge one block high, on top of a flat step's 10 (the game used 240, as much as 25 blocks of walking, so bricktrons went a long way round instead of up a few steps the player had built). Steps up of less than a block cost their share. Counts for the route graph built after the change (on loading a game).	Стоимость подъёма на уступ высотой в один блок в маршруте, сверх 10 за ровный шаг (в игре было 240 — как 25 блоков ходьбы, поэтому бриктроны шли далеко в обход вместо пары ступенек, построенных игроком). Подъёмы меньше блока стоят пропорционально. Действует на граф маршрутов, построенный после изменения (при загрузке игры).
+Route cost of stepping down a ledge one block high, on top of a flat step's 10 (the game used 160). Steps down of less than a block cost their share. Counts for the route graph built after the change (on loading a game).	Стоимость спуска с уступа высотой в один блок в маршруте, сверх 10 за ровный шаг (в игре было 160). Спуски меньше блока стоят пропорционально. Действует на граф маршрутов, построенный после изменения (при загрузке игры).
+Bricktrons walk straight lines across flat open ground instead of the route graph's voxel-by-voxel staircase.	Бриктроны идут по ровной открытой земле по прямой, а не «лесенкой» от вокселя к вокселю по графу маршрутов.
+Most fixed updates in one frame in which the units' AI runs (0: all of them, as the original game). When the frame rate drops below 50 a second Unity runs several fixed updates a frame to catch up; the AI running in all of them made the frame slower still.	В скольких фиксированных обновлениях за кадр самое большее работает ИИ юнитов (0: во всех, как в оригинальной игре). Когда частота кадров падает ниже 50 в секунду, Unity выполняет несколько фиксированных обновлений за кадр, чтобы наверстать; ИИ, работавший в каждом из них, замедлял кадр ещё сильнее.
+Most frames a second outside a running game (menus, loading). 0: no cap.	Наибольшая частота кадров вне идущей игры (меню, загрузка). 0: без ограничения.
+Unity 6 port: the faction vision's scan runs as a Burst job of the player on worker threads instead of on the main thread (the results are the same). Off: on the main thread.	Порт на Unity 6: сканирование обзора фракции выполняется как Burst-задание плеера в рабочих потоках, а не в основном потоке (результаты те же). Выкл.: в основном потоке.
+Unity 6 port: a storage's pallet animation (the second after its content changed) is worked out by Unity's animation pass on its worker threads instead of on the main thread. Off: stepped on the main thread as the game does.	Порт на Unity 6: анимация палеты хранилища (секунда после изменения содержимого) рассчитывается анимационным проходом Unity в его рабочих потоках, а не в основном потоке. Выкл.: по шагам в основном потоке, как в игре.
+Wards cast no shadow from their gems, auras and particles, and hide aura, particles, light and shadow far from the camera (see WardEffectsDistance and WardMaxLights; lanterns keep their light while LanternsAlwaysLit is on). Off: the game's own wards.	Камни, ауры и частицы оберегов не отбрасывают тень, а вдали от камеры аура, частицы, свет и тень скрываются (см. WardEffectsDistance и WardMaxLights; фонари сохраняют свет, пока включён LanternsAlwaysLit). Выкл.: обереги как в игре.
+Blocks from the camera beyond which a ward's aura, particles, light and shadow are hidden (a few pixels there). Lanterns keep their light (without its shadow) while LanternsAlwaysLit is on. 0 keeps them at any distance.	Расстояние от камеры в блоках, дальше которого аура, частицы, свет и тень оберега скрываются (там это несколько пикселей). Фонари сохраняют свет (без тени), пока включён LanternsAlwaysLit. 0: не скрывать на любом расстоянии.
+How many wards' lights are visible at once, the nearest to the camera first. Lanterns are not limited and do not count while LanternsAlwaysLit is on. 0 shows all of them.	Сколько источников света оберегов видно одновременно, начиная с ближайших к камере. Фонари не ограничиваются и не считаются, пока включён LanternsAlwaysLit. 0: показывать все.
+Lantern wards' lights stay lit at night at any distance from the camera (beyond WardEffectsDistance without their shadow) and do not count toward WardMaxLights (which then limits the other wards' lights). Off: lanterns are hidden like other wards' lights.	Свет оберегов-фонарей горит ночью на любом расстоянии от камеры (дальше WardEffectsDistance — без тени) и не учитывается в WardMaxLights (который тогда ограничивает свет остальных оберегов). Выкл.: фонари скрываются, как свет других оберегов.
+Most idle workers that look for a task in one AI tick; the others are put off to their next round and served first then. Many workers searching in the same tick made single slow frames. 0: no limit, as the game.	Сколько свободных рабочих самое большее ищут задачу за один такт ИИ; остальные откладываются до своего следующего круга и тогда обслуживаются первыми. Когда много рабочих искали в одном такте, получались отдельные медленные кадры. 0: без ограничения, как в игре.
+Key that opens the debug menu (energy, bricktrons, resources, enemies, waves). Host only.	Клавиша, открывающая меню отладки (энергия, бриктроны, ресурсы, враги, волны). Только для хоста.
+Key that turns the semi x-ray (the tunnels and shafts under the ground) on and off, also without debug mode. Not while placing blocks or typing.	Клавиша, включающая и выключающая полурентген (туннели и шахты под землёй), в том числе без режима отладки. Не работает при установке блоков и вводе текста.
+Speed keys 4 and 5 for very fast game speeds ([GameSpeed] Speed4 and Speed5, 10x and 20x) in single player. Switched in the debug menu.	Клавиши скорости 4 и 5 для очень быстрой игры ([GameSpeed] Speed4 и Speed5, 10x и 20x) в одиночной игре. Переключается в меню отладки.
+Write all errors and exceptions with stack traces to BepInEx/errors.log (modding aid).	Записывать все ошибки и исключения со стеками вызовов в BepInEx/errors.log (в помощь моддерам).
+Also write Unity warnings to BepInEx/errors.log (BepInEx warnings are always written).	Записывать в BepInEx/errors.log и предупреждения Unity (предупреждения BepInEx записываются всегда).
+Show a frame rate counter at the top centre of the screen (switched in the performance window, F7).	Показывать счётчик частоты кадров вверху по центру экрана (переключается в окне производительности, F7).
+A frame longer than this many milliseconds is a spike: logged with what took the time.	Кадр длиннее этого числа миллисекунд считается скачком: записывается в журнал вместе с тем, что заняло время.
+Measure what takes the time in each frame (every Update of the game and the mod) from the start, rather than when the performance window (F7) or the developer API first asks. Costs a little time every frame.	Замерять, что занимает время в каждом кадре (каждый Update игры и мода), с самого запуска, а не с первого запроса окна производительности (F7) или API разработчика. Отнимает немного времени в каждом кадре.
+While systems are measured, also measure how much memory each one allocates (every allocation leads towards a garbage collection, which stops the game).	Пока идёт замер систем, замерять и то, сколько памяти выделяет каждая (каждое выделение приближает сборку мусора, которая останавливает игру).
+While systems are measured, also measure each of the mod's gameplay patches on its own (several hundred more measured methods, some of them called very often).	Пока идёт замер систем, замерять отдельно и каждый игровой патч мода (ещё несколько сотен замеряемых методов, некоторые вызываются очень часто).
+Write bricktrons that look frozen (switched off, in a pool or a task that is gone, without a task group or outside its crew) to the BepInEx log (LogOutput.log), with their state; and, on the host, a player's command that puts a bricktron on a task that is gone (#199). Log only.	Записывать в журнал BepInEx (LogOutput.log) бриктронов, которые выглядят застывшими (выключен, в пуле или в исчезнувшей задаче, без группы задач или вне своей бригады), вместе с их состоянием; а у хоста — и команду игрока, которая ставит бриктрона на исчезнувшую задачу (#199). Только журнал.
+With FrozenUnitLog: the host also writes a bricktron standing without a task, order or reason to wait for 20 s (also a worker in a task with nothing to do). Log only.	Вместе с FrozenUnitLog: хост записывает и бриктрона, который 20 с стоит без задачи, приказа или причины ждать (а также рабочего в задаче, где нечего делать). Только журнал.
+A worker with a job that has had no task this long is written to BepInEx/idle.log, with why (0: off).	Рабочий с профессией, у которого столько времени не было задачи, записывается в BepInEx/idle.log с указанием причины (0: выкл.).
+How many game sessions keep their logs in BepInEx/logs (one folder per launch: the mod's and the game's logs, Unity's log and crash reports). 0 keeps all.	Журналы скольких игровых сеансов хранятся в BepInEx/logs (по папке на запуск: журналы мода и игры, журнал Unity и отчёты о сбоях). 0: хранить все.
+Key that opens the performance window (frame rate, frame times, garbage collections, what takes the time, spikes).	Клавиша, открывающая окно производительности (частота кадров, время кадров, сборки мусора, что занимает время, скачки).
+Write the object hierarchy to BepInEx/scenedump/ on every scene load (modding aid).	Записывать иерархию объектов в BepInEx/scenedump/ при каждой загрузке сцены (в помощь моддерам).
+Write every lag spike, with the systems that took the time, to BepInEx/castlestoryplus_spikes.jsonl and sum them up per system (castlestoryplus_spikes_summary.txt and the log every 10 minutes and when a game is left). Measures the systems from the start: a short freeze once while it patches, and about 1.3 ms every frame in a big base (some 380 timed methods), so leave it off unless hunting spikes.	Записывать каждый скачок задержки вместе с системами, занявшими время, в BepInEx/castlestoryplus_spikes.jsonl и подводить итог по системам (castlestoryplus_spikes_summary.txt и журнал — каждые 10 минут и при выходе из игры). Системы замеряются с самого запуска: одно короткое подвисание при установке патчей и около 1.3 мс в каждом кадре на большой базе (примерно 380 замеряемых методов), поэтому включайте только для поиска скачков.
+Key that opens the system log window (what every bricktron is doing, problems, the mod's log).	Клавиша, открывающая окно системного журнала (чем занят каждый бриктрон, проблемы, журнал мода).
+Log every worker state change, and why workers reject or fail tasks, to BepInEx/logs/<session>/workertrace.log (modding aid; can also be switched on in the debug menu, F8).	Записывать каждую смену состояния рабочих и причины, по которым они отклоняют или проваливают задачи, в BepInEx/logs/<session>/workertrace.log (в помощь моддерам; включается также в меню отладки, F8).
+How far a stockpile, warehouse or weapon rack goes towards its owner's colour (0.5: half way).	Насколько склад, хранилище или оружейная стойка окрашивается в цвет владельца (0.5: наполовину).
+How far from the camera shadows are drawn, in blocks (the game's quality level uses 400). 0 keeps the game's value.	Как далеко от камеры рисуются тени, в блоках (уровень качества игры использует 400). 0: оставить значение игры.
+Shadow cascades: 1 (none), 2 or 4 (the game's quality level uses 4; more is sharper near the camera and costs a drawing of the shadow casters each). 0 keeps the game's value.	Каскады теней: 1 (без каскадов), 2 или 4 (уровень качества игры использует 4; больше — чётче вблизи камеры, но каждый каскад стоит ещё одной отрисовки объектов, отбрасывающих тень). 0: оставить значение игры.
+Trees and terrain only cast a shadow when it can land on the screen, instead of every one within the shadow distance being drawn into the shadow maps.	Деревья и ландшафт отбрасывают тень, только когда она может попасть на экран, а не рисуются в карты теней все подряд в пределах дальности теней.
+How far, in blocks along the sun's light, a tree or piece of terrain outside the screen may be and still cast a shadow onto it. Too short: long shadows at sunrise and sunset end at the screen's edge.	Как далеко (в блоках вдоль солнечного света) дерево или участок ландшафта может быть за пределами экрана и всё ещё отбрасывать на него тень. Слишком мало — длинные тени на рассвете и закате обрываются у края экрана.
+Extra blocks round each tree and piece of terrain for that test, so shadows do not pop in when the camera turns fast.	Запас в блоках вокруг каждого дерева и участка ландшафта для этой проверки, чтобы тени не появлялись рывком при быстром повороте камеры.
+How bright the team colour is painted on the body (1: the picture's own brightness).	Насколько ярко цвет команды наносится на тело (1: собственная яркость текстуры).
+How far the body goes towards the team colour (1: fully painted, lower keeps more of the bricktron's own look).	Насколько тело окрашивается в цвет команды (1: полностью, меньше — больше остаётся от собственного вида бриктрона).
+Tint the bricktrons' bodies in the team colour (off: yellow, as in the game).	Окрашивать тела бриктронов в цвет команды (выкл.: жёлтые, как в игре).
+A cloth band round the head in the team colour (hidden under a helmet).	Тканевая повязка на голове в цвет команды (скрыта под шлемом).
+Scarves in a neutral off-white instead of the team colour (for tinted bodies).	Шарфы нейтрального серовато-белого цвета вместо цвета команды (для окрашенных тел).
+Sentinel wards do not spin up, glow or kick back when they aim and shoot (their shots, sounds and particles stay). Off: the game's animation.	Обереги-часовые не раскручиваются, не светятся и не дёргаются от отдачи, когда целятся и стреляют (выстрелы, звуки и частицы остаются). Выкл.: анимация как в игре.
+Healing wards give off a quarter of their particles. Off: all of them.	Лечебные обереги испускают четверть своих частиц. Выкл.: все частицы.
+The lines between wards and pylons are straight instead of swaying. Off: they sway as in the game.	Линии между оберегами и пилонами прямые, а не колышутся. Выкл.: колышутся, как в игре.

@@ -152,7 +152,7 @@ internal static class EmptyStockpile
 	internal static void RegisterWheel()
 	{
 		Instructions.conditions[WheelCondition] = () => WheelTargets().Count > 0;
-		Instructions.conditions[WheelLabel] = () => AllEmptying(WheelTargets()) ? "Stop emptying" : "Empty stockpile";
+		Instructions.conditions[WheelLabel] = () => AllEmptying(WheelTargets()) ? Loc.T("Stop emptying") : Loc.T("Empty stockpile");
 		Instructions.commendes[WheelEvent] = () =>
 		{
 			List<Recepteur> targets = WheelTargets();
@@ -192,7 +192,7 @@ internal static class EmptyStockpile
 		RegisterWheel();
 		if (text.Contains("BUTTON StockpileAcceptAll") && !text.Contains("BUTTON " + WheelButton))
 		{
-			return text + "\n\nBUTTON " + WheelButton + "\nName : Empty stockpile\nLabel : " + WheelLabel + "\nCondition : " + WheelCondition + "\nEffect : " + WheelEvent + "\nIcon : _Stockpile_Empty\nSize : Native\nTooltip : Take nothing new and have the workers carry everything to other storages (or again to use it as usual). It stays empty until switched off.\n";
+			return text + "\n\nBUTTON " + WheelButton + "\nName : " + Loc.T("Empty stockpile") + "\nLabel : " + WheelLabel + "\nCondition : " + WheelCondition + "\nEffect : " + WheelEvent + "\nIcon : _Stockpile_Empty\nSize : Native\nTooltip : " + Loc.T("Take nothing new and have the workers carry everything to other storages (or again to use it as usual). It stays empty until switched off.") + "\n";
 		}
 		if (!text.Contains("MENU PaletteAnywhere") || text.Contains("Button: " + WheelButton))
 		{

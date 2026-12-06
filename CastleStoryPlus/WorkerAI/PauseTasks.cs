@@ -52,7 +52,7 @@ do
 local h = MenuHandle.New()
 local Paused = ||Data.Project:IsSelectedNotOfTypeIdle() and CastleStoryPlus.TaskPaused(Data.Project:GetSelected())
 h.Visible = ||Data.Project:IsSelectedNotOfTypeIdle()
-h.Label = function() if Paused() then return ""Resume task"" end return ""Pause task"" end
+h.Label = function() if Paused() then return """ + Loc.T("Resume task") + @""" end return """ + Loc.T("Pause task") + @""" end
 h.Icon = function() if Paused() then return IconKeys.UI_Play:Get64() end return IconKeys.UI_Pause:Get64() end
 h.IconSize = ||32
 h.IconColor = function() if Paused() then return _colorYellow end return CastleYellow end
@@ -84,7 +84,7 @@ end
 		{
 			Id = "taskActionsPause",
 			Visible = () => GameUi.GameUiState.IsSelectedNotIdle,
-			Label = () => paused() ? "Resume task" : "Pause task",
+			Label = () => paused() ? Loc.T("Resume task") : Loc.T("Pause task"),
 			Icon = () => GameUi.GameUiState.Icon(paused() ? Brix.UI.Icons.IconKeys.UI_Play : Brix.UI.Icons.IconKeys.UI_Pause),
 			IconColor = () => LuaUi.LuiStyle.CastleYellow,
 			Highlight = paused,

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using CastleStoryPlus.Core;
 using CastleStoryPlus.LuaUi;
 using CastleStoryPlus.UI;
 using UnityEngine;
@@ -124,7 +125,7 @@ internal class RandomWorldPanel : MonoBehaviour
 		{
 			string[] names = choice.Names();
 			int value = Mathf.Clamp(choice.Current(), 0, names.Length - 1);
-			choice.Value.text = names[value];
+			choice.Value.text = Loc.T(names[value]);
 			choice.Value.transform.parent.parent.gameObject.SetActive(choice.Caption != "START" || _single);
 		}
 		_seed.text = RandomWorld.Settings.Seed.ToUpperInvariant();
@@ -152,9 +153,9 @@ internal class RandomWorldPanel : MonoBehaviour
 		if (busy || picture == null)
 		{
 			int dots = (int)(Time.unscaledTime * 3f) % 4;
-			_makingText.text = "MAKING THE WORLD" + new string('.', dots) + new string(' ', 3 - dots);
+			_makingText.text = Loc.T("MAKING THE WORLD") + new string('.', dots) + new string(' ', 3 - dots);
 		}
-		_status.text = busy ? "Making the world..." : ((Time.unscaledTime < _copiedUntil) ? "Share code copied: " + RandomWorld.ShareCode(RandomWorld.Settings) : RandomWorld.Summary());
+		_status.text = busy ? Loc.T("Making the world...") : ((Time.unscaledTime < _copiedUntil) ? Loc.F("Share code copied: {0}", RandomWorld.ShareCode(RandomWorld.Settings)) : RandomWorld.Summary());
 	}
 
 	private void Build()
@@ -180,7 +181,7 @@ internal class RandomWorldPanel : MonoBehaviour
 		fitter.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
 		fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
-		Text title = Label(root, "RANDOM WORLD", 26, Ink, TextAnchor.MiddleLeft, LuiStyle.Title);
+		Text title = Label(root, Loc.T("RANDOM WORLD"), 26, Ink, TextAnchor.MiddleLeft, LuiStyle.Title);
 		UiKit.Fixed(title.gameObject, PictureWidth + ChoicesWidth + Pad, 30f);
 
 		Transform body = Row(root, PictureHeight, Pad);
@@ -239,10 +240,10 @@ internal class RandomWorldPanel : MonoBehaviour
 	{
 		int count = RandomWorld.Busy ? 0 : RandomWorld.Starts().Count;
 		string[] names = new string[count + 1];
-		names[0] = "RANDOM";
+		names[0] = Loc.T("RANDOM");
 		for (int i = 1; i <= count; i++)
 		{
-			names[i] = "POINT " + i.ToString(CultureInfo.InvariantCulture);
+			names[i] = Loc.F("POINT {0}", i.ToString(CultureInfo.InvariantCulture));
 		}
 		return names;
 	}
@@ -255,7 +256,7 @@ internal class RandomWorldPanel : MonoBehaviour
 		Image strip = row.gameObject.AddComponent<Image>();
 		strip.color = Strip;
 		row.GetComponent<HorizontalLayoutGroup>().padding = new RectOffset(10, 4, 0, 0);
-		Text label = Label(row, caption, 13, InkSoft, TextAnchor.MiddleLeft, LuiStyle.Bold);
+		Text label = Label(row, Loc.T(caption), 13, InkSoft, TextAnchor.MiddleLeft, LuiStyle.Bold);
 		UiKit.Flexible(label.gameObject);
 		Transform stepper = Row(row, 40f, 0f);
 		UiKit.Fixed(stepper.gameObject, 200f, 40f);
@@ -294,26 +295,26 @@ internal class RandomWorldPanel : MonoBehaviour
 		Image strip = row.gameObject.AddComponent<Image>();
 		strip.color = Strip;
 		row.GetComponent<HorizontalLayoutGroup>().padding = new RectOffset(10, 6, 0, 0);
-		Text caption = Label(row, "SEED", 13, InkSoft, TextAnchor.MiddleLeft, LuiStyle.Bold);
+		Text caption = Label(row, Loc.T("SEED"), 13, InkSoft, TextAnchor.MiddleLeft, LuiStyle.Bold);
 		UiKit.Fixed(caption.gameObject, 50f, 44f);
 		_seed = Label(row, string.Empty, 15, Ink, TextAnchor.MiddleLeft, LuiStyle.Bold);
 		UiKit.Fixed(_seed.gameObject, 360f, 44f);
-		_seedField = UiKit.CreateInputField(row, "Type or paste a seed or share code...", 230f);
+		_seedField = UiKit.CreateInputField(row, Loc.T("Type or paste a seed or share code..."), 230f);
 		UiKit.Fixed(_seedField.gameObject, 230f, 32f);
 		_seedField.onEndEdit.AddListener((string text) =>
 		{
 			_seedField.text = string.Empty;
 			Use(text);
 		});
-		Button copy = Button(row, "COPY", 70f, () =>
+		Button copy = Button(row, Loc.T("COPY"), 70f, () =>
 		{
 			SystemClipboard.Set(RandomWorld.ShareCode(RandomWorld.Settings));
 			_copiedUntil = Time.unscaledTime + 2f;
 		});
 		UiKit.Fixed(copy.gameObject, 70f, 32f);
-		Button paste = Button(row, "PASTE", 70f, () => Use(SystemClipboard.Get()));
+		Button paste = Button(row, Loc.T("PASTE"), 70f, () => Use(SystemClipboard.Get()));
 		UiKit.Fixed(paste.gameObject, 70f, 32f);
-		Button roll = Button(row, "NEW SEED", 110f, () => Change((ref WorldSettings s) => s.Seed = RandomWorld.NewSeed()));
+		Button roll = Button(row, Loc.T("NEW SEED"), 110f, () => Change((ref WorldSettings s) => s.Seed = RandomWorld.NewSeed()));
 		UiKit.Fixed(roll.gameObject, 110f, 32f);
 		_status = Label(parent, string.Empty, 12, InkSoft, TextAnchor.MiddleLeft, LuiStyle.Regular);
 		_status.horizontalOverflow = HorizontalWrapMode.Wrap;
