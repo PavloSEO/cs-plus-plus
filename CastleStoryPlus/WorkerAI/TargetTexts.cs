@@ -7,6 +7,10 @@ internal static class TargetTexts
 
 	internal static string Title => Core.Loc.T("Priorities and targets");
 
+	internal static string AutoColumn => Core.Loc.T("Auto");
+
+	internal static string AutoColumnTip => Core.Loc.T("Whether the workshops queue this resource on their own (with \"Queue recipes themselves\"). Off: only you queue it.");
+
 	internal static string Hint => Core.Loc.T("Minimum: under it the work that yields the resource is wanted most. Maximum: over it that work waits. Both at \"-\": as before.");
 
 	internal static string Workshops => Core.Loc.T("Workshops");
