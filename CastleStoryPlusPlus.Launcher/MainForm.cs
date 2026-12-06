@@ -382,7 +382,7 @@ internal sealed class MainForm : Form
 	private static TableLayoutPanel NewTable(int rows)
 	{
 		var table = new TableLayoutPanel { ColumnCount = 3, RowCount = rows, BackColor = Theme.Panel };
-		table.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 96));
+		table.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 118));
 		table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
 		table.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
 		for (int i = 0; i < rows; i++)
