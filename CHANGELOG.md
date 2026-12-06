@@ -3,7 +3,7 @@
 All changes compared to the original Castle Story game. Every entry has one tag:
 `[ADD]` new feature, `[CHANGE]` changed behaviour, `[FIX]` bug fix, `[REMOVE]` removed feature.
 
-## Unreleased
+## Castle Story++ 0.3.0-rc7 — 2026-12-06
 
 - [CHANGE] **Owner's banner instead of a tinted building (`OwnerTint`):** a storage or workshop keeps its own look and carries a small banner in its owner's colour on a corner (`[OwnerTint] Banner`); what lies on it (planks, rope, cloth, blocks) is never tinted. Tinting the wood is optional (`[OwnerTint] TintWood`, off).
 - [FIX] **Workers idle for a minute or two with work around:** a free worker without a task for `[StuckReset] IdleSeconds` (30) has its search for work restarted; once a minute the log says how many and the longest wait. A bricktron the player moved stays put 20 s instead of 60 (`[WorkerAI] MoveHoldSeconds`; a config of rc6 gets the new value once).
