@@ -308,7 +308,7 @@ The debug windows open only with **Debug mode** on (see [Configuration](Configur
 
 | Key | Feature | Switch |
 |---|---|---|
-| F9 | System log: what every bricktron does, problems, and the mod's log. | `SystemLog` |
+| F11 | System log: what every bricktron does, problems, and the mod's log. | `SystemLog` |
 | F8 | Debug menu (host only): instant build, energy, time of day, builders, healing, resources, enemies, invasion waves and the time between them, route view, 100% critrate. Its sections scroll when they are taller than the screen. In a multiplayer game its cheats work only when the host allowed cheats in the lobby (`CheatGuard`). | `DebugMenu` |
 | F6 | **New:** X-ray (also in the debug menu: Off, Semi for caves and tunnels, Full for ore only) shows bricktrons, buildings and ore under the ground; F6 toggles the semi x-ray, also without debug mode (`[Debug] XRayKey`). | `DebugMenu` |
 | F8 | **New:** "Spawn points" in the debug menu shows the corruptron spawn points as pillars (green may spawn, red too close to your blocks, yellow drawn last) with their distance and chance; click a pillar, then the ground, to move it (host only). | `DebugMenu` |

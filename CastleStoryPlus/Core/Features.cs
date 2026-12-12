@@ -453,7 +453,7 @@ internal static class Features
 
 	public const string SystemLog = "SystemLog";
 
-	public const string SystemLogInfo = "With debug mode on (Castle Story++ settings, or Options > Gameplay), F9 opens a system log window: what every bricktron is doing, problems (errors, warnings, failed bricktron tasks) and the mod's log.";
+	public const string SystemLogInfo = "With debug mode on (Castle Story++ settings, or Options > Gameplay), F11 opens a system log window: what every bricktron is doing, problems (errors, warnings, failed bricktron tasks) and the mod's log.";
 
 	public const string DebugMenu = "DebugMenu";
 

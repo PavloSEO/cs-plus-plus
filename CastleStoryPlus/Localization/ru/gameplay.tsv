@@ -5,7 +5,7 @@ the task is paused	задача на паузе
 the task has nothing to do right now	в задаче сейчас нет работы
 it is still busy with another task	он ещё занят другой задачей
 it is still busy with {0}	он ещё занят: {0}
-it found nothing in the task it could do (see the problems log, F9)	он не нашёл в задаче работы для себя (см. журнал проблем, F9)
+it found nothing in the task it could do (see the problems log, F11)	он не нашёл в задаче работы для себя (см. журнал проблем, F11)
 {0} can't start {1}: {2}	{0} не может начать «{1}»: {2}
 {0} bricktrons ({1})	Бриктронов: {0} ({1})
 Auto cleanup	Автоуборка

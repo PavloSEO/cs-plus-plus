@@ -26,7 +26,7 @@ No debug cheats for anyone in this game: instant build, spawning, resources, ene
  Click to change (host only).	 Нажмите, чтобы изменить (только хост).
  The host decides.	 Решает хост.
 &&Enable debug mode	&&Включить режим отладки
-&&F7 performance, F8 debug menu, F9 system log	&&F7 — производительность, F8 — меню отладки, F9 — системный журнал
+&&F7 performance, F8 debug menu, F11 system log	&&F7 — производительность, F8 — меню отладки, F11 — системный журнал
 enemy killed	враг убит
 {0} returns	{0} возвращается
 unit returns	юнит возвращается
@@ -99,7 +99,7 @@ Icons over blueprints (Alt)	Значки над чертежами (Alt)
 ROUTES	МАРШРУТЫ
 Routes of the selected bricktrons (blue walk, amber climb, red stuck)	Маршруты выбранных бриктронов (синий — идёт, янтарный — лезет, красный — застрял)
 DEBUG	ОТЛАДКА
-Debug mode (F7, F8 and F9 windows)	Режим отладки (окна F7, F8 и F9)
+Debug mode (F7, F8 and F11 windows)	Режим отладки (окна F7, F8 и F11)
 KEYS	КЛАВИШИ
 Move a building (hold + click)	Переместить постройку (удерживать + щелчок)
 Demolish a building (hold + click)	Снести постройку (удерживать + щелчок)
@@ -550,7 +550,7 @@ Key of control group 6: it selects the group (twice quickly: the camera goes to 
 Key of control group 7: it selects the group (twice quickly: the camera goes to it). With the assign key held it puts the selected bricktrons into the group. Not while typing or in a menu.	Клавиша группы 7: выбирает группу (дважды быстро — камера переходит к ней). При зажатой клавише назначения — помещает выбранных бриктронов в группу. Не работает при вводе текста и в меню.
 Key of control group 8: it selects the group (twice quickly: the camera goes to it). With the assign key held it puts the selected bricktrons into the group. Not while typing or in a menu.	Клавиша группы 8: выбирает группу (дважды быстро — камера переходит к ней). При зажатой клавише назначения — помещает выбранных бриктронов в группу. Не работает при вводе текста и в меню.
 Key of control group 9: it selects the group (twice quickly: the camera goes to it). With the assign key held it puts the selected bricktrons into the group. Not while typing or in a menu.	Клавиша группы 9: выбирает группу (дважды быстро — камера переходит к ней). При зажатой клавише назначения — помещает выбранных бриктронов в группу. Не работает при вводе текста и в меню.
-Allow the debug windows: performance (F7), debug menu (F8) and system log (F9). Can be switched in Settings > Castle Story++ settings or in Options > Gameplay.	Разрешить окна отладки: производительность (F7), меню отладки (F8) и системный журнал (F9). Переключается в «Настройки» > «Настройки Castle Story++» или в «Настройки» > «Игровой процесс».
+Allow the debug windows: performance (F7), debug menu (F8) and system log (F11). Can be switched in Settings > Castle Story++ settings or in Options > Gameplay.	Разрешить окна отладки: производительность (F7), меню отладки (F8) и системный журнал (F11). Переключается в «Настройки» > «Настройки Castle Story++» или в «Настройки» > «Игровой процесс».
 Which default changes this config has had (set by the mod; do not change).	Какие изменения значений по умолчанию уже применены к этому конфигу (задаёт мод; не менять).
 Refresh rate picked in Options > Graphics > Refresh rate, as numerator/denominator (e.g. 240000/1000). Empty: the system's.	Частота обновления, выбранная в «Настройки» > «Графика» > «Частота обновления», в виде числитель/знаменатель (например, 240000/1000). Пусто — системная.
 Graphics API of the Unity 6 port (Linux): Default (the player's first, OpenGL Core), OpenGL or Vulkan. Applies when the game starts; Settings > Castle Story++ settings can restart it at once.	Графический API порта на Unity 6 (Linux): Default (первый в списке игры, OpenGL Core), OpenGL или Vulkan. Применяется при запуске игры; в «Настройки» > «Настройки Castle Story++» можно сразу перезапустить.

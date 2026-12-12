@@ -5,6 +5,8 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 
 ## Unreleased
 
+- [CHANGE] **Pause on F9, "My people" on P:** the game's own pause sat on P together with the "My people" window; the pause moves to F9 and the system log (debug mode) to F11.
+
 - [FIX] **"Priorities" window under the resource list, again:** the list is the game's own panel on a canvas of its own (order 50), so the window's place among our menus did not help; the window now has its own canvas drawn over it.
 
 - [CHANGE] **Launcher: downloads and reports from GitHub only:** the download mirror on the project's own server is gone (no "Download from" choice); updates come from the GitHub releases alone, checked against their SHA256SUMS as before. "Report a problem" no longer uploads anywhere: it saves the zip (words, voice note, logs) on this PC, shows it in Explorer and opens a new GitHub issue with the words filled in, to drop the zip onto.

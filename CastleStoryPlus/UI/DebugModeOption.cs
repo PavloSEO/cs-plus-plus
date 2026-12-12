@@ -23,7 +23,7 @@ internal static class DebugModeOptionPatch
 	// Lower case "debug": Container.Activate hides items whose title contains "Debug".
 	private const string Title = "&&Enable debug mode";
 
-	private const string Subtitle = "&&F7 performance, F8 debug menu, F9 system log";
+	private const string Subtitle = "&&F7 performance, F8 debug menu, F11 system log";
 
 	private static readonly HashSet<string> Logged = new HashSet<string>();
 

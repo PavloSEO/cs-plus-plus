@@ -12,7 +12,7 @@ using static CastleStoryPlus.UI.UiKit;
 
 namespace CastleStoryPlus.Diagnostics;
 
-// The system log window, toggled with F9 ([Debug] SystemLogKey) while debug mode is on. Three tabs:
+// The system log window, toggled with F11 ([Debug] SystemLogKey) while debug mode is on. Three tabs:
 // - Bricktrons: every bricktron of the player's team (the player's faction and the factions allied to it), or of all
 //   factions, with its job, activity, task, how long it has been on it and what it carries; idle ones in yellow,
 //   fighting ones in red, ones on the same task for over two minutes in orange. Activities and tasks only exist on the
@@ -76,7 +76,12 @@ internal class SystemLogPanel : MonoBehaviour
 
 	private static void Enable()
 	{
-		_key = Plugin.Cfg.Bind("Debug", "SystemLogKey", KeyCode.F9, "Key that opens the system log window (what every bricktron is doing, problems, the mod's log).");
+		_key = Plugin.Cfg.Bind("Debug", "SystemLogKey", KeyCode.F11, "Key that opens the system log window (what every bricktron is doing, problems, the mod's log).");
+		// F9 is the game's pause now (PauseKeyMove).
+		if (_key.Value == KeyCode.F9)
+		{
+			_key.Value = KeyCode.F11;
+		}
 		Plugin.Root.AddComponent<SystemLogPanel>();
 	}
 

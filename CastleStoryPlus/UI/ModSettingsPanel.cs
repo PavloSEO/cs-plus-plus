@@ -515,7 +515,7 @@ end
 		}
 
 		AddSection(Loc.T("DEBUG"));
-		AddToggleRow(Loc.T("Debug mode (F7, F8 and F9 windows)"), DebugMode.Entry);
+		AddToggleRow(Loc.T("Debug mode (F7, F8 and F11 windows)"), DebugMode.Entry);
 
 		AddSection(Loc.T("KEYS"));
 		AddKeyRow(Loc.T("Move a building (hold + click)"), "Building", "MoveStructureKey", string.Empty);

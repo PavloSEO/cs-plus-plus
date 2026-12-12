@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace CastleStoryPlus.Diagnostics;
 
-// Collects what the F9 system log window (SystemLogPanel) shows: problems (errors and warnings of the game, the mod
+// Collects what the F11 system log window (SystemLogPanel) shows: problems (errors and warnings of the game, the mod
 // and Harmony, and bricktron tasks that failed) and the mod's own log lines. Kept in memory only, newest last, with
 // repeats of the same message counted instead of added again.
 [Feature(Features.SystemLog, Features.SystemLogInfo)]

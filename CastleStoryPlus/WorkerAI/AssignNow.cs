@@ -229,7 +229,7 @@ internal sealed class AssignNow : MonoBehaviour
 		{
 			return string.IsNullOrEmpty(current.Description) ? Loc.T("it is still busy with another task") : Loc.F("it is still busy with {0}", current.Description);
 		}
-		return Loc.T("it found nothing in the task it could do (see the problems log, F9)");
+		return Loc.T("it found nothing in the task it could do (see the problems log, F11)");
 	}
 
 	private static void Add(Labor labor, Project project, string reason)
