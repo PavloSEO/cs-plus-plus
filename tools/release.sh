@@ -16,7 +16,7 @@
 # Bump Plugin.Version (and CHANGELOG.md) and commit before running.
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-REPO="PavloSEO/cs-plus-plus"
+REPO="PavloSEO/CastleStoryPlusPlus"
 NUMBER="$(sed -n 's/.*public const string Version = "\(.*\)";.*/\1/p' "$ROOT/CastleStoryPlus/Plugin.cs")"
 VERSION="v$NUMBER"
 DIST="$ROOT/dist"

@@ -6,7 +6,7 @@ game is in the packages.
 
 ## Castle Story++ Launcher (recommended)
 
-Download `CastleStoryPlusPlusLauncher.exe` from the [releases page](https://github.com/PavloSEO/cs-plus-plus/releases) and run it
+Download `CastleStoryPlusPlusLauncher.exe` from the [releases page](https://github.com/PavloSEO/CastleStoryPlusPlus/releases) and run it
 once. It finds Castle Story in your Steam libraries (or you pick the folder), checks the game files against the manifest the
 addon is made for, installs the newest release, and makes a desktop and a Start menu shortcut to itself. Steam's Play still
 starts the original game; the launcher's Play starts the addon. From then on it keeps the addon updated from the GitHub

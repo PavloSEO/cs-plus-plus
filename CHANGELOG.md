@@ -5,6 +5,9 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 
 ## Unreleased
 
+- [CHANGE] **Launcher: downloads and reports from GitHub only:** the download mirror on the project's own server is gone (no "Download from" choice); updates come from the GitHub releases alone, checked against their SHA256SUMS as before. "Report a problem" no longer uploads anywhere: it saves the zip (words, voice note, logs) on this PC, shows it in Explorer and opens a new GitHub issue with the words filled in, to drop the zip onto.
+- [CHANGE] **The repository is now `PavloSEO/CastleStoryPlusPlus`** (was `cs-plus-plus`; GitHub forwards the old address, so older launchers still find the releases).
+
 - [ADD] **Castle Story Plus 0.11.3 and 0.11.4 merged in:** items stranded on buildings are moved to reachable ground, no-go zones per faction (and their tooltip in Russian), shorter waits (a moved bricktron waits 15 s instead of 20; `[WorkerAI] TurnWaitTicks`), unarmed workers run from nearby enemies (`WorkerFear`), enemies dig their way when no route leads to their target and stuck wave units go back to a spawn point, multiplayer freeze fixes, a "Drop kit" order for soldiers, guarded treasure chests, the system log shows clients' bricktrons (its messages renumbered to 222 and 223: 217 and 218 were taken here; a 0.4.1 player never asks for them), the editor camera saved with the game.
 
 ## Castle Story++ 0.4.1 — 2026-12-06

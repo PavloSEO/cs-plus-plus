@@ -7,7 +7,7 @@
 # uses it too ("Update" in the main menu).
 #
 #   ./install.sh                  install or update to the newest release with a Linux package (pre-releases too)
-#   curl -fsSL https://raw.githubusercontent.com/PavloSEO/cs-plus-plus/main/installer/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/PavloSEO/CastleStoryPlusPlus/main/installer/install.sh | bash
 #   ./install.sh --tag v0.8.1     install a specific release
 #   ./install.sh --local DIR      install from an unpacked release folder (contains CastleStoryPlus-Unity6/)
 #   ./install.sh --edition essentials   the Essentials edition (only fixes, performance and AI; docs/Editions.md)
@@ -18,7 +18,7 @@
 # is downloaded; without it the edition already installed, else full).
 set -euo pipefail
 
-REPO="PavloSEO/cs-plus-plus"
+REPO="PavloSEO/CastleStoryPlusPlus"
 BEPINEX_VERSION="5.4.23.5"
 BEPINEX_URL="https://github.com/BepInEx/BepInEx/releases/download/v${BEPINEX_VERSION}/BepInEx_linux_x64_${BEPINEX_VERSION}.zip"
 STEAM_APP_ID="227860"

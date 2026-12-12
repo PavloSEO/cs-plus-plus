@@ -62,10 +62,10 @@ public class SettingsAndReportTests
 	}
 
 	[Test]
-	public void IssueUrlCarriesTitleBodyAndReportId()
+	public void IssueUrlCarriesTitleBodyAndTheZipName()
 	{
-		string url = ProblemReport.IssueUrl("Crash on load\nmore words", "v0.3.0-rc6", "r-123");
+		string url = ProblemReport.IssueUrl("Crash on load\nmore words", "v0.3.0-rc6", "report-1.zip");
 		Assert.That(url, Does.StartWith(ProblemReport.IssuesUrl + "?title=Crash%20on%20load&body="));
-		Assert.That(Uri.UnescapeDataString(url), Does.Contain("Report with logs: r-123"));
+		Assert.That(Uri.UnescapeDataString(url), Does.Contain("drop report-1.zip here"));
 	}
 }

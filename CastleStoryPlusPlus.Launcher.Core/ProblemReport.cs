@@ -1,19 +1,17 @@
 using System.IO.Compression;
-using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
 
 namespace CastleStoryPlusPlus.Launcher.Core;
 
-// "Report a problem": the player's words, a voice note if they recorded one, and the logs, as one zip sent to the
-// report inbox on spiderhead.dev (kept there for a few days). No key in the launcher: the inbox takes zips from anyone,
-// limited in size and rate.
+// "Report a problem": the player's words, a voice note if they recorded one, and the logs, as one zip saved on this PC,
+// and a new GitHub issue opened in the browser with the words filled in; the player drops the zip onto the issue (GitHub
+// takes zips up to 25 MB). Nothing goes to any other server.
 public static class ProblemReport
 {
-	public const string InboxUrl = "https://spiderhead.dev/api/cs-reports";
-	public const string IssuesUrl = "https://github.com/PavloSEO/cs-plus-plus/issues/new";
+	public const string IssuesUrl = "https://github.com/PavloSEO/CastleStoryPlusPlus/issues/new";
 
-	// What the inbox takes; logs are cut to their last part so a report stays under it.
+	// What a GitHub attachment takes; logs are cut to their last part so a report stays under it.
 	public const long MaxBytes = 20 * 1024 * 1024;
 	public const int LogTailBytes = 3 * 1024 * 1024;
 
@@ -56,30 +54,13 @@ public static class ProblemReport
 		}
 	}
 
-	// Sends the zip; the inbox answers with the report's id.
-	public static async Task<string> SendAsync(HttpClient http, byte[] zip, CancellationToken cancel)
-	{
-		if (zip.Length > MaxBytes)
-		{
-			throw new InvalidDataException("the report is too big (" + zip.Length / 1048576 + " MB)");
-		}
-		using var content = new ByteArrayContent(zip);
-		content.Headers.ContentType = new MediaTypeHeaderValue("application/zip");
-		using HttpResponseMessage response = await http.PostAsync(InboxUrl, content, cancel).ConfigureAwait(false);
-		string answer = (await response.Content.ReadAsStringAsync(cancel).ConfigureAwait(false)).Trim();
-		if (!response.IsSuccessStatusCode)
-		{
-			throw new HttpRequestException("the report inbox answered " + (int)response.StatusCode + (answer.Length > 0 && answer.Length < 200 ? ": " + answer : ""));
-		}
-		return answer;
-	}
 
 	// A new GitHub issue with the words filled in; the player sends it from the browser (no token here).
-	public static string IssueUrl(string text, string version, string? reportId)
+	public static string IssueUrl(string text, string version, string? zipName)
 	{
 		string first = text.Trim().Split('\n')[0].Trim();
 		string title = first.Length > 80 ? first[..80] : first;
-		string body = text.Trim() + "\n\n---\nVersion: " + version + (reportId != null ? "\nReport with logs: " + reportId : "");
+		string body = text.Trim() + "\n\n---\nVersion: " + version + (zipName != null ? "\n\nLogs: drop " + zipName + " here (it is open in Explorer)." : "");
 		// A long text would make a URL the browser cuts off.
 		if (body.Length > 4000)
 		{

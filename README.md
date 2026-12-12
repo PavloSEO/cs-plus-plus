@@ -1,17 +1,17 @@
 <p align="center"><img src="CastleStoryPlus/Assets/logo.png" alt="Castle Story++" width="480"></p>
 
 <p align="center">
-  <a href="https://github.com/PavloSEO/cs-plus-plus/releases"><img alt="Release" src="https://img.shields.io/github/v/release/PavloSEO/cs-plus-plus?include_prereleases&label=release&color=f2b705"></a>
+  <a href="https://github.com/PavloSEO/CastleStoryPlusPlus/releases"><img alt="Release" src="https://img.shields.io/github/v/release/PavloSEO/CastleStoryPlusPlus?include_prereleases&label=release&color=f2b705"></a>
   <a href="LICENSE"><img alt="License: GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-1b2430"></a>
   <img alt="Windows" src="https://img.shields.io/badge/platform-Windows-1b2430">
   <img alt="Unity 6" src="https://img.shields.io/badge/Unity-6-1b2430">
 </p>
 
 <p align="center">
-  <a href="https://github.com/PavloSEO/cs-plus-plus/releases"><b>Download the launcher</b></a> ·
+  <a href="https://github.com/PavloSEO/CastleStoryPlusPlus/releases"><b>Download the launcher</b></a> ·
   <a href="docs/Installation.md">Install</a> ·
   <a href="docs/Features.md">Features</a> ·
-  <a href="https://github.com/PavloSEO/cs-plus-plus/issues">Report a bug</a>
+  <a href="https://github.com/PavloSEO/CastleStoryPlusPlus/issues">Report a bug</a>
 </p>
 
 **Castle Story++** is a community addon for [Castle Story](https://store.steampowered.com/app/227860/Castle_Story/)
@@ -23,7 +23,7 @@ and update it.
 
 ## Get it in three steps
 
-1. Download **`CastleStoryPlusPlusLauncher.exe`** from the [releases page](https://github.com/PavloSEO/cs-plus-plus/releases).
+1. Download **`CastleStoryPlusPlusLauncher.exe`** from the [releases page](https://github.com/PavloSEO/CastleStoryPlusPlus/releases).
 2. Run it. It finds Castle Story in your Steam libraries, checks the game files, installs Castle Story++ and makes a
    desktop shortcut. You need to own the game: nothing of it is in the download, the addon is made from your own copy.
 3. Press **PLAY**. From then on the launcher checks the releases, shows what's new and updates the addon for you.
@@ -46,7 +46,7 @@ shortcut. The launcher is not code-signed yet, so SmartScreen may say "Windows p
 - **Logs for every session:** `BepInEx/logs/<date_time>/`, the newest 30 kept, so a crash can be traced.
 - **A launcher:** install once, updates itself and the addon from GitHub releases, shows the release notes.
 
-What's next is in the [issues](https://github.com/PavloSEO/cs-plus-plus/issues): smarter workers, 5–8 player
+What's next is in the [issues](https://github.com/PavloSEO/CastleStoryPlusPlus/issues): smarter workers, 5–8 player
 co-op, a temple and houses, stockpile sorting. Bug reports with the session's log folder attached help most.
 
 ## Building
@@ -82,11 +82,11 @@ Everything below is the Castle Story Plus documentation this fork is based on.
 
 ## Help wanted: sound design
 
-The treasure guardians (Spirestalker, Cindermane, Boulderback and Ironhorn) have no sounds yet. The mod can already play them (idle calls, roars, footsteps, attacks, hits and deaths, in 3D and at the game's volume); what is missing is someone with sound design skills to make them. If that is you, see [Guardians: sounds](docs/Guardians.md#sounds) for what is needed and open an [issue](https://github.com/PavloSEO/cs-plus-plus/issues) or a pull request.
+The treasure guardians (Spirestalker, Cindermane, Boulderback and Ironhorn) have no sounds yet. The mod can already play them (idle calls, roars, footsteps, attacks, hits and deaths, in 3D and at the game's volume); what is missing is someone with sound design skills to make them. If that is you, see [Guardians: sounds](docs/Guardians.md#sounds) for what is needed and open an [issue](https://github.com/PavloSEO/CastleStoryPlusPlus/issues) or a pull request.
 
 ## Install
 
-Castle Story++ runs on the Unity 6 port: Castle Story on a current Unity, made from your own Castle Story install the first time it starts (you must own the game on Steam; nothing of the game is in the packages). Download `CastleStoryPlusPlusLauncher.exe` from the [releases page](https://github.com/PavloSEO/cs-plus-plus/releases) and run it once: it finds Castle Story in Steam, installs the addon and keeps it updated (see [Installation](docs/Installation.md)). Or take the package `CastleStoryPlusPlus-<version>-windows.zip`, unpack it and double-click `Install CastleStoryPlusPlus.bat`. Steam's Play still starts the original game.
+Castle Story++ runs on the Unity 6 port: Castle Story on a current Unity, made from your own Castle Story install the first time it starts (you must own the game on Steam; nothing of the game is in the packages). Download `CastleStoryPlusPlusLauncher.exe` from the [releases page](https://github.com/PavloSEO/CastleStoryPlusPlus/releases) and run it once: it finds Castle Story in Steam, installs the addon and keeps it updated (see [Installation](docs/Installation.md)). Or take the package `CastleStoryPlusPlus-<version>-windows.zip`, unpack it and double-click `Install CastleStoryPlusPlus.bat`. Steam's Play still starts the original game.
 
 > The launcher is not code-signed, so Windows SmartScreen may show "Windows protected your PC" the first time you run it: choose "More info", then "Run anyway". Every release lists the SHA-256 of each file in `SHA256SUMS`.
 

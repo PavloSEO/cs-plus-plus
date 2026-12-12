@@ -8,7 +8,6 @@ internal sealed class MainForm : Form
 	private readonly Options _options;
 	private readonly LauncherState _state;
 	private readonly GitHubReleaseSource _source = new GitHubReleaseSource(Paths.OwnVersion.ToString());
-	private readonly MirroredReleaseSource _mirror;
 	private readonly UpdateService _service;
 
 	private readonly HeaderBar _header = new HeaderBar { Dock = DockStyle.Top, Height = 84 };
@@ -32,11 +31,9 @@ internal sealed class MainForm : Form
 	private readonly ThemedButton _update = new ThemedButton { Kind = ButtonKind.Outline, Font = new Font(Theme.FontName, 11f, FontStyle.Bold), Dock = DockStyle.Top, Height = 46 };
 	private readonly ThemedButton _check = Small("");
 	private readonly ThemedButton _uninstall = Small("", ButtonKind.Danger);
-	private readonly ThemedButton _sourceButton = Small("");
 	private readonly ThemedButton _lang = Small("");
 	private readonly List<(Label Label, string Key)> _captions = new List<(Label, string)>();
 	private readonly List<ThemedButton> _openButtons = new List<ThemedButton>();
-	private readonly ContextMenuStrip _sourceMenu = new ContextMenuStrip { ShowImageMargin = false, BackColor = Theme.Panel, ForeColor = Theme.Text, Renderer = new ToolStripProfessionalRenderer(new DarkMenuColors()), Font = new Font(Theme.FontName, 9.5f) };
 	private readonly Label _notesHeader = new Label { AutoSize = false, Dock = DockStyle.Top, Height = 32, TextAlign = ContentAlignment.MiddleLeft, Font = new Font(Theme.FontName, 13f, FontStyle.Bold), ForeColor = Theme.Gold };
 	private readonly TextBox _notes = new TextBox { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, BackColor = Theme.Panel, ForeColor = Theme.Text, BorderStyle = BorderStyle.None, Dock = DockStyle.Fill, Font = new Font(Theme.FontName, 10f), TabStop = false };
 	// After an install the notes panel says so: 0 Installed, 1 Rolled back to, 2 Updated to (the release's tag) and its notes.
@@ -77,8 +74,7 @@ internal sealed class MainForm : Form
 		_options = options;
 		_state = LauncherState.Load(Paths.StateFile);
 		Lang.Russian = Lang.DefaultRussian(_state.Language);
-		_mirror = new MirroredReleaseSource(_source, UpdateSources.Parse(_state.Source));
-		_service = new UpdateService(_mirror, ProcessWatch.IsRunningFrom);
+		_service = new UpdateService(_source, ProcessWatch.IsRunningFrom);
 		// A pre-release launcher (0.3.0-rc1) takes pre-releases by default, so it never installs an older stable release.
 		_pre.Checked = ReleaseChannel.IncludePrerelease(Paths.OwnInformationalVersion, _state.PreRelease, options.Pre);
 
@@ -103,7 +99,6 @@ internal sealed class MainForm : Form
 		_update.Visible = false;
 		_release.DrawItem += DrawRelease;
 		BuildLayout();
-		BuildSourceMenu();
 		ApplyTexts();
 		Theme.DarkScrollBars(_notes);
 
@@ -116,7 +111,6 @@ internal sealed class MainForm : Form
 		Opacity = 0;
 		_play.Click += (_, _) => Play();
 		_update.Click += async (_, _) => await UpdateClickedAsync();
-		_sourceButton.Click += (_, _) => _sourceMenu.Show(_sourceButton, new Point(0, _sourceButton.Height));
 		_lang.Click += async (_, _) => await ToggleLanguageAsync();
 		_check.Click += async (_, _) => await RefreshAsync(true);
 		_changeGame.Click += async (_, _) => await ChooseGameFolderAsync();
@@ -224,43 +218,6 @@ internal sealed class MainForm : Form
 		});
 	}
 
-	// Where downloads come from: a menu under its button, the choice kept in the settings.
-	private void BuildSourceMenu()
-	{
-		foreach (UpdateSource source in Enum.GetValues<UpdateSource>())
-		{
-			var item = new ToolStripMenuItem { ForeColor = Theme.Text, ToolTipText = UpdateSources.Hint(source), Tag = source };
-			item.Click += async (_, _) => await ChooseSourceAsync(source);
-			_sourceMenu.Items.Add(item);
-		}
-		ShowSource();
-	}
-
-	private void ShowSource()
-	{
-		_sourceButton.Text = Lang.T("Download from: {0}", UpdateSources.ShortLabel(_mirror.Mode)) + "  \u25BE";
-		foreach (ToolStripMenuItem item in _sourceMenu.Items)
-		{
-			var source = (UpdateSource)item.Tag!;
-			item.Text = (source == _mirror.Mode ? "\u25CF  " : "      ") + UpdateSources.Label(source);
-			item.ToolTipText = UpdateSources.Hint(source);
-		}
-	}
-
-	private async Task ChooseSourceAsync(UpdateSource source)
-	{
-		if (_busy || source == _mirror.Mode)
-		{
-			return;
-		}
-		_mirror.Mode = source;
-		_state.Source = source.ToString();
-		_state.Save(Paths.StateFile);
-		ShowSource();
-		Log.Write("download source: " + source);
-		await RefreshAsync(true);
-	}
-
 	// Left: what is installed, the status, PLAY and the smaller actions. Right: What's new.
 	private void BuildLayout()
 	{
@@ -312,16 +269,13 @@ internal sealed class MainForm : Form
 		grid.Controls.Add(_report, 1, 0);
 		grid.Controls.Add(_uninstall, 2, 0);
 		left.Controls.Add(grid, 0, 5);
-		// The download source and, next to it, the language.
-		var sourceRow = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, BackColor = Theme.Background, Margin = new Padding(0) };
-		sourceRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 75));
-		sourceRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25));
-		sourceRow.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-		_sourceButton.Margin = new Padding(0, 10, 5, 0);
-		_lang.Margin = new Padding(5, 10, 0, 0);
-		sourceRow.Controls.Add(_sourceButton, 0, 0);
-		sourceRow.Controls.Add(_lang, 1, 0);
-		left.Controls.Add(sourceRow, 0, 6);
+		// The language.
+		var langRow = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 1, BackColor = Theme.Background, Margin = new Padding(0) };
+		langRow.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100));
+		langRow.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+		_lang.Margin = new Padding(0, 10, 0, 0);
+		langRow.Controls.Add(_lang, 0, 0);
+		left.Controls.Add(langRow, 0, 6);
 		left.Controls.Add(_pre, 0, 7);
 
 		var notesBox = new Panel { Dock = DockStyle.Fill, BackColor = Theme.Panel, Padding = new Padding(4, 8, 0, 0) };
@@ -584,10 +538,6 @@ internal sealed class MainForm : Form
 		{
 			notes.Add(Lang.T("The launcher was updated to v{0}.", Paths.OwnInformationalVersion.Split('+')[0]));
 		}
-		if (_mirror.Notice != null)
-		{
-			notes.Add(_mirror.Notice);
-		}
 		return string.Join(" ", notes);
 	}
 
@@ -599,7 +549,6 @@ internal sealed class MainForm : Form
 		_release.Enabled = !busy;
 		_uninstall.Enabled = !busy;
 		_pre.Enabled = !busy;
-		_sourceButton.Enabled = !busy;
 		_lang.Enabled = !busy;
 		_play.Enabled = !busy && File.Exists(Path.Combine(_installDir, PackageLayout.PortExe));
 		if (!busy)
@@ -631,8 +580,7 @@ internal sealed class MainForm : Form
 				_meter = new DownloadMeter();
 			}
 			_meter.Add(_clock.Elapsed.TotalSeconds, (long)(progress.Fraction * _downloadSize));
-			string from = _mirror.DownloadingFrom.Length == 0 ? "" : _mirror.DownloadingFrom == "GitHub" ? Lang.T(", from GitHub") : Lang.T(", from the mirror");
-			detail = (_downloadSize > 0 ? ByteText.Progress(_meter, _downloadSize) : (int)(progress.Fraction * 100) + "%") + from;
+			detail = (_downloadSize > 0 ? ByteText.Progress(_meter, _downloadSize) : (int)(progress.Fraction * 100) + "%");
 		}
 		else if (progress.Fraction > 0 && progress.Fraction < 1)
 		{
@@ -1168,7 +1116,6 @@ internal sealed class MainForm : Form
 		if (disposing)
 		{
 			_source.Dispose();
-			_sourceMenu.Dispose();
 			_tips.Dispose();
 		}
 		base.Dispose(disposing);

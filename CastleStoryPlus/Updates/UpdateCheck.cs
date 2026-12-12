@@ -20,7 +20,7 @@ namespace CastleStoryPlus.Updates;
 [Feature(Features.UpdateCheck, Features.UpdateCheckInfo)]
 internal class UpdateCheck : MonoBehaviour
 {
-	private const string Repo = "PavloSEO/cs-plus-plus";
+	private const string Repo = "PavloSEO/CastleStoryPlusPlus";
 
 	// The repository's name before the rename: installers of older tags name it.
 	private const string LegacyRepo = "PavloSEO/spiderhead-addon";

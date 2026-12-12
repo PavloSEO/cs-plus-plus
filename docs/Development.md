@@ -39,12 +39,11 @@ Finding what is slow or what fills memory: see [Performance](Performance.md) and
 
 1. Bump `Version` in `CastleStoryPlus/Plugin.cs`, update [`CHANGELOG.md`](../CHANGELOG.md) and commit.
 2. Make the package with `tools/package-windows.ps1 -Base <unpacked Castle Story Plus release>` (after `tools/build-windows.ps1`): `dist/CastleStoryPlusPlus-v<version>-windows.zip` (the Essentials package is `dist/CastleStoryPlusPlus-Essentials-v<version>-windows.zip`).
-3. Run `tools/release.sh` (git bash on the PC; `gh` logged in). It publishes Castle Story++ Launcher (`dotnet publish CastleStoryPlusPlus.Launcher`, one self-contained file, version = `Plugin.Version`), copies the game manifest, writes `SHA256SUMS` over every asset and tags `v<version>`. It creates the release in `PavloSEO/cs-plus-plus` with the GitHub CLI. The release gets:
+3. Run `tools/release.sh` (git bash on the PC; `gh` logged in). It publishes Castle Story++ Launcher (`dotnet publish CastleStoryPlusPlus.Launcher`, one self-contained file, version = `Plugin.Version`), copies the game manifest, writes `SHA256SUMS` over every asset and tags `v<version>`. It creates the release in `PavloSEO/CastleStoryPlusPlus` with the GitHub CLI. The release gets:
    - `CastleStoryPlusPlus-v<version>-windows.zip` (and the Essentials zip, when made): the asset the launcher and the in-game update look for;
    - `CastleStoryPlusPlusLauncher.exe`, `game-files-windows.sha256` (read by the launcher before it downloads anything) and `SHA256SUMS`;
    - the notes: the version's changes first (the launcher shows them as "What's new"), then the install instructions from `tools/release-notes.md`.
 
-4. Copy the release to the download mirror: `MIRROR_SSH=<user@host> MIRROR_DIR=<folder served as /downloads/cs-plus-plus/> tools/mirror-release.sh v<version>`. The launcher downloads the package and its own update from `https://spiderhead.dev/downloads/cs-plus-plus/<tag>/<file>` first, because some providers slow GitHub's file host to a few KB/s; when the copy is missing it falls back to GitHub. The release list and `SHA256SUMS` always come from GitHub, so a file from the mirror is installed only when it matches them.
 
    The tag is pushed and the release created by the script: do it only with the owner's go-ahead. `tools/setup/make-setup.ps1 -Zip <package> -Out <Setup.exe>` makes an IExpress `Setup.exe` for the same package (its name must carry `Plugin.Version`).
 
