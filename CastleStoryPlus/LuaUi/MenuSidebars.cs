@@ -146,7 +146,7 @@ internal class CsPausedView : MonoBehaviour
 		layout.childForceExpandHeight = false;
 		Text title = LuiWidgets.Label(box, LuaBridge.Localized("##gamemenu_paused"), 24, LuiStyle.CastleYellow, TextAnchor.MiddleCenter, LuiStyle.Title);
 		title.gameObject.AddComponent<LayoutElement>().preferredHeight = 28f;
-		Text hint = LuiWidgets.Label(box, LuaBridge.Localized("##gamemenu_paused_text"), 16, LuiStyle.CastleYellow, TextAnchor.MiddleCenter, LuiStyle.Title);
+		Text hint = LuiWidgets.Label(box, Loc.T("Press F9 to unpause"), 16, LuiStyle.CastleYellow, TextAnchor.MiddleCenter, LuiStyle.Title);
 		hint.gameObject.AddComponent<LayoutElement>().preferredHeight = 18f;
 		view._box = box.gameObject;
 		view._box.SetActive(ClockConfig.Paused);

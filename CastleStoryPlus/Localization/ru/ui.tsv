@@ -611,3 +611,4 @@ The least energy a brewed firefly carries, as a share of the next new bricktron'
 Whether the workshops queue this resource on their own (with "Queue recipes themselves"). Off: only you queue it.	Ставят ли мастерские этот ресурс сами (в режиме «Сами ставят рецепты»). Выкл: ставишь только ты.
 Set up work themselves	Сами ставят задачи
 Workshops queue what is short up to the maximum, spread over every workshop that can make it, and a small harvest task is set up near the base for logs, plants, stones, raw iron or brimstone under their minimum; taken off again when there is enough. Your own recipes and tasks are left alone.	Мастерские ставят то, чего не хватает, до максимума, поровну на все, что умеют, а у базы ставится небольшая задача сбора брёвен, растений, камней, сырого железа или бримстоуна ниже минимума; когда хватает — снимается. Твои рецепты и задачи не трогаются.
+Press F9 to unpause	Нажмите F9, чтобы продолжить
