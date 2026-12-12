@@ -4,7 +4,8 @@ namespace CastleStoryPlus.Multiplayer;
 // with no handler for its number makes the network layer throw the rest of the packet away, other messages with it, so
 // the host sends a message only to a player whose release knows it. Releases before 0.3 had handlers for 200 to 216
 // (ModMessages); 217 to 221 came with 0.3 (221, the host's settings, during its release candidates: the host sends it
-// only to a player who asked for it, HostSettings). A player who never said its version is taken for the oldest release that
+// only to a player who asked for it, HostSettings); 222 and 223 (the system log's bricktrons, from Castle Story Plus 0.11.4)
+// came with 0.4, and the host answers 223 only to a player who asked with 222. A player who never said its version is taken for the oldest release that
 // can join (0.2): it is an older client, since every 0.3 client says it with its heartbeat. Unit tests:
 // CastleStoryPlus.UnitTests/Multiplayer.
 internal static class MessageVersionRules
@@ -23,7 +24,7 @@ internal static class MessageVersionRules
 		{
 			return false;
 		}
-		minor = (message <= 216) ? 1 : 3;
+		minor = (message <= 216) ? 1 : (message <= 221) ? 3 : 4;
 		return true;
 	}
 
@@ -48,5 +49,5 @@ internal static class ModMessageRange
 {
 	internal const short First = 200;
 
-	internal const short Last = 221;
+	internal const short Last = 223;
 }

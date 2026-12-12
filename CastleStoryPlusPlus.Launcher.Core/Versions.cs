@@ -66,7 +66,10 @@ public static class TagVersion
 			if (char.IsDigit(a[i]) && char.IsDigit(b[j]))
 			{
 				int si = i, sj = j;
-				while (i < a.Length && char.IsDigit(a[i])) i++;
+				while (i < a.Length && char.IsDigit(a[i]))
+				{
+					i++;
+				}
 				while (j < b.Length && char.IsDigit(b[j]))
 				{
 					j++;

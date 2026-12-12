@@ -5,6 +5,8 @@ All changes compared to the original Castle Story game. Every entry has one tag:
 
 ## Unreleased
 
+- [ADD] **Castle Story Plus 0.11.3 and 0.11.4 merged in:** items stranded on buildings are moved to reachable ground, no-go zones per faction (and their tooltip in Russian), shorter waits (a moved bricktron waits 15 s instead of 20; `[WorkerAI] TurnWaitTicks`), unarmed workers run from nearby enemies (`WorkerFear`), enemies dig their way when no route leads to their target and stuck wave units go back to a spawn point, multiplayer freeze fixes, a "Drop kit" order for soldiers, guarded treasure chests, the system log shows clients' bricktrons (its messages renumbered to 222 and 223: 217 and 218 were taken here; a 0.4.1 player never asks for them), the editor camera saved with the game.
+
 ## Castle Story++ 0.4.1 — 2026-12-06
 
 - [FIX] **"Priorities" window drew under the resource list** on the right; it now opens over it.

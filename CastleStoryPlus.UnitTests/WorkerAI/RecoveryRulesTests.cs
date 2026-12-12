@@ -142,6 +142,14 @@ public class RecoveryRulesTests
 	}
 
 	[Test]
+	public void AShootOrderHangsOnlyAfterItsTime()
+	{
+		Assert.That(RecoveryRules.ShootOrderHung(100f, 100f + RecoveryRules.ShootOrderSeconds), Is.False);
+		Assert.That(RecoveryRules.ShootOrderHung(100f, 100f + RecoveryRules.ShootOrderSeconds + 0.5f), Is.True);
+		Assert.That(RecoveryRules.ShootOrderHung(0f, 1000f), Is.False);
+	}
+
+	[Test]
 	public void ACancelIsIgnoredOnceTheLimitHasPassed()
 	{
 		Assert.That(RecoveryRules.CancelIgnored(29f, RecoveryRules.DefaultHardSeconds), Is.False);

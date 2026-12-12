@@ -17,7 +17,6 @@ Show ranges	Показать радиусы
 Show the auto repair (green) and auto cleanup (blue) ranges around the crystal all the time, or again only while its task is selected.	Показывать радиусы авторемонта (зелёный) и автоуборки (синий) вокруг кристалла всё время или снова только при выбранной задаче кристалла.
 Bricktrons	Бриктроны
 Reset bricktrons	Сбросить бриктронов
-Every bricktron of your team lets go of its task, queued task and reservations and looks for work afresh (what it carries stays in its hands). Use it when bricktrons stand frozen.	Каждый бриктрон вашей команды бросает текущую задачу, задачу в очереди и резервы и заново ищет работу (то, что он несёт, остаётся в руках). Пригодится, когда бриктроны застыли на месте.
 No game is running.	Игра не запущена.
 The game is paused: your bricktrons are reset as soon as it runs again.	Игра на паузе: бриктроны будут сброшены, как только она продолжится.
 Reset {0} bricktrons.	Сброшено бриктронов: {0}.
@@ -477,7 +476,6 @@ needs {0} energy	нужно энергии: {0}
 # No-go zones
 Too many no-go zones (at most {0} rectangles); erase some first	Слишком много запретных зон (не больше {0} прямоугольников); сначала сотрите часть
 No-go zones	Запретные зоны
-No-go zones: drag on the ground to mark an area your team's units route round (no wall is built; a unit whose goal is inside still goes in). Shift+drag erases, right-click or Esc ends.	Запретные зоны: протяните по земле, чтобы отметить область, которую юниты вашей команды будут обходить (стена не строится; юнит, у которого цель внутри, всё равно зайдёт). Shift+протягивание стирает, правая кнопка или Esc — выход.
 # Config descriptions
 Workers' own searches for material and storage take nothing no player owns further than this many blocks from the home crystal, the gather point and the team's stockpiles (task zones count as base too).	Когда рабочие сами ищут материалы и место хранения, они не берут ничейное дальше этого числа блоков от Домашнего кристалла, точки сбора и складов команды (зоны задач тоже считаются базой).
 How many blocks round a task's zone count as base area too.	Сколько блоков вокруг зоны задачи тоже считаются территорией базы.
@@ -691,3 +689,7 @@ Scarves in a neutral off-white instead of the team colour (for tinted bodies).	�
 Sentinel wards do not spin up, glow or kick back when they aim and shoot (their shots, sounds and particles stay). Off: the game's animation.	Обереги-часовые не раскручиваются, не светятся и не дёргаются от отдачи, когда целятся и стреляют (выстрелы, звуки и частицы остаются). Выкл.: анимация как в игре.
 Healing wards give off a quarter of their particles. Off: all of them.	Лечебные обереги испускают четверть своих частиц. Выкл.: все частицы.
 The lines between wards and pylons are straight instead of swaying. Off: they sway as in the game.	Линии между оберегами и пилонами прямые, а не колышутся. Выкл.: колышутся, как в игре.
+No-go zone: your own bricktrons route round the marked area if the detour is at most about {0} blocks longer; no wall is built. A bricktron whose task or start is inside, or that has no other way, still goes in. Only your faction sees and heeds your zones; other players and enemies do not.	Запретная зона: ваши бриктроны обходят отмеченную область, если обход длиннее не больше чем примерно на {0} блоков; стена не строится. Бриктрон, чья задача или стартовая точка внутри или у которого нет другого пути, всё равно заходит. Ваши зоны видит и соблюдает только ваша фракция; другие игроки и враги — нет.
+Drag on the ground to mark, Shift+drag to erase, right-click or Esc to end.	Протяните по земле, чтобы отметить; Shift+протянуть — стереть; правый клик или Esc — закончить.
+Every bricktron of your team lets go of its task, queued task and reservations and looks for work afresh (what it carries stays in its hands); soldiers let go of the order or fight they hang in. Use it when bricktrons stand frozen.	Каждый бриктрон вашей команды бросает текущую задачу, задачу в очереди и резервы и заново ищет работу (то, что он несёт, остаётся в руках); солдаты бросают приказ или бой, в котором застряли. Пригодится, когда бриктроны застыли на месте.
+Could not reach the host: your bricktrons were not reset.	Не удалось связаться с хостом: бриктроны не сброшены.
