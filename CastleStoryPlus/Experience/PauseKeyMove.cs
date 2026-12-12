@@ -50,7 +50,7 @@ internal sealed class PauseKeyMove : MonoBehaviour
 		{
 			foreach (ControllerMap map in player.controllers.maps.GetAllMaps(ControllerType.Keyboard))
 			{
-				foreach (ActionElementMap aem in map.AllMaps)
+				foreach (ActionElementMap aem in new System.Collections.Generic.List<ActionElementMap>(map.AllMaps))
 				{
 					if (aem.keyCode != From || aem.modifierKeyFlags != ModifierKeyFlags.None)
 					{
@@ -64,7 +64,10 @@ internal sealed class PauseKeyMove : MonoBehaviour
 					}
 					if (name.IndexOf("pause", StringComparison.OrdinalIgnoreCase) >= 0)
 					{
-						map.ReplaceElementMap(new ElementAssignment(To, ModifierKeyFlags.None, aem.actionId, aem.axisContribution, aem.id));
+						int actionId = aem.actionId;
+						Pole pole = aem.axisContribution;
+						map.DeleteElementMap(aem.id);
+						map.CreateElementMap(actionId, pole, To, ModifierKeyFlags.None);
 						Plugin.Log.LogInfo("PauseKeyMove: " + name + " moved from P to F9");
 					}
 				}
