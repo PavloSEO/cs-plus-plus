@@ -160,7 +160,6 @@ internal sealed class MainForm : Form
 		_pre.Text = Lang.T("Include pre-releases");
 		_lang.Text = Lang.Russian ? "English" : "Русский";
 		_settings.ApplyTexts();
-		ShowSource();
 	}
 
 	// The language button: the other language at once, kept for the next start.

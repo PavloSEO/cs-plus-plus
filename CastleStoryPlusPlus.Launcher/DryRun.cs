@@ -38,7 +38,6 @@ internal static class DryRun
 			Say("game against " + check.Latest.Release.Tag + ": " + (problems is { Count: > 0 } ? "does not fit (" + problems.Count + " files differ, first: " + problems[0] + ")" : "fits"));
 		}
 		(AddonRelease Release, ReleaseAsset Asset)? pick = ReleaseSelector.PickLauncher(check.Releases, pre);
-		Say("mirror of the package: " + (MirrorRules.MirrorUrl(check.Latest.Package.Url) ?? "none"));
 		Say("launcher asset: " + (pick == null ? "none in any release" : pick.Value.Asset.Name + " in " + pick.Value.Release.Tag));
 		Say("dry run: nothing was installed or changed");
 		return 0;
